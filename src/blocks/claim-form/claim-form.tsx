@@ -50,7 +50,7 @@ export function ClaimForm({
   const locked = (item: OrderItemView) => kind !== "cancel" && item.non_returnable && fault !== "seller";
   const chosen = open.filter(({ item }) => picked[item.id] && !locked(item));
   const key =
-    kind !== "exchange" && fault && chosen.length
+    fault && chosen.length
       ? JSON.stringify({ kind, fault, items: chosen.map(({ item }) => ({ order_item_id: item.id, quantity: picked[item.id] })) })
       : "";
   useEffect(() => {
@@ -134,7 +134,12 @@ export function ClaimForm({
       <Field label="자세한 사유">
         <TextArea name="reason" required minLength={2} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} />
       </Field>
-      {refund && (
+      {refund && kind === "exchange" && refund.exchange_fee > 0 && (
+        <div className="ez:grid ez:gap-3 ez:rounded-md ez:bg-deep ez:p-4">
+          <SummaryRows rows={[{ label: "교환 배송비 (단순 변심)", value: refund.exchange_fee }]} />
+        </div>
+      )}
+      {refund && kind !== "exchange" && (
         <div className="ez:grid ez:gap-3 ez:rounded-md ez:bg-deep ez:p-4">
           <SummaryRows
             rows={shown([

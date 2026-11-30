@@ -64,6 +64,7 @@ export interface Schemas {
     return_fee: number;
     coupon_clawback: number;
     shipping_charge: number;
+    delivery_refund: number;
     override_reason: string | null;
     hold_note: string | null;
     reject_reason: string | null;
@@ -73,6 +74,9 @@ export interface Schemas {
     refunded_at: string | null;
     created_at: string;
     preview?: Schemas["RefundPreview"] | null;
+    exchange_fee: number;
+    exchange_payment: "none" | "open" | "paid" | "canceled" | "expired";
+    exchange_pay_url?: string | null;
   };
   ClaimPreviewOut: {
     item_amount: number;
@@ -84,6 +88,7 @@ export interface Schemas {
     cash: number;
     points: number;
     point_clawback: number;
+    exchange_fee: number;
   };
   ClaimReason: "change_of_mind" | "defective" | "wrong_item" | "damaged" | "late" | "other";
   ClaimRequester: "customer" | "partner";
@@ -320,6 +325,7 @@ export interface Schemas {
     shipping_charge: number;
     return_fee: number;
     gross: number;
+    delivery_fee: number;
   };
   ReviewOut: {
     id: string;

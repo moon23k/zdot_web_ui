@@ -58,6 +58,7 @@ export type Business = {
   address: string;
   registration_no: string;
   mail_order_no: string | null;
+  mail_order_exempt?: boolean;
   cs_phone: string | null;
   cs_email: string | null;
 };

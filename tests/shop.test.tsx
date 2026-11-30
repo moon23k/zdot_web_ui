@@ -2,6 +2,7 @@ import { render } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import products from "../src/__stories__/fixtures/products.json";
+import { business } from "../src/__stories__/fixtures/commerce";
 import { homeSections, paletteDesign } from "../src/__stories__/fixtures/templates";
 import { applyTemplate, CatalogView, designVars, resolveTemplate, SiteFooter, SiteHeader, SiteRenderer } from "../src/index";
 
@@ -145,5 +146,17 @@ describe("shop page edges", () => {
   it("turns the kit off on every redesigned template and keeps it without a template", () => {
     for (const main of ["shop", "class", "stay", "quote"] as const) for (const letter of ["a", "b", "c"]) expect(applyTemplate(paletteDesign, resolveTemplate(main, letter)).color?.accent).toBeUndefined();
     expect(applyTemplate(paletteDesign, null).color?.accent).toBe(paletteDesign.color?.accent);
+  });
+});
+
+describe("mail order exemption", () => {
+  const exempt = { ...business, mail_order_no: null, mail_order_exempt: true };
+
+  it("writes the exemption instead of a number in every footer", () => {
+    for (const main of ["shop", "stay", "class", "quote"] as const) {
+      const foot = render(<SiteFooter storeName="온기상점" business={exempt} hosting="자사닷" policies={policies} main={main} skin={resolveTemplate(main, "a").skin} />).container;
+      expect(foot.textContent?.replace(/\s+/g, " ")).toMatch(/통신판매업 신고 ?면제/);
+      expect(foot.textContent).not.toContain(business.mail_order_no);
+    }
   });
 });

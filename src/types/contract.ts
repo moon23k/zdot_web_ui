@@ -234,6 +234,7 @@ export interface Schemas {
     number: string;
     status: Schemas["OrderStatus"];
     orderer_name: string;
+    customer_id?: string | null;
     kind: Schemas["OrderKind"];
     fulfillment: Schemas["Fulfillment"];
     ship_recipient: string | null;

@@ -37,7 +37,7 @@ export function PayWidget({
   request,
   mock,
   agreement = true,
-  caption = "구매안전 서비스 가입 스토어",
+  caption = null,
   buttonAmount = true,
 }: {
   request: PayRequest;

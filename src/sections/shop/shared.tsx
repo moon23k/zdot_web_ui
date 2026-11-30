@@ -67,7 +67,7 @@ export function legalLine(storeName: string, business: Business | null, hosting:
     business?.ceo_name && `대표 ${business.ceo_name}`,
     business?.address,
     business?.registration_no && `사업자등록번호 ${registrationText(business.registration_no)}`,
-    business?.mail_order_no && `통신판매업 신고 ${business.mail_order_no}`,
+    business?.mail_order_exempt ? "통신판매업 신고 면제" : business?.mail_order_no && `통신판매업 신고 ${business.mail_order_no}`,
     business?.cs_phone && `고객센터 ${business.cs_phone}`,
     business?.cs_email && `이메일 ${business.cs_email}`,
     `호스팅 제공 ${hosting}`,

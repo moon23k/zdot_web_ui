@@ -86,7 +86,7 @@ export function businessRows(storeName: string, business: Business | null, hosti
     ["상호", business?.name || storeName],
     ["대표", business?.ceo_name],
     ["사업자등록번호", business?.registration_no && registrationText(business.registration_no)],
-    ["통신판매업 신고", business?.mail_order_no],
+    ["통신판매업 신고", business?.mail_order_exempt ? "면제" : business?.mail_order_no],
     ["주소", business?.address],
     ["이메일", business?.cs_email],
     ["호스팅 제공", hosting],

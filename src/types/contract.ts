@@ -65,6 +65,7 @@ export interface Schemas {
     coupon_clawback: number;
     shipping_charge: number;
     delivery_refund: number;
+    point_shortfall: number;
     override_reason: string | null;
     hold_note: string | null;
     reject_reason: string | null;
@@ -89,6 +90,7 @@ export interface Schemas {
     points: number;
     point_clawback: number;
     exchange_fee: number;
+    point_shortfall: number;
   };
   ClaimReason: "change_of_mind" | "defective" | "wrong_item" | "damaged" | "late" | "other";
   ClaimRequester: "customer" | "partner";
@@ -327,6 +329,7 @@ export interface Schemas {
     return_fee: number;
     gross: number;
     delivery_fee: number;
+    point_shortfall: number;
   };
   ReviewOut: {
     id: string;
@@ -375,6 +378,6 @@ export interface Schemas {
     season: "any" | "peak" | "off";
     daytype: "any" | "weekday" | "weekend";
   };
-  app__commerce__order__models__CancelReason: "customer" | "seller" | "expired" | "out_of_stock" | "amount_mismatch" | "sale_stopped" | "slot_canceled" | "operator" | "no_show";
+  app__commerce__order__models__CancelReason: "customer" | "seller" | "expired" | "out_of_stock" | "coupon_unavailable" | "amount_mismatch" | "sale_stopped" | "slot_canceled" | "operator" | "no_show";
   app__commerce__review__models__ReviewStatus: "visible" | "hidden";
 }

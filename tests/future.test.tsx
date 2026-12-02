@@ -104,7 +104,7 @@ describe("future designs", () => {
       for (const [name, value] of Object.entries(vars).filter(([name]) => name.startsWith("--ez-color-") && !name.startsWith("--ez-color-tile-"))) {
         expect([name, value]).toEqual([name, "revert-layer"]);
       }
-      expect(vars["--ezd-error"]).toBe("#b42318");
+      expect(vars["--ezd-error"]).toBe("var(--ez-color-danger)");
     }
   });
 

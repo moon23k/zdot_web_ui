@@ -112,6 +112,14 @@ it("구매 열 설명은 첫 줄 잉크, 다음 줄 흐림", () => {
   expect(lines[1].className).toContain("ez:text-muted");
 });
 
+it("주문 중지 안내 상자는 칩 모서리라 알약 스토어에서도 알약이 되지 않는다", () => {
+  const product = { id: "p", name: "흰 접시", list_price: 15000, sale_price: 15000, variants: [{ id: "v", label: null, price: 15000, in_stock: true, arrivals: 0 }] } as unknown as ProductDetail;
+  render(<BuyBox product={product} selling={false} addAction={async () => ({})} />);
+  const box = screen.getByText("지금은 주문을 받지 않는 스토어예요").closest("p")!;
+  expect(box.className).toContain("ez:rounded-chip");
+  expect(box.className).not.toContain("ez:rounded-md");
+});
+
 it("리뷰 점수 분포는 0건 줄을 그리지 않는다", () => {
   const root = render(<ReviewList count={1} average={5} items={[{ id: "r", rating: 5, body: "좋아요", created_at: "2026-11-01T00:00:00Z" }]} />).container;
   expect([...root.querySelectorAll("dl dt")].map((d) => d.textContent)).toEqual(["5점"]);

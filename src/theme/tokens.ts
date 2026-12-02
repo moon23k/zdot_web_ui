@@ -251,7 +251,7 @@ function groundVars(text: string): Record<string, string> {
 
 const LAYERED = "revert-layer";
 
-const LIGHT_ERROR = "#b42318";
+const LIGHT_ERROR = "var(--ez-color-danger)";
 
 function resetVars(): Record<string, string> {
   const keys = new Set([...Object.keys(nightVars(NIGHT_PALETTE.dracula)), ...Object.keys(groundVars(FALLBACK.text)), "--ez-color-site-line", "--ez-color-hairline"]);

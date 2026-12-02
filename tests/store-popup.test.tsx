@@ -31,9 +31,9 @@ describe("StorePopup", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  it("hides for today after 오늘 하루 열지 않기", async () => {
+  it("hides for today after 오늘 하루 보지 않기", async () => {
     const first = render(<StorePopup popups={[one]} store="a.test" />);
-    await userEvent.click(await screen.findByRole("button", { name: "오늘 하루 열지 않기" }));
+    await userEvent.click(await screen.findByRole("button", { name: "오늘 하루 보지 않기" }));
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(localStorage.getItem("ez-popup-today:a.test")).toBe(day());
     first.unmount();
@@ -47,7 +47,7 @@ describe("StorePopup", () => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-01-01T15:30:00Z") });
     try {
       render(<StorePopup popups={[one]} store="a.test" />);
-      await userEvent.click(await screen.findByRole("button", { name: "오늘 하루 열지 않기" }));
+      await userEvent.click(await screen.findByRole("button", { name: "오늘 하루 보지 않기" }));
       expect(localStorage.getItem("ez-popup-today:a.test")).toBe("2026-01-02");
     } finally {
       vi.useRealTimers();
@@ -103,7 +103,7 @@ describe("StorePopup", () => {
       throw new Error("blocked");
     });
     render(<StorePopup popups={[one]} store="a.test" />);
-    await userEvent.click(await screen.findByRole("button", { name: "오늘 하루 열지 않기" }));
+    await userEvent.click(await screen.findByRole("button", { name: "오늘 하루 보지 않기" }));
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 });
@@ -137,7 +137,7 @@ describe("StorePopup shape", () => {
     await userEvent.click(screen.getByRole("button", { name: "뒤 화면" }));
     expect(onPage).toHaveBeenCalled();
     expect(screen.getByRole("dialog")).toBeTruthy();
-    expect(screen.getByRole("button", { name: "오늘 하루 열지 않기" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "오늘 하루 보지 않기" })).toBeTruthy();
     await expectNoA11yViolations(document.body);
     await userEvent.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).toBeNull();
@@ -160,10 +160,10 @@ describe("StorePopup shape", () => {
     expect(overlay()).not.toBeNull();
   });
 
-  it("drops 오늘 하루 열지 않기 and sizes the centre box", async () => {
+  it("drops 오늘 하루 보지 않기 and sizes the centre box", async () => {
     render(<StorePopup popups={[one]} store="a.test" shape={{ size: "sm", hide_today: false }} />);
     const dialog = await screen.findByRole("dialog");
-    expect(screen.queryByRole("button", { name: "오늘 하루 열지 않기" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "오늘 하루 보지 않기" })).toBeNull();
     expect(screen.getByRole("button", { name: "닫기" })).toBeTruthy();
     expect(dialog.className).toContain("ez:max-w-96");
   });
@@ -173,7 +173,7 @@ describe("StorePopup shape", () => {
     render(<StorePopup popups={[one]} store="a.test" preview shape={{ position: "bottom" }} />);
     await screen.findByRole("dialog");
     await userEvent.click(screen.getByRole("button", { name: "닫기" }));
-    await userEvent.click(screen.getByRole("button", { name: "오늘 하루 열지 않기" }));
+    await userEvent.click(screen.getByRole("button", { name: "오늘 하루 보지 않기" }));
     await userEvent.keyboard("{Escape}");
     expect(screen.getByRole("dialog")).toBeTruthy();
     expect(sessionStorage.getItem("ez-popup-closed:a.test")).toBeNull();

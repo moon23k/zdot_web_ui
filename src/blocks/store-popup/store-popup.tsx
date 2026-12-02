@@ -144,7 +144,7 @@ export function StorePopup({ popups, store, shape, preview = false }: { popups: 
   const external = item.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
   const today = look.hide_today && (
     <button type="button" onClick={hideToday} className={quiet}>
-      오늘 하루 열지 않기
+      오늘 하루 보지 않기
     </button>
   );
   const title = (className: string) => <DialogPrimitive.Title data-script={scriptOf(item.title)} className={cn("ez:m-0 ez:text-fg", className)}>{item.title}</DialogPrimitive.Title>;

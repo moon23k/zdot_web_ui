@@ -17,6 +17,7 @@ import { SHELF_DEFAULTS, SHELF_RATIO, shelfCols, shelfOf, shelfSizes, shelfView,
 import type { FooterLink, ShopFooterProps, ShopHeaderProps, ShopListProps } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { iconStroke } from "../../components/icon/icon";
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 
@@ -41,7 +42,7 @@ const CARD_SIZES = "(max-width: 768px) 50vw, 280px";
 
 function MenuIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" aria-hidden="true" className="ez:size-5 ez:shrink-0">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={iconStroke(20)} strokeLinecap="round" aria-hidden="true" className="ez:size-5 ez:shrink-0">
       <path d="M4 7h16M4 12h16M4 17h16" />
     </svg>
   );

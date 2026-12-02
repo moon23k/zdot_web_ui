@@ -31,13 +31,22 @@ export type IconName = keyof typeof PATHS;
 
 const SIZES = { sm: "ez:size-4", md: "ez:size-5", lg: "ez:size-5.5" } as const;
 
+const PIXELS = { sm: 16, md: 20, lg: 22 } as const;
+
+export const ICON_STROKE = { lg: 1.5, md: 1.25 } as const;
+
+export function iconStroke(px: number, view = 24): number {
+  const width = px >= 24 ? ICON_STROKE.lg : ICON_STROKE.md;
+  return Math.round(((width * view) / px) * 1000) / 1000;
+}
+
 export function Icon({ name, size = "md", className, label }: { name: IconName; size?: keyof typeof SIZES; className?: string; label?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.35"
+      strokeWidth={iconStroke(PIXELS[size])}
       strokeLinecap="round"
       strokeLinejoin="round"
       role={label ? "img" : undefined}

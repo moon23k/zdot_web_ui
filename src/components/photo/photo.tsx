@@ -1,5 +1,6 @@
 import { cn } from "../../utils/cn";
 import { PhotoImage } from "./photo-image";
+import { iconStroke } from "../icon/icon";
 
 const TILES = [
   "ez:bg-tile-1",
@@ -47,7 +48,7 @@ export function Photo({
       className={cn("ez:size-8 ez:max-h-2/5 ez:max-w-2/5", iconClassName)}
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.5"
+      strokeWidth={iconStroke(32)}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"

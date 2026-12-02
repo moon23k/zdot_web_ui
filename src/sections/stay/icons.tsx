@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "../../utils/cn";
+import { iconStroke } from "../../components/icon/icon";
 
 const SHAPES: { words: string[]; body: ReactNode }[] = [
   {
@@ -107,13 +108,15 @@ export function amenityShape(name: string): ReactNode {
 
 const SIZES = { sm: "ez:size-4", md: "ez:size-5", lg: "ez:size-6" } as const;
 
+const PIXELS = { sm: 16, md: 20, lg: 24 } as const;
+
 export function AmenityIcon({ name, size = "md", className }: { name: string; size?: keyof typeof SIZES; className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.35"
+      strokeWidth={iconStroke(PIXELS[size])}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"

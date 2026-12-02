@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "../../utils/cn";
+import { iconStroke } from "../../components/icon/icon";
 
 const icons = {
   alert: (
@@ -48,7 +49,7 @@ export function Status({
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth={tone === "danger" ? 2.2 : 2}
+        strokeWidth={iconStroke(14)}
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"

@@ -1,6 +1,7 @@
 import type { SelectHTMLAttributes } from "react";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
+import { iconStroke } from "../icon/icon";
 
 export function Select({ className, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
@@ -22,7 +23,7 @@ export function Select({ className, children, ...rest }: SelectHTMLAttributes<HT
         height="14"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth={iconStroke(14, 16)}
         aria-hidden="true"
         className="ez:pointer-events-none ez:absolute ez:right-1 ez:top-1/2 ez:-translate-y-1/2 ez:text-muted"
       >

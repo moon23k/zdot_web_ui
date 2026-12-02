@@ -19,6 +19,7 @@ import { CLASS_TITLE, CLASSES_HREF, mapHref, SCHEDULE_HREF, sessionView } from "
 import type { ClassFooterProps, ClassHeaderProps, ClassListProps, SessionView } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { iconStroke } from "../../components/icon/icon";
 
 const WEEK = "일월화수목금토";
 
@@ -54,7 +55,7 @@ function when(s: Session): { day: string; week: string | null } {
 
 function MenuIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" aria-hidden="true" className="ez:size-5 ez:shrink-0">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={iconStroke(20)} strokeLinecap="round" aria-hidden="true" className="ez:size-5 ez:shrink-0">
       <path d="M4 7h16M4 12h16M4 17h16" />
     </svg>
   );

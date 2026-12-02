@@ -6,6 +6,7 @@ import { numeralStep } from "../../utils/styles";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { Choice } from "../parts/choice";
+import { iconStroke } from "../../components/icon/icon";
 
 export function FormLayout({ title, aside, children }: { title: string; aside?: ReactNode; children: ReactNode }) {
   return (
@@ -107,7 +108,7 @@ export function DropZone({
             onPick(files);
           }}
         />
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true" className="ez:size-5">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={iconStroke(20)} aria-hidden="true" className="ez:size-5">
           <rect x="3" y="4" width="18" height="16" rx="2" />
           <circle cx="9" cy="10" r="1.6" />
           <path d="M21 16l-5-5-9 9" />

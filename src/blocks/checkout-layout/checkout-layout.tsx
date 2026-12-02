@@ -3,6 +3,7 @@ import { cn } from "../../utils/cn";
 import { numeralStep } from "../../utils/styles";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { iconStroke } from "../../components/icon/icon";
 
 export function CheckoutLayout({ title, main, aside }: { title?: string; main: ReactNode; aside: ReactNode }) {
   return (
@@ -53,7 +54,7 @@ export function CheckoutSection({
                 height="16"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth={iconStroke(16, 16)}
                 aria-hidden="true"
                 className="ez:text-muted ez:transition-transform ez:group-open:rotate-180"
               >

@@ -8,6 +8,7 @@ import { focusRing } from "../../utils/styles";
 import { Status } from "../parts/status";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { iconStroke } from "../../components/icon/icon";
 
 const LOW_STOCK = 5;
 
@@ -66,7 +67,7 @@ export function CartLine({
                 aria-label={`${line.name} 삭제`}
                 className={cn("ez:-my-[11px] ez:-mr-3.5 ez:flex ez:size-11 ez:items-center ez:justify-center ez:border-0 ez:bg-transparent ez:p-0 ez:text-muted ez:cursor-pointer", focusRing)}
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={iconStroke(16)} strokeLinecap="round" aria-hidden="true">
                   <path d="M6 6l12 12M18 6L6 18" />
                 </svg>
               </button>

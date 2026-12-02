@@ -6,6 +6,7 @@ import { Photo } from "../../components/photo";
 import { cn } from "../../utils/cn";
 import { lineList } from "../parts/line-item";
 import { kstMonthDayTime } from "../../utils/format";
+import { iconStroke } from "../../components/icon/icon";
 
 export type InquiryRow = {
   id: string;
@@ -48,7 +49,7 @@ function Sparkle() {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.8}
+      strokeWidth={iconStroke(12)}
       strokeLinejoin="round"
       className="ez:size-3 ez:shrink-0"
     >

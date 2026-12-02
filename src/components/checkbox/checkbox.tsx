@@ -4,6 +4,7 @@ import { Checkbox as CheckboxPrimitive } from "radix-ui";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
+import { iconStroke } from "../icon/icon";
 
 export function Checkbox({
   label,
@@ -27,7 +28,7 @@ export function Checkbox({
         {...rest}
       >
         <CheckboxPrimitive.Indicator className="ez:flex ez:items-center ez:justify-center">
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth={iconStroke(14, 16)} aria-hidden="true">
             <path d="M3.5 8.5l3 3 6-7" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </CheckboxPrimitive.Indicator>

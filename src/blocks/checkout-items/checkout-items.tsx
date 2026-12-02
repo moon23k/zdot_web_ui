@@ -4,6 +4,7 @@ import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { LineItem, lineList } from "../parts/line-item";
 import { Won } from "../../components/price";
+import { iconStroke } from "../../components/icon/icon";
 
 export type CheckoutLine = Pick<CartLineData, "variant_id" | "name" | "option_label" | "quantity" | "line_total">;
 
@@ -23,7 +24,7 @@ export function CheckoutItems({ lines, imageSrc }: { lines: CheckoutLine[]; imag
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth={iconStroke(16)}
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"

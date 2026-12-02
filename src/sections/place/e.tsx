@@ -39,7 +39,7 @@ export const nightOut = {
 const bleed = "ez:mx-[calc(50%-50vw)]";
 
 const button =
-  "ez:inline-flex ez:h-12 ez:items-center ez:justify-center ez:gap-2 ez:whitespace-nowrap ez:rounded-full ez:px-7 ez:text-site-body ez:font-medium ez:no-underline";
+  "ez:inline-flex ez:h-12 ez:items-center ez:justify-center ez:gap-2 ez:whitespace-nowrap ez:rounded-button ez:px-7 ez:text-site-body ez:font-medium ez:no-underline";
 
 export const nightSolid = cn(
   button,

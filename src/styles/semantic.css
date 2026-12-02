@@ -33,6 +33,7 @@
   --radius-md: var(--ezd-radius-md);
   --radius-lg: var(--ezd-radius-lg);
   --radius-button: var(--ezd-button-radius);
+  --radius-chip: var(--ezd-chip-radius);
 
   --font-display: var(--ezd-font-display);
   --font-body: var(--ezd-font-body);

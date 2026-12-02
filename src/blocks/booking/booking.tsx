@@ -166,7 +166,7 @@ export function TimeTiles({ items, value, onChange, name }: { items: { id: strin
           key={t.id}
           data-choice=""
           className={cn(
-            "ez:grid ez:cursor-pointer ez:gap-0.5 ez:rounded-button ez:border ez:border-solid ez:border-site-line ez:px-3.5 ez:py-3 ez:text-site-small",
+            "ez:grid ez:cursor-pointer ez:gap-0.5 ez:rounded-chip ez:border ez:border-solid ez:border-site-line ez:px-3.5 ez:py-3 ez:text-site-small",
             "ez:has-checked:border-primary ez:has-focus-visible:outline-2 ez:has-focus-visible:outline-primary",
             t.off && "ez:cursor-not-allowed ez:text-site-off",
           )}

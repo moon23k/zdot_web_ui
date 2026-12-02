@@ -134,7 +134,7 @@ function StarterBody({ data, contact }: { data: QuoteStarter; contact: boolean }
             <Bar size="short" className="ez:text-site-note" />
             <div className={cn(OPTION_GRID, "ez:gap-1.5")}>
               {[0, 1, 2, 3].map((j) => (
-                <span key={j} className={cn(rule, "ez:flex ez:min-h-11 ez:items-center ez:justify-center ez:rounded-button ez:border")}>
+                <span key={j} className={cn(rule, "ez:flex ez:min-h-11 ez:items-center ez:justify-center ez:rounded-chip ez:border")}>
                   <Bar size="short" className="ez:text-site-note" />
                 </span>
               ))}

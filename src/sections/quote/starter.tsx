@@ -24,7 +24,7 @@ export function OptionCell({ name, value, className, labelClassName }: { name: s
   return (
     <label
       className={cn(
-        "ez:relative ez:flex ez:min-w-0 ez:cursor-pointer ez:items-center ez:justify-center ez:rounded-button ez:border ez:border-solid ez:px-2 ez:text-center ez:break-keep ez:has-checked:border-primary ez:has-focus-visible:outline-2 ez:has-focus-visible:outline-offset-2 ez:has-focus-visible:outline-primary",
+        "ez:relative ez:flex ez:min-w-0 ez:cursor-pointer ez:items-center ez:justify-center ez:rounded-chip ez:border ez:border-solid ez:px-2 ez:text-center ez:break-keep ez:has-checked:border-primary ez:has-focus-visible:outline-2 ez:has-focus-visible:outline-offset-2 ez:has-focus-visible:outline-primary",
         className,
       )}
     >

@@ -19,7 +19,7 @@ const hair = "ez:border-0 ez:border-solid ez:border-hairline";
 
 const insetRing = "ez:outline-none ez:focus-visible:outline-2 ez:focus-visible:-outline-offset-2 ez:focus-visible:outline-primary";
 
-const pill = "ez:inline-flex ez:h-10 ez:items-center ez:justify-center ez:rounded-full ez:px-5 ez:text-site-note ez:font-medium ez:whitespace-nowrap ez:no-underline ez:lg:w-full ez:lg:px-0";
+const slot = "ez:inline-flex ez:h-10 ez:items-center ez:justify-center ez:rounded-button ez:px-5 ez:text-site-note ez:font-medium ez:whitespace-nowrap ez:no-underline ez:lg:w-full ez:lg:px-0";
 
 const rowGrid =
   "ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-x-4 ez:gap-y-1 ez:border-t ez:py-4 ez:lg:h-21 ez:lg:grid-cols-[6rem_minmax(0,1fr)_10rem_10rem_8.75rem_6.25rem] ez:lg:gap-x-0 ez:lg:py-0";
@@ -55,9 +55,9 @@ function SessionRow({ session }: { session: Session }) {
       </span>
       <span className="ez:pr-6 ez:text-right ez:text-site-body ez:text-fg ez:max-lg:hidden"><Won value={v.price} /></span>
       {v.full ? (
-        <span className={cn(pill, "ez:bg-surface ez:text-site-off")}>{CLASS_TITLE.full}</span>
+        <span className={cn(slot, "ez:bg-surface ez:text-site-off")}>{CLASS_TITLE.full}</span>
       ) : (
-        <NextLink href={v.href} aria-label={`${v.name} ${v.time} ${CLASS_TITLE.book}`} className={cn(pill, "ez:bg-surface-alt ez:text-fg ez:hover:bg-surface", focusRing)}>
+        <NextLink href={v.href} aria-label={`${v.name} ${v.time} ${CLASS_TITLE.book}`} className={cn(slot, "ez:bg-surface-alt ez:text-fg ez:hover:bg-surface", focusRing)}>
           {CLASS_TITLE.book}
         </NextLink>
       )}

@@ -17,6 +17,10 @@ function buttonRadius(design: Design): string {
   return `${shape.radius_md ?? SYSTEM_RADIUS.md}px`;
 }
 
+function chipRadius(design: Design): string {
+  return `${Math.min(parseFloat(buttonRadius(design)), SYSTEM_RADIUS.sm)}px`;
+}
+
 type SiteLook = Pick<TemplateDesign["look"], "section" | "pad" | "kit"> & Partial<Pick<TemplateDesign["look"], "tone">> & { skin?: ShopSkin; night?: NightTheme | null };
 
 type Color = NonNullable<Design["color"]>;
@@ -300,6 +304,7 @@ export function designVars(design: Design | null | undefined, site?: boolean | S
     "--ezd-radius-lg": `${d.shape?.radius_lg ?? SYSTEM_RADIUS.lg}px`,
     "--ezd-halo": (d.shape?.radius_lg ?? SYSTEM_RADIUS.lg) === 0 ? "0%" : "5%",
     "--ezd-button-radius": buttonRadius(d),
+    "--ezd-chip-radius": chipRadius(d),
     "--ezd-line": `${d.shape?.line ?? 0}px`,
     "--ezd-section-gap": `${Math.min(d.density?.section_gap ?? 72, 120)}px`,
     "--ezd-pad": "16px",

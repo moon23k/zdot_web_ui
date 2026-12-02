@@ -27,11 +27,11 @@ const hair = "ez:border-0 ez:border-solid ez:border-hairline";
 const more = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1.5 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 const glassLink = cn(
-  "ez:fx-glass ez:inline-flex ez:items-center ez:justify-center ez:gap-2 ez:rounded-full ez:font-body ez:text-site-body ez:font-medium ez:whitespace-nowrap ez:text-fg ez:no-underline",
+  "ez:fx-glass ez:inline-flex ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:font-body ez:text-site-body ez:font-medium ez:whitespace-nowrap ez:text-fg ez:no-underline",
   focusRing,
 );
 
-const big = "ez:fx-press ez:min-h-13 ez:rounded-full ez:px-7 ez:text-site-body";
+const big = "ez:fx-press ez:min-h-13 ez:px-7 ez:text-site-body";
 
 const sky = "ez:fx-aurora ez:absolute ez:-top-40 ez:left-[calc(50%-50vw)] ez:-z-1 ez:h-285 ez:w-screen";
 
@@ -87,7 +87,7 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
             <NextLink href={links.lookup.href} className={cn("ez:whitespace-nowrap ez:text-muted ez:no-underline ez:hover:text-fg ez:max-md:hidden", focusRing)}>
               {links.lookup.label}
             </NextLink>
-            <ButtonLink href={links.request.href} className="ez:min-h-10 ez:rounded-full ez:px-5 ez:text-site-body ez:lg:min-h-11">
+            <ButtonLink href={links.request.href} className="ez:min-h-10 ez:px-5 ez:text-site-body ez:lg:min-h-11">
               {links.request.label}
             </ButtonLink>
           </div>
@@ -396,7 +396,7 @@ function StarterBody({ data }: { data: QuoteStarter }) {
         </span>
         <div aria-hidden="true" className={optionGrid}>
           {[0, 1, 2, 3].map((j) => (
-            <span key={j} className="ez:flex ez:min-h-14 ez:items-center ez:justify-center ez:rounded-button ez:border ez:border-solid ez:border-hairline ez:bg-field ez:px-5 ez:lg:justify-start">
+            <span key={j} className="ez:flex ez:min-h-14 ez:items-center ez:justify-center ez:rounded-chip ez:border ez:border-solid ez:border-hairline ez:bg-field ez:px-5 ez:lg:justify-start">
               <Bar size="short" />
             </span>
           ))}

@@ -58,7 +58,7 @@ export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
             <Icon name="user" className="ez:sm:hidden" />
             <span className="ez:max-sm:sr-only">{links.account.label}</span>
           </NextLink>
-          <ButtonLink href={links.book.href} className="ez:h-11 ez:min-h-0 ez:rounded-full ez:px-5 ez:text-site-body">
+          <ButtonLink href={links.book.href} className="ez:h-11 ez:min-h-0 ez:px-5 ez:text-site-body">
             {links.book.label}
           </ButtonLink>
         </div>
@@ -438,12 +438,12 @@ export function Location({ data }: SectionProps<"location">) {
           {(href || phone) && (
             <div className="ez:mt-auto ez:flex ez:flex-wrap ez:gap-2.5 ez:pt-7">
               {href && (
-                <ButtonLink href={href} target="_blank" rel="noopener" aria-label={MAP_LABEL} className="ez:h-12 ez:min-h-0 ez:rounded-full ez:px-6 ez:text-site-body">
+                <ButtonLink href={href} target="_blank" rel="noopener" aria-label={MAP_LABEL} className="ez:h-12 ez:min-h-0 ez:px-6 ez:text-site-body">
                   {STAY_TITLE.map}
                 </ButtonLink>
               )}
               {phone && (
-                <ButtonLink href={`tel:${phone}`} variant="outline" className="ez:h-12 ez:min-h-0 ez:rounded-full ez:border-site-line ez:px-6 ez:text-site-body">
+                <ButtonLink href={`tel:${phone}`} variant="outline" className="ez:h-12 ez:min-h-0 ez:border-site-line ez:px-6 ez:text-site-body">
                   <Icon name="phone" size="sm" />
                   {STAY_TITLE.phone}
                 </ButtonLink>
@@ -539,7 +539,7 @@ function RoomRow({ room, search, tone }: { room: Room; search: StaySearch; tone:
           )}
         </div>
         {v.book && (
-          <ButtonLink href={v.book} variant="outline" className="ez:mt-6 ez:h-12 ez:w-full ez:rounded-full ez:border-site-line ez:lg:mt-auto">
+          <ButtonLink href={v.book} variant="outline" className="ez:mt-6 ez:h-12 ez:w-full ez:border-site-line ez:lg:mt-auto">
             {STAY_TITLE.book}
           </ButtonLink>
         )}

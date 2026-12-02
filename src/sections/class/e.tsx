@@ -29,13 +29,11 @@ const frame = "ez:overflow-hidden ez:rounded-lg ez:border ez:border-solid";
 
 const panel = "ez:fx-round-md ez:overflow-hidden ez:border ez:border-solid";
 
-const pill = "ez:rounded-full";
-
 const title = "ez:m-0 ez:text-site-section ez:text-fg ez:lg:text-site-page";
 
 const more = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1.5 ez:text-site-small ez:text-site-off ez:no-underline ez:hover:text-fg", focusRing);
 
-const lineButton = "ez:rounded-full ez:border-site-line ez:font-normal";
+const lineButton = "ez:border-site-line ez:font-normal";
 
 const topLink = cn("ez:relative ez:inline-flex ez:h-10 ez:min-w-10 ez:items-center ez:justify-center ez:gap-1.5 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg ez:lg:min-w-0", focusRing);
 
@@ -84,7 +82,7 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
             <Icon name="user" className="ez:lg:hidden" />
             <span className="ez:max-lg:hidden">{links.account.label}</span>
           </NextLink>
-          <ButtonLink href={SCHEDULE_HREF} size="sm" className={cn(pill, "ez:max-lg:hidden")}>
+          <ButtonLink href={SCHEDULE_HREF} size="sm" className="ez:max-lg:hidden">
             {CLASS_TITLE.book}
           </ButtonLink>
         </div>
@@ -231,7 +229,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
           )}
           {!blank && (
             <div className="ez:mt-9 ez:flex ez:flex-wrap ez:justify-center ez:gap-3">
-              <ButtonLink href={data.href ?? CLASSES_HREF} className={pill}>
+              <ButtonLink href={data.href ?? CLASSES_HREF}>
                 {CLASS_TITLE.all}
               </ButtonLink>
               <ButtonLink href={SCHEDULE_HREF} variant="outline" className={lineButton}>
@@ -452,7 +450,7 @@ export function Location({ data }: SectionProps<"location">) {
           </dl>
           {href && (
             <div className="ez:mt-7 ez:flex ez:flex-wrap ez:gap-2.5 ez:lg:mt-auto ez:lg:pt-7">
-              <a href={href} target="_blank" rel="noopener" className={cn(buttonVariants(), pill)}>
+              <a href={href} target="_blank" rel="noopener" className={buttonVariants()}>
                 {CLASS_TITLE.map}
               </a>
               {phone && (

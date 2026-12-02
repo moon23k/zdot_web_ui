@@ -26,7 +26,7 @@ const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 
 const sectionTitle = "ez:m-0 ez:text-site-section ez:text-fg ez:lg:text-site-display-md";
 
-const button = "ez:inline-flex ez:shrink-0 ez:items-center ez:justify-center ez:gap-2 ez:rounded-full ez:text-site-body ez:font-medium ez:whitespace-nowrap ez:no-underline";
+const button = "ez:inline-flex ez:shrink-0 ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:text-site-body ez:font-medium ez:whitespace-nowrap ez:no-underline";
 
 const primaryButton = cn("ez:fx-press ez:h-12 ez:bg-primary ez:px-7 ez:text-on-primary ez:lg:h-13", button, focusRing);
 

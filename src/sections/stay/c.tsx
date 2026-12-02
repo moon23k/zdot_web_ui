@@ -26,7 +26,7 @@ const CARD_SIZES_WIDE = "(max-width: 1024px) 50vw, 640px";
 
 const iconLink = cn("ez:relative ez:inline-flex ez:h-10 ez:min-w-10 ez:items-center ez:justify-center ez:text-fg ez:no-underline", focusRing);
 
-const pill = cn(
+const action = cn(
   "ez:inline-flex ez:h-11.5 ez:cursor-pointer ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:border-0 ez:px-6 ez:font-body ez:text-site-lead ez:font-medium ez:whitespace-nowrap ez:text-fg ez:no-underline",
   focusRing,
 );
@@ -66,7 +66,7 @@ export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
           <NextLink href={links.account.href} aria-label={links.account.label} className={iconLink}>
             <Icon name="user" />
           </NextLink>
-          <NextLink href={links.book.href} className={cn(pill, "ez:ml-2.5 ez:h-10 ez:bg-surface-alt ez:px-5")}>
+          <NextLink href={links.book.href} className={cn(action, "ez:ml-2.5 ez:h-10 ez:bg-surface-alt ez:px-5")}>
             {links.book.label}
           </NextLink>
         </div>
@@ -198,7 +198,7 @@ function HeroBooking({ max, href }: { max: number | null; href?: string | null }
           <BlankField label={STAY_TITLE.dateOut} />
           <BlankField label={STAY_TITLE.guests} className={heroGuest} />
         </div>
-        <BlankButton variant="outline" className={cn(pill, "ez:min-h-0 ez:w-full ez:border-transparent ez:bg-surface ez:text-muted")}>
+        <BlankButton variant="outline" className={cn(action, "ez:min-h-0 ez:w-full ez:border-transparent ez:bg-surface ez:text-muted")}>
           {STAY_TITLE.find}
         </BlankButton>
       </div>
@@ -740,7 +740,7 @@ function ListCard({ room, eager }: { room: Room; eager?: boolean }) {
             {notes && <span data-script={scriptOf(notes)} className="ez:text-site-small ez:text-muted">{notes}</span>}
           </div>
           {r.book && (
-            <NextLink href={r.book} className={cn(pill, "ez:bg-surface-alt")}>
+            <NextLink href={r.book} className={cn(action, "ez:bg-surface-alt")}>
               {STAY_TITLE.book}
             </NextLink>
           )}

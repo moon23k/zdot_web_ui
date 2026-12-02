@@ -458,7 +458,7 @@ function Starter({ data }: { data: QuoteStarter }) {
             <Bar size="short" />
             <div className={cn(OPTION_GRID, "ez:gap-2")}>
               {[0, 1, 2, 3].map((j) => (
-                <span key={j} className="ez:inline-flex ez:h-11 ez:items-center ez:justify-center ez:rounded-button ez:border ez:border-solid ez:border-site-edge ez:bg-surface">
+                <span key={j} className="ez:inline-flex ez:h-11 ez:items-center ez:justify-center ez:rounded-chip ez:border ez:border-solid ez:border-site-edge ez:bg-surface">
                   <Bar size="short" />
                 </span>
               ))}

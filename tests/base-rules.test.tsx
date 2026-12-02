@@ -1,11 +1,11 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { applyTemplate, Button, ButtonLink, Checkbox, CheckoutSection, designVars, EmptyState, OrderSummary, Quantity, resolveTemplate } from "../src";
+import { applyTemplate, Badge, Button, ButtonLink, Checkbox, CheckoutSection, designVars, EmptyState, OrderSummary, Quantity, resolveTemplate, TimeTiles } from "../src";
 import { SiteLogo } from "../src/blocks/site-header/site-logo";
 import { Rows } from "../src/sections/kit";
 import { inkOf, onPrimary } from "../src/theme/tokens";
-import { footerMark, wordmark } from "../src/utils/styles";
+import { chip, footerMark, wordmark } from "../src/utils/styles";
 
 const css = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 
@@ -165,6 +165,29 @@ describe("R4 corners", () => {
   it("caps the round shape at 14px with no pill button", () => {
     const vars = designVars(applyTemplate({}, resolveTemplate("shop", "c")));
     expect([vars["--ezd-button-radius"], vars["--ezd-radius-sm"], vars["--ezd-radius-md"], vars["--ezd-radius-lg"]]).toEqual(["14px", "14px", "14px", "14px"]);
+  });
+
+  it("caps chips at 6px so a pill button never makes a pill chip", () => {
+    const pill = designVars({ shape: { radius_sm: 11, radius_md: 22, radius_lg: 38, button_shape: "pill" } });
+    expect([pill["--ezd-button-radius"], pill["--ezd-chip-radius"]]).toEqual(["999px", "6px"]);
+    const square = designVars(applyTemplate({}, resolveTemplate("shop", "a")));
+    const soft = designVars(applyTemplate({}, resolveTemplate("shop", "b")));
+    const round = designVars(applyTemplate({}, resolveTemplate("shop", "c")));
+    expect([square["--ezd-chip-radius"], soft["--ezd-chip-radius"], round["--ezd-chip-radius"]]).toEqual(["0px", "6px", "6px"]);
+    expect(css("../src/styles/semantic.css")).toContain("--radius-chip: var(--ezd-chip-radius);");
+  });
+
+  it("rounds option chips, badges and time slots with the chip radius", () => {
+    const { container } = render(
+      <>
+        <Badge>NEW</Badge>
+        <TimeTiles name="t" value="" onChange={() => {}} items={[{ id: "a", time: "10:00", note: "3자리" }]} />
+      </>,
+    );
+    expect(chip).toContain("ez:rounded-chip");
+    expect(chip).not.toContain("ez:rounded-button");
+    expect(container.querySelector('[data-slot="badge"]')?.className).toContain("ez:rounded-chip");
+    expect(container.querySelector("label[data-choice]")?.className).toContain("ez:rounded-chip");
   });
 
   it("squares the legacy consent box to the button radius", () => {

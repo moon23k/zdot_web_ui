@@ -84,7 +84,7 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
           <NextLink href={links.account.href} className={cn("ez:max-lg:hidden", muteLink)}>
             {links.account.label}
           </NextLink>
-          <ButtonLink href={links.request.href} className="ez:h-11 ez:min-h-0 ez:rounded-full ez:px-5 ez:text-site-body">
+          <ButtonLink href={links.request.href} className="ez:h-11 ez:min-h-0 ez:px-5 ez:text-site-body">
             {links.request.label}
           </ButtonLink>
         </div>
@@ -176,7 +176,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
   const lead = leadCase(data.cases);
   const image = lead?.image ?? data.image ?? null;
   const blank = !title && !image;
-  const big = "ez:h-13 ez:min-h-0 ez:rounded-full ez:px-7 ez:text-site-body";
+  const big = "ez:h-13 ez:min-h-0 ez:px-7 ez:text-site-body";
   return (
     <section data-slot="hero" data-variant="full" data-blank={blank ? "" : undefined} data-bleed="" data-flush="" className={cn(bleed, "ez:relative ez:overflow-clip ez:pt-16 ez:text-fg ez:lg:pt-22")}>
       <div aria-hidden="true" className="ez:fx-sky ez:absolute ez:inset-x-0 ez:top-0 ez:h-219 ez:lg:h-225" />
@@ -526,7 +526,7 @@ function RequestBox({ data }: { data: QuoteStarter }) {
           </div>
         ))}
         <div className="ez:grid ez:gap-3.5">
-          <BlankButton variant="outline" className="ez:h-14 ez:w-full ez:rounded-full ez:text-muted">
+          <BlankButton variant="outline" className="ez:h-14 ez:w-full ez:text-muted">
             {QUOTE_TITLE.request}
           </BlankButton>
         </div>
@@ -557,7 +557,7 @@ function RequestBox({ data }: { data: QuoteStarter }) {
         </ul>
       )}
       <div className="ez:grid ez:gap-3.5">
-        <Button type="submit" block className="ez:h-14 ez:rounded-full ez:text-site-body">
+        <Button type="submit" block className="ez:h-14 ez:text-site-body">
           {QUOTE_TITLE.request}
         </Button>
       </div>
@@ -629,13 +629,13 @@ function ListRequest({ data, storeName }: { data: QuoteStarter; storeName?: stri
             </span>
           )}
           {state === "open" ? (
-            <ButtonLink href={data.href ?? QUOTE_HREF} className="ez:h-13 ez:min-h-0 ez:rounded-full ez:px-7 ez:text-site-body">
+            <ButtonLink href={data.href ?? QUOTE_HREF} className="ez:h-13 ez:min-h-0 ez:px-7 ez:text-site-body">
               {QUOTE_TITLE.request}
             </ButtonLink>
           ) : state === "closed" ? (
             <p className="ez:m-0 ez:text-site-item ez:text-fg">{QUOTE_TITLE.closed}</p>
           ) : (
-            <BlankButton variant="outline" className="ez:rounded-full">
+            <BlankButton variant="outline">
               {QUOTE_TITLE.request}
             </BlankButton>
           )}

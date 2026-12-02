@@ -117,7 +117,7 @@ export function QuoteForm({ data, variant }: DetailBlockProps) {
               {g.options.map((o, i) => (
                 <label key={o} className="ez:cursor-pointer">
                   <input type="radio" name={g.label} value={o} defaultChecked={i === 0} className="ez:peer ez:sr-only" />
-                  <span className="ez:inline-flex ez:min-h-11 ez:items-center ez:rounded-button ez:border ez:border-solid ez:border-primary-border ez:px-4 ez:peer-checked:border-primary ez:peer-checked:font-medium ez:peer-checked:text-primary">
+                  <span className="ez:inline-flex ez:min-h-11 ez:items-center ez:rounded-chip ez:border ez:border-solid ez:border-primary-border ez:px-4 ez:peer-checked:border-primary ez:peer-checked:font-medium ez:peer-checked:text-primary">
                     {o}
                   </span>
                 </label>

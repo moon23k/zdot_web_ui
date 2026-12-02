@@ -28,15 +28,15 @@ export const big = "ez:fx-round-xl ez:overflow-hidden";
 
 const box = "ez:fx-round-md";
 
-const pill = "ez:inline-flex ez:shrink-0 ez:items-center ez:justify-center ez:gap-2 ez:rounded-full ez:whitespace-nowrap ez:font-medium ez:no-underline";
+const action = "ez:inline-flex ez:shrink-0 ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:whitespace-nowrap ez:font-medium ez:no-underline";
 
 const tall = "ez:h-13 ez:px-7 ez:text-site-body";
 
 const small = "ez:h-11 ez:px-5 ez:text-site-body";
 
-const solid = cn(pill, "ez:fx-press ez:bg-primary ez:text-on-primary ez:hover:bg-primary-hover", focusRing);
+const solid = cn(action, "ez:fx-press ez:bg-primary ez:text-on-primary ez:hover:bg-primary-hover", focusRing);
 
-const clear = cn(pill, glass, "ez:text-fg ez:hover:bg-surface-alt", focusRing);
+const clear = cn(action, glass, "ez:text-fg ez:hover:bg-surface-alt", focusRing);
 
 const quiet = cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 

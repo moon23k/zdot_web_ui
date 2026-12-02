@@ -560,7 +560,7 @@ function RequestBox({ data }: { data: QuoteStarter }) {
             </span>
             <div className={cn(OPTION_GRID, "ez:gap-1.5")}>
               {[0, 1, 2, 3].map((j) => (
-                <span key={j} className={cn(edge, "ez:inline-flex ez:h-11 ez:items-center ez:justify-center ez:rounded-button ez:border")}>
+                <span key={j} className={cn(edge, "ez:inline-flex ez:h-11 ez:items-center ez:justify-center ez:rounded-chip ez:border")}>
                   <Bar size="short" />
                 </span>
               ))}

@@ -31,13 +31,11 @@ const frame = "ez:overflow-hidden ez:rounded-lg ez:border ez:border-solid";
 
 const panel = "ez:fx-round-md ez:overflow-hidden ez:border ez:border-solid";
 
-const pill = "ez:rounded-full";
-
 const title = "ez:m-0 ez:text-site-section ez:text-fg ez:lg:text-site-page";
 
 const more = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1.5 ez:text-site-small ez:text-site-off ez:no-underline ez:hover:text-fg", focusRing);
 
-const lineButton = "ez:rounded-full ez:border-site-line ez:font-normal";
+const lineButton = "ez:border-site-line ez:font-normal";
 
 const topLink = cn("ez:relative ez:inline-flex ez:h-10 ez:min-w-10 ez:items-center ez:justify-center ez:gap-1.5 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg ez:lg:min-w-0", focusRing);
 
@@ -174,7 +172,7 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
             </span>
             <span className="ez:max-lg:hidden">{cartCount ? `장바구니 ${cartCount}` : "장바구니"}</span>
           </NextLink>
-          <ButtonLink href={nav.all.href} size="sm" className={cn(pill, "ez:max-lg:hidden")}>
+          <ButtonLink href={nav.all.href} size="sm" className="ez:max-lg:hidden">
             {nav.all.label}
           </ButtonLink>
         </div>
@@ -333,7 +331,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
           )}
           {!blank && (
             <div className="ez:mt-9 ez:flex ez:flex-wrap ez:justify-center ez:gap-3">
-              <ButtonLink href={PRODUCTS_HREF} className={pill}>
+              <ButtonLink href={PRODUCTS_HREF}>
                 {SHOP_TITLE.all}
               </ButtonLink>
               <ButtonLink href={FRESH_HREF} variant="outline" className={lineButton}>

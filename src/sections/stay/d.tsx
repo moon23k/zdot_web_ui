@@ -27,7 +27,7 @@ const hair = "ez:border-0 ez:border-solid ez:border-hairline";
 const more = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1.5 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 const glassLink = cn(
-  "ez:fx-glass ez:inline-flex ez:items-center ez:justify-center ez:gap-2 ez:rounded-full ez:font-body ez:text-site-body ez:font-medium ez:whitespace-nowrap ez:text-fg ez:no-underline",
+  "ez:fx-glass ez:inline-flex ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:font-body ez:text-site-body ez:font-medium ez:whitespace-nowrap ez:text-fg ez:no-underline",
   focusRing,
 );
 
@@ -67,7 +67,7 @@ export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
               <Icon name="user" className="ez:sm:hidden" />
               <span className="ez:max-sm:sr-only">{links.account.label}</span>
             </NextLink>
-            <ButtonLink href={links.book.href} className="ez:min-h-10 ez:rounded-full ez:px-5 ez:text-site-body ez:lg:min-h-11">
+            <ButtonLink href={links.book.href} className="ez:min-h-10 ez:px-5 ez:text-site-body ez:lg:min-h-11">
               {links.book.label}
             </ButtonLink>
           </div>
@@ -450,7 +450,7 @@ export function Location({ data }: SectionProps<"location">) {
           {address && (data.href || phone) && (
             <div className="ez:mt-auto ez:flex ez:flex-wrap ez:gap-2.5 ez:pt-7">
               {data.href && (
-                <ButtonLink href={data.href} target="_blank" rel="noopener" className="ez:fx-press ez:min-h-13 ez:rounded-full ez:px-7 ez:text-site-body">
+                <ButtonLink href={data.href} target="_blank" rel="noopener" className="ez:fx-press ez:min-h-13 ez:px-7 ez:text-site-body">
                   {STAY_TITLE.map}
                 </ButtonLink>
               )}

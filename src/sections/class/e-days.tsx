@@ -19,7 +19,7 @@ const insetRing = "ez:outline-none ez:focus-visible:outline-2 ez:focus-visible:-
 
 const price = "ez:text-site-body ez:whitespace-nowrap ez:text-fg";
 
-const pick = cn(buttonVariants({ variant: "outline", size: "sm" }), "ez:rounded-full ez:border-site-line ez:font-normal ez:lg:w-full");
+const pick = cn(buttonVariants({ variant: "outline", size: "sm" }), "ez:border-site-line ez:font-normal ez:lg:w-full");
 
 const STATE = { ok: "ez:text-success", warn: "ez:text-warning-text", err: "ez:text-danger" } as const;
 

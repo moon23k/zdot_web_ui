@@ -136,9 +136,9 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
           )}
           {hours && <span data-script={scriptOf(hours)} className="ez:text-site-note ez:text-muted">{hours}</span>}
         </div>
-        <FooterColumn title="쇼핑 안내" items={shop} />
-        <FooterColumn title="계정" items={account} />
-        <FooterColumn title="고객 지원" items={guide} />
+        <FooterColumn title="쇼핑" items={shop} />
+        <FooterColumn title="마이페이지" items={account} />
+        <FooterColumn title="이용 안내" items={guide} />
         {terms.length > 0 && <FooterColumn title="약관" items={terms} />}
       </div>
       <div className={wrap}>

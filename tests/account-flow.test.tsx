@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ChipChoice, InquiryList, InquiryThread, OrderDetail, OrderList, StepList, type OrderRow, type OrderView } from "../src";
+import { ChoiceList, InquiryList, InquiryThread, OrderDetail, OrderList, StepList, type OrderRow, type OrderView } from "../src";
 
 const row = (status: OrderRow["status"], number: string): OrderRow => ({
   number,
@@ -92,14 +92,13 @@ describe("A2 order detail", () => {
 });
 
 describe("Q1 quote form parts", () => {
-  it("draws options as square cells in a five column grid", () => {
-    render(<ChipChoice name="budget" label="예산" options={["상담 후 결정", "50만 원 이하"]} />);
+  it("lists options as radio rows", () => {
+    render(<ChoiceList name="budget" label="예산" options={["상담 후 결정", "50만 원 이하"]} />);
     const group = screen.getByRole("radiogroup", { name: "예산" });
-    expect(group.className).toContain("ez:md:grid-cols-5");
-    const cell = group.querySelector("label")!;
-    expect(cell.className).toContain("ez:rounded-button");
-    expect(cell.className).toContain("ez:min-h-13");
-    expect(cell.className).not.toContain("rounded-full");
+    const radios = [...group.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
+    expect(radios.map((r) => r.value)).toEqual(["상담 후 결정", "50만 원 이하"]);
+    expect(radios.every((r) => !r.className.includes("sr-only"))).toBe(true);
+    expect(group.querySelector("label")!.className).not.toContain("rounded");
   });
 
   it("numbers steps in body numerals and shows the value larger than the label", () => {

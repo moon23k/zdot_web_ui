@@ -10,7 +10,7 @@ import { focusRing, textLink } from "../../utils/styles";
 import { Bar, BlankButton, BlankPrice, BlankStars, Lines, Pic } from "../kit";
 import type { Case, QuoteFigures, QuoteStarter } from "../template/data";
 import { QuoteNavLinks } from "./nav";
-import { average, CASES_HREF, caseView, includesOf, leadCase, QUOTE_CONSENT, QUOTE_HREF, QUOTE_TITLE, reviewCount } from "./shared";
+import { average, CASES_HREF, caseView, includesOf, leadCase, QUOTE_HREF, QUOTE_TITLE, reviewCount } from "./shared";
 import { OPTION_GRID, OptionCell, StarterForm, starterState } from "./starter";
 import type { QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types";
 import { Won } from "../../components/price";
@@ -569,7 +569,6 @@ function RequestBox({ data }: { data: QuoteStarter }) {
         ))}
         <div className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-7 ez:gap-y-3 ez:p-6">
           <BlankButton variant="outline">{QUOTE_TITLE.request}</BlankButton>
-          <p className="ez:m-0 ez:min-w-0 ez:flex-1 ez:text-site-small ez:text-muted">{QUOTE_CONSENT}</p>
         </div>
       </div>
     );
@@ -592,7 +591,6 @@ function RequestBox({ data }: { data: QuoteStarter }) {
           {QUOTE_TITLE.request}
           <Icon name="right" size="sm" />
         </Button>
-        <p className="ez:m-0 ez:min-w-0 ez:flex-1 ez:text-site-small ez:text-muted">{QUOTE_CONSENT}</p>
       </div>
     </StarterForm>
   );

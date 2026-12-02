@@ -27,7 +27,7 @@ export type InquiryMessageView = {
 const STATUS: Record<InquiryRow["status"], string> = {
   open: "답변 대기",
   answered: "답변 완료",
-  closed: "종료",
+  closed: "문의 종료",
 };
 
 const AI_NOTICE = "빠른 답변을 위해 AI의 도움을 받고 있어요";
@@ -81,14 +81,14 @@ export function InquiryGreeting({
         </span>
       )}
       {topics.length > 0 && (
-        <span className="ez:flex ez:flex-wrap ez:gap-2">
+        <span className="ez:-mx-4.5 ez:flex ez:flex-wrap">
           {topics.map((topic) => (
             <Button
               key={topic}
               type="submit"
               name="body"
               value={topic}
-              variant="secondary"
+              variant="ghost"
               size="sm"
               disabled={busy}
             >
@@ -108,7 +108,7 @@ export function InquiryList({
   inquiries: InquiryRow[];
   href?: (id: string) => string;
 }) {
-  if (!inquiries.length) return <EmptyState title="남긴 문의가 없어요" align="start" className="ez:pt-10" />;
+  if (!inquiries.length) return <EmptyState title="문의 내역이 없어요" align="start" className="ez:pt-10" />;
   return (
     <ul data-slot="inquiry-list" className={cn(lineList, "ez:max-w-180")}>
       {inquiries.map((q) => (

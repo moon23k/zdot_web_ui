@@ -87,7 +87,7 @@ describe("BuyBox", () => {
   it("updates the total for the chosen option and opens the sheet after adding", async () => {
     const { container } = render(<BuyBox product={product} addAction={async () => ({ ok: true, message: "담았어요" })} />);
     await userEvent.click(screen.getByLabelText(/^M/));
-    expect(screen.getByText("부터").parentElement).toHaveTextContent("42,000원 부터");
+    expect(screen.getByText("부터").parentElement).toHaveTextContent("42,000원부터");
     expect(screen.queryByText(/%$/)).toBeNull();
     expect(screen.queryByText("총 상품 금액")).toBeNull();
     expect(screen.getByRole("link", { name: "바로 구매" })).toHaveAttribute("href", "/checkout?item=v2&qty=1");
@@ -218,7 +218,7 @@ describe("ClaimForm", () => {
     render(<ClaimForm kind="return" items={items} action={async () => ({})} />);
     expect(screen.getByText(/반품 가능 1개/)).toBeInTheDocument();
     expect(screen.getByRole("checkbox", { name: /린넨 셔츠/ })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "반품 신청" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "반품 요청" })).toBeDisabled();
     await userEvent.click(screen.getByRole("radio", { name: /상품 문제/ }));
     expect(screen.getByRole("checkbox", { name: /린넨 셔츠/ })).toBeEnabled();
   });
@@ -227,8 +227,8 @@ describe("ClaimForm", () => {
     const vase = { ...item, id: "v", product_name: "꽃병", quantity: 3, returned_quantity: 1, paid_amount: 10000, refunded_amount: 3333, non_returnable: false };
     const preview = vi.fn(async ({ fault }: { fault: string }) =>
       fault === "customer"
-        ? { item_amount: 6667, delivery_fee: 0, withheld_back: 0, return_fee: 3000, coupon_clawback: 1000, shipping_charge: 0, cash: 2667, points: 500, point_clawback: 0, exchange_fee: 0 }
-        : { item_amount: 6667, delivery_fee: 0, withheld_back: 0, return_fee: 0, coupon_clawback: 0, shipping_charge: 0, cash: 6667, points: 0, point_clawback: 0, exchange_fee: 0 },
+        ? { item_amount: 6667, delivery_fee: 0, withheld_back: 0, return_fee: 3000, coupon_clawback: 1000, shipping_charge: 0, cash: 2667, points: 500, point_clawback: 0, exchange_fee: 0, point_shortfall: 0 }
+        : { item_amount: 6667, delivery_fee: 0, withheld_back: 0, return_fee: 0, coupon_clawback: 0, shipping_charge: 0, cash: 6667, points: 0, point_clawback: 0, exchange_fee: 0, point_shortfall: 0 },
     );
     render(<ClaimForm kind="return" items={[vase]} preview={preview} action={async () => ({})} />);
     await userEvent.click(screen.getByRole("radio", { name: "단순 변심" }));
@@ -251,7 +251,7 @@ describe("ClaimForm", () => {
 
   it("shows the exchange shipping fee for a change-of-mind exchange only", async () => {
     const one = { ...item, id: "e", product_name: "접시", quantity: 1, returned_quantity: 0, paid_amount: 5000, non_returnable: false };
-    const zero = { item_amount: 0, delivery_fee: 0, withheld_back: 0, return_fee: 0, coupon_clawback: 0, shipping_charge: 0, cash: 0, points: 0, point_clawback: 0 };
+    const zero = { item_amount: 0, delivery_fee: 0, withheld_back: 0, return_fee: 0, coupon_clawback: 0, shipping_charge: 0, cash: 0, points: 0, point_clawback: 0, point_shortfall: 0 };
     const preview = vi.fn(async ({ fault }: { fault: string }) => ({ ...zero, exchange_fee: fault === "customer" ? 6000 : 0 }));
     render(<ClaimForm kind="exchange" items={[one]} preview={preview} action={async () => ({})} />);
     await userEvent.click(screen.getByRole("radio", { name: "단순 변심" }));
@@ -273,7 +273,7 @@ describe("ClaimForm", () => {
     await userEvent.type(screen.getByRole("textbox"), "마음이 바뀌었어요");
     await waitFor(() => expect(preview).toHaveBeenCalledTimes(1));
     expect(screen.queryByText("환불 예정 금액")).toBeNull();
-    expect(screen.getByRole("button", { name: "반품 신청" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "반품 요청" })).toBeEnabled();
   });
 });
 
@@ -309,7 +309,7 @@ describe("SiteRenderer", () => {
   it("follows the template order unless the partner arranged the page", () => {
     const template = resolveTemplate("quote", "a");
     const { unmount } = render(<SiteRenderer page={{ sections }} context={context} template={template} />);
-    expect(headings()).toEqual(["작업 사례", "가격 안내", "진행 과정", "리뷰", "자주 묻는 질문", "견적 요청"]);
+    expect(headings()).toEqual(["포트폴리오", "가격 안내", "진행 과정", "후기", "자주 묻는 질문", "견적 요청"]);
     unmount();
     render(<SiteRenderer page={{ sections, arranged: true }} context={context} template={template} />);
     expect(headings()).toEqual(["진행 과정", "가격 안내"]);

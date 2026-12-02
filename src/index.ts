@@ -16,7 +16,7 @@ export { ClassCatalog } from "./blocks/class-catalog";
 export { CLASS_TITLE } from "./sections/class/shared";
 export type { ClassListProps } from "./sections/class/types";
 export { QuoteCases } from "./blocks/quote-cases";
-export { QUOTE_CONSENT, QUOTE_TITLE } from "./sections/quote/shared";
+export { QUOTE_CONSENT, QUOTE_PRIVACY, QUOTE_TITLE } from "./sections/quote/shared";
 export type { QuoteListProps, QuoteRating } from "./sections/quote/types";
 export { PLACE_TITLE, placeLinks } from "./sections/place/shared";
 export { isLanding, landingLinks } from "./sections/landing";
@@ -32,6 +32,7 @@ export { CartView } from "./blocks/cart-view";
 export { OrderSummary } from "./blocks/order-summary";
 export { AddressForm, type AddressValue } from "./blocks/address-form";
 export {
+  ConsentCheck,
   ConsentForm,
   GUEST_PRIVACY_TEXT,
   type ConsentTerm,
@@ -47,7 +48,7 @@ export {
   type CheckoutNote,
   type CheckoutSetting,
 } from "./blocks/checkout-layout";
-export { ChipChoice, DropZone, FormLayout, PhotoAttach, StepList } from "./blocks/form-parts";
+export { ChoiceList, DropZone, FormLayout, PhotoAttach, StepList } from "./blocks/form-parts";
 export { CheckoutItems, type CheckoutLine } from "./blocks/checkout-items";
 export { popupStyleOf, StorePopup, type PopupPosition, type PopupSize, type PopupStyle, type PopupStyleSetting, type StorePopupItem } from "./blocks/store-popup";
 export { PayWidget, payOf, type PayRequest, type PaySetting, type PayShape } from "./blocks/pay-widget";

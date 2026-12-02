@@ -4,7 +4,7 @@ import { ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
 import type { ProductSummary } from "../../types";
 import { cn } from "../../utils/cn";
-import { chip, chipOn, countSup, focusRing } from "../../utils/styles";
+import { countSup, focusRing, textTab, textTabOn } from "../../utils/styles";
 import { ProductGrid } from "../product-grid";
 
 export type CatalogLink = { label: string; href: string; on?: boolean };
@@ -85,9 +85,9 @@ export function ClassicCatalog({
         {search}
       </div>
       <div className="ez:flex ez:flex-wrap ez:items-center ez:justify-between ez:gap-4 ez:border-0 ez:border-y ez:border-solid ez:border-site-line ez:py-4">
-        <nav aria-label="카테고리" className="ez:-mx-page ez:flex ez:gap-2 ez:overflow-x-auto ez:px-page ez:md:mx-0 ez:md:flex-wrap ez:md:px-0">
+        <nav aria-label="카테고리" className="ez:-mx-page ez:flex ez:gap-6 ez:overflow-x-auto ez:px-page ez:md:mx-0 ez:md:flex-wrap ez:md:px-0">
           {chips.map((c) => (
-            <NextLink key={c.href} href={c.href} aria-current={c.on ? "page" : undefined} className={cn(chip, c.on && chipOn, focusRing)}>
+            <NextLink key={c.href} href={c.href} aria-current={c.on ? "page" : undefined} className={cn(textTab, c.on && textTabOn, focusRing)}>
               {c.label}
             </NextLink>
           ))}

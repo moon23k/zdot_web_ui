@@ -7,7 +7,10 @@ export const textLink =
 export const chip =
   "ez:inline-flex ez:h-9.5 ez:items-center ez:gap-1.5 ez:rounded-button ez:border ez:border-solid ez:border-site-line ez:bg-transparent ez:px-4 ez:text-site-note ez:text-fg ez:no-underline ez:whitespace-nowrap ez:cursor-pointer";
 
-export const chipOn = "ez:border-primary ez:text-primary ez:font-medium";
+export const textTab =
+  "ez:relative ez:inline-flex ez:h-10 ez:shrink-0 ez:items-center ez:text-site-note ez:text-muted ez:no-underline ez:whitespace-nowrap ez:hover:text-fg";
+
+export const textTabOn = "ez:font-medium ez:text-fg ez:after:absolute ez:after:inset-x-0 ez:after:bottom-0 ez:after:h-px ez:after:bg-primary";
 
 export const pointTag = "ez:inline-flex ez:items-center ez:gap-1.5 ez:text-site-caption ez:font-normal ez:text-primary";
 

@@ -63,7 +63,7 @@ describe.each(letters)("stay %s", (letter) => {
     expect(form.querySelector('select[name="adults"][aria-label="성인"]')).not.toBeNull();
     expect(form.querySelector('select[name="children"][aria-label="아동"]')).not.toBeNull();
     const go = form.querySelector('button[type="submit"]') as HTMLButtonElement;
-    expect(go).toHaveTextContent("예약 가능 객실 보기");
+    expect(go).toHaveTextContent("검색");
     expect(go).toHaveAttribute("data-slot", "button");
     expect(go.className).toContain("ez:bg-primary");
     expect(go.className).not.toMatch(/ez:bg-surface/);
@@ -117,10 +117,10 @@ describe("stay shared wording", () => {
   it("writes dates, prices and states the same way for every design", () => {
     expect(stayDate("2026-12-12")).toBe("12.12 (토)");
     const views = staySearched.map(roomView);
-    expect(views.map(roomNotes)).toEqual([["남은 객실 1"], ["남은 객실 2"], ["예약 마감"], ["2박부터"]]);
-    expect(stayRooms.map(roomView).map((v) => v.from)[1]).toBe("1박 180,000원~");
+    expect(views.map(roomNotes)).toEqual([["1실 남음"], ["2실 남음"], ["예약 마감"], ["2박부터"]]);
+    expect(stayRooms.map(roomView).map((v) => v.from)[1]).toBe("1박 180,000원부터");
     expect(stayRooms.map(roomView).map(roomNotes)[2]).toEqual(["오늘 마감"]);
-    expect(stayNav(["hero", "reviews"]).map((n) => n.label)).toEqual(["객실", "리뷰"]);
+    expect(stayNav(["hero", "reviews"]).map((n) => n.label)).toEqual(["객실", "후기"]);
   });
 
   it("limits the date inputs to what the room search accepts", () => {
@@ -130,6 +130,6 @@ describe("stay shared wording", () => {
 
   it("keeps one visible review heading on the editorial home", () => {
     const home = render(<SiteRenderer page={{ sections: homeSections.stay }} context={context} template={resolveTemplate("stay", "a")} />).container;
-    expect([...home.querySelectorAll("h2")].filter((h) => h.textContent === "리뷰")).toHaveLength(1);
+    expect([...home.querySelectorAll("h2")].filter((h) => h.textContent === "후기")).toHaveLength(1);
   });
 });

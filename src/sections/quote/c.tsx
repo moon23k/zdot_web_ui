@@ -11,7 +11,7 @@ import { focusRing } from "../../utils/styles";
 import { Bar, BlankButton, BlankPrice, BlankStars, Lines, Pic } from "../kit";
 import type { Case, QuoteFigures, QuoteStarter, Review } from "../template/data";
 import { QuoteNavLinks } from "./nav";
-import { average, CASES_HREF, caseView, includesOf, leadCase, QUOTE_CONSENT, QUOTE_HREF, QUOTE_TITLE, restCases, reviewCount } from "./shared";
+import { average, CASES_HREF, caseView, includesOf, leadCase, QUOTE_HREF, QUOTE_TITLE, restCases, reviewCount } from "./shared";
 import { OPTION_GRID, OptionCell, StarterForm, starterState } from "./starter";
 import type { QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types";
 import { Won } from "../../components/price";
@@ -146,7 +146,6 @@ function StarterBody({ data, contact }: { data: QuoteStarter; contact: boolean }
             {QUOTE_TITLE.request}
           </BlankButton>
         </div>
-        <p className="ez:m-0 ez:mt-3 ez:text-site-small ez:text-muted">{QUOTE_CONSENT}</p>
       </div>
     );
   }
@@ -180,7 +179,6 @@ function StarterBody({ data, contact }: { data: QuoteStarter; contact: boolean }
         {QUOTE_TITLE.request}
         <Icon name="right" size="sm" />
       </Button>
-      <p className="ez:m-0 ez:mt-3 ez:text-site-small ez:text-muted">{QUOTE_CONSENT}</p>
       {contact && (data.phone || data.hours) ? (
         <div className={cn(rule, "ez:mt-4.5 ez:border-t ez:pt-4")}>
           <Contact phone={data.phone} hours={data.hours} />

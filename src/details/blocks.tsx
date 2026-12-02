@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
-import { Badge } from "../components/badge";
 import { ButtonLink } from "../components/button";
-import { Block, Chips, Cols, Fold, Pic, Rows, Steps, Title } from "../sections/kit";
+import { Block, Cols, Fold, Pic, Rows, Steps, Title } from "../sections/kit";
 import { BookingBox, Info, QuoteForm } from "./interactive";
 import { SessionStatus } from "../sections/template";
 import { Amenities, HouseRules } from "../sections/template/stay";
@@ -23,7 +22,7 @@ function Summary({ data, variant }: DetailBlockProps) {
       <h1 data-script={scriptOf(data.title)} className="ez:m-0 ez:text-site-page-sm ez:lg:text-site-page">{data.title}</h1>
       {data.price && <strong className="ez:text-site-heading"><Won value={data.price} /></strong>}
       {variant === "status" && data.status && <span data-script={scriptOf(data.status)} className="ez:text-site-small ez:text-primary">{data.status}</span>}
-      {data.chips && <Chips items={data.chips} current={-1} />}
+      {data.chips && <span className="ez:text-site-small ez:text-muted">{data.chips.join(" · ")}</span>}
     </div>
   );
 }
@@ -48,7 +47,7 @@ function PhotoReviews({ data }: DetailBlockProps) {
   if (!images.length) return null;
   return (
     <Block slot="photo-reviews">
-      <Title>포토 구매평</Title>
+      <Title>포토 리뷰</Title>
       <div className="ez:grid ez:grid-cols-4 ez:gap-2">
         {images.slice(0, 4).map((src, i) => (
           <Pic key={i} src={src} ratio={1} />
@@ -155,7 +154,7 @@ function Cohorts({ data }: DetailBlockProps) {
   if (!cohorts.length) return null;
   return (
     <Block slot="cohorts">
-      <Title>열린 반</Title>
+      <Title>모집 중인 반</Title>
       <Cols m={1} pc={3}>
         {cohorts.map((c) => (
           <div key={c.title} className="ez:grid ez:content-start ez:gap-1.5 ez:rounded-md ez:border ez:border-solid ez:border-primary-border ez:p-4">
@@ -201,7 +200,7 @@ function Timetable({ data }: DetailBlockProps) {
               </th>
               {r.open.map((o, i) => (
                 <td key={t.days[i]} className="ez:p-2">
-                  {o ? <Badge tone="primary">열림</Badge> : ""}
+                  {o ? <span className="ez:text-site-small ez:text-primary">모집 중</span> : ""}
                 </td>
               ))}
             </tr>
@@ -276,7 +275,7 @@ function CaseInfo({ data }: DetailBlockProps) {
       {data.status && <span data-script={scriptOf(data.status)} className="ez:text-site-small ez:text-muted">{data.status}</span>}
       <Rows rows={data.rows ?? []} />
       {data.body && <p data-script={scriptOf(data.body)} className="ez:m-0 ez:whitespace-pre-line ez:text-site-body">{data.body}</p>}
-      <ButtonLink href={data.estimate?.href ?? "/quote"}>이런 작업 견적 받기</ButtonLink>
+      <ButtonLink href={data.estimate?.href ?? "/quote"}>견적 요청</ButtonLink>
     </div>
   );
 }

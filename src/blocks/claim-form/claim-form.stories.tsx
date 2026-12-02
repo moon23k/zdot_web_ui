@@ -19,6 +19,7 @@ const preview = async () => ({
   cash: 32000,
   points: 2000,
   point_clawback: 0,
+  point_shortfall: 0,
   exchange_fee: 0,
 });
 
@@ -32,17 +33,18 @@ const exchangePreview = async () => ({
   cash: 0,
   points: 0,
   point_clawback: 0,
+  point_shortfall: 0,
   exchange_fee: 6000,
 });
 
 function ReturnExample() {
-  return <ClaimForm kind="return" items={order.items} imageSrc={{}} preview={preview} action={async () => ({ ok: true, message: "반품 신청을 접수했어요." })} />;
+  return <ClaimForm kind="return" items={order.items} imageSrc={{}} preview={preview} action={async () => ({ ok: true, message: "반품을 요청했어요" })} />;
 }
 
 export const Return: StoryObj = { render: () => <ReturnExample /> };
 
 function ExchangeExample() {
-  return <ClaimForm kind="exchange" items={order.items} imageSrc={{}} preview={exchangePreview} action={async () => ({ ok: true, message: "교환 신청을 접수했어요." })} />;
+  return <ClaimForm kind="exchange" items={order.items} imageSrc={{}} preview={exchangePreview} action={async () => ({ ok: true, message: "교환을 요청했어요" })} />;
 }
 
 export const Exchange: StoryObj = { render: () => <ExchangeExample /> };

@@ -246,10 +246,10 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
             <FooterColumn title="쇼핑" items={shop} />
           </div>
           <div className="ez:lg:col-span-2">
-            <FooterColumn title="안내" items={guide} />
+            <FooterColumn title="이용 안내" items={guide} />
           </div>
           <div className="ez:lg:col-span-2">
-            <FooterColumn title="내 쇼핑" items={account} />
+            <FooterColumn title="마이페이지" items={account} />
           </div>
           {terms.length > 0 && (
             <div className="ez:lg:col-span-2">

@@ -25,13 +25,13 @@ export const CLASS_TITLE = {
   cancel: "예약 변경 · 취소",
   center: "고객센터",
   address: "주소",
-  hours: "운영 시간",
+  hours: "영업시간",
   phone: "전화",
   map: "길 찾기",
   kinds: "종류",
-  orders: "예약 내역",
+  orders: "예약 조회",
   search: "클래스 검색",
-  length: "소요",
+  length: "소요 시간",
   count: "회차",
   capacity: "정원",
 } as const;
@@ -60,7 +60,7 @@ export function classNav(kinds?: string[] | null, categories?: NavCategory[] | n
 }
 
 export function classLinks(signedIn?: boolean): ClassHeaderProps["links"] {
-  const account: ClassNavItem = signedIn ? { label: "내 정보", href: "/me" } : { label: "로그인", href: "/login" };
+  const account: ClassNavItem = signedIn ? { label: "마이페이지", href: "/me" } : { label: "로그인", href: "/login" };
   return { search: CLASSES_HREF, orders: { label: CLASS_TITLE.orders, href: signedIn ? "/orders" : "/orders/lookup" }, account };
 }
 
@@ -103,7 +103,7 @@ export function classFooter({
     account: [
       { label: "로그인", href: "/login" },
       { label: "회원가입", href: "/signup" },
-      { label: CLASS_TITLE.orders, href: "/orders" },
+      { label: "예약 내역", href: "/orders" },
     ],
     terms: policies.filter((p) => LEGAL.has(p.key)).map((p) => ({ label: p.title, href: policyHref(p.key), strong: p.key === "privacy" })),
   };
@@ -136,7 +136,7 @@ export function sessionView(s: Session): SessionView {
     price: s.price ?? null,
     full,
     few,
-    seats: full ? CLASS_TITLE.full : s.seats_left != null ? `남은 자리 ${s.seats_left}` : "",
+    seats: full ? CLASS_TITLE.full : s.seats_left != null ? `${s.seats_left}자리 남음` : "",
   };
 }
 

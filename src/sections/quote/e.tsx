@@ -11,7 +11,7 @@ import { Bar, BlankButton, BlankPrice, BlankStars, Lines } from "../kit";
 import type { FooterLink } from "../shop/types";
 import type { Case, QuoteStarter } from "../template/data";
 import { QuoteNavLinks } from "./nav";
-import { average, CASES_HREF, caseView, includesOf, leadCase, QUOTE_CONSENT, QUOTE_HREF, QUOTE_TITLE, reviewCount } from "./shared";
+import { average, CASES_HREF, caseView, includesOf, leadCase, QUOTE_HREF, QUOTE_TITLE, reviewCount } from "./shared";
 import { StarterForm, starterState } from "./starter";
 import type { QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types";
 import { Won } from "../../components/price";
@@ -529,7 +529,6 @@ function RequestBox({ data }: { data: QuoteStarter }) {
           <BlankButton variant="outline" className="ez:h-14 ez:w-full ez:rounded-full ez:text-muted">
             {QUOTE_TITLE.request}
           </BlankButton>
-          <p className="ez:m-0 ez:text-site-small ez:text-muted">{QUOTE_CONSENT}</p>
         </div>
       </div>
     );
@@ -561,7 +560,6 @@ function RequestBox({ data }: { data: QuoteStarter }) {
         <Button type="submit" block className="ez:h-14 ez:rounded-full ez:text-site-body">
           {QUOTE_TITLE.request}
         </Button>
-        <p className="ez:m-0 ez:text-site-small ez:text-muted">{QUOTE_CONSENT}</p>
       </div>
     </StarterForm>
   );

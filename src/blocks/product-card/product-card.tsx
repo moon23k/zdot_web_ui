@@ -1,5 +1,4 @@
 import NextLink from "next/link";
-import { Badge } from "../../components/badge";
 import { Photo } from "../../components/photo";
 import type { ProductSummary } from "../../types";
 import { cn } from "../../utils/cn";
@@ -37,7 +36,6 @@ export function ProductCard({
           tone={tone}
           className={cn("ez:absolute ez:inset-0 ez:aspect-auto ez:h-full", product.sold_out && "ez:opacity-45")}
         />
-        {product.sample && <Badge className="ez:absolute ez:left-2.5 ez:top-2.5 ez:z-1">예시</Badge>}
       </span>
       <span className="ez:flex ez:flex-col ez:gap-1">
         {tag && (
@@ -46,6 +44,7 @@ export function ProductCard({
             {tag}
           </span>
         )}
+        {product.sample && <span className="ez:text-site-small ez:text-muted">예시</span>}
         <span className="ez:flex ez:items-baseline ez:gap-2.5">
           {rank != null && <span className="ez:font-body ez:text-site-rank ez:font-normal ez:text-primary">{rank}</span>}
           <span data-script={scriptOf(product.name)} className="ez:line-clamp-2 ez:text-site-lead ez:group-hover:underline ez:underline-offset-4">{product.name}</span>

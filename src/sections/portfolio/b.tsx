@@ -12,7 +12,7 @@ import { PORTFOLIO_ID, PORTFOLIO_TITLE } from "./shared";
 import type { PortfolioFooterProps, PortfolioHeaderProps } from "./types";
 import { scriptOf } from "../../utils/writing";
 
-const COLUMN = { no: "번호", name: "이름", category: "분류", area: "지역 · 규모", list: "작업 목록" } as const;
+const COLUMN = { no: "번호", name: "이름", category: "카테고리", area: "지역 · 규모", list: "작업 목록" } as const;
 
 const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 

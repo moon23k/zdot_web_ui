@@ -29,11 +29,11 @@ function list(letter: (typeof letters)[number]) {
   return render(
     <QuoteCases
       skin={template.skin}
-      title="작업 사례"
+      title="포트폴리오"
       count={quoteCases.length}
       crumbs={[
         { label: "홈", href: "/" },
-        { label: "작업 사례", href: "/cases" },
+        { label: "포트폴리오", href: "/cases" },
       ]}
       tabs={[
         { label: "전체", href: "/cases", count: 8, on: true },
@@ -57,7 +57,7 @@ describe.each(letters)("quote %s", (letter) => {
     expect([...nav.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(quoteNav(kinds).map((n) => n.href));
     expect(nav.querySelector('a[href="/#faq"]')).toBeNull();
     expect(head.querySelector('a[href^="tel:"]')).toHaveTextContent("02-000-0000");
-    expect(head.querySelector('a[href="/quote/lookup"]')).toHaveTextContent("견적 요청 조회");
+    expect(head.querySelector('a[href="/quote/lookup"]')).toHaveTextContent("견적 조회");
     expect(head.querySelector('a[href="/quote"]')).toHaveTextContent("견적 요청");
   });
 
@@ -84,7 +84,7 @@ describe.each(letters)("quote %s", (letter) => {
     expect(submit).toHaveTextContent("견적 요청");
     expect(submit).toHaveAttribute("data-slot", "button");
     expect(submit.className).toContain("ez:bg-primary");
-    expect(root.textContent).toContain(QUOTE_CONSENT);
+    expect(root.textContent).not.toContain(QUOTE_CONSENT);
   });
 
   it("marks a chosen option only with a main color border in a five-column grid", () => {
@@ -116,8 +116,8 @@ describe.each(letters)("quote %s", (letter) => {
     const items = [...root.querySelectorAll('[data-slot="case-item"]')];
     expect(items).toHaveLength(quoteCases.length);
     expect(root.querySelector(`a[href="${caseView(quoteCases[0]).href}"]`)).not.toBeNull();
-    expect(root.querySelector('nav[aria-label="분류"] a[aria-current="page"]')).toHaveTextContent("전체");
-    expect(root.querySelector("h1")).toHaveTextContent("작업 사례");
+    expect(root.querySelector('nav[aria-label="카테고리"] a[aria-current="page"]')).toHaveTextContent("전체");
+    expect(root.querySelector("h1")).toHaveTextContent("포트폴리오");
     expect(root.textContent).toContain("02-000-0000");
     expect(mainColored(root).filter((el) => !el.closest("label")?.querySelector('input[type="radio"]'))).toEqual([]);
   });

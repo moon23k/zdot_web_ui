@@ -30,7 +30,7 @@ const TRACKED = new Set(["ship", "local"]);
 
 const COUNTS: { label: string; statuses: OrderStatus[]; active: boolean }[] = [
   { label: "결제 완료", statuses: ["paid"], active: true },
-  { label: "상품 준비", statuses: ["preparing"], active: true },
+  { label: "상품 준비 중", statuses: ["preparing"], active: true },
   { label: "배송 중", statuses: ["shipped"], active: true },
   { label: "배송 완료", statuses: ["delivered", "completed"], active: false },
 ];

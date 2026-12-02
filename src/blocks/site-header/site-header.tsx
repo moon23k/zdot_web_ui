@@ -18,7 +18,7 @@ import { scriptOf } from "../../utils/writing";
 
 const LINKS: Record<string, { label: string; signed: string; guest: string }> = {
   stay: { label: "예약 조회", signed: "/orders", guest: "/orders/lookup" },
-  class: { label: "예약 내역", signed: "/orders", guest: "/orders/lookup" },
+  class: { label: "예약 조회", signed: "/orders", guest: "/orders/lookup" },
   quote: { label: "견적 조회", signed: "/quote/lookup", guest: "/quote/lookup" },
 };
 
@@ -95,7 +95,7 @@ export function SiteHeader({
         </NextLink>
       )}
       {shop && variant !== "center" && <IconLink href="/products?search=1" icon="search" label="검색" />}
-      <IconLink href={signedIn ? "/me" : "/login"} icon="user" label={signedIn ? "내 정보" : "로그인"} />
+      <IconLink href={signedIn ? "/me" : "/login"} icon="user" label={signedIn ? "마이페이지" : "로그인"} />
       {shop && <IconLink href={signedIn ? "/me/likes" : "/login"} icon="heart" label="찜" />}
       {shop && <IconLink href="/cart" icon="bag" label="장바구니" count={cartCount} />}
       {action && (

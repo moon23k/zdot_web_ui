@@ -5,6 +5,7 @@ import { cn } from "../../utils/cn";
 import { numeralStep } from "../../utils/styles";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { Choice } from "../parts/choice";
 
 export function FormLayout({ title, aside, children }: { title: string; aside?: ReactNode; children: ReactNode }) {
   return (
@@ -34,7 +35,7 @@ export function StepList({ items }: { items: { label: string; value?: string | n
   );
 }
 
-export function ChipChoice({
+export function ChoiceList({
   name,
   label,
   options,
@@ -52,16 +53,20 @@ export function ChipChoice({
   onChange?: (value: string) => void;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="ez:grid ez:grid-cols-2 ez:gap-2 ez:md:col-span-2 ez:md:grid-cols-5">
+    <div role="radiogroup" aria-label={label} className="ez:grid ez:md:col-span-2">
       {options.map((o, i) => (
-        <label
+        <Choice
           key={o}
-          data-choice=""
-          className="ez:box-border ez:flex ez:min-h-13 ez:min-w-0 ez:cursor-pointer ez:items-center ez:rounded-button ez:border ez:border-solid ez:border-site-line ez:px-4 ez:text-site-body ez:font-normal ez:text-fg ez:has-checked:border-primary ez:has-checked:font-medium ez:has-checked:text-primary ez:has-focus-visible:outline-2 ez:has-focus-visible:outline-primary"
-        >
-          <input type="radio" name={name} value={o} required={required && i === 0} checked={value === undefined ? undefined : value === o} defaultChecked={value === undefined && defaultValue !== undefined ? defaultValue === o : undefined} onChange={() => onChange?.(o)} className="ez:sr-only" />
-          {o}
-        </label>
+          type="radio"
+          name={name}
+          value={o}
+          label={o}
+          required={required && i === 0}
+          checked={value === undefined ? undefined : value === o}
+          defaultChecked={value === undefined && defaultValue !== undefined ? defaultValue === o : undefined}
+          onChange={() => onChange?.(o)}
+          className="ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-3.5"
+        />
       ))}
     </div>
   );

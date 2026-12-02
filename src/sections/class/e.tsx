@@ -130,8 +130,8 @@ export function Footer({ storeName, phone, hours, legal, classes, guide, account
             )}
           </div>
           <FooterColumn heading={CLASS_TITLE.classes} items={classes} />
-          <FooterColumn heading="계정" items={account} />
-          <FooterColumn heading="고객 지원" items={guide} />
+          <FooterColumn heading="마이페이지" items={account} />
+          <FooterColumn heading="이용 안내" items={guide} />
           {terms.length > 0 && <FooterColumn heading="약관" items={terms} />}
         </div>
         <div className="ez:flex ez:flex-col ez:gap-3 ez:border-0 ez:border-t ez:border-solid ez:border-hairline ez:pt-6 ez:pb-12 ez:text-site-small ez:leading-relaxed ez:text-site-off ez:md:flex-row ez:md:justify-between ez:md:gap-10">

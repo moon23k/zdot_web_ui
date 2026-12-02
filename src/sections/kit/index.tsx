@@ -2,7 +2,7 @@ import NextLink from "next/link";
 import { Children, type ReactNode } from "react";
 import { Photo } from "../../components/photo";
 import { cn } from "../../utils/cn";
-import { focusRing, infoRows, pcCols } from "../../utils/styles";
+import { focusRing, infoRows, pcCols, textTab, textTabOn } from "../../utils/styles";
 import { scriptOf } from "../../utils/writing";
 
 export { Bar, BlankButton, BlankPrice, BlankStars, Lines } from "./blank";
@@ -117,18 +117,11 @@ export function Steps({ steps }: { steps: ReactNode[] }) {
   );
 }
 
-export function Chips({ items, current = 0 }: { items: string[]; current?: number }) {
+export function TextTabs({ items, current = 0 }: { items: string[]; current?: number }) {
   return (
-    <ul className="ez:m-0 ez:flex ez:list-none ez:gap-2 ez:overflow-x-auto ez:p-0">
+    <ul className="ez:m-0 ez:flex ez:list-none ez:gap-5 ez:overflow-x-auto ez:p-0">
       {items.map((c, i) => (
-        <li
-          data-script={scriptOf(c)}
-          key={c}
-          className={cn(
-            "ez:shrink-0 ez:rounded-button ez:border ez:border-solid ez:px-4 ez:py-1.5 ez:text-site-note ez:whitespace-nowrap",
-            i === current ? "ez:border-primary ez:font-medium ez:text-primary" : "ez:border-site-line ez:text-fg",
-          )}
-        >
+        <li data-script={scriptOf(c)} key={c} className={cn(textTab, i === current && textTabOn)}>
           {c}
         </li>
       ))}
@@ -168,6 +161,6 @@ export function Cols({ m = 1, pc = 3, children }: { m?: 1 | 2 | 3; pc?: 3 | 4 | 
   );
 }
 
-export const statusText = { open: "여유", few: "마감 임박", full: "마감" } as const;
+export const statusText = { open: "예약 가능", few: "마감 임박", full: "마감" } as const;
 
 export type Status = keyof typeof statusText;

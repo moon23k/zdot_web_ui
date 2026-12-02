@@ -7,6 +7,7 @@ import { countSup, numeral } from "../../utils/styles";
 import { StarRow } from "../../components/star-row";
 import type { Review } from "./data";
 import { Bar, BlankStars, Lines, Pairs, Pic, Split } from "../kit";
+import { reviewWord } from "../../utils/words";
 import { scriptOf } from "../../utils/writing";
 
 export function PhotoBand({ data }: SectionProps<"photo_band">) {
@@ -25,13 +26,13 @@ function GalleryReviews({
   items,
   count,
   products,
-  title = "리뷰",
+  title,
   slot = "testimonial",
 }: {
   items: Review[];
   count?: number | null;
   products: SectionProps["context"]["products"];
-  title?: string;
+  title: string;
   slot?: string;
 }) {
   return (
@@ -64,7 +65,7 @@ function GalleryReviews({
 
 export function Testimonial({ data, context, variant }: SectionProps<"testimonial">) {
   if (variant === "gallery") {
-    return <GalleryReviews items={data.items ?? []} count={data.count} products={context.products} />;
+    return <GalleryReviews items={data.items ?? []} count={data.count} products={context.products} title={reviewWord(context.main)} />;
   }
   if (!data.quote) {
     return (
@@ -87,7 +88,7 @@ export function Testimonial({ data, context, variant }: SectionProps<"testimonia
 
 export function Reviews({ data, context }: SectionProps<"reviews">) {
   const items = data.items ?? [];
-  return <GalleryReviews items={items} count={data.count} products={context.products} title="후기" slot="reviews" />;
+  return <GalleryReviews items={items} count={data.count} products={context.products} title={reviewWord(context.main)} slot="reviews" />;
 }
 
 export function TrustLine({ data }: SectionProps<"trust_line">) {

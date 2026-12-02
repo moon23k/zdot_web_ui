@@ -9,7 +9,7 @@ import { Bar, BlankButton } from "../kit";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 
-const BUTTON: Record<string, string> = { shop: "상품 보기", stay: "객실 보기", class: "클래스 보기", quote: "작업 보기" };
+const BUTTON: Record<string, string> = { shop: "상품 보기", stay: "객실 보기", class: "클래스 보기", quote: "포트폴리오 보기" };
 
 type Product = NonNullable<SectionProps<"hero">["data"]["products"]>[number];
 
@@ -62,7 +62,7 @@ export function Hero({ data, context, variant }: SectionProps<"hero">) {
             )}
             {!blank && (
               <NextLink href="/classes" className={textLink}>
-                클래스 전체
+                전체 클래스
               </NextLink>
             )}
           </div>

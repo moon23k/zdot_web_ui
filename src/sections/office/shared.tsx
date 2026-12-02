@@ -2,7 +2,7 @@ import { anchorNav, LANDING_LABEL } from "../landing/shared";
 import type { LandingAnchor, LandingNavItem } from "../landing/types";
 
 export const OFFICE_TITLE = {
-  cases: "작업 사례",
+  cases: "포트폴리오",
   intro: "소개",
   services: "서비스",
   company: "회사 개요",

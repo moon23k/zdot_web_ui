@@ -10,7 +10,7 @@ import type { ClassCard, Session, Tile } from "./data";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 
-const seatText = (s: Pick<Session, "status" | "seats_left">) => (s.status === "few" && s.seats_left ? `남은 자리 ${s.seats_left}` : statusText[s.status]);
+const seatText = (s: Pick<Session, "status" | "seats_left">) => (s.status === "few" && s.seats_left ? `${s.seats_left}자리 남음` : statusText[s.status]);
 
 export function SessionStatus({ session }: { session: Session }) {
   return (
@@ -90,7 +90,7 @@ const cohortGrid =
 function CohortRow({ s }: { s: Session | null }) {
   const full = s?.status === "full";
   const [md, wd] = (s?.day ?? "").split(" ");
-  const seats = s ? (full ? "마감" : s.seats_left != null ? `${s.seats_left}자리` : statusText[s.status]) : null;
+  const seats = s ? (full ? "마감" : s.seats_left != null ? `${s.seats_left}자리 남음` : statusText[s.status]) : null;
   const span = s && (s.count && s.count > 1 ? `${s.count}회` : s.length);
   return (
     <li className={cn(cohortGrid, "ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-6", full && "ez:text-muted")}>
@@ -111,10 +111,10 @@ function CohortRow({ s }: { s: Session | null }) {
       <span className="ez:flex ez:justify-end">
         {s && !full ? (
           <ButtonLink href={s.href ?? "#"} size="sm">
-            신청
+            예약하기
           </ButtonLink>
         ) : s ? null : (
-          <BlankButton className="ez:min-h-(--ezd-control-sm) ez:px-4.5 ez:text-site-small">신청</BlankButton>
+          <BlankButton className="ez:min-h-(--ezd-control-sm) ez:px-4.5 ez:text-site-small">예약하기</BlankButton>
         )}
       </span>
     </li>
@@ -187,7 +187,7 @@ function ClassBox({ c, i }: { c: ClassCard | null; i: number }) {
           <span className="ez:text-site-item ez:font-medium">{c ? <Won value={c.price} /> : <BlankPrice />}</span>
           {c && (
             <span className="ez:inline-flex ez:items-center ez:gap-1.5 ez:text-site-small ez:font-medium ez:text-primary">
-              예약
+              예약하기
               <Icon name="right" size="sm" />
             </span>
           )}

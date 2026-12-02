@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Button, ConsentForm, GUEST_PRIVACY_TEXT } from "../../index";
+import { Button, ConsentCheck, ConsentForm, GUEST_PRIVACY_TEXT, QUOTE_CONSENT, QUOTE_PRIVACY } from "../../index";
 
 const meta: Meta<typeof ConsentForm> = {
   title: "Blocks/ConsentForm",
@@ -30,3 +30,11 @@ function DefaultExample() {
 }
 
 export const Default: StoryObj = { render: () => <DefaultExample /> };
+
+export const Check: StoryObj = {
+  render: () => (
+    <div className="ez:max-w-md">
+      <ConsentCheck name="agree" label={QUOTE_CONSENT} rows={QUOTE_PRIVACY} required />
+    </div>
+  ),
+};

@@ -17,8 +17,8 @@ function DefaultExample() {
       actions={
         <>
           <Button>구매 확정</Button>
-          <Button variant="secondary">반품 신청</Button>
-          <Button variant="secondary">교환 신청</Button>
+          <Button variant="secondary">반품 요청</Button>
+          <Button variant="secondary">교환 요청</Button>
         </>
       }
     />

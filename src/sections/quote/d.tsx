@@ -12,7 +12,7 @@ import { Bar, BlankButton, BlankPrice, BlankStars, Lines } from "../kit";
 import type { FooterLink } from "../shop/types";
 import type { Case, QuoteStarter, Review } from "../template/data";
 import { QuoteNavLinks } from "./nav";
-import { average, CASES_HREF, caseView, includesOf, leadCase, QUOTE_CONSENT, QUOTE_HREF, QUOTE_TITLE, restCases, reviewCount } from "./shared";
+import { average, CASES_HREF, caseView, includesOf, leadCase, QUOTE_HREF, QUOTE_TITLE, restCases, reviewCount } from "./shared";
 import { OPTION_GRID, OptionCell, StarterForm, starterState } from "./starter";
 import type { QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types";
 import { Won } from "../../components/price";
@@ -404,7 +404,6 @@ function StarterBody({ data }: { data: QuoteStarter }) {
         <BlankButton variant="outline" className={cn(big, "ez:mt-5 ez:w-full ez:border-transparent ez:bg-glass ez:text-muted ez:shadow-none")}>
           {QUOTE_TITLE.request}
         </BlankButton>
-        <p className="ez:m-0 ez:mt-3.5 ez:text-site-small ez:text-muted">{QUOTE_CONSENT}</p>
       </div>
     );
   }
@@ -445,7 +444,6 @@ function StarterBody({ data }: { data: QuoteStarter }) {
       <Button type="submit" block className={big}>
         {QUOTE_TITLE.request}
       </Button>
-      <p className="ez:m-0 ez:mt-3.5 ez:text-site-small ez:text-muted">{QUOTE_CONSENT}</p>
     </StarterForm>
   );
 }

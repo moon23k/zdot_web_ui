@@ -16,11 +16,11 @@ import { scriptOf } from "../../utils/writing";
 
 const link = "ez:text-fg ez:no-underline ez:hover:text-primary";
 
-const GUIDE: Record<string, { title: string; returns: string; account: [string, string][]; lookup: [string, string] }> = {
-  shop: { title: "쇼핑 안내", returns: "교환 · 반품", account: [["주문 내역", "/orders"], ["찜", "/me/likes"]], lookup: ["비회원 주문 조회", "/orders/lookup"] },
-  stay: { title: "예약 안내", returns: "취소 · 환불 규정", account: [["예약 내역", "/orders"]], lookup: ["예약 조회", "/orders/lookup"] },
-  class: { title: "수강 안내", returns: "예약 변경 · 취소", account: [["예약 내역", "/orders"]], lookup: ["예약 조회", "/orders/lookup"] },
-  quote: { title: "의뢰 안내", returns: "취소 · 환불 규정", account: [["견적 내역", "/quote/lookup"]], lookup: ["견적 조회", "/quote/lookup"] },
+const GUIDE: Record<string, { returns: string; account: [string, string][]; lookup: [string, string] }> = {
+  shop: { returns: "교환 · 반품", account: [["주문 내역", "/orders"], ["찜", "/me/likes"]], lookup: ["비회원 주문 조회", "/orders/lookup"] },
+  stay: { returns: "취소 · 환불 규정", account: [["예약 내역", "/orders"]], lookup: ["예약 조회", "/orders/lookup"] },
+  class: { returns: "예약 변경 · 취소", account: [["예약 내역", "/orders"]], lookup: ["예약 조회", "/orders/lookup"] },
+  quote: { returns: "취소 · 환불 규정", account: [], lookup: ["견적 조회", "/quote/lookup"] },
 };
 
 const LEGAL = new Set(["terms", "privacy"]);
@@ -58,8 +58,8 @@ export function SiteFooter({
   const guide = GUIDE[main] ?? GUIDE.shop;
   const legal = legalLine(storeName, business, hosting);
   const columns: { title: string; items: [string, string, boolean?][] }[] = [
-    { title: guide.title, items: policies.filter((p) => !LEGAL.has(p.key)).map((p) => [p.key === "returns" ? guide.returns : p.title, policyHref(p.key)]) },
-    { title: "계정", items: [["로그인", "/login"], ...guide.account] },
+    { title: "이용 안내", items: policies.filter((p) => !LEGAL.has(p.key)).map((p) => [p.key === "returns" ? guide.returns : p.title, policyHref(p.key)]) },
+    { title: "마이페이지", items: [["로그인", "/login"], ...guide.account] },
     { title: "약관", items: policies.filter((p) => LEGAL.has(p.key)).map((p) => [p.title, policyHref(p.key), p.key === "privacy"]) },
   ];
   const line = (

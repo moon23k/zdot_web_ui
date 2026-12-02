@@ -68,5 +68,5 @@ export const QUOTE_DESIGNS: Record<CommonSkin, QuoteDesign> = {
   },
 };
 
-export { average, CASES_HREF, caseView, hasFigures, leadCase, LOOKUP_HREF, QUOTE_CONSENT, QUOTE_HREF, QUOTE_TITLE, quoteFooter, quoteLinks, quoteNav, restCases, reviewCount } from "./shared";
+export { average, CASES_HREF, caseView, hasFigures, leadCase, LOOKUP_HREF, QUOTE_CONSENT, QUOTE_HREF, QUOTE_PRIVACY, QUOTE_TITLE, quoteFooter, quoteLinks, quoteNav, restCases, reviewCount } from "./shared";
 export type * from "./types";

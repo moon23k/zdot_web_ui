@@ -10,7 +10,7 @@ import { focusRing, textLink } from "../../utils/styles";
 import { Bar, BlankButton, BlankPrice, BlankStars, Lines, Pic } from "../kit";
 import type { Case, QuoteFigures, QuoteStarter, TemplateSectionData } from "../template/data";
 import { QuoteNavLinks } from "./nav";
-import { average, businessLine, CASES_HREF, caseView, hasFigures, leadCase, QUOTE_CONSENT, QUOTE_HREF, QUOTE_TITLE, restCases, reviewCount } from "./shared";
+import { average, businessLine, CASES_HREF, caseView, hasFigures, leadCase, QUOTE_HREF, QUOTE_TITLE, restCases, reviewCount } from "./shared";
 import { OPTION_GRID, OptionCell, StarterForm, starterState } from "./starter";
 import type { CaseFact, CaseView, QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types";
 import { scriptOf } from "../../utils/writing";
@@ -489,7 +489,6 @@ function Starter({ data }: { data: QuoteStarter }) {
           {QUOTE_TITLE.request}
           <Icon name="right" size="sm" />
         </Button>
-        <p className="ez:m-0 ez:text-site-small ez:text-muted">{QUOTE_CONSENT}</p>
       </div>
     </StarterForm>
   );

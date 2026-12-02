@@ -381,8 +381,8 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
             )}
           </div>
           <FooterNav title="쇼핑" items={shop} />
-          <FooterNav title="안내" items={guide} />
-          <FooterNav title="내 쇼핑" items={account} />
+          <FooterNav title="이용 안내" items={guide} />
+          <FooterNav title="마이페이지" items={account} />
         </div>
         <div className="ez:grid ez:gap-6 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-7 ez:md:grid-cols-[minmax(0,1fr)_auto]">
           <div className="ez:grid ez:gap-3.5">

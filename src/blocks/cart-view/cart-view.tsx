@@ -172,10 +172,9 @@ export function CartView({
               <div className="ez:flex ez:items-center ez:justify-between ez:text-site-small">
                 <span className="ez:flex ez:items-center ez:gap-2">
                   <Icon name="truck" size="sm" />
-                  무료 배송
-                </span>
-                <span>
-                  <span className="ez:font-normal ez:text-primary">{won(left)}</span> 남음
+                  <span>
+                    <span className="ez:font-normal ez:text-primary">{won(left)}</span> 더 담으면 무료배송
+                  </span>
                 </span>
               </div>
               <span aria-hidden="true" className="ez:relative ez:block ez:h-0.5 ez:bg-site-line">
@@ -189,7 +188,7 @@ export function CartView({
           <SummaryRows
             rows={[
               { label: "상품 금액", value: list },
-              { label: "배송비", value: "주문서에서 계산" },
+              { label: "배송비", value: "-" },
               ...(list > total ? [{ label: "할인", value: list - total, minus: true }] : []),
             ]}
             total={{ label: "합계", value: total }}

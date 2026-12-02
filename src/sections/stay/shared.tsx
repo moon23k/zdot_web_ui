@@ -10,13 +10,13 @@ export const STAY_TITLE = {
   amenities: "편의시설",
   gallery: "갤러리",
   info: "이용 안내",
-  times: "입실 · 퇴실",
-  checkIn: "입실",
-  checkOut: "퇴실",
+  times: "체크인 · 체크아웃",
+  checkIn: "체크인",
+  checkOut: "체크아웃",
   rules: "이용 규칙",
   cancel: "취소 · 환불 규정",
   location: "오시는 길",
-  reviews: "리뷰",
+  reviews: "후기",
   rates: "요금 안내",
   addOns: "부가 서비스",
   extra: "추가 인원(1박)",
@@ -27,7 +27,7 @@ export const STAY_TITLE = {
   more: "전체 보기",
   view: "객실 보기",
   book: "예약하기",
-  find: "예약 가능 객실 보기",
+  find: "검색",
   change: "변경",
   dateIn: "체크인",
   dateOut: "체크아웃",
@@ -41,11 +41,11 @@ export const STAY_TITLE = {
   map: "지도 보기",
   price: "요금",
   sample: "예시",
-  guide: "안내",
+  guide: "이용 안내",
   booking: "예약",
   bookingGuide: "예약 안내",
-  account: "계정",
-  support: "고객 지원",
+  account: "마이페이지",
+  support: "이용 안내",
   terms: "약관",
 } as const;
 
@@ -75,7 +75,7 @@ export function stayNav(kinds?: string[] | null): StayNavItem[] {
 
 export function stayLinks(signedIn?: boolean): StayHeaderProps["links"] {
   return {
-    account: signedIn ? { label: "내 정보", href: "/me" } : { label: "로그인", href: "/login" },
+    account: signedIn ? { label: "마이페이지", href: "/me" } : { label: "로그인", href: "/login" },
     book: { label: STAY_TITLE.book, href: ROOMS_HREF },
   };
 }
@@ -142,7 +142,7 @@ export function roomView(room: Room): RoomView {
     sample: Boolean(room.sample),
     guests: room.base_guests != null && room.max_guests != null ? `기준 ${room.base_guests}명 · 최대 ${room.max_guests}명` : null,
     times: room.check_in && room.check_out ? `${room.check_in} · ${room.check_out}` : null,
-    from: room.price_from != null ? `1박 ${won(room.price_from)}~` : room.price,
+    from: room.price_from != null ? `1박 ${won(room.price_from)}부터` : room.price,
     today: room.left === 0 ? SOLD_OUT_TODAY : null,
     minNights: (room.min_nights ?? 1) > 1 ? `${room.min_nights}박부터` : null,
     rates: rates
@@ -158,7 +158,7 @@ export function roomView(room: Room): RoomView {
       ? {
           price: won(stay.total),
           nights: `${stay.nights}박`,
-          left: stay.state === "open" ? `남은 객실 ${stay.left}` : null,
+          left: stay.state === "open" ? `${stay.left}실 남음` : null,
           state: stay.state,
           note: quoteNote(room),
         }
@@ -172,7 +172,7 @@ const UNIT: Record<AddOn["unit"], string> = { stay: "1회", night: "1박", hour:
 const PAY: Record<AddOn["pay_at"], string> = { online: "예약 시 결제", onsite: "현장 결제" };
 
 export function addOnView(a: AddOn): AddOnView {
-  return { name: a.name, price: `${won(a.price)}${a.vary ? "~" : ""}`, unit: UNIT[a.unit], pay: PAY[a.pay_at] };
+  return { name: a.name, price: `${won(a.price)}${a.vary ? "부터" : ""}`, unit: UNIT[a.unit], pay: PAY[a.pay_at] };
 }
 
 export function sameExtra(rooms: Room[]): string | null {

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { addresses, quote } from "../../__stories__/fixtures/commerce";
-import { AddressForm, Button, CheckoutLayout, CheckoutLines, CheckoutSection, ChipChoice, DropZone, Field, FormLayout, Input, OrderSummary, PhotoAttach, RequestNote, StepList } from "../../index";
+import { AddressForm, Button, CheckoutLayout, CheckoutLines, CheckoutSection, ChoiceList, DropZone, Field, FormLayout, Input, OrderSummary, PhotoAttach, RequestNote, StepList } from "../../index";
 
 const meta: Meta<typeof CheckoutLayout> = {
   title: "Blocks/CheckoutLayout",
@@ -42,7 +42,7 @@ function FormExample() {
   return (
     <FormLayout title="견적 요청" aside={<StepList items={[{ label: "공간", value: "아파트" }, { label: "사진 · 연락처" }]} />}>
       <CheckoutSection n={1} title="공간">
-        <ChipChoice name="space" label="공간" options={["아파트", "주택", "상가"]} />
+        <ChoiceList name="space" label="공간" options={["아파트", "주택", "상가"]} />
       </CheckoutSection>
       <CheckoutSection n={2} title="사진 · 연락처" last>
         <DropZone label="사진 추가 0 / 5" previews={[]} onPick={() => {}} />

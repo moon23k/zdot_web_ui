@@ -8,35 +8,41 @@ import type { Case, QuoteFigures } from "../template/data";
 import type { BusinessRow, CaseView, QuoteFooterProps, QuoteHeaderProps, QuoteNavItem } from "./types";
 
 export const QUOTE_TITLE = {
-  cases: "작업 사례",
+  cases: "포트폴리오",
   prices: "가격 안내",
   packages: "패키지",
   process: "진행 과정",
-  reviews: "리뷰",
+  reviews: "후기",
   faq: "자주 묻는 질문",
   request: "견적 요청",
-  lookup: "견적 요청 조회",
+  lookup: "견적 조회",
   orders: "견적 내역",
   more: "전체 보기",
-  view: "사례 보기",
+  view: "포트폴리오 보기",
   all: "전체",
-  category: "분류",
+  category: "카테고리",
   area: "지역 · 규모",
   scope: "작업 범위",
-  case: "사례",
+  case: "포트폴리오",
   center: "고객센터",
-  hours: "운영 시간",
+  hours: "영업시간",
   business: "사업자 정보",
   closed: "지금은 견적 요청을 받지 않아요",
   login: "로그인",
   terms: "약관",
-  guide: "안내",
+  guide: "이용 안내",
   cancel: "취소 · 환불 규정",
   inquiry: "1:1 문의",
   includes: "포함",
 } as const;
 
-export const QUOTE_CONSENT = "[필수] 견적 상담을 위해 이름 · 휴대폰 번호 · 요청 내용을 수집하고, 상담이 끝난 뒤 1년간 보관합니다.";
+export const QUOTE_CONSENT = "[필수] 개인정보 수집 · 이용 동의";
+
+export const QUOTE_PRIVACY = [
+  { label: "수집 목적", value: "견적 상담" },
+  { label: "수집 항목", value: "이름, 휴대폰 번호, 요청 내용" },
+  { label: "보유 기간", value: "상담이 끝난 뒤 1년" },
+];
 
 export const CASES_HREF = "/cases";
 
@@ -77,7 +83,7 @@ export function quoteLinks(signedIn?: boolean): QuoteHeaderProps["links"] {
   return {
     lookup: { label: QUOTE_TITLE.lookup, href: LOOKUP_HREF },
     request: { label: QUOTE_TITLE.request, href: QUOTE_HREF },
-    account: signedIn ? { label: "내 정보", href: "/me" } : { label: QUOTE_TITLE.login, href: "/login" },
+    account: signedIn ? { label: "마이페이지", href: "/me" } : { label: QUOTE_TITLE.login, href: "/login" },
   };
 }
 
@@ -131,7 +137,6 @@ export function quoteFooter({
     guide,
     account: [
       { label: QUOTE_TITLE.login, href: "/login" },
-      { label: QUOTE_TITLE.orders, href: LOOKUP_HREF },
     ],
     terms: policies.filter((p) => LEGAL.has(p.key)).map((p) => ({ label: p.title, href: policyHref(p.key), strong: p.key === "privacy" })),
   };

@@ -67,8 +67,8 @@ export function ClaimForm({
       clearTimeout(timer);
     };
   }, [key, preview]);
-  if (state.ok) return <Notice>{state.message ?? "요청을 접수했어요."}</Notice>;
   const label = LABEL[kind];
+  if (state.ok) return <Notice>{state.message ?? `${label}${kind === "cancel" ? "를" : "을"} 요청했어요`}</Notice>;
   const unit = (item: OrderItemView) => Math.round(item.paid_amount / item.quantity);
   const refund = key && quote?.key === key ? quote.value : null;
   const row = "ez:py-2.5";
@@ -131,7 +131,7 @@ export function ClaimForm({
       {chosen.map(({ item }) => (
         <input key={item.id} type="hidden" name="item" value={`${item.id}:${picked[item.id]}`} />
       ))}
-      <Field label="자세한 사유">
+      <Field label="상세 사유">
         <TextArea name="reason" required minLength={2} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} />
       </Field>
       {refund && kind === "exchange" && refund.exchange_fee > 0 && (
@@ -146,7 +146,7 @@ export function ClaimForm({
               { label: "상품 금액", value: refund.item_amount },
               { label: "배송비", value: refund.delivery_fee + refund.withheld_back },
               { label: "반품 배송비 (단순 변심)", value: refund.return_fee, minus: true },
-              { label: "쿠폰 할인 차감", value: refund.coupon_clawback, minus: true },
+              { label: "쿠폰 할인 회수", value: refund.coupon_clawback, minus: true },
               { label: "최초 배송비", value: refund.shipping_charge, minus: true },
             ])}
             total={{ label: "환불 예정 금액", value: refund.cash }}
@@ -155,7 +155,7 @@ export function ClaimForm({
             <SummaryRows
               rows={shown([
                 { label: "적립금 복원", value: refund.points },
-                { label: "반품 적립 회수", value: refund.point_clawback, minus: true },
+                { label: "적립금 회수", value: refund.point_clawback, minus: true },
               ])}
             />
           )}
@@ -163,7 +163,7 @@ export function ClaimForm({
       )}
       {state.error && <Notice tone="error">{state.error}</Notice>}
       <Button type="submit" block disabled={pending || !fault || !chosen.length}>
-        {label} 신청
+        {label} 요청
       </Button>
     </form>
   );

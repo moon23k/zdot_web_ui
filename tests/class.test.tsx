@@ -114,7 +114,7 @@ describe.each(letters)("class %s", (letter) => {
       expect(full).toHaveTextContent("마감");
       expect(within(full as HTMLElement).queryByText("예약하기")).toBeNull();
     }
-    const few = rows.find((r) => r.textContent?.includes("남은 자리 1"));
+    const few = rows.find((r) => r.textContent?.includes("1자리 남음"));
     if (few) expect(mainColored(few)).toHaveLength(0);
     expect(mainColored(root)).toHaveLength(letter === "b" ? 1 : 0);
   });
@@ -174,7 +174,7 @@ describe("course rows: length is one class, sessions are counted apart", () => {
     const row = home(letter, [{ kind: "class_schedule", data: { sessions: course } }]).querySelector('[data-slot="session-row"]')!;
     expect(row.textContent).toContain("회차 4회");
     expect(row.textContent).not.toContain("소요 4회");
-    if (letter !== "a") expect(row.textContent).toContain("소요 120분");
+    if (letter !== "a") expect(row.textContent).toContain("소요 시간 120분");
   });
 
   it.each(letters)("catalog schedule in %s", (letter) => {

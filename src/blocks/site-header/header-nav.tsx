@@ -14,7 +14,7 @@ const never = () => false;
 const FIXED: Record<string, NavItem[]> = {
   stay: [
     { label: "객실", href: "/#rooms", match: (path) => path.startsWith("/products") },
-    { label: "둘러보기", href: "/#gallery", match: never },
+    { label: "갤러리", href: "/#gallery", match: never },
     { label: "이용 안내", href: "/#rules", match: never },
     { label: "오시는 길", href: "/#location", match: never },
   ],
@@ -24,10 +24,10 @@ const FIXED: Record<string, NavItem[]> = {
     { label: "후기", href: "/#reviews", match: never },
   ],
   quote: [
-    { label: "작업", href: "/cases", match: (path) => path.startsWith("/cases") },
+    { label: "포트폴리오", href: "/cases", match: (path) => path.startsWith("/cases") },
     { label: "서비스", href: "/#services", match: never },
     { label: "진행 과정", href: "/#process", match: never },
-    { label: "스튜디오", href: "/#studio", match: never },
+    { label: "소개", href: "/#studio", match: never },
   ],
 };
 

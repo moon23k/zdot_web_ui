@@ -75,7 +75,7 @@ export function Curation({ data }: SectionProps<"curation">) {
   return (
     <section data-slot="curation" data-blank={items.length ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-7">
       <div className="ez:flex ez:items-end ez:justify-between ez:gap-3">
-        <h2 className="ez:m-0 ez:font-display ez:text-site-section">기획 묶음</h2>
+        <h2 className="ez:m-0 ez:font-display ez:text-site-section">기획전</h2>
         {items.length > 0 && (
           <NextLink href="/products" className={cn(textLink, "ez:shrink-0 ez:text-site-small")}>
             전체 보기
@@ -95,13 +95,13 @@ function storeRows(data: SectionProps<"store_info">["data"]): Row[] {
   if (!data.address) {
     return [
       { label: "주소", value: <Bar size="long" /> },
-      { label: "영업", value: <Bar /> },
+      { label: "영업시간", value: <Bar /> },
       { label: "전화", value: <Bar /> },
     ];
   }
   return [
     { label: "주소", value: data.address },
-    ...(data.hours ? [{ label: "영업", value: data.hours }] : []),
+    ...(data.hours ? [{ label: "영업시간", value: data.hours }] : []),
     ...(data.phone ? [{ label: "전화", value: data.phone }] : []),
   ];
 }

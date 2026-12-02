@@ -6,7 +6,7 @@ import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { countSup, focusRing, numeralStep, textLink } from "../../utils/styles";
 import type { Case, TemplateSectionData } from "./data";
-import { Bar, BlankButton, BlankPrice, Chips, Pic } from "../kit";
+import { Bar, BlankButton, BlankPrice, Pic, TextTabs } from "../kit";
 import { pcCols } from "../../utils/styles";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
@@ -52,7 +52,7 @@ export function PackageCards({ data }: SectionProps<"package_cards">) {
   const shown: (Pack | null)[] = items.length ? items : [null, null, null];
   return (
     <section data-slot="package-cards" id="services" data-blank={items.length ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg">
-      <Head title="상품 · 가격">{items.length > 0 && data.tabs?.length ? <Chips items={data.tabs} /> : null}</Head>
+      <Head title="가격 안내">{items.length > 0 && data.tabs?.length ? <TextTabs items={data.tabs} /> : null}</Head>
       <div className={cn("ez:grid ez:gap-gutter ez:md:items-stretch", pcCols(3, shown.length))}>
         {shown.map((p, i) => (
           <article key={p ? p.name : i} className="ez:flex ez:flex-col ez:overflow-hidden ez:rounded-lg ez:border ez:border-solid ez:border-site-line">
@@ -76,11 +76,11 @@ export function PackageCards({ data }: SectionProps<"package_cards">) {
               ) : null}
               {p ? (
                 <ButtonLink href={p.href ?? "/quote"} variant="outline" block className="ez:mt-auto">
-                  예약 문의
+                  견적 요청
                 </ButtonLink>
               ) : (
                 <BlankButton variant="outline" className="ez:mt-auto ez:w-full">
-                  예약 문의
+                  견적 요청
                 </BlankButton>
               )}
             </div>
@@ -137,7 +137,7 @@ export function CaseGrid({ data, variant }: SectionProps<"case_grid">) {
   return (
     <section data-slot="case-grid" id="work" data-blank={cases.length ? undefined : ""} className="ez:mx-[calc(50%-50vw)] ez:bg-surface-alt ez:text-fg">
       <div className="ez:mx-auto ez:grid ez:max-w-wrap ez:gap-8 ez:px-page ez:py-16 ez:lg:py-24">
-        <Head title="작업 사례" count={cases.length}>
+        <Head title="포트폴리오" count={cases.length}>
           {cases.length > 3 && (
             <NextLink href="/cases" className={cn(textLink, "ez:text-site-small")}>
               전체 보기

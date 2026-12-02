@@ -1,8 +1,7 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
-import { Badge } from "../../components/badge";
 import { ButtonLink } from "../../components/button";
-import { countSup, chip, chipOn, focusRing, numeralStep, textLink } from "../../utils/styles";
+import { countSup, focusRing, numeralStep, textLink, textTab, textTabOn } from "../../utils/styles";
 import { cn } from "../../utils/cn";
 import { discountRate } from "../../utils/format";
 import { ProductGrid } from "../../blocks/product-grid";
@@ -52,7 +51,6 @@ function Shot({ product, ratio, index, children }: { product: ProductSummary; ra
   return (
     <span className="ez:relative ez:block">
       <Pic src={product.cover_url} alt={product.name} ratio={ratio} tone={index} className={cn(product.sold_out && "ez:opacity-45")} />
-      {product.sample && <Badge className="ez:absolute ez:left-2.5 ez:top-2.5 ez:z-1">예시</Badge>}
       {children}
     </span>
   );
@@ -84,13 +82,10 @@ function ShowcaseCard({ product, ratio, index }: { product: ProductSummary; rati
             <span className="ez:text-muted">품절</span>
           ) : sale > 0 ? (
             <span className="ez:font-normal ez:text-primary">{`${sale}%`}</span>
+          ) : product.sample ? (
+            <span className="ez:text-muted">예시</span>
           ) : (
             <span />
-          )}
-          {!product.sold_out && !product.sample && (
-            <NextLink href={href} className={cn(textLink, "ez:pb-0.5 ez:text-site-small")}>
-              구매
-            </NextLink>
           )}
         </div>
       </div>
@@ -110,6 +105,7 @@ function StoreCard({ product, ratio, index }: { product: ProductSummary; ratio: 
     >
       <Shot product={product} ratio={ratio} index={index} />
       <span className="ez:flex ez:flex-col ez:gap-0.5">
+        {product.sample && <span className="ez:text-site-small ez:text-muted">예시</span>}
         <span data-script={scriptOf(product.name)} className="ez:line-clamp-2 ez:text-site-lead ez:group-hover:underline ez:underline-offset-4">{product.name}</span>
         <span className="ez:flex ez:items-baseline ez:gap-2 ez:whitespace-nowrap">
           {product.sold_out ? <span className="ez:text-site-small ez:text-muted">품절</span> : sale > 0 && <span className="ez:font-normal ez:text-primary">{`${sale}%`}</span>}
@@ -183,9 +179,9 @@ export function ProductList({ context, grid, variant }: SectionProps<"product_gr
           title="전체 상품"
           count={count}
           aside={
-            <nav aria-label="정렬" className="ez:flex ez:gap-2 ez:overflow-x-auto">
+            <nav aria-label="정렬" className="ez:flex ez:gap-5 ez:overflow-x-auto">
               {SORTS.map(([label, href], i) => (
-                <NextLink key={label} href={href} aria-current={i === 0 ? "true" : undefined} className={cn(chip, "ez:h-9 ez:px-3.5 ez:text-site-small", i === 0 && chipOn, focusRing)}>
+                <NextLink key={label} href={href} aria-current={i === 0 ? "true" : undefined} className={cn(textTab, "ez:text-site-small", i === 0 && textTabOn, focusRing)}>
                   {label}
                 </NextLink>
               ))}
@@ -200,7 +196,7 @@ export function ProductList({ context, grid, variant }: SectionProps<"product_gr
         {more && (
           <div className="ez:mt-4 ez:flex ez:justify-center ez:lg:mt-8">
             <ButtonLink href="/products" variant="outline">
-              상품 더 보기
+              더 보기
             </ButtonLink>
           </div>
         )}

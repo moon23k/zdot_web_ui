@@ -75,7 +75,7 @@ export function BookingBox({ data }: DetailBlockProps) {
   const chosen = sessions.find((s) => s.id === pick);
   return (
     <section data-slot="booking-box" className="ez:grid ez:gap-3 ez:rounded-md ez:border ez:border-solid ez:border-site-line ez:bg-surface ez:p-6 ez:text-fg">
-      <strong className="ez:font-normal">날짜 고르기</strong>
+      <strong className="ez:font-normal">날짜 선택</strong>
       <ul className="ez:m-0 ez:grid ez:list-none ez:gap-1 ez:p-0">
         {sessions.map((s) => (
           <li key={s.id}>
@@ -84,7 +84,7 @@ export function BookingBox({ data }: DetailBlockProps) {
                 <input type="radio" name="session" value={s.id} checked={pick === s.id} disabled={s.status === "full"} onChange={() => setPick(s.id)} />
                 <span>{`${s.date} ${s.time}`}</span>
               </span>
-              <span className="ez:text-site-small">{s.status === "few" && s.seats_left ? `남은 자리 ${s.seats_left}` : statusText[s.status]}</span>
+              <span className="ez:text-site-small">{s.status === "few" && s.seats_left ? `${s.seats_left}자리 남음` : statusText[s.status]}</span>
             </label>
           </li>
         ))}

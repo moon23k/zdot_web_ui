@@ -6,7 +6,7 @@ import { cn } from "../../utils/cn";
 import { discountRate, registrationText, won } from "../../utils/format";
 import type { FooterLink, ShopFooterProps, ShopHeaderProps, ShopNavItem } from "./types";
 
-export const SHOP_TITLE = { fresh: "신상품", best: "베스트", categories: "분류", reviews: "리뷰", all: "전체 상품", more: "전체 보기", curation: "기획 묶음" } as const;
+export const SHOP_TITLE = { fresh: "신상품", best: "베스트", categories: "카테고리", reviews: "리뷰", all: "전체 상품", more: "전체 보기", curation: "기획전" } as const;
 
 export const PRODUCTS_HREF = "/products";
 
@@ -28,7 +28,7 @@ export function shopNav(categories: NavCategory[]): ShopHeaderProps["nav"] {
 }
 
 export function shopLinks(signedIn?: boolean): ShopHeaderProps["links"] {
-  const account: ShopNavItem = signedIn ? { label: "내 정보", href: "/me" } : { label: "로그인", href: "/login" };
+  const account: ShopNavItem = signedIn ? { label: "마이페이지", href: "/me" } : { label: "로그인", href: "/login" };
   return { search: "/products?search=1", account, likes: signedIn ? "/me/likes" : "/login", cart: "/cart" };
 }
 

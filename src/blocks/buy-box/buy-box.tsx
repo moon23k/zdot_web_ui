@@ -2,7 +2,6 @@
 
 import NextLink from "next/link";
 import { useActionState, useState, type ReactNode } from "react";
-import { Badge } from "../../components/badge";
 import { Button, ButtonLink } from "../../components/button";
 import { Photo } from "../../components/photo";
 import { Quantity } from "../../components/quantity";
@@ -39,7 +38,7 @@ export function BuyBox({
   restockAction?: (data: FormData) => void | Promise<void>;
   selling?: boolean;
   checkoutPath?: string;
-  rating?: { average: number; count: number } | null;
+  rating?: { average: number; count: number; label?: string } | null;
   aside?: ReactNode;
   lead?: string[];
 }) {
@@ -65,7 +64,7 @@ export function BuyBox({
   return (
     <form data-slot="buy-box" action={add} className="ez:grid ez:gap-7 ez:text-fg">
       <div className="ez:grid ez:gap-3">
-        {sample && <Badge className="ez:justify-self-start">예시</Badge>}
+        {sample && <span className="ez:text-site-small ez:text-muted">예시</span>}
         {soldOut && (
           <span className={cn(pointTag, "ez:text-muted")}>
             <span aria-hidden="true" className="ez:size-1.25 ez:rounded-full ez:bg-muted" />
@@ -77,7 +76,9 @@ export function BuyBox({
           <NextLink href="#reviews" className="ez:flex ez:items-center ez:gap-2 ez:text-site-small ez:text-fg ez:no-underline">
             <StarRow rating={rating.average} />
             <span>{rating.average.toFixed(1)}</span>
-            <span className="ez:text-muted">리뷰 {rating.count}</span>
+            <span className="ez:text-muted">
+              {rating.label ?? "리뷰"} {rating.count}
+            </span>
           </NextLink>
         )}
       </div>
@@ -85,7 +86,7 @@ export function BuyBox({
         {sale > 0 && !soldOut && <span className="ez:text-primary">{sale}%</span>}
         <span className={soldOut ? "ez:text-muted" : undefined}>
           <Won amount={from ?? unit} />
-          {from !== null && <span className="ez:text-site-lead ez:font-normal ez:text-muted"> 부터</span>}
+          {from !== null && <span className="ez:text-site-lead ez:font-normal ez:text-muted">부터</span>}
         </span>
         {sale > 0 && !soldOut && <s className="ez:text-site-small ez:font-normal ez:text-muted">{won(product.list_price)}</s>}
       </p>

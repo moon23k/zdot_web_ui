@@ -2,25 +2,21 @@ import NextLink from "next/link";
 import type { SectionProps } from "../../renderer/registry";
 import type { Category } from "../../types";
 import { cn } from "../../utils/cn";
-import { focusRing } from "../../utils/styles";
+import { focusRing, textTab, textTabOn } from "../../utils/styles";
 import { Bar } from "../kit";
 import { scriptOf } from "../../utils/writing";
 
-const chip = cn(
-  "ez:inline-flex ez:h-9.5 ez:shrink-0 ez:items-center ez:rounded-button ez:border ez:border-solid ez:border-site-line ez:px-4 ez:text-site-note ez:text-fg ez:no-underline ez:hover:border-site-edge",
-  "ez:aria-[current=page]:border-primary ez:aria-[current=page]:text-primary ez:aria-[current=page]:font-medium",
-  focusRing,
-);
+const tab = (on: boolean) => cn(textTab, on && textTabOn, focusRing);
 
 export function CategoryChips({ categories, current }: { categories: Category[]; current?: string | null }) {
   if (!categories.length) return null;
   return (
-    <nav data-slot="category-menu" aria-label="카테고리" className="ez:-mx-page ez:flex ez:gap-2 ez:overflow-x-auto ez:px-page ez:md:mx-0 ez:md:flex-wrap ez:md:px-0">
-      <NextLink href="/products" aria-current={current ? undefined : "page"} className={chip}>
+    <nav data-slot="category-menu" aria-label="카테고리" className="ez:-mx-page ez:flex ez:gap-6 ez:overflow-x-auto ez:px-page ez:md:mx-0 ez:md:flex-wrap ez:md:px-0">
+      <NextLink href="/products" aria-current={current ? undefined : "page"} className={tab(!current)}>
         전체
       </NextLink>
       {categories.map((c) => (
-        <NextLink data-script={scriptOf(c.name)} key={c.id} href={`/products?category=${c.id}`} aria-current={current === c.id ? "page" : undefined} className={chip}>
+        <NextLink data-script={scriptOf(c.name)} key={c.id} href={`/products?category=${c.id}`} aria-current={current === c.id ? "page" : undefined} className={tab(current === c.id)}>
           {c.name}
         </NextLink>
       ))}

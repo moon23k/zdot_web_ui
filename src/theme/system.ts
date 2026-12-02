@@ -26,7 +26,8 @@ export const SYSTEM_RADIUS = {
   "sm": 6,
   "md": 8,
   "lg": 12,
-  "xl": 20
+  "xl": 20,
+  "2xl": 24
 };
 
 export const SYSTEM_TONE = {

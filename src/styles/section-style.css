@@ -26,20 +26,25 @@
   justify-self: stretch !important;
   align-self: stretch !important;
 }
-[data-sec~="box-bg"] > * {
+[data-sec~="box-bg"] > :not(:has([data-el="box"])),
+[data-sec~="box-bg"] [data-el="box"] {
   background: var(--sec-box-bg) !important;
 }
-[data-sec~="box-border"] > * {
+[data-sec~="box-border"] > :not(:has([data-el="box"])),
+[data-sec~="box-border"] [data-el="box"] {
   border: var(--sec-box-border) !important;
 }
-[data-sec~="box-radius"] > * {
+[data-sec~="box-radius"] > :not(:has([data-el="box"])),
+[data-sec~="box-radius"] [data-el="box"] {
   border-radius: var(--sec-box-radius) !important;
   overflow: clip;
 }
-[data-sec~="box-pad"] > * {
+[data-sec~="box-pad"] > :not(:has([data-el="box"])),
+[data-sec~="box-pad"] [data-el="box"] {
   padding: var(--sec-box-pad) !important;
 }
-[data-sec~="box-shadow"] > * {
+[data-sec~="box-shadow"] > :not(:has([data-el="box"])),
+[data-sec~="box-shadow"] [data-el="box"] {
   box-shadow: var(--sec-box-shadow) !important;
 }
 [data-sec~="photo-ratio"] [data-el="photo"]:not([data-el="photo"] [data-el="photo"]) {

@@ -194,7 +194,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
           photo
         )}
       </div>
-      <div className={cn("ez:flex ez:min-h-0 ez:min-w-0 ez:flex-col ez:gap-6 ez:rounded-lg ez:bg-surface-alt ez:p-7 ez:md:px-10 ez:md:pt-9 ez:md:pb-8", !side && "ez:md:col-span-2 ez:lg:col-span-1 ez:lg:row-span-2")}>
+      <div data-el="box" className={cn("ez:flex ez:min-h-0 ez:min-w-0 ez:flex-col ez:gap-6 ez:rounded-lg ez:bg-surface-alt ez:p-7 ez:md:px-10 ez:md:pt-9 ez:md:pb-8", !side && "ez:md:col-span-2 ez:lg:col-span-1 ez:lg:row-span-2")}>
         <div className="ez:grid ez:gap-3.5">
           {context.storeName ? (
             <p data-el="body" data-script={scriptOf(context.storeName)} className="ez:m-0 ez:text-site-name ez:break-keep ez:text-fg ez:lg:text-site-display-md">{context.storeName}</p>
@@ -379,7 +379,7 @@ export function Schedule({ data }: SectionProps<"class_schedule">) {
       className={cn("ez:grid ez:grid-cols-1 ez:gap-3 ez:text-fg ez:lg:gap-4", photo && "ez:lg:grid-cols-[5fr_7fr]")}
     >
       {photo && <Photo src={image} alt="" sizes="(max-width: 1024px) 100vw, 540px" tone={1} className="ez:aspect-[4/3] ez:h-full ez:rounded-lg ez:max-lg:hidden ez:lg:aspect-auto ez:lg:min-h-150" />}
-      <div className="ez:flex ez:min-w-0 ez:flex-col ez:rounded-lg ez:bg-surface-alt ez:p-5 ez:md:p-9">
+      <div data-el="box" className="ez:flex ez:min-w-0 ez:flex-col ez:rounded-lg ez:bg-surface-alt ez:p-5 ez:md:p-9">
         <h2 data-el="title" className={cn(sectionTitle, "ez:px-1")}>{CLASS_TITLE.open}</h2>
         <ul className="ez:m-0 ez:mt-6 ez:grid ez:list-none ez:gap-2 ez:p-0">
           {empty ? [0, 1, 2, 3, 4].map((i) => <BlankSessionRow key={i} />) : sessions.map((s) => <SessionRow key={s.id} session={s} />)}
@@ -517,7 +517,7 @@ export function Location({ data }: SectionProps<"location">) {
         ) : (
           <div className={placeTile}>{pin}</div>
         )}
-        <div className="ez:flex ez:min-w-0 ez:flex-col ez:gap-7 ez:rounded-lg ez:bg-surface-alt ez:p-7 ez:md:px-10 ez:md:py-9">
+        <div data-el="box" className="ez:flex ez:min-w-0 ez:flex-col ez:gap-7 ez:rounded-lg ez:bg-surface-alt ez:p-7 ez:md:px-10 ez:md:py-9">
           <div className="ez:grid ez:gap-5">
             <h2 data-el="title" className={sectionTitle}>{CLASS_TITLE.location}</h2>
             <p data-el="body" data-script={scriptOf(address)} className="ez:m-0 ez:text-site-item ez:font-normal ez:break-keep ez:text-fg">{address ?? <Bar size="long" />}</p>

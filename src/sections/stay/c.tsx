@@ -284,7 +284,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
           photo
         )}
       </div>
-      <div className={cn("ez:flex ez:min-h-0 ez:min-w-0 ez:flex-col ez:gap-6 ez:rounded-lg ez:bg-surface-alt ez:p-6 ez:md:px-8 ez:md:pt-8 ez:md:pb-7", !side && "ez:md:col-span-2 ez:lg:col-span-1 ez:lg:row-span-2")}>
+      <div data-el="box" className={cn("ez:flex ez:min-h-0 ez:min-w-0 ez:flex-col ez:gap-6 ez:rounded-lg ez:bg-surface-alt ez:p-6 ez:md:px-8 ez:md:pt-8 ez:md:pb-7", !side && "ez:md:col-span-2 ez:lg:col-span-1 ez:lg:row-span-2")}>
         <div className="ez:grid ez:gap-3.5">
           {context.storeName ? (
             <p data-el="body" data-script={scriptOf(context.storeName)} className="ez:m-0 ez:text-site-name ez:break-keep ez:text-fg ez:lg:text-site-display-md">{context.storeName}</p>
@@ -431,7 +431,7 @@ export function AddOns({ data }: SectionProps<"add_ons">) {
   return (
     <section data-slot="add-ons" id="add-ons" data-blank={empty ? "" : undefined} className="ez:grid ez:grid-cols-1 ez:gap-3 ez:text-fg ez:md:grid-cols-2 ez:md:gap-4">
       <Photo src={empty ? null : data.image} alt="" sizes="(max-width: 768px) 100vw, 640px" tone={1} className="ez:aspect-[4/3] ez:h-full ez:rounded-lg ez:md:aspect-auto ez:md:min-h-120" />
-      <div className="ez:flex ez:min-w-0 ez:flex-col ez:rounded-lg ez:bg-surface-alt ez:p-5 ez:md:p-9">
+      <div data-el="box" className="ez:flex ez:min-w-0 ez:flex-col ez:rounded-lg ez:bg-surface-alt ez:p-5 ez:md:p-9">
         <h2 data-el="title" className={cn(sectionTitle, "ez:px-1")}>{STAY_TITLE.addOns}</h2>
         <ul className="ez:m-0 ez:mt-6 ez:grid ez:list-none ez:gap-2 ez:p-0">
           {empty
@@ -603,7 +603,7 @@ export function Location({ data }: SectionProps<"location">) {
         ) : (
           <div className={placeTile}>{pin}</div>
         )}
-        <dl className="ez:m-0 ez:flex ez:min-h-54 ez:min-w-0 ez:flex-col ez:justify-between ez:gap-7 ez:rounded-lg ez:bg-surface-alt ez:px-7 ez:py-7 ez:md:px-8">
+        <dl data-el="box" className="ez:m-0 ez:flex ez:min-h-54 ez:min-w-0 ez:flex-col ez:justify-between ez:gap-7 ez:rounded-lg ez:bg-surface-alt ez:px-7 ez:py-7 ez:md:px-8">
           <div className="ez:grid ez:gap-2">
             <dt className="ez:text-site-small ez:text-muted">{STAY_TITLE.address}</dt>
             <dd data-script={scriptOf(address)} className="ez:m-0 ez:text-site-item ez:leading-normal ez:break-keep ez:text-fg">{address ?? <Bar size="long" />}</dd>

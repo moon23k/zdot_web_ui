@@ -102,4 +102,18 @@ describe("SiteRenderer section marks", () => {
     expect(hero?.dataset.index).toBe("0");
     expect(hero?.dataset.sec).toBe("title-color hide-body");
   });
+
+  it("marks one card box in the showroom sections that have one", () => {
+    for (const main of ["class", "shop", "stay"]) {
+      const showroom = resolveTemplate(main, "c");
+      const sections = showroom.home.map((slot) => ({ kind: slot.kind, data: {} }));
+      const { container, unmount } = render(<SiteRenderer page={{ sections, arranged: true }} context={context} template={showroom} />);
+      const hero = container.querySelector<HTMLElement>('[data-section="hero"]');
+      expect(hero?.querySelectorAll('[data-el="box"]').length).toBe(1);
+      for (const section of container.querySelectorAll<HTMLElement>("[data-section]")) {
+        expect(section.querySelectorAll('[data-el="box"]').length).toBeLessThanOrEqual(1);
+      }
+      unmount();
+    }
+  });
 });

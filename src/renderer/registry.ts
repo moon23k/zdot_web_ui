@@ -26,7 +26,7 @@ export type SiteContext = {
 
 export type NeighborStore = { name: string; dong: string | null; perk: string; url: string };
 
-export type NeighborStoresData = { items: NeighborStore[] };
+export type NeighborStoresData = { items: NeighborStore[] | null };
 
 export type SectionData = {
   hero: {

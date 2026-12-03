@@ -18,6 +18,7 @@ export const stay: TemplateDesign[] = [
       { kind: "amenities", variant: "editorial" },
       { kind: "house_rules", variant: "editorial" },
       { kind: "photo_band", variant: "editorial" },
+      { kind: "neighbor_stores" },
       { kind: "location", variant: "editorial" },
       { kind: "reviews", variant: "editorial" },
     ],
@@ -45,6 +46,7 @@ export const stay: TemplateDesign[] = [
       { kind: "add_ons", variant: "catalog" },
       { kind: "house_rules", variant: "catalog" },
       { kind: "reviews", variant: "catalog" },
+      { kind: "neighbor_stores" },
       { kind: "location", variant: "catalog" },
     ],
     detail: [
@@ -71,6 +73,7 @@ export const stay: TemplateDesign[] = [
       { kind: "add_ons", variant: "showroom" },
       { kind: "gallery", variant: "showroom" },
       { kind: "house_rules", variant: "showroom" },
+      { kind: "neighbor_stores" },
       { kind: "location", variant: "showroom" },
       { kind: "reviews", variant: "showroom" },
     ],
@@ -97,6 +100,7 @@ export const stay: TemplateDesign[] = [
       { kind: "room_list", variant: "aurora" },
       { kind: "amenities", variant: "aurora" },
       { kind: "reviews", variant: "aurora" },
+      { kind: "neighbor_stores" },
       { kind: "location", variant: "aurora" },
     ],
     detail: [
@@ -122,6 +126,7 @@ export const stay: TemplateDesign[] = [
       { kind: "room_list", variant: "night" },
       { kind: "amenities", variant: "night" },
       { kind: "reviews", variant: "night" },
+      { kind: "neighbor_stores" },
       { kind: "location", variant: "night" },
     ],
     detail: [

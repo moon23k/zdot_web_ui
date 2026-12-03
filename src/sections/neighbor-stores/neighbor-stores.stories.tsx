@@ -20,3 +20,5 @@ const items = [
 export const Filled: StoryObj = { render: () => <NeighborStores data={{ items }} context={context} /> };
 
 export const Empty: StoryObj = { render: () => <NeighborStores data={{ items: [] }} context={context} /> };
+
+export const NotJoined: StoryObj = { render: () => <NeighborStores data={{ items: null }} context={context} /> };

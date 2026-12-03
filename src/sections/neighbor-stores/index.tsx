@@ -34,6 +34,7 @@ function BlankRows() {
 }
 
 export function NeighborStores({ data }: SectionProps<"neighbor_stores">) {
+  if (data.items === null) return null;
   const items = data.items ?? [];
   if (!items.length) {
     return (

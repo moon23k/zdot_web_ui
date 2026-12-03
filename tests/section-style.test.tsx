@@ -52,6 +52,15 @@ describe("sectionStyleAttrs", () => {
     expect(sectionStyleAttrs({ photo: { shape: "circle" } }).style).toEqual({ "--sec-photo-ratio": "1 / 1", "--sec-photo-radius": "50%" });
   });
 
+  it("tints the box colour, sets photo brightness and hides parts", () => {
+    const attrs = sectionStyleAttrs({ box: { bg: "#112233", bg_alpha: 40 }, photo: { brightness: -1 }, hide: ["photo", "title"] });
+    expect(attrs.style).toEqual({ "--sec-box-bg": "rgba(17, 34, 51, 0.4)", "--sec-photo-bright": "0.85" });
+    expect(attrs["data-sec"]?.split(" ")).toEqual(["box-bg", "photo-bright", "hide-title", "hide-photo"]);
+    expect(sectionStyleAttrs({ box: { bg: "#112233", bg_alpha: 100 } }).style).toEqual({ "--sec-box-bg": "#112233" });
+    expect(sectionStyleAttrs({ box: { bg: "none", bg_alpha: 10 } }).style).toEqual({ "--sec-box-bg": "transparent" });
+    expect(sectionStyleAttrs({ photo: { brightness: 0 }, hide: [] })).toEqual({});
+  });
+
   it("loads only the fonts in use", () => {
     expect(sectionFontHref([null, { title: { font: "gothic" } }])).toBeNull();
     const href = sectionFontHref([{ title: { font: "hand" } }, { body: { font: "serif" } }]);
@@ -84,5 +93,13 @@ describe("SiteRenderer section marks", () => {
     expect(styled?.dataset.sec).toBe("title-font title-color");
     expect(styled?.style.getPropertyValue("--sec-title-color")).toBe("#112233");
     expect(document.querySelector('link[rel="stylesheet"]')?.getAttribute("href")).toContain("Sunflower");
+  });
+
+  it("styles the hero like any section", () => {
+    const sections = template.home.map((slot) => ({ kind: slot.kind, data: {}, style: slot.kind === "hero" ? { title: { color: "#112233" }, hide: ["body" as const] } : null }));
+    const { container } = render(<SiteRenderer page={{ sections, arranged: true }} context={context} template={template} />);
+    const hero = container.querySelector<HTMLElement>('[data-section="hero"]');
+    expect(hero?.dataset.index).toBe("0");
+    expect(hero?.dataset.sec).toBe("title-color hide-body");
   });
 });

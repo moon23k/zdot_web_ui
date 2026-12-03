@@ -1,5 +1,5 @@
 import { SYSTEM_FONT } from "../theme/system";
-import type { SectionFont, SectionPhotoRatio, SectionStyle, SectionTextStyle } from "../types";
+import type { SectionFont, SectionPart, SectionPhotoRatio, SectionStyle, SectionTextStyle } from "../types";
 
 type FontLoad = { family: string; weights: number[] };
 
@@ -29,6 +29,17 @@ const SHAPE = { rect: "0px", round: "20px", arch: "9999px 9999px 0px 0px", circl
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
+const BRIGHT: Record<-2 | -1 | 1 | 2, string> = { [-2]: "0.7", [-1]: "0.85", 1: "1.15", 2: "1.3" };
+
+const PARTS: readonly SectionPart[] = ["title", "body", "photo"];
+
+function tinted(hex: string, alpha: number | null | undefined): string {
+  if (typeof alpha !== "number" || alpha >= 100) return hex;
+  const level = Math.max(0, Math.round(alpha)) / 100;
+  const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+  return `rgba(${r}, ${g}, ${b}, ${level})`;
+}
+
 export const SECTION_STYLE_VARS = [
   "--sec-title-font",
   "--sec-title-color",
@@ -45,6 +56,7 @@ export const SECTION_STYLE_VARS = [
   "--sec-box-shadow",
   "--sec-photo-ratio",
   "--sec-photo-radius",
+  "--sec-photo-bright",
 ] as const;
 
 export type SectionStyleAttrs = { style?: Record<string, string>; "data-sec"?: string };
@@ -78,7 +90,7 @@ export function sectionStyleAttrs(style: SectionStyle | null | undefined): Secti
   const box = style.box;
   if (box) {
     if (box.bg === "none" || (box.bg && HEX.test(box.bg))) {
-      vars["--sec-box-bg"] = box.bg === "none" ? "transparent" : box.bg;
+      vars["--sec-box-bg"] = box.bg === "none" ? "transparent" : tinted(box.bg, box.bg_alpha);
       flags.push("box-bg");
     }
     if (box.border === "none") {
@@ -114,7 +126,12 @@ export function sectionStyleAttrs(style: SectionStyle | null | undefined): Secti
       vars["--sec-photo-radius"] = SHAPE[photo.shape];
       flags.push("photo-shape");
     }
+    if (photo.brightness && photo.brightness in BRIGHT) {
+      vars["--sec-photo-bright"] = BRIGHT[photo.brightness as keyof typeof BRIGHT];
+      flags.push("photo-bright");
+    }
   }
+  for (const part of PARTS) if (style.hide?.includes(part)) flags.push(`hide-${part}`);
   return flags.length ? { style: vars, "data-sec": flags.join(" ") } : {};
 }
 

@@ -54,6 +54,7 @@ export type SectionBoxStyle = {
   radius?: number | null;
   padding?: number | null;
   shadow?: number | null;
+  bg_alpha?: number | null;
 };
 
 export type SectionPhotoRatio = "original" | "1:1" | "4:5" | "4:3" | "3:2" | "16:9" | "9:16";
@@ -61,13 +62,17 @@ export type SectionPhotoRatio = "original" | "1:1" | "4:5" | "4:3" | "3:2" | "16
 export type SectionPhotoStyle = {
   ratio?: SectionPhotoRatio | null;
   shape?: "rect" | "round" | "arch" | "circle" | null;
+  brightness?: -2 | -1 | 0 | 1 | 2 | null;
 };
+
+export type SectionPart = "title" | "body" | "photo";
 
 export type SectionStyle = {
   title?: SectionTextStyle | null;
   body?: SectionTextStyle | null;
   box?: SectionBoxStyle | null;
   photo?: SectionPhotoStyle | null;
+  hide?: SectionPart[] | null;
 };
 
 export type Section = { kind: string; v?: number; data: Record<string, unknown>; style?: SectionStyle | null };

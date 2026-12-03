@@ -20,6 +20,11 @@ const LABEL = { return: "반품", exchange: "교환", cancel: "취소" } as cons
 
 export type ClaimPreview = Schemas["ClaimPreviewOut"];
 
+export type ExchangeChoice = {
+  order_item_id: string;
+  variants: { id: string; option_label: string | null }[];
+};
+
 export type ClaimPreviewInput = {
   kind: keyof typeof LABEL;
   fault: string;
@@ -34,17 +39,20 @@ export function ClaimForm({
   action,
   preview,
   imageSrc,
+  options,
 }: {
   kind: keyof typeof LABEL;
   items: OrderItemView[];
   action: FormAction;
   preview?: (input: ClaimPreviewInput) => Promise<ClaimPreview | null>;
   imageSrc?: Record<string, string | null>;
+  options?: ExchangeChoice[];
 }) {
   const [state, submit, pending] = useActionState<FormState, FormData>(action, {});
   const [fault, setFault] = useState<string | null>(null);
   const [picked, setPicked] = useState<Record<string, number>>({});
   const [reason, setReason] = useState("");
+  const [targets, setTargets] = useState<Record<string, string>>({});
   const [quote, setQuote] = useState<{ key: string; value: ClaimPreview | null } | null>(null);
   const open = items.map((item) => ({ item, left: item.quantity - item.returned_quantity })).filter((x) => x.left > 0);
   const locked = (item: OrderItemView) => kind !== "cancel" && item.non_returnable && fault !== "seller";
@@ -131,6 +139,40 @@ export function ClaimForm({
       {chosen.map(({ item }) => (
         <input key={item.id} type="hidden" name="item" value={`${item.id}:${picked[item.id]}`} />
       ))}
+      {kind === "exchange" &&
+        chosen.map(({ item }) => {
+          const choice = options?.find((option) => option.order_item_id === item.id);
+          if (!choice?.variants.length) return null;
+          const value = targets[item.id] ?? "";
+          return (
+            <fieldset key={item.id} className={cn(fieldset, "ez:gap-0")}>
+              <legend className={legend}>
+                {chosen.length > 1 ? `${item.product_name} 교환 옵션` : "교환 옵션"}
+              </legend>
+              <Choice
+                type="radio"
+                name={`target_${item.id}`}
+                value=""
+                checked={value === ""}
+                onChange={() => setTargets((t) => ({ ...t, [item.id]: "" }))}
+                label={item.option_label ?? item.product_name}
+                className={row}
+              />
+              {choice.variants.map((variant) => (
+                <Choice
+                  key={variant.id}
+                  type="radio"
+                  name={`target_${item.id}`}
+                  value={variant.id}
+                  checked={value === variant.id}
+                  onChange={() => setTargets((t) => ({ ...t, [item.id]: variant.id }))}
+                  label={variant.option_label ?? "기본"}
+                  className={row}
+                />
+              ))}
+            </fieldset>
+          );
+        })}
       <Field label="상세 사유">
         <TextArea name="reason" required minLength={2} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} />
       </Field>

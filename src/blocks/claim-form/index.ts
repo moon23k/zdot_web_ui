@@ -1,1 +1,1 @@
-export { ClaimForm, type ClaimPreview, type ClaimPreviewInput } from "./claim-form";
+export { ClaimForm, type ClaimPreview, type ClaimPreviewInput, type ExchangeChoice } from "./claim-form";

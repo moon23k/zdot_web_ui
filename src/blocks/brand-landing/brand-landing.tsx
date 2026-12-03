@@ -294,7 +294,7 @@ export function BrandLanding({ brand, shopHref = "/shop" }: { brand: BrandPage; 
   return (
     <ScopedRoot design={brand.design} slot="brand-landing" className="ez:relative ez:bg-surface ez:font-body ez:text-fg">
       <style>{outerCss(vars)}</style>
-      <header className="ez:absolute ez:inset-x-0 ez:top-0 ez:z-10 ez:hidden ez:h-18 ez:items-center ez:justify-between ez:px-12 ez:lg:flex">
+      <header className={cn("ez:absolute ez:inset-x-0 ez:top-0 ez:z-10 ez:hidden ez:h-18 ez:items-center ez:justify-between ez:px-12 ez:lg:flex", photos.length ? "ez:lg:right-1/2" : "")}>
         <span data-script={scriptOf(brand.name)} className="ez:brand-label ez:text-fg">
           {brand.name.toUpperCase()}
         </span>

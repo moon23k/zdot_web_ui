@@ -1,4 +1,5 @@
 import NextLink from "next/link";
+import { homeHref } from "../../utils/home";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
@@ -18,7 +19,7 @@ const card = cn(glass, "ez:grid ez:min-w-0 ez:content-start ez:gap-3 ez:fx-round
 const price = "ez:m-0 ez:text-site-page-sm";
 
 export function Hero(props: SectionProps<"hero">) {
-  return <AuroraHero {...props} more={{ href: `/#${OFFICE_ID.services}`, label: OFFICE_TITLE.services }} />;
+  return <AuroraHero {...props} more={{ href: homeHref(`/#${OFFICE_ID.services}`, props.context.home), label: OFFICE_TITLE.services }} />;
 }
 
 export function Menu({ data }: SectionProps<"menu">) {

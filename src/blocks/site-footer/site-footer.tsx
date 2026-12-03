@@ -13,6 +13,7 @@ import { bySkin } from "../../templates/skin";
 import type { ShopSkin } from "../../templates/types";
 import { PathSwitch } from "../site-header/path-switch";
 import { scriptOf } from "../../utils/writing";
+import { homeAnchors } from "../../utils/home";
 
 const link = "ez:text-fg ez:no-underline ez:hover:text-primary";
 
@@ -37,6 +38,7 @@ export function SiteFooter({
   sections,
   address,
   links,
+  home,
 }: {
   storeName: string;
   business: Business | null;
@@ -49,6 +51,7 @@ export function SiteFooter({
   sections?: string[] | null;
   address?: string | null;
   links?: StoreLinks | null;
+  home?: string | null;
 }) {
   const Skin = main === "shop" ? bySkin(SHOP_DESIGNS, skin)?.Footer : undefined;
   const StaySkin = main === "stay" ? bySkin(STAY_DESIGNS, skin)?.Footer : undefined;
@@ -70,13 +73,13 @@ export function SiteFooter({
   const full = Skin ? (
     <Skin {...shopFooter({ storeName, business, hosting, policies, hours, policyHref })} />
   ) : StaySkin ? (
-    <StaySkin {...stayFooter({ storeName, business, hosting, policies, hours, policyHref, kinds: sections })} />
+    <StaySkin {...homeAnchors(stayFooter({ storeName, business, hosting, policies, hours, policyHref, kinds: sections }), home)} />
   ) : ClassSkin ? (
-    <ClassSkin {...classFooter({ storeName, business, hosting, policies, hours, policyHref, kinds: sections })} />
+    <ClassSkin {...homeAnchors(classFooter({ storeName, business, hosting, policies, hours, policyHref, kinds: sections }), home)} />
   ) : QuoteSkin ? (
-    <QuoteSkin {...quoteFooter({ storeName, business, hosting, policies, hours, policyHref, kinds: sections })} />
+    <QuoteSkin {...homeAnchors(quoteFooter({ storeName, business, hosting, policies, hours, policyHref, kinds: sections }), home)} />
   ) : LandingSkin ? (
-    <LandingSkin {...landingFooter({ storeName, business, hosting, policies, hours, address, links: landingLinks(links), policyHref, nav: LANDINGS[main].nav(sections, skin) })} />
+    <LandingSkin {...homeAnchors(landingFooter({ storeName, business, hosting, policies, hours, address, links: landingLinks(links), policyHref, nav: LANDINGS[main].nav(sections, skin) }), home)} />
   ) : (
     <footer data-slot="site-footer" data-variant="full" className="ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:text-site-lead">
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-14 ez:pb-10 ez:lg:pt-18">

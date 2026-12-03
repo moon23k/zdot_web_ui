@@ -1,4 +1,5 @@
 import NextLink from "next/link";
+import { homeHref } from "../../utils/home";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
@@ -26,7 +27,7 @@ export function Hero(props: SectionProps<"hero">) {
   return (
     <NightHero
       {...props}
-      jump={{ key: "work", label: PORTFOLIO_TITLE.work, href: `/#${PORTFOLIO_ID.work}` }}
+      jump={{ key: "work", label: PORTFOLIO_TITLE.work, href: homeHref(`/#${PORTFOLIO_ID.work}`, props.context.home) }}
       box={view ? <NightBox title={view.title} rows={view.facts} href={caseHref(view.id)} /> : null}
     />
   );

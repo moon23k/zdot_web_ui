@@ -22,6 +22,7 @@ export type SiteContext = {
   main?: string;
   storeName?: string;
   shelf?: ShelfSetting | null;
+  home?: string | null;
 };
 
 export type NeighborStore = { name: string; dong: string | null; perk: string; url: string };

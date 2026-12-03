@@ -1,4 +1,5 @@
 import NextLink from "next/link";
+import { homeHref } from "../../utils/home";
 import type { ReactNode } from "react";
 import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
@@ -199,7 +200,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
               <Icon name="right" size="sm" />
             </ButtonLink>
             {prices && (
-              <NextLink href="/#packages" className={cn(textLink, focusRing)}>
+              <NextLink href={homeHref("/#packages", context.home)} className={cn(textLink, focusRing)}>
                 {QUOTE_TITLE.prices}
               </NextLink>
             )}

@@ -3,6 +3,7 @@
 import NextLink from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { cn } from "../../utils/cn";
+import { homeHref } from "../../utils/home";
 
 export type NavCategory = { id: string; name: string };
 
@@ -53,13 +54,13 @@ function itemsOf(main: string, categories: NavCategory[]): NavItem[] {
   return FIXED[main] ?? shopItems(categories);
 }
 
-export function NavLinks({ main, categories = [], current }: { main: string; categories?: NavCategory[]; current?: number }) {
+export function NavLinks({ main, categories = [], current, home }: { main: string; categories?: NavCategory[]; current?: number; home?: string | null }) {
   return itemsOf(main, categories).map((n, i) => {
     const on = i === current;
     return (
       <NextLink
         key={n.href}
-        href={n.href}
+        href={homeHref(n.href, home)}
         aria-current={on ? "page" : undefined}
         className={cn(
           "ez:inline-flex ez:flex-col ez:items-center ez:gap-1.5 ez:pt-2.75 ez:no-underline ez:hover:text-fg",
@@ -73,9 +74,9 @@ export function NavLinks({ main, categories = [], current }: { main: string; cat
   });
 }
 
-export function LiveNavLinks({ main, categories = [] }: { main: string; categories?: NavCategory[] }) {
+export function LiveNavLinks({ main, categories = [], home }: { main: string; categories?: NavCategory[]; home?: string | null }) {
   const path = usePathname();
   const query = useSearchParams();
   const current = itemsOf(main, categories).findIndex((n) => n.match(path, query));
-  return <NavLinks main={main} categories={categories} current={current < 0 ? undefined : current} />;
+  return <NavLinks main={main} categories={categories} current={current < 0 ? undefined : current} home={home} />;
 }

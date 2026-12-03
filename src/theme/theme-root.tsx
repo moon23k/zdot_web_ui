@@ -1,8 +1,24 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { TemplateDesign } from "../templates/types";
 import type { Design } from "../types";
 import { nightTheme, type NightTheme } from "./night";
 import { applyTemplate, designVars, fontHref } from "./tokens";
+
+const LAYERED = "revert-layer";
+
+export function scopedVars(design: Design | null | undefined): Record<string, string> {
+  return Object.fromEntries(Object.entries(designVars(design)).filter(([, value]) => value !== LAYERED));
+}
+
+export function ScopedRoot({ design, slot, className, children }: { design?: Design | null; slot: string; className?: string; children: ReactNode }) {
+  const href = fontHref(design);
+  return (
+    <div data-slot={slot} className={className ? `ez-root ${className}` : "ez-root"} style={scopedVars(design) as CSSProperties}>
+      {href && <FontSheet href={href} />}
+      {children}
+    </div>
+  );
+}
 
 export function ThemeRoot({
   design: brand,
@@ -30,7 +46,7 @@ export function ThemeRoot({
   );
 }
 
-function FontSheet({ href }: { href: string }) {
+export function FontSheet({ href }: { href: string }) {
   const load = `(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.onload=function(){l.media="all"};l.href=${JSON.stringify(href).replace(/</g, "\\u003c")};document.head.appendChild(l)})()`;
   return (
     <>

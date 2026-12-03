@@ -1,4 +1,5 @@
 import type { SectionProps } from "../../renderer/registry";
+import { homeHref } from "../../utils/home";
 import { Pic } from "../kit";
 import type { MenuGroup } from "../template/data";
 import { AuroraHero, AuroraIntro, AuroraStore, card, Head, MenuPanel } from "./d-parts";
@@ -8,7 +9,7 @@ import { Won } from "../../components/price";
 export { AuroraFooter as Footer, AuroraHeader as Header } from "./d-parts";
 
 export function Hero(props: SectionProps<"hero">) {
-  return <AuroraHero {...props} more={{ href: `/#${PLACE_ID.menu}`, label: PLACE_TITLE.menu }} />;
+  return <AuroraHero {...props} more={{ href: homeHref(`/#${PLACE_ID.menu}`, props.context.home), label: PLACE_TITLE.menu }} />;
 }
 
 export function Menu({ data }: SectionProps<"menu">) {

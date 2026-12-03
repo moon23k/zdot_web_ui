@@ -1,0 +1,12 @@
+@utility brand-label {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.32em;
+}
+.ez-root:has(> .ez-main [data-slot="brand-landing"]) > [data-slot="site-header"] {
+  display: none;
+}
+.ez-root:has(> .ez-main [data-slot="brand-landing"]) > .ez-main {
+  max-width: none;
+  padding: 0;
+}

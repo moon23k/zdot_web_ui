@@ -1,4 +1,5 @@
 import type { SectionProps } from "../../renderer/registry";
+import { homeHref } from "../../utils/home";
 import { cn } from "../../utils/cn";
 import { Pic } from "../kit";
 import { menuItems } from "../landing/shared";
@@ -9,7 +10,7 @@ export { Footer, Header } from "../place/e";
 
 export function Hero(props: SectionProps<"hero">) {
   const rows = nightHours(props.data);
-  return <NightHero {...props} jump={{ key: "menu", label: careMenuTitle("night"), href: `/#${CARE_ID.menu}` }} box={rows.length ? <NightBox rows={rows} /> : null} />;
+  return <NightHero {...props} jump={{ key: "menu", label: careMenuTitle("night"), href: homeHref(`/#${CARE_ID.menu}`, props.context.home) }} box={rows.length ? <NightBox rows={rows} /> : null} />;
 }
 
 export function Menu({ data }: SectionProps<"menu">) {

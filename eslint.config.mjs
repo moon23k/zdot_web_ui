@@ -21,6 +21,6 @@ export default defineConfig([
       ],
     },
   },
-  { files: ["src/blocks/site-header/site-logo.tsx"], rules: { "@next/next/no-img-element": "off" } },
+  { files: ["src/blocks/site-header/site-logo.tsx", "src/blocks/brand-landing/brand-card.tsx"], rules: { "@next/next/no-img-element": "off" } },
   globalIgnores(["dist/**", ".dist-next/**", ".dist-old/**", ".next/**", "storybook-static/**"]),
 ]);

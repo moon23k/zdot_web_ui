@@ -47,9 +47,9 @@ function serial(i: number): string {
 }
 
 export function Header({ name, logoUrl, nav }: PortfolioHeaderProps) {
-  const contactHref = `/#${PORTFOLIO_ID.contact}`;
-  const lead = nav.filter((n) => n.href !== contactHref);
-  const contact = nav.filter((n) => n.href === contactHref);
+  const contactHash = `#${PORTFOLIO_ID.contact}`;
+  const lead = nav.filter((n) => !n.href.endsWith(contactHash));
+  const contact = nav.filter((n) => n.href.endsWith(contactHash));
   return (
     <header data-slot="site-header" className="ez:bg-surface">
       <div className={wrap}>

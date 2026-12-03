@@ -15,6 +15,7 @@ import { LiveNavLinks, NavLinks, type NavCategory } from "./header-nav";
 import { CheckoutSteps, PathSwitch } from "./path-switch";
 import { SiteLogo } from "./site-logo";
 import { scriptOf } from "../../utils/writing";
+import { homeAnchors, homeHref } from "../../utils/home";
 
 const LINKS: Record<string, { label: string; signed: string; guest: string }> = {
   stay: { label: "예약 조회", signed: "/orders", guest: "/orders/lookup" },
@@ -65,6 +66,7 @@ export function SiteHeader({
   phone,
   links,
   address,
+  home,
 }: {
   name: string;
   logoUrl?: string | null;
@@ -78,13 +80,15 @@ export function SiteHeader({
   phone?: string | null;
   links?: StoreLinks | null;
   address?: string | null;
+  home?: string | null;
 }) {
   const shop = main === "shop";
   const link = LINKS[main];
-  const action = cta ?? CTA[main] ?? null;
+  const picked = cta ?? CTA[main] ?? null;
+  const action = picked && { ...picked, href: homeHref(picked.href, home) };
   const nav = (
-    <Suspense fallback={<NavLinks main={main} categories={categories} />}>
-      <LiveNavLinks main={main} categories={categories} />
+    <Suspense fallback={<NavLinks main={main} categories={categories} home={home} />}>
+      <LiveNavLinks main={main} categories={categories} home={home} />
     </Suspense>
   );
   const actions = (
@@ -115,13 +119,13 @@ export function SiteHeader({
   const full = Skin ? (
     <Skin name={name} logoUrl={logoUrl} cartCount={cartCount} signedIn={signedIn} categories={categories ?? []} nav={shopNav(categories ?? [])} links={shopLinks(signedIn)} />
   ) : StaySkin ? (
-    <StaySkin name={name} logoUrl={logoUrl} signedIn={signedIn} nav={stayNav(sections)} links={stayLinks(signedIn)} />
+    <StaySkin name={name} logoUrl={logoUrl} signedIn={signedIn} nav={homeAnchors(stayNav(sections), home)} links={homeAnchors(stayLinks(signedIn), home)} />
   ) : ClassSkin ? (
-    <ClassSkin name={name} logoUrl={logoUrl} signedIn={signedIn} nav={classNav(sections, categories)} links={classLinks(signedIn)} />
+    <ClassSkin name={name} logoUrl={logoUrl} signedIn={signedIn} nav={homeAnchors(classNav(sections, categories), home)} links={homeAnchors(classLinks(signedIn), home)} />
   ) : QuoteSkin ? (
-    <QuoteSkin name={name} logoUrl={logoUrl} signedIn={signedIn} phone={phone ?? null} nav={quoteNav(sections)} links={quoteLinks(signedIn)} />
+    <QuoteSkin name={name} logoUrl={logoUrl} signedIn={signedIn} phone={phone ?? null} nav={homeAnchors(quoteNav(sections), home)} links={homeAnchors(quoteLinks(signedIn), home)} />
   ) : LandingSkin ? (
-    <LandingSkin name={name} logoUrl={logoUrl} phone={phone ?? null} address={address ?? null} nav={LANDINGS[main].nav(sections, variant as ShopSkin)} links={landingLinks(links)} />
+    <LandingSkin name={name} logoUrl={logoUrl} phone={phone ?? null} address={address ?? null} nav={homeAnchors(LANDINGS[main].nav(sections, variant as ShopSkin), home)} links={landingLinks(links)} />
   ) : variant === "center" ? (
       <header data-slot="site-header" data-variant="center" className="ez:bg-surface">
         <div className={cn(row, "ez:lg:min-h-21 ez:lg:grid-cols-[minmax(max-content,1fr)_max-content_minmax(max-content,1fr)]")}>

@@ -109,7 +109,10 @@ export {
   type SectionProps,
   type SectionData,
   type SectionKind,
+  type NeighborStore,
+  type NeighborStoresData,
 } from "./renderer/registry";
+export { NEIGHBOR_STORES_TITLE } from "./sections/neighbor-stores";
 export { templates, templateHome, resolveTemplate } from "./templates";
 export type * from "./templates/types";
 export { DetailLayout, detailBlocks, type DetailBlockProps } from "./details";

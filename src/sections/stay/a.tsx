@@ -34,7 +34,7 @@ const select = cn("ez:m-0 ez:cursor-pointer ez:appearance-none ez:border-0 ez:bg
 function Head({ title }: { title: string }) {
   return (
     <div className="ez:grid ez:justify-items-center ez:text-center">
-      <h2 data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-heading ez:lg:text-site-title">{title}</h2>
+      <h2 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-heading ez:lg:text-site-title">{title}</h2>
     </div>
   );
 }
@@ -103,9 +103,9 @@ export function Hero({ data }: SectionProps<"hero">) {
       {title && (
         <div className="ez:absolute ez:inset-x-0 ez:bottom-12 ez:mx-auto ez:max-w-wrap ez:px-page ez:lg:bottom-28">
           <div className="ez:flex ez:flex-col ez:items-start ez:gap-5 ez:text-fg">
-            <h1 data-script={scriptOf(title)} className="ez:m-0 ez:max-w-4xl ez:font-display ez:text-site-page ez:text-balance ez:lg:text-site-display-lg">{title}</h1>
+            <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:max-w-4xl ez:font-display ez:text-site-page ez:text-balance ez:lg:text-site-display-lg">{title}</h1>
             {sub && (
-              <p data-slot="hero-sub" className="ez:m-0 ez:max-w-xl ez:text-site-body">
+              <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:max-w-xl ez:text-site-body">
                 {sub}
               </p>
             )}
@@ -116,7 +116,7 @@ export function Hero({ data }: SectionProps<"hero">) {
   );
 }
 
-const strip = "ez:relative ez:z-1 ez:text-fg ez:lg:[[data-slot=hero][data-variant=full]+&]:-mt-[calc(var(--ezd-section-gap)+48px)]";
+const strip = "ez:relative ez:z-1 ez:text-fg ez:lg:[[data-slot=hero][data-variant=full]+&]:-mt-[calc(var(--ezd-section-gap)+48px)] ez:lg:[[data-section]:has(>[data-slot=hero][data-variant=full])+[data-section]>&]:-mt-[calc(var(--ezd-section-gap)+48px)]";
 
 const stripGrid = cn(line, "ez:grid ez:grid-cols-2 ez:border ez:bg-surface ez:md:min-h-24 ez:md:grid-cols-[1fr_1fr_1fr_auto]");
 
@@ -271,7 +271,7 @@ function Small({ items, className }: { items: (string | null | undefined)[]; cla
   const shown = items.filter((t): t is string => Boolean(t));
   if (!shown.length) return null;
   return (
-    <p className={cn("ez:m-0 ez:flex ez:flex-wrap ez:items-center ez:text-site-note ez:text-muted", className)}>
+    <p data-el="body" className={cn("ez:m-0 ez:flex ez:flex-wrap ez:items-center ez:text-site-note ez:text-muted", className)}>
       {shown.map((t, i) => (
         <span key={`${t}-${i}`} className={cn(i > 0 && cn(line, "ez:ml-3 ez:border-l ez:pl-3"))}>
           {t}
@@ -308,7 +308,7 @@ function RoomRow({ v, index, list, dates }: { v: RoomView; index: number; list?:
               <span className={cn("ez:text-site-heading", q ? "ez:font-medium" : "ez:font-normal", full ? "ez:text-muted" : "ez:text-fg")}><Won value={q ? q.price : v.from} /></span>
             </div>
             <div className="ez:mb-8 ez:min-h-5">
-              {full ? <p data-script={scriptOf(q?.note)} className="ez:m-0 ez:text-site-note ez:font-normal ez:text-fg">{q?.note}</p> : <Small items={state} />}
+              {full ? <p data-el="body" data-script={scriptOf(q?.note)} className="ez:m-0 ez:text-site-note ez:font-normal ez:text-fg">{q?.note}</p> : <Small items={state} />}
             </div>
             <div className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-8">
               {v.book && (
@@ -603,7 +603,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
                 <div key={`${r.name}-${i}`} className="ez:w-full ez:px-3 ez:md:w-1/3">
                   <article className={cn(line, "ez:grid ez:content-start ez:gap-5 ez:border-t ez:pt-8")}>
                     <StarRow rating={r.rating} className="ez:text-muted" />
-                    <p data-script={scriptOf(r.body)} className="ez:m-0 ez:line-clamp-4 ez:text-site-item ez:font-normal ez:leading-relaxed">{r.body}</p>
+                    <p data-el="body" data-script={scriptOf(r.body)} className="ez:m-0 ez:line-clamp-4 ez:text-site-item ez:font-normal ez:leading-relaxed">{r.body}</p>
                     {meta.length > 0 && <Small items={meta} className="ez:mt-1" />}
                   </article>
                 </div>
@@ -646,7 +646,7 @@ export function Footer({ storeName, phone, hours, legal, stay, guide, account, t
   return (
     <footer data-slot="site-footer" data-variant="editorial" className={cn(line, "ez:border-t ez:text-fg")}>
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-16 ez:pb-10 ez:lg:pt-28 ez:lg:pb-14">
-        <p data-script={scriptOf(storeName)} className="ez:m-0 ez:mb-12 ez:font-display ez:text-site-name ez:wrap-break-word ez:md:text-site-display ez:lg:mb-22 ez:lg:text-site-hero">{storeName}</p>
+        <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:mb-12 ez:font-display ez:text-site-name ez:wrap-break-word ez:md:text-site-display ez:lg:mb-22 ez:lg:text-site-hero">{storeName}</p>
         <div className="ez:grid ez:grid-cols-2 ez:gap-x-gutter ez:gap-y-10 ez:pb-12 ez:md:grid-cols-[7fr_5fr_5fr_5fr] ez:lg:pb-18">
           <div className="ez:col-span-2 ez:grid ez:content-start ez:gap-4 ez:md:col-span-1 ez:lg:gap-5">
             <span className="ez:text-site-note ez:text-muted">{STAY_TITLE.center}</span>
@@ -676,7 +676,7 @@ export function Footer({ storeName, phone, hours, legal, stay, guide, account, t
                 ))}
               </nav>
             )}
-            <p data-script={scriptOf(legal)} className="ez:m-0 ez:max-w-225 ez:text-site-note ez:leading-relaxed ez:text-muted">{legal}</p>
+            <p data-el="body" data-script={scriptOf(legal)} className="ez:m-0 ez:max-w-225 ez:text-site-note ez:leading-relaxed ez:text-muted">{legal}</p>
           </div>
           <span className="ez:text-site-note ez:text-muted">© {storeName}</span>
         </div>
@@ -803,7 +803,7 @@ export function List({ title, count, crumbs, search, rooms, peak }: StayListProp
     <div data-slot="stay-rooms" className="ez:grid ez:grid-cols-1 ez:pb-8 ez:text-fg ez:lg:pb-16">
       <div className="ez:grid ez:justify-items-center ez:pt-8 ez:text-center ez:lg:pt-18">
         <Crumbs items={crumbs} />
-        <h1 className="ez:m-0 ez:mt-5 ez:font-display ez:text-site-page-sm ez:lg:mt-7 ez:lg:text-site-display-md">
+        <h1 data-el="title" className="ez:m-0 ez:mt-5 ez:font-display ez:text-site-page-sm ez:lg:mt-7 ez:lg:text-site-display-md">
           {title}
           <span className="ez:ml-3 ez:align-super ez:font-body ez:text-site-body ez:font-normal ez:text-muted">{count}</span>
         </h1>

@@ -58,7 +58,7 @@ const topLink = cn("ez:inline-flex ez:h-10 ez:min-w-10 ez:items-center ez:justif
 function Head({ title, aside }: { title: string; aside?: ReactNode }) {
   return (
     <div className="ez:mb-7 ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-x-6 ez:gap-y-3 ez:lg:mb-9">
-      <h2 data-script={scriptOf(title)} className="ez:m-0 ez:text-site-section ez:text-fg ez:lg:text-site-display-md">{title}</h2>
+      <h2 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:text-site-section ez:text-fg ez:lg:text-site-display-md">{title}</h2>
       {aside}
     </div>
   );
@@ -229,7 +229,7 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-14 ez:pb-14 ez:lg:pt-18 ez:lg:pb-16">
         <div className="ez:grid ez:grid-cols-2 ez:gap-x-6 ez:gap-y-10 ez:md:grid-cols-4 ez:lg:grid-cols-12">
           <div className="ez:col-span-2 ez:grid ez:content-start ez:gap-4 ez:md:col-span-4 ez:lg:col-span-4">
-            <p data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg">{storeName}</p>
+            <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg">{storeName}</p>
             {(phone || hours) && (
               <div className="ez:grid ez:gap-1">
                 <span className="ez:text-site-note ez:text-muted">고객센터</span>
@@ -260,7 +260,7 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
         <div className="ez:mt-12 ez:grid ez:gap-2.5 ez:md:grid-cols-[minmax(0,1fr)_auto] ez:md:gap-10 ez:lg:mt-14">
           <div className="ez:grid ez:gap-2.5">
             <span className="ez:text-site-note ez:text-muted">사업자 정보</span>
-            <p data-script={scriptOf(legal)} className="ez:m-0 ez:text-site-note ez:leading-relaxed ez:text-site-off">{legal}</p>
+            <p data-el="body" data-script={scriptOf(legal)} className="ez:m-0 ez:text-site-note ez:leading-relaxed ez:text-site-off">{legal}</p>
           </div>
           <span className="ez:self-end ez:text-site-note ez:text-site-off">© {storeName}</span>
         </div>
@@ -315,7 +315,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
     >
       <div style={{ "--ez-wm-units": String(name ? wordUnits(name) : 4) } as CSSProperties} className="ez:fx-wordmark ez:flex ez:flex-col ez:items-center">
         {name ? (
-          <p aria-hidden="true" className={cn("ez:m-0 ez:text-center", wordmark)}>
+          <p data-el="body" aria-hidden="true" className={cn("ez:m-0 ez:text-center", wordmark)}>
             {name}
           </p>
         ) : (
@@ -340,15 +340,15 @@ export function Hero({ data, context }: SectionProps<"hero">) {
           </>
         ) : (
           <>
-            {label && <p className="ez:m-0 ez:line-clamp-1 ez:text-site-small ez:text-muted">{label}</p>}
-            {heading && <h1 data-script={scriptOf(heading)} className="ez:m-0 ez:line-clamp-2 ez:text-site-page-sm ez:text-balance ez:text-fg ez:lg:text-site-page">{heading}</h1>}
+            {label && <p data-el="body" className="ez:m-0 ez:line-clamp-1 ez:text-site-small ez:text-muted">{label}</p>}
+            {heading && <h1 data-el="title" data-script={scriptOf(heading)} className="ez:m-0 ez:line-clamp-2 ez:text-site-page-sm ez:text-balance ez:text-fg ez:lg:text-site-page">{heading}</h1>}
             {sub && (
-              <p data-slot="hero-sub" className="ez:m-0 ez:text-site-lead ez:text-muted">
+              <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:text-site-lead ez:text-muted">
                 {sub}
               </p>
             )}
             {pick && sale != null && (
-              <p className="ez:m-0 ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-2 ez:text-site-item ez:font-normal">
+              <p data-el="body" className="ez:m-0 ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-2 ez:text-site-item ez:font-normal">
                 {rate > 0 && <span className="ez:font-medium">{rate}%</span>}
                 <Won amount={sale} />
                 {pick.sold_out && <span className="ez:text-site-small ez:text-muted">품절</span>}
@@ -419,8 +419,8 @@ export function Band({ data, context }: SectionProps<"photo_band">) {
       </div>
       {image ? (
         <div className="ez:grid ez:justify-items-start ez:gap-5 ez:lg:col-span-5 ez:lg:pl-12">
-          {name && <h2 data-script={scriptOf(name)} className="ez:m-0 ez:text-site-section ez:text-fg ez:lg:text-site-display-md">{name}</h2>}
-          {body && <p data-script={scriptOf(body)} className="ez:m-0 ez:max-w-100 ez:text-site-body ez:leading-relaxed ez:whitespace-pre-line ez:text-muted">{body}</p>}
+          {name && <h2 data-el="title" data-script={scriptOf(name)} className="ez:m-0 ez:text-site-section ez:text-fg ez:lg:text-site-display-md">{name}</h2>}
+          {body && <p data-el="body" data-script={scriptOf(body)} className="ez:m-0 ez:max-w-100 ez:text-site-body ez:leading-relaxed ez:whitespace-pre-line ez:text-muted">{body}</p>}
           <NextLink href={PRODUCTS_HREF} className={cn(moreLink, "ez:mt-4 ez:text-fg")}>
             {SHOP_TITLE.more}
             <Icon name="right" size="sm" />
@@ -448,8 +448,8 @@ function ReviewCard({ item, product }: { item: ReviewItem; product?: ProductSumm
   return (
     <article className={reviewCell}>
       <StarRow rating={item.rating} className="ez:text-muted" />
-      <p data-script={scriptOf(item.body)} className="ez:m-0 ez:line-clamp-4 ez:text-site-item ez:leading-relaxed ez:text-pretty ez:text-fg">{item.body}</p>
-      <p data-script={scriptOf([item.name, product?.name].filter(Boolean).join(" · "))} className="ez:m-0 ez:truncate ez:text-site-small ez:text-site-off">{[item.name, product?.name].filter(Boolean).join(" · ")}</p>
+      <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:line-clamp-4 ez:text-site-item ez:leading-relaxed ez:text-pretty ez:text-fg">{item.body}</p>
+      <p data-el="body" data-script={scriptOf([item.name, product?.name].filter(Boolean).join(" · "))} className="ez:m-0 ez:truncate ez:text-site-small ez:text-site-off">{[item.name, product?.name].filter(Boolean).join(" · ")}</p>
     </article>
   );
 }
@@ -560,7 +560,7 @@ export function List({ title, count, crumbs, tabs, sorts, products, more, search
     <div data-slot="catalog-view" data-variant="stage" className="ez:grid ez:grid-cols-1 ez:text-fg">
       <Crumbs items={crumbs} />
       <div className="ez:mt-4 ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-3 ez:gap-y-1">
-        <h1 data-script={scriptOf(title)} className="ez:m-0 ez:text-site-page-sm ez:text-fg ez:lg:text-site-display-md">{title}</h1>
+        <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:text-site-page-sm ez:text-fg ez:lg:text-site-display-md">{title}</h1>
         {count != null && <span className="ez:text-site-item ez:font-normal ez:text-muted">{count}</span>}
       </div>
       {search && <div className="ez:mt-6">{search}</div>}

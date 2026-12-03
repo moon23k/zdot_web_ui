@@ -1,5 +1,6 @@
 @import "./base.css";
 @import "./future.css";
 @import "./night-screens.css" source(none);
+@import "./section-style.css" source(none);
 @source "../";
 @source not "../**/*.stories.tsx";

@@ -105,8 +105,8 @@ export function Footer({ storeName, phone, hours, address, legal, business, link
           </div>
         </div>
         <div className="ez:flex ez:flex-col ez:gap-3 ez:leading-relaxed ez:md:flex-row ez:md:justify-between ez:md:gap-10">
-          <p className="ez:m-0 ez:min-w-0 ez:break-words">{line}</p>
-          <p className="ez:m-0 ez:shrink-0">© {storeName}</p>
+          <p data-el="body" className="ez:m-0 ez:min-w-0 ez:break-words">{line}</p>
+          <p data-el="body" className="ez:m-0 ez:shrink-0">© {storeName}</p>
         </div>
       </div>
     </footer>
@@ -122,9 +122,9 @@ export function Hero({ data }: SectionProps<"hero">) {
       <Photo src={image} alt={title ?? ""} preload tone={0} sizes="(max-width: 1024px) 100vw, 1120px" className="ez:aspect-video ez:lg:col-span-10 ez:lg:col-start-2" />
       {title && (
         <div className="ez:grid ez:gap-2 ez:text-center ez:lg:col-span-10 ez:lg:col-start-2">
-          <h1 data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-balance ez:text-fg">{title}</h1>
+          <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-balance ez:text-fg">{title}</h1>
           {sub && (
-            <p data-slot="hero-sub" className="ez:m-0 ez:text-muted">
+            <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:text-muted">
               {sub}
             </p>
           )}
@@ -143,11 +143,11 @@ export function Intro({ data }: SectionProps<"intro">) {
         <Pic src={image} ratio={1.5} tone={1} />
       </div>
       <span aria-hidden="true" className={cn(edge, "ez:mt-2.5 ez:self-start ez:border-t ez:max-lg:hidden ez:lg:col-start-7 ez:lg:row-start-1 ez:lg:-ml-gutter")} />
-      <h2 className={cn(h2, "ez:lg:col-span-5 ez:lg:col-start-8 ez:lg:row-start-1")}>{PLACE_TITLE.intro}</h2>
+      <h2 data-el="title" className={cn(h2, "ez:lg:col-span-5 ez:lg:col-start-8 ez:lg:row-start-1")}>{PLACE_TITLE.intro}</h2>
       <div className="ez:grid ez:max-w-prose ez:content-start ez:gap-8 ez:lg:col-span-5 ez:lg:col-start-8 ez:lg:row-start-2 ez:lg:pt-2">
         {body.length ? (
           body.map((p, i) => (
-            <p key={i} className="ez:m-0 ez:whitespace-pre-line ez:leading-loose ez:text-fg">
+            <p data-el="body" key={i} className="ez:m-0 ez:whitespace-pre-line ez:leading-loose ez:text-fg">
               {p}
             </p>
           ))
@@ -166,7 +166,7 @@ export function Intro({ data }: SectionProps<"intro">) {
 function Lead({ title }: { title: string }) {
   return (
     <div className="ez:flex ez:items-center ez:gap-6">
-      <h2 data-script={scriptOf(title)} className={h2}>{title}</h2>
+      <h2 data-el="title" data-script={scriptOf(title)} className={h2}>{title}</h2>
       <span aria-hidden="true" className={cn(edge, "ez:min-w-8 ez:flex-1 ez:border-t ez:lg:-mr-gutter")} />
     </div>
   );
@@ -274,7 +274,7 @@ export function Faq({ context }: SectionProps<"faq">) {
   const faqs = context.faqs;
   return (
     <section data-slot="faq" data-variant="showroom" id={PLACE_ID.faq} data-blank={faqs.length ? undefined : ""} className={cn(grid, "ez:gap-y-10")}>
-      <h2 className={cn(h2, "ez:lg:col-span-4")}>{PLACE_TITLE.faq}</h2>
+      <h2 data-el="title" className={cn(h2, "ez:lg:col-span-4")}>{PLACE_TITLE.faq}</h2>
       <dl className={cn(edge, "ez:m-0 ez:min-w-0 ez:border-t ez:lg:col-span-8 ez:lg:col-start-5")}>
         {faqs.length
           ? faqs.map((f) => (

@@ -21,7 +21,7 @@ export function Amenities({ data, variant }: SectionProps<"amenities">) {
   const empty = !items.length;
   return (
     <section data-slot="amenities" id="amenities" data-blank={empty ? "" : undefined} className="ez:grid ez:gap-6 ez:text-fg ez:lg:grid-cols-[4fr_8fr]">
-      <h2 className="ez:m-0 ez:text-site-section">편의시설</h2>
+      <h2 data-el="title" className="ez:m-0 ez:text-site-section">편의시설</h2>
       <ul className="ez:m-0 ez:grid ez:min-w-0 ez:list-none ez:grid-cols-2 ez:gap-x-6 ez:p-0 ez:md:grid-cols-4">
         {(empty ? [null, null, null, null] : items).map((it, i) => (
           <li key={it?.name ?? i} className="ez:flex ez:flex-col ez:gap-1.5 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:py-5">

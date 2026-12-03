@@ -127,13 +127,13 @@ describe("quote trust line", () => {
   it("draws the trust line inside the first screen for a and c only when it follows the hero", () => {
     for (const letter of ["a", "c"] as const) {
       const root = home(letter);
-      expect(root.querySelector(':scope > [data-slot="trust-line"]')).toBeNull();
+      expect(root.querySelector(':scope > [data-section] > [data-slot="trust-line"]')).toBeNull();
       expect(root.querySelector('[data-slot="hero"] [data-slot="trust-line"]')).toHaveTextContent("A/S 1년");
       const moved = home(letter, [homeSections.quote[0], homeSections.quote[2], homeSections.quote[1]], true);
-      expect(moved.querySelector(':scope > [data-slot="trust-line"]')).toHaveTextContent("A/S 1년");
+      expect(moved.querySelector(':scope > [data-section] > [data-slot="trust-line"]')).toHaveTextContent("A/S 1년");
       expect(moved.querySelector('[data-slot="hero"] [data-slot="trust-line"]')).toBeNull();
     }
-    expect(home("b").querySelector(':scope > [data-slot="trust-line"]')).toHaveTextContent("A/S 1년");
+    expect(home("b").querySelector(':scope > [data-section] > [data-slot="trust-line"]')).toHaveTextContent("A/S 1년");
   });
 
   it("keeps a blank hero free of links and forms even when the request questions exist", () => {

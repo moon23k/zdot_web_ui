@@ -37,7 +37,7 @@ function GalleryReviews({
 }) {
   return (
     <section data-slot={slot} data-variant="gallery" id="reviews" data-blank={items.length ? undefined : ""} className="ez:grid ez:gap-2 ez:text-fg">
-      <h2 className="ez:m-0 ez:text-site-section">
+      <h2 data-el="title" className="ez:m-0 ez:text-site-section">
         {title}
         {count ? <span className={countSup}>{count}</span> : null}
       </h2>
@@ -47,7 +47,7 @@ function GalleryReviews({
           return (
             <article key={r ? `${r.name}-${r.body}` : i} className="ez:flex ez:flex-col ez:gap-5 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:py-8">
               {r ? <StarRow rating={r.rating} /> : <BlankStars />}
-              {r ? <p data-script={scriptOf(r.body)} className="ez:m-0 ez:min-h-18.5 ez:text-site-item ez:font-normal">{r.body}</p> : <Lines />}
+              {r ? <p data-el="body" data-script={scriptOf(r.body)} className="ez:m-0 ez:min-h-18.5 ez:text-site-item ez:font-normal">{r.body}</p> : <Lines />}
               <span className="ez:flex ez:items-center ez:gap-3.5">
                 {product && <Photo src={product.cover_url} alt="" sizes="52px" tone={i} className="ez:size-13 ez:rounded-sm" />}
                 <span className="ez:flex ez:flex-col ez:text-site-small">
@@ -109,7 +109,7 @@ export function ProcessSteps({ data }: SectionProps<"process_steps">) {
   const steps = data.steps ?? [];
   return (
     <section data-slot="process-steps" data-variant="gallery" id="process" data-blank={steps.length ? undefined : ""} className="ez:grid ez:gap-10 ez:text-fg ez:lg:gap-14">
-      <h2 className="ez:m-0 ez:text-site-section">진행 과정</h2>
+      <h2 data-el="title" className="ez:m-0 ez:text-site-section">진행 과정</h2>
       <ol className="ez:m-0 ez:grid ez:list-none ez:gap-8 ez:p-0 ez:md:auto-cols-fr ez:md:grid-flow-col ez:md:gap-6">
         {(steps.length ? steps : ["", "", "", ""]).map((s, i) => (
           <li key={`${s}-${i}`} className="ez:grid ez:gap-5">
@@ -170,8 +170,8 @@ export function Location({ data }: SectionProps<"location">) {
   return (
     <Split slot="location" id="location" title="오시는 길" blank={!data.address}>
       <div className="ez:grid ez:justify-items-start ez:gap-5">
-        <p data-script={scriptOf(data.address)} className="ez:m-0 ez:text-site-heading">{data.address ?? <Bar size="long" />}</p>
-        {data.note && <p className="ez:m-0 ez:text-muted">{data.note}</p>}
+        <p data-el="body" data-script={scriptOf(data.address)} className="ez:m-0 ez:text-site-heading">{data.address ?? <Bar size="long" />}</p>
+        {data.note && <p data-el="body" className="ez:m-0 ez:text-muted">{data.note}</p>}
         {data.href && (
           <ButtonLink href={data.href} variant="outline" size="sm">
             지도 보기

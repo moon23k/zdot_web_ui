@@ -34,7 +34,7 @@ function hrefs(root: Element): string[] {
 describe.each(letters)("place %s", (letter) => {
   it("draws the template sections in order", () => {
     const { template, root } = home(letter);
-    const slots = [...root.children].map((el) => el.getAttribute("data-slot"));
+    const slots = [...root.querySelectorAll(":scope > [data-section] > *")].map((el) => el.getAttribute("data-slot"));
     expect(slots).toEqual(template.home.map((slot) => slot.kind.replace(/_/g, "-")));
   });
 

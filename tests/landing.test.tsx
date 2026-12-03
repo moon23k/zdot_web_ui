@@ -48,7 +48,7 @@ describe.each(designs)("landing %s %s", (main, letter) => {
     expect(template.main).toBe(main);
     expect(template.letter).toBe(letter);
     const join = LANDINGS[main].designs[template.skin!]?.join ?? [];
-    expect([...root.children].map((el) => el.getAttribute("data-slot"))).toEqual(template.home.filter((slot) => !join.includes(slot.kind as never)).map((slot) => slot.kind.replace(/_/g, "-")));
+    expect([...root.querySelectorAll(":scope > [data-section] > *")].map((el) => el.getAttribute("data-slot"))).toEqual(template.home.filter((slot) => !join.includes(slot.kind as never)).map((slot) => slot.kind.replace(/_/g, "-")));
     for (const slot of template.home) expect(root.querySelector(`[data-slot="${slot.kind.replace(/_/g, "-")}"]`)).not.toBeNull();
   });
 
@@ -99,7 +99,7 @@ describe("landing data", () => {
     const hero = root.querySelector('[data-slot="hero"]')!;
     expect(hero.querySelector('[data-slot="intro"]')).not.toBeNull();
     for (const l of placeInfo.links) expect(hrefs(hero)).toContain(l.href);
-    expect([...root.children].map((el) => el.getAttribute("data-slot"))).toEqual(["hero", "case-grid", "store-info"]);
+    expect([...root.querySelectorAll(":scope > [data-section] > *")].map((el) => el.getAttribute("data-slot"))).toEqual(["hero", "case-grid", "store-info"]);
   });
 
   it("shows the portfolio c work even when there is none yet", () => {
@@ -121,7 +121,7 @@ describe("landing data", () => {
 
   it("hugs the header with the full width first photo on landing designs only", () => {
     for (const [main, letter] of [["place", "a"], ["portfolio", "a"], ["office", "a"]] as const) {
-      expect(home(main, letter).root.firstElementChild).toHaveAttribute("data-flush");
+      expect(home(main, letter).root.firstElementChild?.firstElementChild).toHaveAttribute("data-flush");
     }
     for (const [main, letter] of [["shop", "a"], ["stay", "a"], ["class", "a"], ["quote", "a"]] as const) {
       expect(home(main, letter).root.querySelector("[data-flush]")).toBeNull();

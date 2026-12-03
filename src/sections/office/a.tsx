@@ -101,14 +101,14 @@ export function Hero({ data, context }: SectionProps<"hero">) {
       </div>
       <div className="ez:mx-auto ez:grid ez:w-full ez:max-w-165 ez:justify-items-center ez:gap-6 ez:text-center">
         {heading ? (
-          <h1 data-script={scriptOf(heading)} className={statement}>{heading}</h1>
+          <h1 data-el="title" data-script={scriptOf(heading)} className={statement}>{heading}</h1>
         ) : name ? (
-          <p data-script={scriptOf(name)} className={statement}>{name}</p>
+          <p data-el="body" data-script={scriptOf(name)} className={statement}>{name}</p>
         ) : (
           <Bar size="long" className="ez:text-site-section ez:lg:text-site-name" />
         )}
         {sub && (
-          <p data-slot="hero-sub" className="ez:m-0 ez:whitespace-pre-line ez:leading-loose ez:text-muted">
+          <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:whitespace-pre-line ez:leading-loose ez:text-muted">
             {sub}
           </p>
         )}
@@ -122,7 +122,7 @@ export function Cases({ data }: SectionProps<"case_grid">) {
   const caption = "ez:flex ez:items-center ez:justify-between ez:gap-4 ez:pt-6";
   return (
     <section data-slot="case-grid" id={OFFICE_ID.cases} data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-12 ez:text-fg">
-      <h2 className={cn(statement, "ez:text-center")}>{OFFICE_TITLE.cases}</h2>
+      <h2 data-el="title" className={cn(statement, "ez:text-center")}>{OFFICE_TITLE.cases}</h2>
       <ul className="ez:m-0 ez:grid ez:list-none ez:gap-x-gutter ez:gap-y-12 ez:p-0 ez:sm:grid-cols-2 ez:lg:grid-cols-3">
         {cases.length
           ? cases.map((c, i) => {
@@ -163,7 +163,7 @@ export function Faq({ context }: SectionProps<"faq">) {
   const row = "ez:flex ez:min-h-18 ez:items-center ez:justify-between ez:gap-6 ez:py-6";
   return (
     <section data-slot="faq" id={OFFICE_ID.faq} data-blank={faqs.length ? undefined : ""} className="ez:grid ez:gap-12 ez:text-fg">
-      <h2 className={cn(statement, "ez:text-center")}>{OFFICE_TITLE.faq}</h2>
+      <h2 data-el="title" className={cn(statement, "ez:text-center")}>{OFFICE_TITLE.faq}</h2>
       <div className={cn(rule, "ez:mx-auto ez:w-full ez:max-w-165 ez:border-t")}>
         {faqs.length
           ? faqs.map((f) => (
@@ -173,7 +173,7 @@ export function Faq({ context }: SectionProps<"faq">) {
                   <Icon name="plus" size="sm" className="ez:shrink-0 ez:text-muted ez:group-open:hidden" />
                   <Icon name="minus" size="sm" className="ez:hidden ez:shrink-0 ez:text-muted ez:group-open:inline-block" />
                 </summary>
-                <p className="ez:m-0 ez:pb-6 ez:whitespace-pre-line ez:leading-loose ez:text-muted">{f.answer}</p>
+                <p data-el="body" className="ez:m-0 ez:pb-6 ez:whitespace-pre-line ez:leading-loose ez:text-muted">{f.answer}</p>
               </details>
             ))
           : [0, 1, 2, 3].map((i) => (
@@ -192,7 +192,7 @@ export function Footer({ storeName, phone, hours, address, business, nav, links,
     <footer data-slot="site-footer" className={cn(rule, "ez:border-t ez:text-fg")}>
       <div className="ez:mx-auto ez:grid ez:max-w-wrap ez:gap-10 ez:px-page ez:pt-16 ez:pb-24 ez:text-site-body ez:md:grid-cols-12 ez:md:gap-x-gutter">
         <div className="ez:grid ez:content-between ez:gap-10 ez:md:col-span-6 ez:lg:col-span-4 ez:lg:col-start-3">
-          <p data-script={scriptOf(storeName)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-fg">{storeName}</p>
+          <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-fg">{storeName}</p>
           {links.length > 0 && (
             <ul className="ez:m-0 ez:flex ez:list-none ez:flex-wrap ez:gap-x-6 ez:gap-y-2 ez:p-0 ez:text-site-small">
               {links.map((l) => (
@@ -242,7 +242,7 @@ export function Footer({ storeName, phone, hours, address, business, nav, links,
               </NextLink>
             ))}
           </nav>
-          {business.length > 0 && <p className="ez:m-0 ez:leading-relaxed">{businessLine(business)}</p>}
+          {business.length > 0 && <p data-el="body" className="ez:m-0 ez:leading-relaxed">{businessLine(business)}</p>}
         </div>
       </div>
     </footer>

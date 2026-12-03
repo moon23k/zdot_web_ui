@@ -55,7 +55,7 @@ export function Go({ act, primary, size = "big" }: { act: Act; primary?: boolean
 export function Head({ title, aside }: { title: ReactNode; aside?: ReactNode }) {
   return (
     <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-x-6 ez:gap-y-4">
-      <h2 data-script={scriptOf(title)} className={heading}>{title}</h2>
+      <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
       {aside}
     </div>
   );
@@ -122,10 +122,10 @@ export function AuroraHero({ data, context, more }: SectionProps<"hero"> & { mor
     >
       <span aria-hidden="true" className="ez:fx-aurora ez:absolute ez:-top-31 ez:left-1/2 ez:-z-10 ez:h-285 ez:w-screen ez:-translate-x-1/2" />
       <div className="ez:grid ez:min-w-0 ez:content-start">
-        {title && name && <p data-script={scriptOf(name)} className="ez:m-0 ez:text-site-body ez:text-muted">{name}</p>}
-        {title ? <h1 data-script={scriptOf(title)} className={display}>{title}</h1> : name ? <p data-script={scriptOf(name)} className={display}>{name}</p> : <Bar size="long" className="ez:fx-title" />}
+        {title && name && <p data-el="body" data-script={scriptOf(name)} className="ez:m-0 ez:text-site-body ez:text-muted">{name}</p>}
+        {title ? <h1 data-el="title" data-script={scriptOf(title)} className={display}>{title}</h1> : name ? <p data-el="body" data-script={scriptOf(name)} className={display}>{name}</p> : <Bar size="long" className="ez:fx-title" />}
         {sub && (
-          <p data-slot="hero-sub" className="ez:m-0 ez:mt-6 ez:max-w-118 ez:text-site-item ez:font-normal ez:leading-relaxed ez:text-muted">
+          <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:mt-6 ez:max-w-118 ez:text-site-item ez:font-normal ez:leading-relaxed ez:text-muted">
             {sub}
           </p>
         )}
@@ -199,7 +199,7 @@ export function AuroraIntro({ data, title, id }: SectionProps<"intro"> & { title
       <div className="ez:grid ez:items-center ez:gap-10 ez:lg:grid-cols-12 ez:lg:gap-x-6">
         <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-6 ez:lg:col-span-5 ez:lg:pr-18">
           {first ? (
-            <p className="ez:m-0 ez:whitespace-pre-line ez:text-site-heading ez:lg:text-site-page-sm">{first}</p>
+            <p data-el="body" className="ez:m-0 ez:whitespace-pre-line ez:text-site-heading ez:lg:text-site-page-sm">{first}</p>
           ) : (
             <>
               <Lines />
@@ -207,7 +207,7 @@ export function AuroraIntro({ data, title, id }: SectionProps<"intro"> & { title
             </>
           )}
           {rest.map((p, i) => (
-            <p data-script={scriptOf(p)} key={i} className="ez:m-0 ez:whitespace-pre-line ez:text-site-body ez:leading-loose ez:text-muted">
+            <p data-el="body" data-script={scriptOf(p)} key={i} className="ez:m-0 ez:whitespace-pre-line ez:text-site-body ez:leading-loose ez:text-muted">
               {p}
             </p>
           ))}
@@ -267,7 +267,7 @@ export function AuroraStore({
 function Column({ head, span, children }: { head: string; span: string; children: ReactNode }) {
   return (
     <div className={cn("ez:grid ez:min-w-0 ez:content-start ez:gap-2.5", span)}>
-      <p className="ez:m-0 ez:text-fg">{head}</p>
+      <p data-el="body" className="ez:m-0 ez:text-fg">{head}</p>
       <div className="ez:grid ez:content-start ez:text-muted">{children}</div>
     </div>
   );
@@ -279,7 +279,7 @@ export function AuroraFooter({ storeName, phone, hours, address, legal, business
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-4 ez:pb-16">
         <div className="ez:grid ez:gap-10 ez:text-site-small ez:leading-loose ez:md:grid-cols-12 ez:md:gap-x-6">
           <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-2.5 ez:md:col-span-4">
-            <p data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-item ez:font-normal">{storeName}</p>
+            <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-item ez:font-normal">{storeName}</p>
             {(address || phone || hours) && (
               <div className="ez:grid ez:content-start ez:text-muted">
                 {address && <span>{address}</span>}

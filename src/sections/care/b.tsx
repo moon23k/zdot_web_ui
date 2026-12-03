@@ -109,7 +109,7 @@ export function Footer({ storeName, phone, hours, address, business, links, term
   return (
     <footer data-slot="site-footer" data-variant="catalog" className="ez:text-fg">
       <div className={cn(wrap, "ez:grid ez:gap-y-10 ez:pt-24 ez:pb-12 ez:lg:grid-cols-12 ez:lg:gap-x-gutter")}>
-        <p data-script={scriptOf(storeName)} className={cn("ez:min-w-0 ez:text-site-body ez:lg:col-span-3", logo)}>{storeName}</p>
+        <p data-el="body" data-script={scriptOf(storeName)} className={cn("ez:min-w-0 ez:text-site-body ez:lg:col-span-3", logo)}>{storeName}</p>
         <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-6 ez:lg:col-span-4 ez:lg:col-start-5">
           {contact.length > 0 && (
             <ul className={list}>
@@ -172,7 +172,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
       className="ez:grid ez:gap-y-10 ez:text-fg ez:lg:grid-cols-12 ez:lg:grid-rows-[auto_minmax(0,1fr)] ez:lg:gap-x-gutter ez:lg:gap-y-0"
     >
       <div className="ez:min-w-0 ez:text-center ez:lg:col-span-3 ez:lg:row-start-1 ez:lg:pt-14">
-        {title ? <h1 data-script={scriptOf(title)} className={cn(logo, mark)}>{title}</h1> : store ? <p data-script={scriptOf(store)} className={cn(logo, mark)}>{store}</p> : <Bar className={mark} />}
+        {title ? <h1 data-el="title" data-script={scriptOf(title)} className={cn(logo, mark)}>{title}</h1> : store ? <p data-el="body" data-script={scriptOf(store)} className={cn(logo, mark)}>{store}</p> : <Bar className={mark} />}
       </div>
       <div style={{ aspectRatio: RATIO.hero }} className="ez:relative ez:min-w-0 ez:lg:col-span-9 ez:lg:col-start-4 ez:lg:row-span-2 ez:lg:row-start-1">
         <Photo src={image} alt="" preload sizes="(max-width: 1024px) 100vw, 75vw" tone={0} className="ez:absolute ez:inset-0 ez:aspect-auto ez:h-full ez:rounded-none" />
@@ -180,7 +180,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
       {(sub || hours || phone || bookingLink(links)) && (
         <div className="ez:grid ez:min-w-0 ez:gap-6 ez:lg:col-span-3 ez:lg:row-start-2 ez:lg:self-end">
           {sub && (
-            <p data-slot="hero-sub" className={cn(dotted, body, "ez:border-y ez:py-3")}>
+            <p data-el="body" data-slot="hero-sub" className={cn(dotted, body, "ez:border-y ez:py-3")}>
               {sub}
             </p>
           )}
@@ -217,17 +217,17 @@ export function Intro({ data }: SectionProps<"intro">) {
   const [first, ...rest] = text;
   return (
     <section data-slot="intro" id={CARE_ID.intro} data-blank={text.length ? undefined : ""} className="ez:text-fg">
-      <Row title={<h2 className={label}>{CARE_TITLE.intro}</h2>}>
+      <Row title={<h2 data-el="title" className={label}>{CARE_TITLE.intro}</h2>}>
         <div className="ez:grid ez:gap-x-gutter ez:gap-y-10 ez:md:grid-cols-2">
           <Pic src={image} ratio={RATIO.item} tone={1} />
           <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-10">
             {first ? (
               <>
-                <p className={cn(lead, "ez:whitespace-pre-line")}>{first}</p>
+                <p data-el="body" className={cn(lead, "ez:whitespace-pre-line")}>{first}</p>
                 {rest.length > 0 && (
                   <div className="ez:grid ez:gap-6">
                     {rest.map((p, i) => (
-                      <p data-script={scriptOf(p)} key={i} className={cn(body, "ez:whitespace-pre-line")}>
+                      <p data-el="body" data-script={scriptOf(p)} key={i} className={cn(body, "ez:whitespace-pre-line")}>
                         {p}
                       </p>
                     ))}
@@ -252,7 +252,7 @@ function Item({ item, photos, tone, heading: Heading }: { item: MenuItem; photos
     <li className={cn("ez:grid ez:min-w-0 ez:content-start", !photos && cn(dotted, "ez:border-b ez:py-6"))}>
       {photos && <Pic src={item.image} ratio={RATIO.item} tone={tone} className="ez:mb-8" />}
       <Heading data-script={scriptOf(item.name)} className={name}>{item.name}</Heading>
-      <p className={cn(price, "ez:mt-3")}><Won value={item.price} /></p>
+      <p data-el="body" className={cn(price, "ez:mt-3")}><Won value={item.price} /></p>
     </li>
   );
 }
@@ -290,7 +290,7 @@ export function Menu({ data }: SectionProps<"menu">) {
   const titled = groups.length > 1;
   return (
     <section data-slot="menu" id={CARE_ID.menu} data-blank={items.length ? undefined : ""} className="ez:text-fg">
-      <Row title={<h2 className={label}>{CARE_TITLE.prices}</h2>}>
+      <Row title={<h2 data-el="title" className={label}>{CARE_TITLE.prices}</h2>}>
         {items.length ? (
           <div className="ez:grid">
             {groups.map((g, i) => (
@@ -315,7 +315,7 @@ export function Location({ data }: SectionProps<"location">) {
   const actions = book || data.href || others.length > 0;
   return (
     <section data-slot="location" id={CARE_ID.location} data-blank={blank ? "" : undefined} className="ez:text-fg">
-      <Row title={<h2 className={label}>{CARE_TITLE.location}</h2>}>
+      <Row title={<h2 data-el="title" className={label}>{CARE_TITLE.location}</h2>}>
         <div className="ez:grid ez:gap-x-gutter ez:gap-y-10 ez:md:grid-cols-2">
           <Pic src={data.image} ratio={RATIO.visit} tone={2} />
           <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-12">

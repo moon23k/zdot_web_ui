@@ -49,7 +49,7 @@ export function SessionList({ sessions }: { sessions: Session[] }) {
 
 function Heading({ children, count }: { children: ReactNode; count?: number }) {
   return (
-    <h2 data-script={scriptOf(children)} className="ez:m-0 ez:text-site-section">
+    <h2 data-el="title" data-script={scriptOf(children)} className="ez:m-0 ez:text-site-section">
       {children}
       {count ? <span className={countSup}>{count}</span> : null}
     </h2>
@@ -150,7 +150,7 @@ export function ClassSchedule({ data, variant }: SectionProps<"class_schedule">)
   if (variant === "gallery") {
     return (
       <section data-slot="class-schedule" data-variant="gallery" id="schedule" data-blank={sessions.length ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-8">
-        <h2 className="ez:m-0 ez:text-site-section">수업 일정</h2>
+        <h2 data-el="title" className="ez:m-0 ez:text-site-section">수업 일정</h2>
         <ul className="ez:m-0 ez:list-none ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:p-0">
           {(sessions.length ? sessions : [null, null, null]).map((s, i) => (
             <GalleryRow key={s?.id ?? i} s={s} i={i} />
@@ -210,7 +210,7 @@ export function ClassList({ data, variant }: SectionProps<"class_list">) {
   if (variant === "gallery") {
     return (
       <section data-slot="class-list" data-variant="gallery" id="classes" data-blank={classes.length ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-9">
-        <h2 className="ez:m-0 ez:text-site-section">
+        <h2 data-el="title" className="ez:m-0 ez:text-site-section">
           클래스
           {classes.length > 0 && <span className={countSup}>{classes.length}</span>}
         </h2>

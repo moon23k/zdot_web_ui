@@ -75,7 +75,7 @@ export function Curation({ data }: SectionProps<"curation">) {
   return (
     <section data-slot="curation" data-blank={items.length ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-7">
       <div className="ez:flex ez:items-end ez:justify-between ez:gap-3">
-        <h2 className="ez:m-0 ez:font-display ez:text-site-section">기획전</h2>
+        <h2 data-el="title" className="ez:m-0 ez:font-display ez:text-site-section">기획전</h2>
         {items.length > 0 && (
           <NextLink href="/products" className={cn(textLink, "ez:shrink-0 ez:text-site-small")}>
             전체 보기
@@ -118,7 +118,7 @@ function Directions({ address, className }: { address?: string | null; className
 }
 
 function StoreTitle({ children }: { children: string }) {
-  return <h2 className="ez:m-0 ez:font-display ez:text-site-section">{children}</h2>;
+  return <h2 data-el="title" className="ez:m-0 ez:font-display ez:text-site-section">{children}</h2>;
 }
 
 export function StoreInfo({ data }: SectionProps<"store_info">) {

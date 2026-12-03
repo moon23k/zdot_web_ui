@@ -102,6 +102,7 @@ export {
 } from "./blocks/claim-status";
 export { CategoryChips } from "./sections/category-menu";
 export { SiteRenderer } from "./renderer/site-renderer";
+export { SECTION_FONTS, SECTION_STYLE_VARS, sectionFontHref, sectionStyleAttrs, type SectionStyleAttrs } from "./renderer/section-style";
 export {
   sections,
   type SiteContext,

@@ -46,6 +46,7 @@ export interface Schemas {
   ClaimItemOut: {
     order_item_id: string;
     quantity: number;
+    target_variant_id?: string | null;
   };
   ClaimKind: "cancel" | "exchange" | "return";
   ClaimOut: {
@@ -298,6 +299,7 @@ export interface Schemas {
     quantity: number;
     image_url?: string | null;
     ship_due_at?: string | null;
+    payment_method?: string | null;
   };
   PickupOut: {
     name: string;

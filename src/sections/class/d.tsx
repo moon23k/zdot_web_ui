@@ -53,7 +53,7 @@ function when(v: SessionView): string {
 function Head({ title, aside }: { title: string; aside?: ReactNode }) {
   return (
     <div className="ez:mb-6 ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-x-6 ez:gap-y-3 ez:lg:mb-9">
-      <h2 data-script={scriptOf(title)} className={sectionTitle}>{title}</h2>
+      <h2 data-el="title" data-script={scriptOf(title)} className={sectionTitle}>{title}</h2>
       {aside}
     </div>
   );
@@ -134,7 +134,7 @@ export function Footer({ storeName, phone, hours, legal, classes, guide, account
       <div className={cn(wrap, "ez:pt-16 ez:pb-12 ez:lg:pt-18 ez:lg:pb-16")}>
         <div className="ez:grid ez:grid-cols-2 ez:gap-x-6 ez:gap-y-10 ez:md:grid-cols-4 ez:lg:grid-cols-[6fr_3fr_3fr_3fr_3fr]">
           <div className="ez:col-span-2 ez:grid ez:content-start ez:gap-3 ez:md:col-span-4 ez:lg:col-span-1">
-            <p data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg">{storeName}</p>
+            <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg">{storeName}</p>
             {(phone || hours) && (
               <div className="ez:grid ez:gap-0.5 ez:text-site-note ez:text-muted">
                 <span>{CLASS_TITLE.center}</span>
@@ -153,8 +153,8 @@ export function Footer({ storeName, phone, hours, legal, classes, guide, account
           {terms.length > 0 && <FooterColumn title="약관" items={terms} />}
         </div>
         <div className="ez:mt-12 ez:flex ez:flex-col ez:gap-3 ez:text-site-small ez:leading-relaxed ez:text-muted ez:md:flex-row ez:md:justify-between ez:md:gap-10 ez:lg:mt-14">
-          <p className="ez:m-0">{legal}</p>
-          <p className="ez:m-0 ez:shrink-0">© {storeName}</p>
+          <p data-el="body" className="ez:m-0">{legal}</p>
+          <p data-el="body" className="ez:m-0 ez:shrink-0">© {storeName}</p>
         </div>
       </div>
     </footer>
@@ -226,7 +226,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
       <span aria-hidden="true" className="ez:fx-aurora ez:absolute ez:-top-40 ez:-bottom-40 ez:left-1/2 ez:-z-10 ez:w-screen ez:-translate-x-1/2" />
       <div className="ez:grid ez:min-w-0 ez:justify-items-start">
         {context.storeName ? (
-          <p data-script={scriptOf(context.storeName)} className="ez:fx-title ez:m-0 ez:break-keep ez:text-fg">{context.storeName}</p>
+          <p data-el="body" data-script={scriptOf(context.storeName)} className="ez:fx-title ez:m-0 ez:break-keep ez:text-fg">{context.storeName}</p>
         ) : (
           <span className="ez:fx-title ez:w-3/5">
             <Bar size="full" strong block />
@@ -234,9 +234,9 @@ export function Hero({ data, context }: SectionProps<"hero">) {
         )}
         {title ? (
           <div className="ez:mt-5 ez:grid ez:max-w-118 ez:gap-2 ez:lg:mt-6">
-            <h1 data-script={scriptOf(title)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-balance ez:text-fg">{title}</h1>
+            <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-balance ez:text-fg">{title}</h1>
             {sub && (
-              <p data-slot="hero-sub" className="ez:m-0 ez:text-site-body ez:leading-relaxed ez:text-muted">
+              <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:text-site-body ez:leading-relaxed ez:text-muted">
                 {sub}
               </p>
             )}
@@ -393,7 +393,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
                     </svg>
                     {r.rating.toFixed(1)}
                   </span>
-                  <p data-script={scriptOf(r.body)} className="ez:m-0 ez:mt-4.5 ez:line-clamp-4 ez:text-site-item ez:leading-relaxed ez:text-pretty ez:text-fg">{r.body}</p>
+                  <p data-el="body" data-script={scriptOf(r.body)} className="ez:m-0 ez:mt-4.5 ez:line-clamp-4 ez:text-site-item ez:leading-relaxed ez:text-pretty ez:text-fg">{r.body}</p>
                   <span data-script={scriptOf([r.name, cls].filter(Boolean).join(" · "))} className="ez:mt-auto ez:truncate ez:pt-5.5 ez:text-site-small ez:text-site-off">{[r.name, cls].filter(Boolean).join(" · ")}</span>
                 </article>
               );
@@ -528,7 +528,7 @@ export function List({ view, title, count, crumbs, tabs, sorts, classes, session
     <div data-slot="class-catalog" data-view={view} data-variant="aurora" className="ez:grid ez:grid-cols-1 ez:pt-6 ez:text-fg ez:lg:pt-10">
       <Crumbs items={crumbs} />
       <div className="ez:mt-4 ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-3 ez:gap-y-1">
-        <h1 data-script={scriptOf(title)} className={sectionTitle}>{title}</h1>
+        <h1 data-el="title" data-script={scriptOf(title)} className={sectionTitle}>{title}</h1>
         {count ? <span className="ez:text-site-item ez:font-normal ez:text-muted">{count}</span> : null}
       </div>
       {search && <div className="ez:mt-6">{search}</div>}

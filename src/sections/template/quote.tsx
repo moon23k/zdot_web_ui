@@ -16,7 +16,7 @@ export function PriceTiers({ data }: SectionProps<"price_tiers">) {
   return (
     <section data-slot="price-tiers" data-variant="gallery" id="services" data-blank={items.length ? undefined : ""} className="ez:mx-[calc(50%-50vw)] ez:bg-surface-alt ez:text-fg">
       <div className="ez:mx-auto ez:grid ez:max-w-wrap ez:gap-8 ez:px-page ez:py-16 ez:lg:grid-cols-[4fr_8fr] ez:lg:gap-6 ez:lg:py-30">
-        <h2 className="ez:m-0 ez:text-site-section">서비스</h2>
+        <h2 data-el="title" className="ez:m-0 ez:text-site-section">서비스</h2>
         <ol className="ez:m-0 ez:list-none ez:p-0">
           {(items.length ? items : [null, null, null]).map((it, i) => (
             <li key={i} className="ez:grid ez:grid-cols-[40px_1fr_auto] ez:items-baseline ez:gap-6 ez:border-0 ez:border-t ez:border-solid ez:border-site-field ez:py-7 ez:lg:grid-cols-[56px_1fr_200px]">
@@ -38,7 +38,7 @@ const cover = "ez:[&>[data-slot=photo]]:h-full ez:[&>[data-slot=photo]]:aspect-a
 function Head({ title, count, children }: { title: string; count?: number; children?: ReactNode }) {
   return (
     <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-4">
-      <h2 className="ez:m-0 ez:text-site-section">
+      <h2 data-el="title" className="ez:m-0 ez:text-site-section">
         {title}
         {count ? <span className={countSup}>{count}</span> : null}
       </h2>
@@ -98,7 +98,7 @@ export function CaseGrid({ data, variant }: SectionProps<"case_grid">) {
     return (
       <section data-slot="case-grid" data-variant="gallery" id="work" data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-9">
         <div className="ez:flex ez:items-end ez:justify-between ez:gap-3">
-          <h2 className="ez:m-0 ez:text-site-section">
+          <h2 data-el="title" className="ez:m-0 ez:text-site-section">
             작업
             {cases.length > 0 && <span className={countSup}>{cases.length}</span>}
           </h2>

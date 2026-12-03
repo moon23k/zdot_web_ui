@@ -42,7 +42,7 @@ const price = "ez:text-site-body ez:whitespace-nowrap ez:text-fg";
 function Head({ text, aside }: { text: string; aside?: ReactNode }) {
   return (
     <div className="ez:mb-7 ez:flex ez:flex-wrap ez:items-baseline ez:justify-between ez:gap-x-8 ez:gap-y-3">
-      <h2 data-script={scriptOf(text)} className={title}>{text}</h2>
+      <h2 data-el="title" data-script={scriptOf(text)} className={title}>{text}</h2>
       {aside}
     </div>
   );
@@ -114,7 +114,7 @@ export function Footer({ storeName, phone, hours, legal, classes, guide, account
       <div className={wrap}>
         <div className="ez:grid ez:grid-cols-2 ez:gap-x-6 ez:gap-y-10 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-12 ez:pb-10 ez:md:grid-cols-4 ez:lg:grid-cols-12 ez:lg:pt-15">
           <div className="ez:col-span-2 ez:grid ez:content-start ez:gap-5 ez:md:col-span-4 ez:lg:col-span-4">
-            <p data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg">{storeName}</p>
+            <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg">{storeName}</p>
             {(phone || hours) && (
               <div className="ez:grid ez:gap-1">
                 <span className="ez:text-site-small ez:text-muted">{CLASS_TITLE.center}</span>
@@ -133,8 +133,8 @@ export function Footer({ storeName, phone, hours, legal, classes, guide, account
           {terms.length > 0 && <FooterColumn heading="약관" items={terms} />}
         </div>
         <div className="ez:flex ez:flex-col ez:gap-3 ez:border-0 ez:border-t ez:border-solid ez:border-hairline ez:pt-6 ez:pb-12 ez:text-site-small ez:leading-relaxed ez:text-site-off ez:md:flex-row ez:md:justify-between ez:md:gap-10">
-          <p className="ez:m-0">{legal}</p>
-          <p className="ez:m-0 ez:shrink-0">© {storeName}</p>
+          <p data-el="body" className="ez:m-0">{legal}</p>
+          <p data-el="body" className="ez:m-0 ez:shrink-0">© {storeName}</p>
         </div>
       </div>
     </footer>
@@ -209,21 +209,21 @@ export function Hero({ data, context }: SectionProps<"hero">) {
         <div aria-hidden="true" className="ez:fx-orb ez:z-1" />
         <div className={cn(wrap, "ez:relative ez:z-2 ez:flex ez:h-152 ez:flex-col ez:items-center ez:pt-12 ez:text-center ez:lg:h-203 ez:lg:pt-21")}>
           {name ? (
-            <p data-script={scriptOf(name)} className="ez:fx-fade ez:fx-title-xl ez:m-0 ez:max-w-full ez:break-keep">{name}</p>
+            <p data-el="body" data-script={scriptOf(name)} className="ez:fx-fade ez:fx-title-xl ez:m-0 ez:max-w-full ez:break-keep">{name}</p>
           ) : (
             <span className="ez:fx-title-xl">
               <Bar size="long" strong />
             </span>
           )}
           {heading ? (
-            <h1 data-script={scriptOf(heading)} className="ez:m-0 ez:mt-6 ez:max-w-140 ez:text-site-item ez:font-normal ez:text-balance ez:whitespace-pre-line ez:text-muted">{heading}</h1>
+            <h1 data-el="title" data-script={scriptOf(heading)} className="ez:m-0 ez:mt-6 ez:max-w-140 ez:text-site-item ez:font-normal ez:text-balance ez:whitespace-pre-line ez:text-muted">{heading}</h1>
           ) : (
             <span className="ez:mt-6 ez:text-site-item">
               <Bar size="long" />
             </span>
           )}
           {sub && (
-            <p data-slot="hero-sub" className="ez:m-0 ez:mt-2 ez:max-w-140 ez:text-site-body ez:text-site-off">
+            <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:mt-2 ez:max-w-140 ez:text-site-body ez:text-site-off">
               {sub}
             </p>
           )}
@@ -289,7 +289,7 @@ export function Schedule({ data }: SectionProps<"class_schedule">) {
   }
   return (
     <section data-slot="class-schedule" id="schedule" data-variant="night" className="ez:scroll-mt-24 ez:text-fg">
-      <DayStrip sessions={sessions} heading={<h2 className={title}>{CLASS_TITLE.schedule}</h2>} more={<More href={SCHEDULE_HREF} label={CLASS_TITLE.scheduleAll} />} />
+      <DayStrip sessions={sessions} heading={<h2 data-el="title" className={title}>{CLASS_TITLE.schedule}</h2>} more={<More href={SCHEDULE_HREF} label={CLASS_TITLE.scheduleAll} />} />
     </section>
   );
 }
@@ -380,7 +380,7 @@ function Review({ item, cls }: { item: ReviewItem; cls?: string }) {
         <span className="ez:sr-only">별점 </span>
         {item.rating.toFixed(1)}
       </span>
-      <p data-script={scriptOf(item.body)} className="ez:m-0 ez:mt-4 ez:line-clamp-4 ez:min-h-[4lh] ez:text-site-item ez:leading-relaxed ez:text-pretty ez:text-fg">{item.body}</p>
+      <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:mt-4 ez:line-clamp-4 ez:min-h-[4lh] ez:text-site-item ez:leading-relaxed ez:text-pretty ez:text-fg">{item.body}</p>
       <span className="ez:mt-5 ez:truncate ez:text-site-small ez:text-site-off">{[item.name, cls, item.date].filter(Boolean).join(" · ")}</span>
     </article>
   );
@@ -483,7 +483,7 @@ function Upcoming({ sessions, href }: { sessions: Session[]; href: string }) {
   return (
     <section className="ez:mt-20">
       <div className="ez:mb-5 ez:flex ez:flex-wrap ez:items-baseline ez:justify-between ez:gap-x-8 ez:gap-y-3">
-        <h2 className="ez:m-0 ez:text-site-heading ez:text-fg">{CLASS_TITLE.schedule}</h2>
+        <h2 data-el="title" className="ez:m-0 ez:text-site-heading ez:text-fg">{CLASS_TITLE.schedule}</h2>
         <More href={href} label={CLASS_TITLE.scheduleAll} />
       </div>
       <div className="ez:border-0 ez:border-t ez:border-solid ez:border-site-line">
@@ -517,7 +517,7 @@ export function List({ view, title: heading, count, crumbs, tabs, sorts, classes
         ))}
       </nav>
       <div className="ez:mt-4 ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-3 ez:gap-y-1">
-        <h1 data-script={scriptOf(heading)} className="ez:m-0 ez:text-site-section ez:text-fg ez:md:text-site-page">{heading}</h1>
+        <h1 data-el="title" data-script={scriptOf(heading)} className="ez:m-0 ez:text-site-section ez:text-fg ez:md:text-site-page">{heading}</h1>
         {count != null && <span className="ez:text-site-body ez:text-site-off">{count}</span>}
       </div>
       {search && <div className="ez:mt-6">{search}</div>}

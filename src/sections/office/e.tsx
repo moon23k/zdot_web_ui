@@ -41,7 +41,7 @@ export function Menu({ data }: SectionProps<"menu">) {
             {m ? (
               <>
                 <h3 data-script={scriptOf(m.name)} className={planName}>{m.name}</h3>
-                {m.price && <p className={planPrice}><Won value={m.price} /></p>}
+                {m.price && <p data-el="body" className={planPrice}><Won value={m.price} /></p>}
               </>
             ) : (
               <>

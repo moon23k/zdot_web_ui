@@ -39,7 +39,7 @@ function Head({ title, aside, href }: { title: string; aside?: ReactNode; href?:
   return (
     <div className="ez:flex ez:items-center ez:justify-between ez:gap-3">
       <div className="ez:flex ez:min-w-0 ez:items-center ez:gap-4">
-        <h2 data-script={scriptOf(title)} className={sectionTitle}>{title}</h2>
+        <h2 data-el="title" data-script={scriptOf(title)} className={sectionTitle}>{title}</h2>
         {aside}
       </div>
       {href && (
@@ -117,10 +117,10 @@ export function Footer({ storeName, phone, hours, legal, stay, guide, account, t
             {terms.length > 0 && <FooterColumn title={STAY_TITLE.terms} items={terms} />}
           </div>
           <div className="ez:mt-12 ez:flex ez:flex-col ez:gap-3 ez:text-site-small ez:leading-relaxed ez:text-muted ez:md:mt-14 ez:md:flex-row ez:md:justify-between ez:md:gap-10">
-            <p className="ez:m-0">{legal}</p>
-            <p className="ez:m-0 ez:shrink-0">© {storeName}</p>
+            <p data-el="body" className="ez:m-0">{legal}</p>
+            <p data-el="body" className="ez:m-0 ez:shrink-0">© {storeName}</p>
           </div>
-          <p
+          <p data-el="body"
             data-script={scriptOf(storeName)}
             aria-hidden="true"
             className="ez:m-0 ez:mt-10 ez:truncate ez:text-center ez:text-site-name ez:text-site-faint ez:md:mt-12 ez:md:text-site-display-lg ez:lg:text-site-hero"
@@ -287,7 +287,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
       <div className={cn("ez:flex ez:min-h-0 ez:min-w-0 ez:flex-col ez:gap-6 ez:rounded-lg ez:bg-surface-alt ez:p-6 ez:md:px-8 ez:md:pt-8 ez:md:pb-7", !side && "ez:md:col-span-2 ez:lg:col-span-1 ez:lg:row-span-2")}>
         <div className="ez:grid ez:gap-3.5">
           {context.storeName ? (
-            <p data-script={scriptOf(context.storeName)} className="ez:m-0 ez:text-site-name ez:break-keep ez:text-fg ez:lg:text-site-display-md">{context.storeName}</p>
+            <p data-el="body" data-script={scriptOf(context.storeName)} className="ez:m-0 ez:text-site-name ez:break-keep ez:text-fg ez:lg:text-site-display-md">{context.storeName}</p>
           ) : (
             <span className="ez:text-site-name ez:lg:text-site-display-md">
               <Bar size="long" strong />
@@ -295,9 +295,9 @@ export function Hero({ data, context }: SectionProps<"hero">) {
           )}
           {title && (
             <div className="ez:grid ez:gap-1.5">
-              <h1 data-script={scriptOf(title)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-balance ez:text-fg">{title}</h1>
+              <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-balance ez:text-fg">{title}</h1>
               {sub && (
-                <p data-slot="hero-sub" className="ez:m-0 ez:text-site-lead ez:text-muted">
+                <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:text-site-lead ez:text-muted">
                   {sub}
                 </p>
               )}
@@ -432,7 +432,7 @@ export function AddOns({ data }: SectionProps<"add_ons">) {
     <section data-slot="add-ons" id="add-ons" data-blank={empty ? "" : undefined} className="ez:grid ez:grid-cols-1 ez:gap-3 ez:text-fg ez:md:grid-cols-2 ez:md:gap-4">
       <Photo src={empty ? null : data.image} alt="" sizes="(max-width: 768px) 100vw, 640px" tone={1} className="ez:aspect-[4/3] ez:h-full ez:rounded-lg ez:md:aspect-auto ez:md:min-h-120" />
       <div className="ez:flex ez:min-w-0 ez:flex-col ez:rounded-lg ez:bg-surface-alt ez:p-5 ez:md:p-9">
-        <h2 className={cn(sectionTitle, "ez:px-1")}>{STAY_TITLE.addOns}</h2>
+        <h2 data-el="title" className={cn(sectionTitle, "ez:px-1")}>{STAY_TITLE.addOns}</h2>
         <ul className="ez:m-0 ez:mt-6 ez:grid ez:list-none ez:gap-2 ez:p-0">
           {empty
             ? [0, 1, 2].map((i) => (
@@ -672,7 +672,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
           return (
             <article key={`${item.name}-${i}`} className={reviewCard}>
               <StarRow rating={item.rating} className="ez:text-muted" />
-              <p data-script={scriptOf(item.body)} className="ez:m-0 ez:mt-4 ez:line-clamp-5 ez:text-site-lead ez:leading-relaxed ez:text-muted">{item.body}</p>
+              <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:mt-4 ez:line-clamp-5 ez:text-site-lead ez:leading-relaxed ez:text-muted">{item.body}</p>
               <div className="ez:mt-auto ez:flex ez:items-baseline ez:justify-between ez:gap-3 ez:pt-5">
                 <span data-script={scriptOf(room ?? item.name)} className="ez:truncate ez:text-site-lead ez:font-normal ez:text-fg">{room ?? item.name}</span>
                 {item.date && <span className="ez:shrink-0 ez:text-site-small ez:text-muted">{item.date}</span>}
@@ -755,7 +755,7 @@ function AddOnTile({ items, photo }: { items: AddOnView[]; photo?: string | null
     <section data-slot="stay-add-ons" className="ez:grid ez:gap-3 ez:text-fg ez:md:col-span-2 ez:lg:relative ez:lg:flex ez:lg:min-h-120 ez:lg:items-end ez:lg:p-6">
       <Photo src={photo} alt="" sizes="(max-width: 1024px) 100vw, 1280px" tone={2} className="ez:aspect-[16/9] ez:rounded-md ez:lg:absolute ez:lg:inset-0 ez:lg:aspect-auto ez:lg:h-full" />
       <div className="ez:relative ez:grid ez:gap-4.5 ez:rounded-md ez:bg-surface-alt ez:p-6 ez:md:p-7 ez:lg:w-110 ez:lg:bg-surface">
-        <h2 className="ez:m-0 ez:text-site-heading ez:text-fg">{STAY_TITLE.addOns}</h2>
+        <h2 data-el="title" className="ez:m-0 ez:text-site-heading ez:text-fg">{STAY_TITLE.addOns}</h2>
         <ul className="ez:m-0 ez:grid ez:list-none ez:gap-1.5 ez:p-0">
           {items.map((a, i) => (
             <li key={`${a.name}-${i}`} className="ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-4 ez:rounded-sm ez:bg-surface ez:px-4.5 ez:py-3 ez:lg:bg-surface-alt">
@@ -777,7 +777,7 @@ function Rates({ rooms, peak }: { rooms: Room[]; peak: boolean }) {
   const heads = [STAY_TITLE.weekday, STAY_TITLE.weekend, ...(peak ? [STAY_TITLE.peak, STAY_TITLE.peakWeekend] : []), STAY_TITLE.extra];
   return (
     <section id="rates" className="ez:mt-24 ez:grid ez:gap-7 ez:text-fg">
-      <h2 className={sectionTitle}>{STAY_TITLE.rates}</h2>
+      <h2 data-el="title" className={sectionTitle}>{STAY_TITLE.rates}</h2>
       <div className="ez:overflow-x-auto ez:rounded-lg ez:bg-surface-alt ez:px-3 ez:pb-1.5">
         <table className="ez:w-full ez:min-w-180 ez:border-separate ez:border-spacing-x-0 ez:border-spacing-y-1.5">
           <thead>
@@ -818,7 +818,7 @@ export function List({ title, count, crumbs, search, rooms, peak, addOns, photo 
     <div data-slot="stay-rooms" className="ez:grid ez:grid-cols-1 ez:text-fg">
       <Crumbs items={crumbs} />
       <div className="ez:mt-4 ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-3 ez:gap-y-1">
-        <h1 data-script={scriptOf(title)} className="ez:m-0 ez:text-site-page-sm ez:text-fg ez:md:text-site-figure-lg">{title}</h1>
+        <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:text-site-page-sm ez:text-fg ez:md:text-site-figure-lg">{title}</h1>
         {count ? <span className="ez:text-site-item ez:font-normal ez:text-muted">{count}</span> : null}
       </div>
       <StayForm

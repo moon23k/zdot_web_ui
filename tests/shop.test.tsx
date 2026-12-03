@@ -92,7 +92,7 @@ describe.each(letters)("shop %s", (letter) => {
 
 describe("shop page edges", () => {
   it("drops the bottom gap when a full-width band closes the home", () => {
-    expect(readFileSync("src/styles/legacy.css", "utf8")).toContain('.ez-root[data-skin] .ez-main:has([data-slot="site-renderer"] > [data-bleed]:last-child)');
+    expect(readFileSync("src/styles/legacy.css", "utf8")).toContain('[data-slot="site-renderer"] > :nth-last-child(1 of [data-section]:not(:empty)) > [data-bleed]:last-child)');
   });
 
   it("keeps the editorial header readable when the hero has no photo", () => {

@@ -38,7 +38,39 @@ export type Design = {
   palette?: { color: string; harmony: "tonal" | "analogous" | "complementary" };
 };
 
-export type Section = { kind: string; v?: number; data: Record<string, unknown> };
+export type SectionFont = "gothic" | "serif" | "round" | "hand";
+
+export type SectionTextStyle = {
+  font?: SectionFont | null;
+  color?: string | null;
+  size?: -2 | -1 | 0 | 1 | 2 | 3 | null;
+  align?: "left" | "center" | "right" | null;
+};
+
+export type SectionBoxStyle = {
+  bg?: string | null;
+  border?: "none" | "line" | null;
+  border_color?: string | null;
+  radius?: number | null;
+  padding?: number | null;
+  shadow?: number | null;
+};
+
+export type SectionPhotoRatio = "original" | "1:1" | "4:5" | "4:3" | "3:2" | "16:9" | "9:16";
+
+export type SectionPhotoStyle = {
+  ratio?: SectionPhotoRatio | null;
+  shape?: "rect" | "round" | "arch" | "circle" | null;
+};
+
+export type SectionStyle = {
+  title?: SectionTextStyle | null;
+  body?: SectionTextStyle | null;
+  box?: SectionBoxStyle | null;
+  photo?: SectionPhotoStyle | null;
+};
+
+export type Section = { kind: string; v?: number; data: Record<string, unknown>; style?: SectionStyle | null };
 
 export type ProductSummary = Schemas["CustomerProductSummary"];
 

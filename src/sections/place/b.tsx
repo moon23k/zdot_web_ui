@@ -199,7 +199,7 @@ export function Footer({
         )}
       >
         <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-6 ez:md:col-span-8 ez:lg:col-span-6">
-          <p data-script={scriptOf(storeName)} className={cn("ez:m-0 ez:text-site-body", logo)}>{storeName}</p>
+          <p data-el="body" data-script={scriptOf(storeName)} className={cn("ez:m-0 ez:text-site-body", logo)}>{storeName}</p>
           {contact.length > 0 && (
             <ul className={small}>
               {contact.map((c) => (
@@ -273,16 +273,16 @@ export function Hero({ data, context }: SectionProps<"hero">) {
       <Pair
         head={
           title ? (
-            <h1 data-script={scriptOf(title)} className={name}>{title}</h1>
+            <h1 data-el="title" data-script={scriptOf(title)} className={name}>{title}</h1>
           ) : context.storeName ? (
-            <p data-script={scriptOf(context.storeName)} className={name}>{context.storeName}</p>
+            <p data-el="body" data-script={scriptOf(context.storeName)} className={name}>{context.storeName}</p>
           ) : (
             <Bar className="ez:text-site-heading" />
           )
         }
       >
         {title && sub && (
-          <p data-slot="hero-sub" className={body}>
+          <p data-el="body" data-slot="hero-sub" className={body}>
             {sub}
           </p>
         )}
@@ -300,11 +300,11 @@ export function Intro({ data }: SectionProps<"intro">) {
       data-blank={text.length ? undefined : ""}
       className="ez:text-fg"
     >
-      <Pair head={<h2 className={name}>{PLACE_TITLE.intro}</h2>}>
+      <Pair head={<h2 data-el="title" className={name}>{PLACE_TITLE.intro}</h2>}>
         <div className="ez:grid ez:gap-5">
           {text.length ? (
             text.map((p, i) => (
-              <p data-script={scriptOf(p)} key={i} className={cn(body, "ez:whitespace-pre-line")}>
+              <p data-el="body" data-script={scriptOf(p)} key={i} className={cn(body, "ez:whitespace-pre-line")}>
                 {p}
               </p>
             ))
@@ -342,7 +342,7 @@ function Signature({ items }: { items: MenuItem[] }) {
             />
           )}
           <h3 data-script={scriptOf(m.name)} className={item}>{m.name}</h3>
-          <p className={cn(body, "ez:mt-4")}><Won value={m.price} /></p>
+          <p data-el="body" className={cn(body, "ez:mt-4")}><Won value={m.price} /></p>
         </li>
       ))}
     </ul>
@@ -426,7 +426,7 @@ export function Menu({ data }: SectionProps<"menu">) {
       className="ez:grid ez:min-w-0 ez:gap-10 ez:text-fg ez:lg:gap-16"
     >
       <Pic src={data.image} ratio={RATIO.unit} tone={1} />
-      <Pair head={<h2 className={name}>{PLACE_TITLE.menu}</h2>}>
+      <Pair head={<h2 data-el="title" className={name}>{PLACE_TITLE.menu}</h2>}>
         {empty ? <BlankSignature /> : <Signature items={signature(items)} />}
       </Pair>
       <Pair
@@ -491,7 +491,7 @@ export function Location({ data }: SectionProps<"location">) {
       className="ez:grid ez:gap-10 ez:text-fg ez:lg:gap-16"
     >
       <Pic src={data.image} ratio={RATIO.unit} tone={2} />
-      <Pair head={<h2 className={name}>{PLACE_TITLE.location}</h2>}>
+      <Pair head={<h2 data-el="title" className={name}>{PLACE_TITLE.location}</h2>}>
         <dl className="ez:m-0 ez:grid ez:gap-8">
           <VisitRow term={PLACE_TITLE.address}>
             {data.address ?? <Bar size="long" />}

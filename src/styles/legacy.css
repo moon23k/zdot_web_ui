@@ -96,10 +96,10 @@
   padding-top: 32px;
   padding-bottom: 120px;
 }
-.ez-root[data-skin] .ez-main:has([data-slot="site-renderer"] > [data-bleed]:last-child) {
+.ez-root[data-skin] .ez-main:has([data-slot="site-renderer"] > [data-bleed]:last-child, [data-slot="site-renderer"] > :nth-last-child(1 of [data-section]:not(:empty)) > [data-bleed]:last-child) {
   padding-bottom: 0;
 }
-.ez-root[data-skin] .ez-main:has([data-slot="site-renderer"] > [data-slot="hero"][data-flush]:first-child) {
+.ez-root[data-skin] .ez-main:has([data-slot="site-renderer"] > [data-slot="hero"][data-flush]:first-child, [data-slot="site-renderer"] > :nth-child(1 of [data-section]:not(:empty)) > [data-slot="hero"][data-flush]:first-child) {
   padding-top: 0;
 }
 :where(.ez-root[data-frame="gallery"]) h1 {
@@ -471,7 +471,8 @@
   padding-top: 0;
 }
 @media (min-width: 1024px) {
-  [data-slot="hero"][data-variant="full"]:has(+ [data-slot="search-bar"]) > div:last-child {
+  [data-slot="hero"][data-variant="full"]:has(+ [data-slot="search-bar"]) > div:last-child,
+  [data-section]:has(+ [data-section] > [data-slot="search-bar"]) > [data-slot="hero"][data-variant="full"] > div:last-child {
     bottom: calc(var(--ezd-hero-search-lift) + 40px);
   }
 }

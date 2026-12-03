@@ -6,7 +6,7 @@ import type { ClassListProps } from "./types";
 export function StandInList({ view, title, classes, sessions, links }: ClassListProps) {
   return (
     <div data-slot="class-catalog" className="ez:grid ez:gap-8 ez:text-fg">
-      <h1 className="ez:m-0">{title}</h1>
+      <h1 data-el="title" className="ez:m-0">{title}</h1>
       {view === "schedule" ? (
         <SessionList sessions={sessions} />
       ) : (

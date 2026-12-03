@@ -66,7 +66,7 @@ export function Footer({ storeName, phone, hours, address, legal, business, nav,
   return (
     <footer data-slot="site-footer" data-variant="showroom" className="ez:bg-surface-alt ez:text-fg">
       <div className={cn(wrap, "ez:grid ez:gap-8 ez:py-16")}>
-        <p data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-body ez:font-normal">{storeName}</p>
+        <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-body ez:font-normal">{storeName}</p>
         {nav.length > 0 && (
           <nav aria-label="바닥글 메뉴" className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2 ez:text-site-body">
             <PortfolioNavLinks items={nav} className={plain} currentClassName="ez:font-medium" />
@@ -110,8 +110,8 @@ export function Footer({ storeName, phone, hours, address, legal, business, nav,
               </NextLink>
             ))}
           </nav>
-          <p className="ez:m-0 ez:break-words ez:text-muted">{line}</p>
-          <p className="ez:m-0 ez:text-muted">© {storeName}</p>
+          <p data-el="body" className="ez:m-0 ez:break-words ez:text-muted">{line}</p>
+          <p data-el="body" className="ez:m-0 ez:text-muted">© {storeName}</p>
         </div>
       </div>
     </footer>
@@ -121,7 +121,7 @@ export function Footer({ storeName, phone, hours, address, legal, business, nav,
 function IntroText({ body }: { body: string[] }) {
   return body.length ? (
     body.map((p, i) => (
-      <p key={i} className="ez:m-0 ez:whitespace-pre-line ez:leading-loose ez:text-fg">
+      <p data-el="body" key={i} className="ez:m-0 ez:whitespace-pre-line ez:leading-loose ez:text-fg">
         {p}
       </p>
     ))
@@ -162,9 +162,9 @@ export function Hero({ data, context }: SectionProps<"hero">) {
       <div className={cn(main, "ez:grid ez:content-start ez:gap-10 ez:lg:row-start-1")}>
         {(heading || storeName) && (
           <div className="ez:grid ez:content-start ez:gap-2">
-            {heading ? <h1 data-script={scriptOf(heading)} className={cn(title, "ez:text-balance")}>{heading}</h1> : <p data-script={scriptOf(storeName)} className={title}>{storeName}</p>}
+            {heading ? <h1 data-el="title" data-script={scriptOf(heading)} className={cn(title, "ez:text-balance")}>{heading}</h1> : <p data-el="body" data-script={scriptOf(storeName)} className={title}>{storeName}</p>}
             {sub && (
-              <p data-slot="hero-sub" className="ez:m-0 ez:text-site-body ez:text-muted">
+              <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:text-site-body ez:text-muted">
                 {sub}
               </p>
             )}
@@ -172,7 +172,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
         )}
         {intro !== undefined && (
           <div data-slot="intro" id={PORTFOLIO_ID.intro} data-blank={body.length ? undefined : ""} className="ez:grid ez:max-w-prose ez:content-start ez:gap-6">
-            <h2 className="ez:sr-only">{PORTFOLIO_TITLE.intro}</h2>
+            <h2 data-el="title" className="ez:sr-only">{PORTFOLIO_TITLE.intro}</h2>
             <IntroText body={body} />
           </div>
         )}
@@ -187,7 +187,7 @@ export function Intro({ data }: SectionProps<"intro">) {
   const body = paragraphs(data.body);
   return (
     <section data-slot="intro" data-variant="showroom" id={PORTFOLIO_ID.intro} data-blank={body.length ? undefined : ""} className={cn(grid, "ez:gap-y-6")}>
-      <h2 className={cn(title, main)}>{PORTFOLIO_TITLE.intro}</h2>
+      <h2 data-el="title" className={cn(title, main)}>{PORTFOLIO_TITLE.intro}</h2>
       <div className={cn(main, "ez:grid ez:max-w-prose ez:content-start ez:gap-6 ez:lg:row-start-2")}>
         <IntroText body={body} />
       </div>
@@ -199,7 +199,7 @@ export function Work({ data }: SectionProps<"case_grid">) {
   const cases = data.cases ?? [];
   return (
     <section data-slot="case-grid" data-variant="showroom" id={PORTFOLIO_ID.work} data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg">
-      <h2 className={title}>{PORTFOLIO_TITLE.work}</h2>
+      <h2 data-el="title" className={title}>{PORTFOLIO_TITLE.work}</h2>
       <ul className="ez:m-0 ez:grid ez:list-none ez:gap-x-gutter ez:gap-y-10 ez:p-0 ez:sm:grid-cols-3">
         {!cases.length &&
           [0, 1, 2].map((i) => (
@@ -230,7 +230,7 @@ export function Work({ data }: SectionProps<"case_grid">) {
 export function Contact({ data }: SectionProps<"store_info">) {
   return (
     <section data-slot="store-info" data-variant="showroom" id={PORTFOLIO_ID.contact} data-blank={data.address ? undefined : ""} className={cn(grid, "ez:gap-y-6")}>
-      <h2 className={cn(title, main)}>{PORTFOLIO_TITLE.contact}</h2>
+      <h2 data-el="title" className={cn(title, main)}>{PORTFOLIO_TITLE.contact}</h2>
       <dl className={cn(main, top, "ez:m-0 ez:grid ez:content-start ez:lg:row-start-2")}>
         {visitRows(data).map((r) => (
           <div key={r.label} className={cn(row, "ez:grid ez:grid-cols-[minmax(0,5rem)_minmax(0,1fr)] ez:gap-6 ez:py-4")}>

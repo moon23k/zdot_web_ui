@@ -8,6 +8,7 @@ import { QUOTE_DESIGNS } from "../sections/quote";
 import { landingDesign } from "../sections/landing";
 import { bySkin } from "../templates/skin";
 import { sections, type SectionProps, type SiteContext } from "./registry";
+import { sectionFontHref, sectionStyleAttrs } from "./section-style";
 
 const isKind = (kind: string): kind is keyof typeof sections => kind in sections;
 
@@ -57,14 +58,20 @@ export function SiteRenderer({ page, context, template }: { page: { sections: Se
   const venue = landingDesign(template.main, template.skin);
   const skin = (venue ?? quote ?? (template.main === "stay" ? bySkin(STAY_DESIGNS, template.skin) : template.main === "class" ? bySkin(CLASS_DESIGNS, template.skin) : bySkin(SHOP_DESIGNS, template.skin)))?.sections;
   const drawn = quote ? joined(placed, quote.join) : joined(placed, venue?.join, venue?.into);
+  const fonts = sectionFontHref(drawn.map((s) => s.style));
   return (
     <>
+      {fonts && <link rel="stylesheet" href={fonts} precedence="default" />}
       {context.storeName && !titled(placed) && <h1 className="ez:sr-only">{context.storeName}</h1>}
       <div data-slot="site-renderer" data-template={template.id} className="ez:grid ez:gap-section ez:text-site-body">
         {drawn.map((section, i) => {
           if (!isKind(section.kind)) return null;
           const Component = (skin?.[section.kind] ?? sections[section.kind]) as ComponentType<SectionProps>;
-          return <Component key={`${section.kind}-${i}`} data={section.data ?? {}} context={ctx} variant={section.variant} grid={section.grid} />;
+          return (
+            <div key={`${section.kind}-${i}`} data-section={section.kind} data-index={i} className="ez:contents" {...sectionStyleAttrs(section.style)}>
+              <Component data={section.data ?? {}} context={ctx} variant={section.variant} grid={section.grid} />
+            </div>
+          );
         })}
       </div>
     </>

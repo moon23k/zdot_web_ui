@@ -20,7 +20,7 @@ export function Hero(props: SectionProps<"hero">) {
 
 export function Cases({ data }: SectionProps<"case_grid">) {
   const cases = data.cases ?? [];
-  const title = <h2 className={heading}>{PORTFOLIO_TITLE.work}</h2>;
+  const title = <h2 data-el="title" className={heading}>{PORTFOLIO_TITLE.work}</h2>;
   return (
     <section data-slot="case-grid" id={PORTFOLIO_ID.work} data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-9 ez:text-fg">
       {cases.length ? (

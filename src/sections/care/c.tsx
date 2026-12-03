@@ -87,7 +87,7 @@ export function Footer({ storeName, phone, hours, address, legal, business, nav,
     <footer data-slot="site-footer" data-variant="showroom" className="ez:text-site-small ez:text-muted">
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-16 ez:pb-12">
         <div className={cn(rule, grid, "ez:gap-y-8 ez:border-t ez:pt-12")}>
-          <p data-script={scriptOf(storeName)} className="ez:m-0 ez:min-w-0 ez:text-site-counter ez:font-normal ez:text-fg ez:lg:col-span-4">{storeName}</p>
+          <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:min-w-0 ez:text-site-counter ez:font-normal ez:text-fg ez:lg:col-span-4">{storeName}</p>
           {nav.length > 0 && (
             <nav aria-label="사이트 메뉴" className="ez:grid ez:content-start ez:justify-items-start ez:gap-2 ez:lg:col-span-2 ez:lg:col-start-5">
               <CareNavLinks items={nav} className={quiet} />
@@ -124,8 +124,8 @@ export function Footer({ storeName, phone, hours, address, legal, business, nav,
           </nav>
         </div>
         <div className="ez:mt-12 ez:flex ez:flex-col ez:gap-3 ez:text-site-small ez:leading-relaxed ez:md:flex-row ez:md:justify-between ez:md:gap-10">
-          <p className="ez:m-0 ez:min-w-0 ez:break-words">{line}</p>
-          <p className="ez:m-0 ez:shrink-0">© {storeName}</p>
+          <p data-el="body" className="ez:m-0 ez:min-w-0 ez:break-words">{line}</p>
+          <p data-el="body" className="ez:m-0 ez:shrink-0">© {storeName}</p>
         </div>
       </div>
     </footer>
@@ -164,12 +164,12 @@ export function Hero({ data, context }: SectionProps<"hero">) {
         {(title || name) && (
           <div className="ez:grid ez:gap-1">
             {title ? (
-              <h1 data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-balance ez:text-fg">{title}</h1>
+              <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-balance ez:text-fg">{title}</h1>
             ) : (
-              <p data-script={scriptOf(name)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-fg">{name}</p>
+              <p data-el="body" data-script={scriptOf(name)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-fg">{name}</p>
             )}
             {sub && (
-              <p data-slot="hero-sub" className="ez:m-0 ez:text-muted">
+              <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:text-muted">
                 {sub}
               </p>
             )}
@@ -207,11 +207,11 @@ export function Intro({ data }: SectionProps<"intro">) {
     >
       <Photo src={left} alt="" tone={1} className="ez:aspect-[3/4] ez:lg:col-span-3 ez:lg:col-start-1" />
       <div className="ez:order-first ez:col-span-2 ez:grid ez:content-start ez:justify-items-center ez:gap-10 ez:text-center ez:lg:order-none ez:lg:col-span-6 ez:lg:col-start-4 ez:lg:self-center">
-        <h2 className={h2}>{CARE_TITLE.intro}</h2>
+        <h2 data-el="title" className={h2}>{CARE_TITLE.intro}</h2>
         <div className="ez:grid ez:w-full ez:max-w-prose ez:justify-items-center ez:gap-6">
           {text.length ? (
             text.map((p, i) => (
-              <p data-script={scriptOf(p)} key={i} className="ez:m-0 ez:whitespace-pre-line ez:text-site-body ez:leading-loose ez:text-fg">
+              <p data-el="body" data-script={scriptOf(p)} key={i} className="ez:m-0 ez:whitespace-pre-line ez:text-site-body ez:leading-loose ez:text-fg">
                 {p}
               </p>
             ))
@@ -240,7 +240,7 @@ export function Menu({ data }: SectionProps<"menu">) {
   const name = (wide: boolean) => cn("ez:min-w-0 ez:text-site-item ez:text-fg", wide ? "ez:md:col-span-6" : "ez:md:col-span-3");
   return (
     <section data-slot="menu" data-variant="showroom" id={CARE_ID.menu} data-blank={items.length ? undefined : ""} className={cn(grid, "ez:gap-y-8")}>
-      <h2 className={cn(h2, head)}>{CARE_TITLE.prices}</h2>
+      <h2 data-el="title" className={cn(h2, head)}>{CARE_TITLE.prices}</h2>
       <dl className={cn(rule, body, "ez:m-0 ez:border-t")}>
         {items.length
           ? items.map((item) => (
@@ -274,7 +274,7 @@ export function Location({ data }: SectionProps<"location">) {
   const href = address ? data.href : null;
   return (
     <section data-slot="location" data-variant="showroom" id={CARE_ID.location} data-blank={address ? undefined : ""} className={cn(grid, "ez:gap-y-8")}>
-      <h2 className={cn(h2, head)}>{CARE_TITLE.location}</h2>
+      <h2 data-el="title" className={cn(h2, head)}>{CARE_TITLE.location}</h2>
       <Photo src={data.image} alt="" tone={3} className="ez:aspect-[4/3] ez:lg:col-span-3 ez:lg:col-start-3 ez:lg:aspect-[19/25]" />
       <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-10 ez:lg:col-span-5 ez:lg:col-start-7">
         <dl className="ez:m-0 ez:grid ez:gap-8">
@@ -315,7 +315,7 @@ export function Faq({ context }: SectionProps<"faq">) {
   const faqs = context.faqs;
   return (
     <section data-slot="faq" data-variant="showroom" id={CARE_ID.faq} data-blank={faqs.length ? undefined : ""} className={cn(grid, "ez:gap-y-8")}>
-      <h2 className={cn(h2, head)}>{CARE_TITLE.faq}</h2>
+      <h2 data-el="title" className={cn(h2, head)}>{CARE_TITLE.faq}</h2>
       <div className={cn(rule, body, "ez:border-t")}>
         {faqs.length
           ? faqs.map((f, i) => (
@@ -324,7 +324,7 @@ export function Faq({ context }: SectionProps<"faq">) {
                   <span className="ez:min-w-0 ez:break-words">{f.question}</span>
                   <Icon name="down" size="sm" className="ez:shrink-0 ez:text-muted ez:transition-transform ez:group-open:rotate-180" />
                 </summary>
-                <p data-script={scriptOf(f.answer)} className="ez:m-0 ez:pb-6 ez:whitespace-pre-line ez:text-site-body ez:leading-loose ez:break-words ez:text-fg">{f.answer}</p>
+                <p data-el="body" data-script={scriptOf(f.answer)} className="ez:m-0 ez:pb-6 ez:whitespace-pre-line ez:text-site-body ez:leading-loose ez:break-words ez:text-fg">{f.answer}</p>
               </details>
             ))
           : [0, 1, 2].map((i) => (

@@ -11,7 +11,7 @@ export function BestGrid({ data, grid }: SectionProps<"best_grid">) {
   if (!items.length) {
     return (
       <section data-slot="best-grid" data-blank="" className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-9">
-        <h2 className="ez:m-0 ez:text-site-section">{SHOP_TITLE.best}</h2>
+        <h2 data-el="title" className="ez:m-0 ez:text-site-section">{SHOP_TITLE.best}</h2>
         <div className="ez:grid ez:grid-cols-2 ez:gap-gutter ez:md:grid-cols-4">
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className="ez:grid ez:gap-2">
@@ -27,7 +27,7 @@ export function BestGrid({ data, grid }: SectionProps<"best_grid">) {
   return (
     <section data-slot="best-grid" className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-9">
       <div className="ez:flex ez:items-end ez:justify-between ez:gap-3">
-        <h2 className="ez:m-0 ez:text-site-section">{SHOP_TITLE.best}</h2>
+        <h2 data-el="title" className="ez:m-0 ez:text-site-section">{SHOP_TITLE.best}</h2>
         <NextLink href={BEST_HREF} className="ez:shrink-0 ez:text-site-small ez:text-fg">
           {SHOP_TITLE.more}
         </NextLink>

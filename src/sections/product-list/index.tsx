@@ -38,7 +38,7 @@ function cols(grid: GridSpec | undefined, count: number): string {
 function Head({ title, count, aside }: { title: string; count?: number; aside?: ReactNode }) {
   return (
     <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-3">
-      <h2 className="ez:m-0 ez:font-display ez:text-site-section">
+      <h2 data-el="title" className="ez:m-0 ez:font-display ez:text-site-section">
         {title}
         {count ? <span className={countSup}>{count}</span> : null}
       </h2>
@@ -153,7 +153,7 @@ export function ProductList({ context, grid, variant }: SectionProps<"product_gr
     return (
       <section data-slot="product-grid" data-variant="gallery" className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-9">
         <div className="ez:flex ez:items-end ez:justify-between ez:gap-3">
-          <h2 className="ez:m-0 ez:text-site-section">신상품</h2>
+          <h2 data-el="title" className="ez:m-0 ez:text-site-section">신상품</h2>
           <AllLink />
         </div>
         <ProductGrid products={products.slice(0, SHOWN)} eager={4} grid={grid} />

@@ -25,7 +25,7 @@ export function FaqSection({ context }: SectionProps<"faq">) {
               {f.question}
               <Icon name="down" size="sm" className="ez:text-muted ez:transition-transform ez:group-open:rotate-180" />
             </summary>
-            <p className="ez:m-0 ez:pb-5 ez:whitespace-pre-line ez:text-muted">{f.answer}</p>
+            <p data-el="body" className="ez:m-0 ez:pb-5 ez:whitespace-pre-line ez:text-muted">{f.answer}</p>
           </details>
         ))}
       </div>

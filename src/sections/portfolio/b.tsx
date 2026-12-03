@@ -138,7 +138,7 @@ export function Work({ data, context }: SectionProps<"case_grid">) {
     <section data-slot="case-grid" data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-y-16 ez:text-fg ez:lg:grid-cols-12 ez:lg:gap-x-gutter">
       <div className={cn("ez:grid ez:min-w-0 ez:content-start ez:gap-16", aside ? "ez:lg:col-span-8" : "ez:lg:col-span-12")}>
         <div id={PORTFOLIO_ID.work} className="ez:grid ez:min-w-0 ez:content-start ez:gap-8">
-          <h2 className={cn(heading, "ez:flex ez:items-baseline ez:gap-1 ez:text-site-item ez:font-normal")}>
+          <h2 data-el="title" className={cn(heading, "ez:flex ez:items-baseline ez:gap-1 ez:text-site-item ez:font-normal")}>
             {PORTFOLIO_TITLE.work}
             {cases.length > 0 && <span className="ez:font-body ez:text-site-small ez:font-normal ez:text-muted">{cases.length}</span>}
           </h2>
@@ -177,10 +177,10 @@ export function Intro({ data }: SectionProps<"intro">) {
   const body = paragraphs(data.body);
   return (
     <section data-slot="intro" id={PORTFOLIO_ID.intro} data-blank={body.length ? undefined : ""} className="ez:grid ez:min-w-0 ez:content-start ez:gap-4 ez:text-fg">
-      <h2 className="ez:sr-only">{PORTFOLIO_TITLE.intro}</h2>
+      <h2 data-el="title" className="ez:sr-only">{PORTFOLIO_TITLE.intro}</h2>
       {body.length ? (
         body.map((p, i) => (
-          <p data-script={scriptOf(p)} key={i} className="ez:m-0 ez:whitespace-pre-line ez:text-site-item ez:font-normal ez:leading-relaxed ez:text-fg">
+          <p data-el="body" data-script={scriptOf(p)} key={i} className="ez:m-0 ez:whitespace-pre-line ez:text-site-item ez:font-normal ez:leading-relaxed ez:text-fg">
             {p}
           </p>
         ))
@@ -202,7 +202,7 @@ export function Contact({ data }: SectionProps<"store_info">) {
   ];
   return (
     <section data-slot="store-info" id={PORTFOLIO_ID.contact} data-blank={data.address ? undefined : ""} className="ez:grid ez:min-w-0 ez:content-start ez:gap-6 ez:text-fg">
-      <h2 className="ez:sr-only">{PORTFOLIO_TITLE.contact}</h2>
+      <h2 data-el="title" className="ez:sr-only">{PORTFOLIO_TITLE.contact}</h2>
       <dl className={cn(rule, "ez:m-0 ez:grid ez:border-y ez:py-2")}>
         {visitRows(data).map((r) => (
           <div key={r.label} className="ez:grid ez:grid-cols-[minmax(0,7rem)_minmax(0,1fr)] ez:items-baseline ez:gap-4 ez:py-2 ez:text-site-body">
@@ -230,16 +230,16 @@ export function Footer({ storeName, phone, hours, address, legal, links, terms }
       <div className={wrap}>
         <div className={cn(rule, "ez:border-t ez:pt-8 ez:pb-12")}>
           <div className="ez:grid ez:gap-x-gutter ez:gap-y-6 ez:text-site-small ez:leading-relaxed ez:md:grid-cols-2 ez:lg:grid-cols-12">
-            <p className="ez:m-0 ez:font-normal ez:lg:col-span-4">{storeName}</p>
+            <p data-el="body" className="ez:m-0 ez:font-normal ez:lg:col-span-4">{storeName}</p>
             {(address || phone || hours) && (
               <div className="ez:grid ez:min-w-0 ez:content-start ez:lg:col-span-3 ez:lg:col-start-6">
-                {address && <p className="ez:m-0 ez:text-muted">{address}</p>}
+                {address && <p data-el="body" className="ez:m-0 ez:text-muted">{address}</p>}
                 {phone && (
                   <a href={telHref(phone)} className={cn(plain, "ez:justify-self-start")}>
                     {phone}
                   </a>
                 )}
-                {hours && <p className="ez:m-0">{`${LANDING_LABEL.hours} ${hours}`}</p>}
+                {hours && <p data-el="body" className="ez:m-0">{`${LANDING_LABEL.hours} ${hours}`}</p>}
               </div>
             )}
             {links.length > 0 && (
@@ -261,7 +261,7 @@ export function Footer({ storeName, phone, hours, address, legal, links, terms }
               ))}
             </nav>
           </div>
-          <p data-script={scriptOf(legal)} className="ez:m-0 ez:mt-12 ez:max-w-225 ez:text-site-small ez:leading-relaxed ez:text-muted">{legal}</p>
+          <p data-el="body" data-script={scriptOf(legal)} className="ez:m-0 ez:mt-12 ez:max-w-225 ez:text-site-small ez:leading-relaxed ez:text-muted">{legal}</p>
         </div>
       </div>
     </footer>

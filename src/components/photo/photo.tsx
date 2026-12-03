@@ -61,6 +61,7 @@ export function Photo({
   return (
     <div
       data-slot="photo"
+      data-el="photo"
       data-empty={src ? undefined : ""}
       className={cn(
         "ez:relative ez:box-border ez:flex ez:w-full ez:items-center ez:justify-center ez:aspect-photo ez:overflow-hidden ez:rounded-lg",

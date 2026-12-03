@@ -117,7 +117,7 @@ export function Header({ name, logoUrl, phone, address, nav, links }: OfficeHead
           )}
           {(phone || address || links.length > 0) && (
             <div className="ez:mt-auto ez:grid ez:gap-1 ez:pt-8 ez:text-site-small">
-              {address && <p className="ez:m-0 ez:text-muted">{address}</p>}
+              {address && <p data-el="body" className="ez:m-0 ez:text-muted">{address}</p>}
               {phone && (
                 <a href={telHref(phone)} className={cn("ez:justify-self-start", quiet)}>
                   {phone}
@@ -186,9 +186,9 @@ export function Hero({ data, context }: SectionProps<"hero">) {
     >
       <Pic src={data.image} ratio={1} className="ez:col-span-full ez:row-start-1 ez:lg:col-start-1 ez:lg:col-end-3" />
       <div className="ez:relative ez:col-start-2 ez:row-start-1 ez:grid ez:gap-4 ez:self-start ez:pt-10 ez:lg:w-3/4 ez:lg:pt-40">
-        {head ? <h1 data-script={scriptOf(head)} className={line}>{head}</h1> : context.storeName ? <p data-script={scriptOf(context.storeName)} className={line}>{context.storeName}</p> : <Bar className="ez:text-site-page-sm ez:lg:text-site-page" />}
+        {head ? <h1 data-el="title" data-script={scriptOf(head)} className={line}>{head}</h1> : context.storeName ? <p data-el="body" data-script={scriptOf(context.storeName)} className={line}>{context.storeName}</p> : <Bar className="ez:text-site-page-sm ez:lg:text-site-page" />}
         {head && sub && (
-          <p data-slot="hero-sub" className="ez:m-0 ez:text-site-body ez:text-fg">
+          <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:text-site-body ez:text-fg">
             {sub}
           </p>
         )}
@@ -205,7 +205,7 @@ export function Intro({ data }: SectionProps<"intro">) {
       <div className="ez:grid ez:gap-6 ez:lg:w-3/4 ez:lg:gap-8">
         {text.length ? (
           text.map((p, i) => (
-            <p data-script={scriptOf(p)} key={i} className="ez:m-0 ez:whitespace-pre-line ez:text-site-body ez:font-normal ez:leading-relaxed ez:text-fg ez:lg:text-site-counter">
+            <p data-el="body" data-script={scriptOf(p)} key={i} className="ez:m-0 ez:whitespace-pre-line ez:text-site-body ez:font-normal ez:leading-relaxed ez:text-fg ez:lg:text-site-counter">
               {p}
             </p>
           ))
@@ -239,7 +239,7 @@ export function Services({ data }: SectionProps<"menu">) {
               <li key={m.id} className={serviceRow}>
                 <span className={serviceNo}>{String(i + 1).padStart(2, "0")}</span>
                 <h3 data-script={scriptOf(m.name)} className={serviceName}>{m.name}</h3>
-                {m.price && <p className={servicePrice}><Won value={m.price} /></p>}
+                {m.price && <p data-el="body" className={servicePrice}><Won value={m.price} /></p>}
               </li>
             ))
           : [0, 1, 2].map((i) => (

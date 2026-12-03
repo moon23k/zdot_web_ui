@@ -1,0 +1,62 @@
+[data-sec~="title-font"] [data-el="title"] {
+  font-family: var(--sec-title-font) !important;
+}
+[data-sec~="title-color"] [data-el="title"] {
+  color: var(--sec-title-color) !important;
+}
+[data-sec~="title-size"] [data-el="title"] {
+  zoom: var(--sec-title-scale);
+}
+[data-sec~="title-align"] [data-el="title"] {
+  text-align: var(--sec-title-align) !important;
+  justify-self: stretch !important;
+  align-self: stretch !important;
+}
+[data-sec~="body-font"] [data-el="body"] {
+  font-family: var(--sec-body-font) !important;
+}
+[data-sec~="body-color"] [data-el="body"] {
+  color: var(--sec-body-color) !important;
+}
+[data-sec~="body-size"] [data-el="body"] {
+  zoom: var(--sec-body-scale);
+}
+[data-sec~="body-align"] [data-el="body"] {
+  text-align: var(--sec-body-align) !important;
+  justify-self: stretch !important;
+  align-self: stretch !important;
+}
+[data-sec~="box-bg"] > * {
+  background: var(--sec-box-bg) !important;
+}
+[data-sec~="box-border"] > * {
+  border: var(--sec-box-border) !important;
+}
+[data-sec~="box-radius"] > * {
+  border-radius: var(--sec-box-radius) !important;
+  overflow: clip;
+}
+[data-sec~="box-pad"] > * {
+  padding: var(--sec-box-pad) !important;
+}
+[data-sec~="box-shadow"] > * {
+  box-shadow: var(--sec-box-shadow) !important;
+}
+[data-sec~="photo-ratio"] [data-el="photo"]:not([data-el="photo"] [data-el="photo"]) {
+  aspect-ratio: var(--sec-photo-ratio) !important;
+  height: auto !important;
+}
+[data-sec~="photo-original"] [data-el="photo"]:not([data-empty], :has([data-empty])) {
+  position: relative !important;
+  inset: auto !important;
+  aspect-ratio: auto !important;
+  height: auto !important;
+}
+[data-sec~="photo-original"] [data-el="photo"]:not([data-empty]) > img {
+  position: static !important;
+  height: auto !important;
+}
+[data-sec~="photo-shape"] [data-el="photo"] {
+  border-radius: var(--sec-photo-radius) !important;
+  overflow: hidden;
+}

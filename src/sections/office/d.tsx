@@ -33,7 +33,7 @@ export function Menu({ data }: SectionProps<"menu">) {
             m ? (
               <li key={m.id} className={card}>
                 <h3 data-script={scriptOf(m.name)} className="ez:m-0 ez:text-site-item ez:font-normal">{m.name}</h3>
-                {m.price && <p className={price}><Won value={m.price} /></p>}
+                {m.price && <p data-el="body" className={price}><Won value={m.price} /></p>}
               </li>
             ) : (
               <li key={i} aria-hidden="true" className={card}>

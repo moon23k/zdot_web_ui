@@ -100,7 +100,7 @@ export function NightHead({
 }) {
   return (
     <div className="ez:flex ez:flex-wrap ez:items-baseline ez:justify-between ez:gap-x-8 ez:gap-y-3">
-      <h2 data-script={scriptOf(title)} className={nightHeading}>{title}</h2>
+      <h2 data-el="title" data-script={scriptOf(title)} className={nightHeading}>{title}</h2>
       {aside}
     </div>
   );
@@ -326,19 +326,19 @@ export function NightHero({
           )}
         >
           {name ? (
-            <p data-script={scriptOf(name)} className={big}>{name}</p>
+            <p data-el="body" data-script={scriptOf(name)} className={big}>{name}</p>
           ) : heading ? (
-            <h1 data-script={scriptOf(heading)} className={big}>{heading}</h1>
+            <h1 data-el="title" data-script={scriptOf(heading)} className={big}>{heading}</h1>
           ) : (
             <Bar size="long" className="ez:fx-title-xl ez:mt-5" />
           )}
           {name && heading && (
-            <h1 data-script={scriptOf(heading)} className="ez:m-0 ez:mt-5 ez:max-w-140 ez:text-site-item ez:font-normal ez:leading-relaxed ez:text-muted">
+            <h1 data-el="title" data-script={scriptOf(heading)} className="ez:m-0 ez:mt-5 ez:max-w-140 ez:text-site-item ez:font-normal ez:leading-relaxed ez:text-muted">
               {heading}
             </h1>
           )}
           {sub && (
-            <p
+            <p data-el="body"
               data-slot="hero-sub"
               className="ez:m-0 ez:mt-2 ez:max-w-140 ez:text-site-body ez:leading-relaxed ez:text-site-off"
             >
@@ -393,11 +393,11 @@ export function NightAbout({
         <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-6 ez:lg:col-span-5 ez:lg:pr-18">
           {first ? (
             <>
-              <p className="ez:m-0 ez:whitespace-pre-line ez:font-display ez:text-site-heading ez:text-fg ez:lg:text-site-title">
+              <p data-el="body" className="ez:m-0 ez:whitespace-pre-line ez:font-display ez:text-site-heading ez:text-fg ez:lg:text-site-title">
                 {first}
               </p>
               {rest.map((p, i) => (
-                <p
+                <p data-el="body"
                   data-script={scriptOf(p)}
                   key={i}
                   className="ez:m-0 ez:whitespace-pre-line ez:text-site-body ez:leading-loose ez:text-muted"
@@ -713,7 +713,7 @@ export function Footer({
           )}
         >
           <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-3 ez:md:col-span-4">
-            <p data-script={scriptOf(storeName)} className="ez:m-0 ez:font-display ez:text-site-item ez:font-normal ez:text-fg">
+            <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:font-display ez:text-site-item ez:font-normal ez:text-fg">
               {storeName}
             </p>
             {(phone || contact.length > 0) && (
@@ -783,7 +783,7 @@ export function Footer({
           )}
           {business.length > 0 && (
             <div className="ez:grid ez:min-w-0 ez:content-start ez:md:col-span-4 ez:md:col-start-9">
-              <p className="ez:m-0 ez:mb-2.5 ez:text-site-small ez:font-normal ez:text-muted">
+              <p data-el="body" className="ez:m-0 ez:mb-2.5 ez:text-site-small ez:font-normal ez:text-muted">
                 {LANDING_LABEL.business}
               </p>
               {business.map((r) => (

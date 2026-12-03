@@ -185,13 +185,13 @@ export function Hero({ data, context }: SectionProps<"hero">) {
           {heading ? (
             <>
               {name && (
-                <p data-script={scriptOf(name)} className="ez:m-0 ez:mb-6 ez:text-site-small ez:font-normal ez:text-muted">
+                <p data-el="body" data-script={scriptOf(name)} className="ez:m-0 ez:mb-6 ez:text-site-small ez:font-normal ez:text-muted">
                   {name}
                 </p>
               )}
-              <h1 data-script={scriptOf(heading)} className={logo}>{heading}</h1>
+              <h1 data-el="title" data-script={scriptOf(heading)} className={logo}>{heading}</h1>
               {sub && (
-                <p
+                <p data-el="body"
                   data-slot="hero-sub"
                   className="ez:m-0 ez:mt-8 ez:max-w-110 ez:text-site-body ez:leading-relaxed ez:lg:text-site-counter"
                 >
@@ -200,7 +200,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
               )}
             </>
           ) : name ? (
-            <p data-script={scriptOf(name)} className={logo}>{name}</p>
+            <p data-el="body" data-script={scriptOf(name)} className={logo}>{name}</p>
           ) : (
             <Bar
               size="long"
@@ -224,11 +224,11 @@ export function Intro({ data }: SectionProps<"intro">) {
       className={cn(grid, "ez:text-fg")}
     >
       <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-8 ez:lg:col-span-6">
-        <h2 className={title}>{PLACE_TITLE.intro}</h2>
+        <h2 data-el="title" className={title}>{PLACE_TITLE.intro}</h2>
         <div className="ez:grid ez:max-w-150 ez:gap-6">
           {body.length ? (
             body.map((p, i) => (
-              <p
+              <p data-el="body"
                 key={i}
                 className="ez:m-0 ez:whitespace-pre-line ez:leading-loose"
               >
@@ -329,7 +329,7 @@ export function Menu({ data }: SectionProps<"menu">) {
       data-blank={empty ? "" : undefined}
       className="ez:grid ez:gap-12 ez:text-fg ez:lg:gap-16"
     >
-      <h2 className={display}>{PLACE_TITLE.menu}</h2>
+      <h2 data-el="title" className={display}>{PLACE_TITLE.menu}</h2>
       <div className="ez:grid ez:gap-x-gutter ez:gap-y-16 ez:md:grid-cols-2 ez:lg:grid-cols-3">
         {shown.map((g, i) => (
           <MenuColumn key={g ? g.id ?? "rest" : i} group={g} index={i} />
@@ -369,7 +369,7 @@ export function Store({ data, context }: SectionProps<"store_info">) {
       data-blank={blank ? "" : undefined}
       className="ez:grid ez:gap-12 ez:text-fg"
     >
-      <h2 className={display}>{PLACE_TITLE.store}</h2>
+      <h2 data-el="title" className={display}>{PLACE_TITLE.store}</h2>
       <article className={cn(rule, grid, "ez:border-y ez:py-12")}>
         <div className="ez:min-w-0 ez:lg:col-span-6">
           <Pic src={data.image} ratio={1.5} tone={3} />
@@ -445,7 +445,7 @@ export function Footer({
     >
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-18 ez:pb-12 ez:lg:pt-24 ez:lg:pb-16">
         <div className="ez:grid ez:gap-10 ez:text-site-small ez:md:grid-cols-12 ez:md:gap-x-gutter">
-          <p data-script={scriptOf(storeName)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-fg ez:md:col-span-5 ez:lg:text-site-title">
+          <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-fg ez:md:col-span-5 ez:lg:text-site-title">
             {storeName}
           </p>
           {(nav.length > 0 || links.length > 0) && (
@@ -489,7 +489,7 @@ export function Footer({
             "ez:mt-18 ez:grid ez:gap-4 ez:border-t ez:pt-6 ez:text-site-small ez:text-muted ez:lg:mt-24"
           )}
         >
-          <p className="ez:m-0 ez:max-w-225 ez:leading-relaxed">{legal}</p>
+          <p data-el="body" className="ez:m-0 ez:max-w-225 ez:leading-relaxed">{legal}</p>
           <nav
             aria-label={PLACE_TITLE.terms}
             className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2"

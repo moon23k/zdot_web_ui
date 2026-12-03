@@ -27,12 +27,12 @@ export function Hero({ data, context, variant }: SectionProps<"hero">) {
   const mark = (name: string, empty = blank) => ({ "data-slot": "hero", "data-variant": name, "data-blank": empty ? "" : undefined });
   const sub = title ? data.sub?.trim() || null : null;
   const heading = (size: string, inverse?: boolean) => {
-    const h1 = <h1 data-script={scriptOf(title)} className={cn("ez:m-0 ez:text-balance", size)}>{title}</h1>;
+    const h1 = <h1 data-el="title" data-script={scriptOf(title)} className={cn("ez:m-0 ez:text-balance", size)}>{title}</h1>;
     if (!sub) return h1;
     return (
       <div className="ez:grid ez:gap-5">
         {h1}
-        <p data-slot="hero-sub" className={cn("ez:m-0 ez:max-w-xl", !inverse && "ez:text-muted")}>
+        <p data-el="body" data-slot="hero-sub" className={cn("ez:m-0 ez:max-w-xl", !inverse && "ez:text-muted")}>
           {sub}
         </p>
       </div>

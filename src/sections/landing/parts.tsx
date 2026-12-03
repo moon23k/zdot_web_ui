@@ -113,14 +113,14 @@ export function StandInFooter({ storeName, phone, hours, address, business, link
   return (
     <footer data-slot="site-footer" className={cn(rule, "ez:border-t ez:text-fg")}>
       <div className="ez:mx-auto ez:grid ez:max-w-wrap ez:gap-6 ez:px-page ez:py-12 ez:text-site-note">
-        <p data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-counter ez:font-normal">{storeName}</p>
+        <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-counter ez:font-normal">{storeName}</p>
         <div className="ez:grid ez:gap-1 ez:text-muted">
           {address && <span>{address}</span>}
           {phone && <span>{phone}</span>}
           {hours && <span>{`${LANDING_LABEL.hours} ${hours}`}</span>}
         </div>
         <OutLinks links={links} />
-        {business.length > 0 && <p className="ez:m-0 ez:text-muted">{businessLine(business)}</p>}
+        {business.length > 0 && <p data-el="body" className="ez:m-0 ez:text-muted">{businessLine(business)}</p>}
         <nav aria-label={LANDING_LABEL.terms} className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2">
           {terms.map((t) => (
             <NextLink key={t.href} href={t.href} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", t.strong && "ez:font-medium ez:text-fg", focusRing)}>
@@ -139,9 +139,9 @@ export function StandInHero({ data, context }: SectionProps<"hero">) {
   return (
     <section data-slot="hero" data-blank={data.image || title ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg">
       <Pic src={data.image} ratio={1.5} />
-      {title ? <h1 data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-section">{title}</h1> : context.storeName && <p data-script={scriptOf(context.storeName)} className="ez:m-0 ez:text-site-section">{context.storeName}</p>}
+      {title ? <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-section">{title}</h1> : context.storeName && <p data-el="body" data-script={scriptOf(context.storeName)} className="ez:m-0 ez:text-site-section">{context.storeName}</p>}
       {title && sub && (
-        <p data-slot="hero-sub" className="ez:m-0 ez:text-muted">
+        <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:text-muted">
           {sub}
         </p>
       )}
@@ -154,11 +154,11 @@ export function IntroBlock({ data, title, id }: SectionProps<"intro"> & { title:
   return (
     <section data-slot="intro" id={id} data-blank={body.length ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg ez:lg:grid-cols-2 ez:lg:gap-gutter">
       <div className="ez:grid ez:content-start ez:gap-6">
-        <h2 data-script={scriptOf(title)} className={heading}>{title}</h2>
+        <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
         <div className="ez:grid ez:max-w-prose ez:gap-4">
           {body.length ? (
             body.map((p, i) => (
-              <p key={i} className="ez:m-0 ez:whitespace-pre-line ez:leading-relaxed">
+              <p data-el="body" key={i} className="ez:m-0 ez:whitespace-pre-line ez:leading-relaxed">
                 {p}
               </p>
             ))
@@ -180,7 +180,7 @@ export function MenuBlock({ data, title, id }: SectionProps<"menu"> & { title: s
   const empty = !menuItems(groups).length;
   return (
     <section data-slot="menu" id={id} data-blank={empty ? "" : undefined} className="ez:grid ez:gap-8 ez:text-fg">
-      <h2 data-script={scriptOf(title)} className={heading}>{title}</h2>
+      <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
       {empty ? (
         <dl className={cn(rule, "ez:m-0 ez:border-t")}>
           {[0, 1, 2].map((i) => (
@@ -219,7 +219,7 @@ export function StoreBlock({ data, title, id }: SectionProps<"store_info"> & { t
   return (
     <section data-slot="store-info" id={id} data-blank={data.address ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg ez:lg:grid-cols-2 ez:lg:gap-gutter">
       <div className="ez:grid ez:content-start ez:gap-6">
-        <h2 data-script={scriptOf(title)} className={heading}>{title}</h2>
+        <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
         <InfoList rows={visitRows(data)} />
         {data.company && data.company.length > 0 && <InfoList rows={data.company} />}
         <VisitActions data={data} />
@@ -232,7 +232,7 @@ export function StoreBlock({ data, title, id }: SectionProps<"store_info"> & { t
 export function LocationBlock({ data, title, id }: SectionProps<"location"> & { title: string; id: string }) {
   return (
     <section data-slot="location" id={id} data-blank={data.address ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg">
-      <h2 data-script={scriptOf(title)} className={heading}>{title}</h2>
+      <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
       <InfoList rows={visitRows(data)} />
       <VisitActions data={data} />
     </section>
@@ -244,7 +244,7 @@ export function CasesBlock({ data, title, id }: SectionProps<"case_grid"> & { ti
   const cases = data.cases ?? [];
   return (
     <section data-slot="case-grid" id={id} data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-8 ez:text-fg">
-      <h2 data-script={scriptOf(title)} className={heading}>{title}</h2>
+      <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
       <ul className="ez:m-0 ez:grid ez:list-none ez:gap-x-gutter ez:gap-y-10 ez:p-0 ez:md:grid-cols-2 ez:lg:grid-cols-3">
         {cases.length
           ? cases.map((c) => (

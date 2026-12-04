@@ -17,7 +17,7 @@ const cover = "ez:relative ez:block ez:aspect-[4/3] ez:w-full ez:overflow-hidden
 
 const tile = "ez:absolute ez:bottom-3 ez:left-3 ez:block ez:size-10 ez:overflow-hidden ez:rounded-md ez:border-2 ez:border-solid ez:border-surface ez:bg-surface-alt";
 
-const foot = "ez:mt-auto ez:flex ez:items-baseline ez:justify-between ez:gap-3 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-3 ez:text-site-small";
+const foot = "ez:mt-auto ez:grid ez:gap-0.5 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-3 ez:text-site-small";
 
 function Cover({ store }: { store: NeighborStore }) {
   const photo = store.cover_url || null;
@@ -29,9 +29,9 @@ function Cover({ store }: { store: NeighborStore }) {
       ) : logo ? (
         <Image src={logo} alt="" fill unoptimized sizes="(max-width: 768px) 80vw, 400px" className="ez:object-contain ez:p-[12%]" />
       ) : null}
-      {photo && (
-        <span data-el="logo" data-empty={logo ? undefined : ""} className={tile}>
-          {logo && <Image src={logo} alt="" fill unoptimized sizes="40px" className="ez:object-cover" />}
+      {photo && logo && (
+        <span data-el="logo" className={tile}>
+          <Image src={logo} alt="" fill unoptimized sizes="40px" className="ez:object-cover" />
         </span>
       )}
     </span>
@@ -52,8 +52,8 @@ export function NeighborCard({ store, from, className }: { store: NeighborStore;
           {meta.length > 0 && <span className="ez:truncate ez:text-site-small ez:text-muted">{meta.join(" · ")}</span>}
         </span>
         <span className={foot}>
-          {guest && <span data-script={scriptOf(guest)} className="ez:min-w-0 ez:truncate ez:text-muted">{guest}</span>}
-          <span className={cn("ez:shrink-0 ez:text-fg", !guest && "ez:ml-auto")}>{store.perk}</span>
+          {guest && <span data-script={scriptOf(guest)} className="ez:text-muted">{guest}</span>}
+          <span className="ez:text-fg">{store.perk}</span>
         </span>
       </span>
     </a>

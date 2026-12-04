@@ -15,6 +15,7 @@ import { CARE_ID, CARE_TITLE } from "./shared";
 import type { CareFooterProps, CareHeaderProps } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { linkTarget } from "../shop/shared";
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:px-page";
 
@@ -143,7 +144,7 @@ export function Footer({ storeName, phone, hours, address, business, links, term
           {terms.length > 0 && (
             <nav aria-label={CARE_TITLE.terms} className="ez:flex ez:flex-wrap ez:gap-x-4 ez:gap-y-1 ez:text-site-small">
               {terms.map((t) => (
-                <NextLink key={t.href} href={t.href} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", t.strong && "ez:font-medium ez:text-fg", focusRing)}>
+                <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", t.strong && "ez:font-medium ez:text-fg", focusRing)}>
                   {t.label}
                 </NextLink>
               ))}

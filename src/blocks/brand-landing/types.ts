@@ -1,5 +1,5 @@
 import type { NeighborStore } from "../../renderer/registry";
-import type { Design } from "../../types";
+import type { Business, Design } from "../../types";
 
 export type BrandSignature = { id: string; name: string; price: number; sale_price: number | null; image_url: string | null; url: string };
 
@@ -30,3 +30,5 @@ export type BrandPage = {
   courses?: BrandCourseStop[] | null;
   share: { url: string; qr_url: string };
 };
+
+export type BrandLegal = { storeName: string; business: Business | null; hosting: string; policies: { key: string; title: string }[] };

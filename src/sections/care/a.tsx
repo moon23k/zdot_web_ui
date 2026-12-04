@@ -12,6 +12,7 @@ import { CARE_ID, CARE_TITLE } from "./shared";
 import type { CareFooterProps, CareHeaderProps } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { linkTarget } from "../shop/shared";
 
 const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 
@@ -388,7 +389,7 @@ export function Footer({ storeName, phone, hours, address, legal, nav, links, te
           <p data-el="body" className="ez:m-0 ez:max-w-225 ez:leading-relaxed">{legal}</p>
           <nav aria-label={CARE_TITLE.terms} className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2">
             {terms.map((t) => (
-              <NextLink key={t.href} href={t.href} className={cn(quiet, t.strong && "ez:font-medium ez:text-fg")}>
+              <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn(quiet, t.strong && "ez:font-medium ez:text-fg")}>
                 {t.label}
               </NextLink>
             ))}

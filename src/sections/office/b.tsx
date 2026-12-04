@@ -14,6 +14,7 @@ import { OFFICE_ID, OFFICE_TITLE } from "./shared";
 import type { OfficeFooterProps, OfficeHeaderProps } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { linkTarget } from "../shop/shared";
 
 const HOME = {
   header:
@@ -160,7 +161,7 @@ export function Footer({ phone, hours, address, business, links, terms }: Office
             {terms.length > 0 && (
               <nav aria-label={OFFICE_TITLE.terms} className="ez:flex ez:flex-wrap ez:gap-x-4 ez:gap-y-1">
                 {terms.map((t) => (
-                  <NextLink key={t.href} href={t.href} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", t.strong && "ez:font-medium ez:text-fg", focusRing)}>
+                  <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", t.strong && "ez:font-medium ez:text-fg", focusRing)}>
                     {t.label}
                   </NextLink>
                 ))}

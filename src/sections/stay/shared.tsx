@@ -1,6 +1,6 @@
 import type { Business } from "../../types";
 import { dayLabel, won } from "../../utils/format";
-import { legalLine } from "../shop/shared";
+import { legalLine, termLinks } from "../shop/shared";
 import type { FooterLink } from "../shop/types";
 import { SOLD_OUT_TODAY, type AddOn, type Room } from "../template/data";
 import type { AddOnView, RoomView, StayFooterProps, StayHeaderProps, StayNavItem } from "./types";
@@ -117,7 +117,7 @@ export function stayFooter({
       { label: "회원가입", href: "/signup" },
       { label: "예약 내역", href: "/orders" },
     ],
-    terms: policies.filter((p) => LEGAL.has(p.key)).map((p) => ({ label: p.title, href: policyHref(p.key), strong: p.key === "privacy" })),
+    terms: termLinks(policies, policyHref, business),
   };
 }
 

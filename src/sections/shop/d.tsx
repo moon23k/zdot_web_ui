@@ -12,7 +12,7 @@ import { discountRate, won } from "../../utils/format";
 import { focusRing } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
 import { ShopNavLinks } from "./nav";
-import { BEST_HREF, categoryHref, fillCols, FRESH_HREF, lastOdd, PRODUCTS_HREF, productView, SHOP_TITLE, shownCount } from "./shared";
+import { BEST_HREF, categoryHref, fillCols, FRESH_HREF, lastOdd, linkTarget, PRODUCTS_HREF, productView, SHOP_TITLE, shownCount } from "./shared";
 import { SHELF_DEFAULTS, SHELF_RATIO, shelfCols, shelfOf, shelfSizes, shelfView, type Shelf } from "./shelf";
 import type { CatalogPromo, FooterLink, ShopFooterProps, ShopHeaderProps, ShopListProps } from "./types";
 import { Won } from "../../components/price";
@@ -126,7 +126,7 @@ function FooterColumn({ title, items }: { title: string; items: FooterLink[] }) 
       <ul className="ez:m-0 ez:grid ez:list-none ez:gap-1.5 ez:p-0 ez:text-site-note">
         {items.map((l) => (
           <li key={l.href}>
-            <NextLink href={l.href} className={cn("ez:no-underline ez:hover:text-fg", l.strong ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}>
+            <NextLink href={l.href} {...linkTarget(l)} className={cn("ez:no-underline ez:hover:text-fg", l.strong ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}>
               {l.label}
             </NextLink>
           </li>

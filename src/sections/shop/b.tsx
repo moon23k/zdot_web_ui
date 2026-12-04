@@ -12,7 +12,7 @@ import { discountRate, won } from "../../utils/format";
 import { focusRing } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
 import { ShopNavLinks } from "./nav";
-import { alone, BEST_HREF, categoryHref, fillCols, fives, FRESH_HREF, PRODUCTS_HREF, productView, ROW_ITEM, SHOP_TITLE, shownCount } from "./shared";
+import { alone, BEST_HREF, categoryHref, fillCols, fives, FRESH_HREF, linkTarget, PRODUCTS_HREF, productView, ROW_ITEM, SHOP_TITLE, shownCount } from "./shared";
 import { SHELF_DEFAULTS, SHELF_RATIO, shelfCols, shelfOf, shelfSizes, shelfView, type Shelf } from "./shelf";
 import type { FooterLink, ShopFooterProps, ShopHeaderProps, ShopListProps } from "./types";
 import { Won } from "../../components/price";
@@ -115,6 +115,7 @@ function FooterColumn({ title, items }: { title: string; items: FooterLink[] }) 
         <NextLink
           key={l.href}
           href={l.href}
+          {...linkTarget(l)}
           className={cn("ez:self-start ez:text-site-note ez:leading-loose ez:no-underline ez:hover:text-fg", l.strong ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}
         >
           {l.label}

@@ -1,7 +1,6 @@
 import type { Business } from "../../types";
 import { businessRows } from "../quote/shared";
-import { legalLine } from "../shop/shared";
-import type { FooterLink } from "../shop/types";
+import { legalLine, termLinks } from "../shop/shared";
 import type { MenuGroup, MenuItem, PlaceLink } from "../template/data";
 import type { LandingAnchor, LandingFooterProps, LandingNavItem } from "./types";
 
@@ -63,8 +62,6 @@ export function telHref(phone: string): string {
   return `tel:${phone.replace(/[^0-9+]/g, "")}`;
 }
 
-const LEGAL = new Set(["terms", "privacy"]);
-
 export type LandingFooterInput = {
   storeName: string;
   business: Business | null;
@@ -78,7 +75,6 @@ export type LandingFooterInput = {
 };
 
 export function landingFooter({ storeName, business, hosting, policies, hours, address, links, policyHref, nav }: LandingFooterInput): LandingFooterProps {
-  const terms: FooterLink[] = policies.filter((p) => LEGAL.has(p.key)).map((p) => ({ label: p.title, href: policyHref(p.key), strong: p.key === "privacy" }));
   return {
     storeName,
     phone: business?.cs_phone ?? null,
@@ -88,6 +84,6 @@ export function landingFooter({ storeName, business, hosting, policies, hours, a
     business: businessRows(storeName, business, hosting),
     nav,
     links: links ?? [],
-    terms,
+    terms: termLinks(policies, policyHref, business),
   };
 }

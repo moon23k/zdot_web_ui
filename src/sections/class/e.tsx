@@ -10,7 +10,7 @@ import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
-import { fillCols } from "../shop/shared";
+import { fillCols, linkTarget } from "../shop/shared";
 import type { FooterLink } from "../shop/types";
 import { MAP_LABEL, SampleMap } from "../stay/map";
 import type { ClassCard, Session } from "../template/data";
@@ -98,7 +98,7 @@ function FooterColumn({ heading, items }: { heading: string; items: FooterLink[]
       <ul className="ez:m-0 ez:grid ez:list-none ez:gap-2 ez:p-0 ez:text-site-small">
         {items.map((l) => (
           <li key={l.href}>
-            <NextLink href={l.href} className={cn("ez:no-underline ez:hover:text-fg", l.strong ? "ez:text-muted" : "ez:text-site-off", focusRing)}>
+            <NextLink href={l.href} {...linkTarget(l)} className={cn("ez:no-underline ez:hover:text-fg", l.strong ? "ez:text-muted" : "ez:text-site-off", focusRing)}>
               {l.label}
             </NextLink>
           </li>

@@ -61,3 +61,19 @@ function StayExample() {
 }
 
 export const Stay: StoryObj = { name: "숙박 · 쇼룸", render: () => <StayExample /> };
+
+function NoRegistrationExample() {
+  return (
+    <SiteFooter
+      storeName="온기상점"
+      business={{ ...business, registration_no: "" }}
+      hosting="자사닷"
+      policies={[
+        { key: "terms", title: "이용약관" },
+        { key: "privacy", title: "개인정보처리방침" },
+      ]}
+    />
+  );
+}
+
+export const NoRegistration: StoryObj = { name: "사업자등록번호 없음", render: () => <NoRegistrationExample /> };

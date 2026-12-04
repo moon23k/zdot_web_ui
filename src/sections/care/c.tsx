@@ -16,6 +16,7 @@ import { CARE_ID, CARE_TITLE } from "./shared";
 import type { CareFooterProps, CareHeaderProps } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { linkTarget } from "../shop/shared";
 
 const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 
@@ -117,7 +118,7 @@ export function Footer({ storeName, phone, hours, address, legal, business, nav,
           )}
           <nav aria-label={CARE_TITLE.terms} className="ez:grid ez:content-start ez:justify-items-start ez:gap-2 ez:lg:col-span-2 ez:lg:col-start-11">
             {terms.map((t) => (
-              <NextLink key={t.href} href={t.href} className={cn(muted, t.strong && "ez:font-medium ez:text-fg")}>
+              <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn(muted, t.strong && "ez:font-medium ez:text-fg")}>
                 {t.label}
               </NextLink>
             ))}

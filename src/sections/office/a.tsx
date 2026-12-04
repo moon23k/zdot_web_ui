@@ -13,6 +13,7 @@ import { businessLine } from "../quote/shared";
 import { OFFICE_ID, OFFICE_TITLE } from "./shared";
 import type { OfficeFooterProps, OfficeHeaderProps } from "./types";
 import { scriptOf } from "../../utils/writing";
+import { linkTarget } from "../shop/shared";
 
 const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 
@@ -237,7 +238,7 @@ export function Footer({ storeName, phone, hours, address, business, nav, links,
         <div className={cn(rule, "ez:grid ez:gap-6 ez:border-t ez:pt-8 ez:text-site-small ez:text-muted ez:md:col-span-12 ez:md:mt-6 ez:lg:col-span-8 ez:lg:col-start-3")}>
           <nav aria-label={OFFICE_TITLE.terms} className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2">
             {terms.map((t) => (
-              <NextLink key={t.href} href={t.href} className={cn(quiet, t.strong && "ez:font-medium ez:text-fg")}>
+              <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn(quiet, t.strong && "ez:font-medium ez:text-fg")}>
                 {t.label}
               </NextLink>
             ))}

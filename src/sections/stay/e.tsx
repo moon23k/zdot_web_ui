@@ -17,6 +17,7 @@ import { addOnView, roomNotes, ROOMS_HREF, roomView, sameExtra, STAY_TITLE, stay
 import type { RoomView, StayFooterProps, StayHeaderProps, StayListProps, StaySearch } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { linkTarget } from "../shop/shared";
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 
@@ -75,6 +76,7 @@ function FooterColumn({ title, items }: { title: string; items: FooterLink[] }) 
         <NextLink
           key={l.href}
           href={l.href}
+          {...linkTarget(l)}
           className={cn("ez:self-start ez:text-site-small ez:leading-loose ez:no-underline ez:hover:text-fg", l.strong ? "ez:text-fg" : "ez:text-site-off", focusRing)}
         >
           {l.label}

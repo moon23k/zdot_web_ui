@@ -9,7 +9,7 @@ import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { focusRing, textLink } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
-import { lastOdd, ROW_ITEM } from "../shop/shared";
+import { lastOdd, linkTarget, ROW_ITEM } from "../shop/shared";
 import { MAP_LABEL, SampleMap } from "../stay/map";
 import type { FooterLink } from "../shop/types";
 import type { ClassCard, Session } from "../template/data";
@@ -440,7 +440,7 @@ export function Footer({ storeName, phone, hours, legal, classes, guide, account
             {terms.length > 0 && (
               <nav aria-label="약관" className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2 ez:text-site-body">
                 {terms.map((l) => (
-                  <NextLink key={l.href} href={l.href} className={cn("ez:text-fg ez:no-underline ez:underline-offset-4 ez:hover:underline", l.strong && "ez:font-medium", focusRing)}>
+                  <NextLink key={l.href} href={l.href} {...linkTarget(l)} className={cn("ez:text-fg ez:no-underline ez:underline-offset-4 ez:hover:underline", l.strong && "ez:font-medium", focusRing)}>
                     {l.label}
                   </NextLink>
                 ))}

@@ -11,8 +11,10 @@ import { ScopedRoot, scopedVars } from "../../theme/theme-root";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { scriptOf } from "../../utils/writing";
+import { legalFacts, termLinks } from "../../sections/shop/shared";
+import { BrandFooter } from "./brand-footer";
 import { ShareButton } from "./share-button";
-import type { BrandLinks, BrandPage, BrandVisit } from "./types";
+import type { BrandLegal, BrandLinks, BrandPage, BrandVisit } from "./types";
 
 export const BRAND_LABEL = {
   story: "STORY",
@@ -26,6 +28,8 @@ export const BRAND_LABEL = {
   hours: "영업시간",
   closed: "쉬는 날",
   open: "영업 중",
+  business: "사업자 정보",
+  privacy: "개인정보처리방침",
 } as const;
 
 const BRAND_ID = { story: "story", signature: "signature", visit: "visit" } as const;
@@ -273,7 +277,22 @@ function Courses({ items }: { items: NonNullable<BrandPage["courses"]> }) {
   );
 }
 
-export function BrandLanding({ brand, shopHref = "/shop" }: { brand: BrandPage; shopHref?: string }) {
+function legalOf({ storeName, business, hosting, policies }: BrandLegal) {
+  const f = legalFacts(storeName, business, hosting);
+  const facts = [
+    f.ceo && `대표자 ${f.ceo}`,
+    f.address && `주소 ${f.address}`,
+    f.phone && `전화 ${f.phone}`,
+    f.email && `이메일 ${f.email}`,
+    f.registration && `사업자등록번호 ${f.registration}`,
+    f.mailOrderExempt ? "통신판매업 신고 면제" : f.mailOrder && `통신판매업 신고번호 ${f.mailOrder}`,
+    `호스팅 제공 ${f.hosting}`,
+  ].filter((v): v is string => Boolean(v));
+  const links = termLinks(policies, (key) => `/policy/${key}`, business).map((l) => (l.strong ? { ...l, label: BRAND_LABEL.privacy } : l));
+  return { title: `${f.name} ${BRAND_LABEL.business}`, links, facts };
+}
+
+export function BrandLanding({ brand, shopHref = "/shop", legal }: { brand: BrandPage; shopHref?: string; legal?: BrandLegal | null }) {
   const vars = scopedVars(brand.design);
   const meta = metaLine(brand.meta);
   const tagline = brand.tagline?.trim() || null;
@@ -372,7 +391,7 @@ export function BrandLanding({ brand, shopHref = "/shop" }: { brand: BrandPage; 
           <Courses items={courses} />
         </Section>
       )}
-      <div className="ez:h-14 ez:lg:h-24" />
+      {legal ? <BrandFooter {...legalOf(legal)} className={cn(wrap, "ez:pt-14 ez:pb-8 ez:lg:pt-24 ez:lg:pb-14")} /> : <div className="ez:h-14 ez:lg:h-24" />}
       <div data-slot="brand-bar" className="ez:sticky ez:bottom-0 ez:z-10 ez:mt-auto ez:flex ez:gap-2.5 ez:bg-linear-to-t ez:from-surface ez:from-70% ez:to-transparent ez:px-4 ez:pt-3 ez:pb-[max(1.625rem,env(safe-area-inset-bottom))] ez:lg:hidden">
         <ShopLink href={shopHref} className="ez:h-13.5 ez:flex-1" />
         <ShareButton url={brand.share.url} title={brand.name} text={tagline} className="ez:size-13.5" />

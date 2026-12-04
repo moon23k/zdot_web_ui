@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 import { DotLine } from "../../components/dot-line";
 import type { Business } from "../../types";
-import { registrationText } from "../../utils/format";
-import { legalLine } from "../shop/shared";
+import { legalFacts, legalLine, termLinks } from "../shop/shared";
 import type { FooterLink } from "../shop/types";
 import type { Case, QuoteFigures } from "../template/data";
 import type { BusinessRow, CaseView, QuoteFooterProps, QuoteHeaderProps, QuoteNavItem } from "./types";
@@ -88,14 +87,15 @@ export function quoteLinks(signedIn?: boolean): QuoteHeaderProps["links"] {
 }
 
 export function businessRows(storeName: string, business: Business | null, hosting: string): BusinessRow[] {
-  const rows: [string, string | null | undefined][] = [
-    ["상호", business?.name || storeName],
-    ["대표", business?.ceo_name],
-    ["사업자등록번호", business?.registration_no && registrationText(business.registration_no)],
-    ["통신판매업 신고", business?.mail_order_exempt ? "면제" : business?.mail_order_no],
-    ["주소", business?.address],
-    ["이메일", business?.cs_email],
-    ["호스팅 제공", hosting],
+  const f = legalFacts(storeName, business, hosting);
+  const rows: [string, string | null][] = [
+    ["상호", f.name],
+    ["대표", f.ceo],
+    ["사업자등록번호", f.registration],
+    ["통신판매업 신고", f.mailOrderExempt ? "면제" : f.mailOrder],
+    ["주소", f.address],
+    ["이메일", f.email],
+    ["호스팅 제공", f.hosting],
   ];
   return rows.filter((r): r is [string, string] => Boolean(r[1])).map(([label, value]) => ({ label, value }));
 }
@@ -138,7 +138,7 @@ export function quoteFooter({
     account: [
       { label: QUOTE_TITLE.login, href: "/login" },
     ],
-    terms: policies.filter((p) => LEGAL.has(p.key)).map((p) => ({ label: p.title, href: policyHref(p.key), strong: p.key === "privacy" })),
+    terms: termLinks(policies, policyHref, business),
   };
 }
 

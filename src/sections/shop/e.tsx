@@ -15,7 +15,7 @@ import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
 import { guideRows } from "./defaults";
 import { BestShelf, type BestTab } from "./e-best";
 import { ShopNavLinks } from "./nav";
-import { BEST_HREF, FRESH_HREF, lastOdd, PRODUCTS_HREF, productView, SHOP_TITLE, shownCount } from "./shared";
+import { BEST_HREF, FRESH_HREF, lastOdd, linkTarget, PRODUCTS_HREF, productView, SHOP_TITLE, shownCount } from "./shared";
 import { SHELF_DEFAULTS, SHELF_RATIO, shelfCols, shelfOf, shelfSizes, shelfView, type Shelf } from "./shelf";
 import type { CatalogPromo, FooterLink, ShopFooterProps, ShopHeaderProps, ShopListProps } from "./types";
 import { Won } from "../../components/price";
@@ -188,7 +188,7 @@ function FooterColumn({ heading, items }: { heading: string; items: FooterLink[]
       <ul className="ez:m-0 ez:grid ez:list-none ez:gap-2 ez:p-0 ez:text-site-small">
         {items.map((l) => (
           <li key={l.href}>
-            <NextLink href={l.href} className={cn("ez:no-underline ez:hover:text-fg", l.strong ? "ez:text-muted" : "ez:text-site-off", focusRing)}>
+            <NextLink href={l.href} {...linkTarget(l)} className={cn("ez:no-underline ez:hover:text-fg", l.strong ? "ez:text-muted" : "ez:text-site-off", focusRing)}>
               {l.label}
             </NextLink>
           </li>

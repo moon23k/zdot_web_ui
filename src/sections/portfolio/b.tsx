@@ -11,6 +11,7 @@ import { PortfolioNavLinks } from "./nav";
 import { PORTFOLIO_ID, PORTFOLIO_TITLE } from "./shared";
 import type { PortfolioFooterProps, PortfolioHeaderProps } from "./types";
 import { scriptOf } from "../../utils/writing";
+import { linkTarget } from "../shop/shared";
 
 const COLUMN = { no: "번호", name: "이름", category: "카테고리", area: "지역 · 규모", list: "작업 목록" } as const;
 
@@ -255,7 +256,7 @@ export function Footer({ storeName, phone, hours, address, legal, links, terms }
             )}
             <nav aria-label={LANDING_LABEL.terms} className="ez:grid ez:min-w-0 ez:content-start ez:lg:col-span-2 ez:lg:col-start-11 ez:lg:justify-items-end">
               {terms.map((t) => (
-                <NextLink key={t.href} href={t.href} className={cn(quiet, t.strong && "ez:text-fg")}>
+                <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn(quiet, t.strong && "ez:text-fg")}>
                   {t.label}
                 </NextLink>
               ))}

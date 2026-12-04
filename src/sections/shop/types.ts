@@ -17,7 +17,7 @@ export type ShopHeaderProps = {
   links: { search: string; account: ShopNavItem; likes: string; cart: string };
 };
 
-export type FooterLink = { label: string; href: string; strong?: boolean };
+export type FooterLink = { label: string; href: string; strong?: boolean; external?: boolean };
 
 export type ShopFooterProps = {
   storeName: string;

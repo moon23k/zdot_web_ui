@@ -18,6 +18,7 @@ import {
 import type { PlaceFooterProps, PlaceHeaderProps } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { linkTarget } from "../shop/shared";
 
 const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 
@@ -498,6 +499,7 @@ export function Footer({
               <NextLink
                 key={t.href}
                 href={t.href}
+                {...linkTarget(t)}
                 className={cn(quiet, t.strong && "ez:font-medium ez:text-fg")}
               >
                 {t.label}

@@ -18,6 +18,7 @@ import type { RoomView, StayFooterProps, StayHeaderProps, StayListProps } from "
 import { MAP_LABEL, SampleMap } from "./map";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { linkTarget } from "../shop/shared";
 
 const bleed = "ez:mx-[calc(50%-50vw)]";
 
@@ -670,7 +671,7 @@ export function Footer({ storeName, phone, hours, legal, stay, guide, account, t
             {terms.length > 0 && (
               <nav aria-label={STAY_TITLE.terms} className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2 ez:text-site-body">
                 {terms.map((l) => (
-                  <NextLink key={l.href} href={l.href} className={cn("ez:text-fg ez:no-underline ez:underline-offset-4 ez:hover:underline", l.strong && "ez:font-medium", focusRing)}>
+                  <NextLink key={l.href} href={l.href} {...linkTarget(l)} className={cn("ez:text-fg ez:no-underline ez:underline-offset-4 ez:hover:underline", l.strong && "ez:font-medium", focusRing)}>
                     {l.label}
                   </NextLink>
                 ))}

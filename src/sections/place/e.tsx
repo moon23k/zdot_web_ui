@@ -21,6 +21,7 @@ import type { MenuGroup, MenuItem, PlaceLink } from "../template/data";
 import { PLACE_ID, PLACE_TITLE } from "./shared";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { linkTarget } from "../shop/shared";
 
 export const nightRule = "ez:border-0 ez:border-solid ez:border-site-line";
 
@@ -770,6 +771,7 @@ export function Footer({
                 <NextLink
                   key={t.href}
                   href={t.href}
+                  {...linkTarget(t)}
                   className={cn(
                     quiet,
                     "ez:justify-self-start",

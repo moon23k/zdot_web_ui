@@ -16,6 +16,7 @@ import { OPTION_GRID, OptionCell, StarterForm, starterState } from "./starter";
 import type { QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { linkTarget } from "../shop/shared";
 
 const line = "ez:border-0 ez:border-solid ez:border-site-line";
 
@@ -672,7 +673,7 @@ export function Footer({ storeName, phone, hours, business, nav, guide, account,
         <div className={cn(line, "ez:mt-12 ez:flex ez:flex-wrap ez:items-center ez:gap-x-6 ez:gap-y-3 ez:border-t ez:pt-5 ez:text-site-small")}>
           <nav aria-label={QUOTE_TITLE.terms} className="ez:flex ez:flex-wrap ez:gap-6">
             {terms.map((t) => (
-              <NextLink key={t.href} href={t.href} className={cn("ez:no-underline", t.strong ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}>
+              <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn("ez:no-underline", t.strong ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}>
                 {t.label}
               </NextLink>
             ))}

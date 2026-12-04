@@ -1,6 +1,6 @@
 import type { NavCategory } from "../../blocks/site-header/header-nav";
 import type { Business } from "../../types";
-import { legalLine } from "../shop/shared";
+import { legalLine, termLinks } from "../shop/shared";
 import type { FooterLink } from "../shop/types";
 import type { Session } from "../template/data";
 import type { ClassFooterProps, ClassHeaderProps, ClassNavItem, SessionView } from "./types";
@@ -105,7 +105,7 @@ export function classFooter({
       { label: "회원가입", href: "/signup" },
       { label: "예약 내역", href: "/orders" },
     ],
-    terms: policies.filter((p) => LEGAL.has(p.key)).map((p) => ({ label: p.title, href: policyHref(p.key), strong: p.key === "privacy" })),
+    terms: termLinks(policies, policyHref, business),
   };
 }
 

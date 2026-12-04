@@ -10,3 +10,6 @@
   max-width: none;
   padding: 0;
 }
+.ez-root:has(> .ez-main [data-slot="brand-footer"]) > [data-slot="site-footer"] {
+  display: none;
+}

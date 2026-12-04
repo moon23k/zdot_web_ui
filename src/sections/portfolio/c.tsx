@@ -13,6 +13,7 @@ import { businessLine } from "../quote/shared";
 import { PORTFOLIO_ID, PORTFOLIO_TITLE } from "./shared";
 import type { PortfolioFooterProps, PortfolioHeaderProps } from "./types";
 import { scriptOf } from "../../utils/writing";
+import { linkTarget } from "../shop/shared";
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:px-page";
 
@@ -104,6 +105,7 @@ export function Footer({ storeName, phone, hours, address, legal, business, nav,
               <NextLink
                 key={t.href}
                 href={t.href}
+                {...linkTarget(t)}
                 className={cn(t.strong ? "ez:text-fg ez:underline ez:underline-offset-4" : "ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}
               >
                 {t.label}

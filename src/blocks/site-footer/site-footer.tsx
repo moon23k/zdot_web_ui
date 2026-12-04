@@ -4,13 +4,15 @@ import { ButtonLink } from "../../components/button";
 import { cn } from "../../utils/cn";
 import { footerMark } from "../../utils/styles";
 import { SHOP_DESIGNS, shopFooter } from "../../sections/shop";
-import { legalLine } from "../../sections/shop/shared";
+import { bizCheckHref, BIZ_CHECK_LABEL, legalParts, linkTarget, termLinks } from "../../sections/shop/shared";
+import { DotLine } from "../../components/dot-line";
 import { STAY_DESIGNS, stayFooter } from "../../sections/stay";
 import { CLASS_DESIGNS, classFooter } from "../../sections/class";
 import { QUOTE_DESIGNS, quoteFooter } from "../../sections/quote";
 import { LANDINGS, landingDesign, landingFooter, landingLinks, type StoreLinks } from "../../sections/landing";
 import { bySkin } from "../../templates/skin";
 import type { ShopSkin } from "../../templates/types";
+import type { FooterLink } from "../../sections/shop/types";
 import { PathSwitch } from "../site-header/path-switch";
 import { scriptOf } from "../../utils/writing";
 import { homeAnchors } from "../../utils/home";
@@ -59,15 +61,24 @@ export function SiteFooter({
   const QuoteSkin = main === "quote" ? bySkin(QUOTE_DESIGNS, skin)?.Footer : undefined;
   const LandingSkin = landingDesign(main, skin)?.Footer;
   const guide = GUIDE[main] ?? GUIDE.shop;
-  const legal = legalLine(storeName, business, hosting);
-  const columns: { title: string; items: [string, string, boolean?][] }[] = [
-    { title: "이용 안내", items: policies.filter((p) => !LEGAL.has(p.key)).map((p) => [p.key === "returns" ? guide.returns : p.title, policyHref(p.key)]) },
-    { title: "마이페이지", items: [["로그인", "/login"], ...guide.account] },
-    { title: "약관", items: policies.filter((p) => LEGAL.has(p.key)).map((p) => [p.title, policyHref(p.key), p.key === "privacy"]) },
+  const parts = legalParts(storeName, business, hosting);
+  const legal = <DotLine items={parts} />;
+  const check = bizCheckHref(business?.registration_no);
+  const checkLink = check ? (
+    <a key="check" href={check} {...linkTarget({ external: true })} className={link}>
+      {BIZ_CHECK_LABEL}
+    </a>
+  ) : null;
+  const columns: { title: string; items: FooterLink[] }[] = [
+    { title: "이용 안내", items: policies.filter((p) => !LEGAL.has(p.key)).map((p) => ({ label: p.key === "returns" ? guide.returns : p.title, href: policyHref(p.key) })) },
+    { title: "마이페이지", items: [{ label: "로그인", href: "/login" }, ...guide.account.map(([label, href]) => ({ label, href }))] },
+    { title: "약관", items: termLinks(policies, policyHref, business) },
   ];
   const line = (
     <footer data-slot="site-footer" data-variant="line" className="ez:border-0 ez:border-t ez:border-solid ez:border-site-line">
-      <p data-script={scriptOf(legal)} className="ez:m-0 ez:mx-auto ez:max-w-wrap ez:px-page ez:py-10 ez:text-site-small ez:text-muted">{legal}</p>
+      <p data-script={scriptOf(legal)} className="ez:m-0 ez:mx-auto ez:max-w-wrap ez:px-page ez:py-10 ez:text-site-small ez:text-muted">
+        <DotLine items={checkLink ? [...parts, checkLink] : parts} />
+      </p>
     </footer>
   );
   const full = Skin ? (
@@ -106,9 +117,9 @@ export function SiteFooter({
           {columns.map((c) => (
             <nav key={c.title} aria-label={c.title} className="ez:flex ez:flex-col ez:gap-3">
               <span data-script={scriptOf(c.title)} className="ez:mb-1 ez:text-site-small ez:text-muted">{c.title}</span>
-              {c.items.map(([label, href, strong]) => (
-                <NextLink key={href} href={href} className={cn(link, strong && "ez:font-medium")}>
-                  {label}
+              {c.items.map((l) => (
+                <NextLink key={l.href} href={l.href} {...linkTarget(l)} className={cn(link, l.strong && "ez:font-medium")}>
+                  {l.label}
                 </NextLink>
               ))}
             </nav>

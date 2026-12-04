@@ -13,6 +13,7 @@ import type { LandingFooterProps, LandingHeaderProps } from "../landing/types";
 import type { MenuGroup } from "../template/data";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { linkTarget } from "../shop/shared";
 
 export const glass = "ez:fx-glass";
 
@@ -309,7 +310,7 @@ export function AuroraFooter({ storeName, phone, hours, address, legal, business
           {terms.length > 0 && (
             <Column head={LANDING_LABEL.terms} span="ez:md:col-span-2">
               {terms.map((t) => (
-                <NextLink key={t.href} href={t.href} className={cn(quiet, "ez:justify-self-start", t.strong && "ez:text-fg")}>
+                <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn(quiet, "ez:justify-self-start", t.strong && "ez:text-fg")}>
                   {t.label}
                 </NextLink>
               ))}

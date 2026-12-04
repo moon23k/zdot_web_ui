@@ -9,7 +9,7 @@ import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { Bar, BlankButton, BlankPrice, BlankStars, Lines } from "../kit";
-import { fillCols, ROW_ITEM } from "../shop/shared";
+import { fillCols, linkTarget, ROW_ITEM } from "../shop/shared";
 import type { FooterLink } from "../shop/types";
 import type { Room } from "../template/data";
 import { DateInput, DateText, GuestSelect, NightsText, SelectedDot, StayForm } from "./booking";
@@ -88,6 +88,7 @@ function FooterColumn({ title, items }: { title: string; items: FooterLink[] }) 
         <NextLink
           key={l.href}
           href={l.href}
+          {...linkTarget(l)}
           className={cn("ez:self-start ez:text-site-note ez:leading-loose ez:no-underline ez:hover:text-fg", l.strong ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}
         >
           {l.label}

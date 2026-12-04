@@ -17,6 +17,7 @@ import type { QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
+import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 
@@ -339,7 +340,12 @@ function BigReview({ review, product }: { review: Review; product?: ProductSumma
       {review.date && <span>{review.date}</span>}
     </div>
   );
-  const text = <p data-el="body" data-script={scriptOf(review.body)} className="ez:m-0 ez:text-site-heading ez:text-pretty ez:text-fg ez:md:text-site-logo/snug">{review.body}</p>;
+  const text = (
+    <>
+      <p data-el="body" data-script={scriptOf(review.body)} className="ez:m-0 ez:text-site-heading ez:text-pretty ez:text-fg ez:md:text-site-logo/snug">{review.body}</p>
+      <ReviewPhotos photos={review.photos} className="ez:mt-6" />
+    </>
+  );
   const item = (
     <div className={cn(rule, "ez:grid ez:justify-items-start ez:gap-4.5 ez:border-t ez:pt-5")}>
       {product && <span data-script={scriptOf(product.name)} className="ez:text-site-item ez:font-normal ez:text-fg">{product.name}</span>}
@@ -380,15 +386,10 @@ function SmallReview({ review, product }: { review: Review; product?: ProductSum
         "ez:grid ez:min-w-0 ez:content-start ez:gap-3.5 ez:pt-8 ez:max-md:not-first:border-t ez:md:border-l ez:md:px-9 ez:md:first:border-l-0 ez:md:first:pl-0 ez:md:last:pr-0",
       )}
     >
-      <div className="ez:grid ez:min-w-0 ez:gap-0.5">
-        {product && <span data-script={scriptOf(product.name)} className="ez:text-site-body ez:font-normal ez:text-fg">{product.name}</span>}
-        <span className="ez:flex ez:gap-2.5 ez:text-site-note ez:text-muted">
-          <span>{review.name}</span>
-          {review.date && <span>{review.date}</span>}
-        </span>
-      </div>
+      <ReviewMeta product={product} name={review.name} date={review.date} />
       <StarRow rating={review.rating} className="ez:text-muted" />
       <p data-el="body" data-script={scriptOf(review.body)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-pretty ez:text-fg">{review.body}</p>
+      <ReviewPhotos photos={review.photos} max={3} />
     </article>
   );
 }

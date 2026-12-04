@@ -6,6 +6,7 @@ import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { Bar, Lines, Pic } from "../kit";
 import { bookingLink, menuItems, paragraphs, telHref } from "../landing/shared";
+import { menuSplit, MenuPhotos, type MenuPhotoLook } from "../landing/menu-photos";
 import type { MenuGroup, PlaceLink } from "../template/data";
 import { CareNavLinks } from "./nav";
 import { CARE_ID, CARE_TITLE } from "./shared";
@@ -238,18 +239,30 @@ function MenuCard({ group }: { group: MenuGroup | null }) {
   );
 }
 
+const menuLook: MenuPhotoLook = {
+  list: "ez:gap-gutter ez:md:grid-cols-2 ez:lg:grid-cols-4",
+  ratio: 1,
+  row: "ez:gap-6 ez:pt-4 ez:text-site-note ez:leading-relaxed",
+  name: "ez:text-fg",
+  price: "ez:text-muted",
+};
+
 export function Menu({ data }: SectionProps<"menu">) {
   const groups = (data.groups ?? []).filter((g) => g.items.length);
   const empty = !menuItems(groups).length;
-  const shown: (MenuGroup | null)[] = empty ? [null, null, null, null] : groups;
+  const { pictured, listed } = menuSplit(groups);
+  const shown: (MenuGroup | null)[] = empty ? [null, null, null, null] : listed;
   return (
     <section data-slot="menu" id={CARE_ID.menu} data-blank={empty ? "" : undefined} className="ez:grid ez:gap-12 ez:text-fg">
       <h2 data-el="title" className={title}>{CARE_TITLE.prices}</h2>
-      <div className="ez:grid ez:gap-gutter ez:md:grid-cols-2 ez:lg:grid-cols-4">
-        {shown.map((g, i) => (
-          <MenuCard key={g ? g.id ?? "rest" : i} group={g} />
-        ))}
-      </div>
+      <MenuPhotos items={pictured} look={menuLook} />
+      {shown.length > 0 && (
+        <div className="ez:grid ez:gap-gutter ez:md:grid-cols-2 ez:lg:grid-cols-4">
+          {shown.map((g, i) => (
+            <MenuCard key={g ? g.id ?? "rest" : i} group={g} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

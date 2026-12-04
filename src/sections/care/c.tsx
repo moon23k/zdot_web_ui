@@ -9,6 +9,7 @@ import { focusRing } from "../../utils/styles";
 import { Bar, Lines } from "../kit";
 import { visitRows } from "../landing/parts";
 import { bookingLink, menuItems, paragraphs, telHref } from "../landing/shared";
+import { menuSplit, MenuPhotos, type MenuPhotoLook } from "../landing/menu-photos";
 import type { PlaceLink } from "../template/data";
 import { CareNavLinks } from "./nav";
 import { businessLine } from "../quote/shared";
@@ -235,36 +236,54 @@ const note = "ez:m-0 ez:min-w-0 ez:text-site-small ez:text-muted ez:max-md:col-s
 
 const price = "ez:m-0 ez:text-right ez:text-site-item ez:text-fg ez:md:col-span-3";
 
+const menuLook: MenuPhotoLook = {
+  list: "ez:grid-cols-2 ez:gap-x-gutter ez:gap-y-8 ez:md:grid-cols-4",
+  ratio: 3 / 4,
+  row: "ez:gap-4 ez:pt-3.5",
+  name: "ez:text-site-body ez:text-fg",
+  price: "ez:text-site-body ez:text-fg",
+};
+
 export function Menu({ data }: SectionProps<"menu">) {
-  const items = menuItems((data.groups ?? []).filter((g) => g.items.length));
+  const groups = (data.groups ?? []).filter((g) => g.items.length);
+  const all = menuItems(groups);
+  const { pictured, listed } = menuSplit(groups);
+  const items = menuItems(listed);
   const withNote = items.some((item) => item.category?.trim());
   const name = (wide: boolean) => cn("ez:min-w-0 ez:text-site-item ez:text-fg", wide ? "ez:md:col-span-6" : "ez:md:col-span-3");
   return (
-    <section data-slot="menu" data-variant="showroom" id={CARE_ID.menu} data-blank={items.length ? undefined : ""} className={cn(grid, "ez:gap-y-8")}>
+    <section data-slot="menu" data-variant="showroom" id={CARE_ID.menu} data-blank={all.length ? undefined : ""} className={cn(grid, "ez:gap-y-8")}>
       <h2 data-el="title" className={cn(h2, head)}>{CARE_TITLE.prices}</h2>
-      <dl className={cn(rule, body, "ez:m-0 ez:border-t")}>
-        {items.length
-          ? items.map((item) => (
-              <div key={item.id} className={priceRow}>
-                <dt data-script={scriptOf(item.name)} className={name(!withNote)}>{item.name}</dt>
-                {withNote && <dd data-script={scriptOf(item.category?.trim() || null)} className={note}>{item.category?.trim() || null}</dd>}
-                <dd className={price}><Won value={item.price} /></dd>
-              </div>
-            ))
-          : [0, 1, 2].map((i) => (
-              <div key={i} className={priceRow}>
-                <dt className={name(false)}>
-                  <Bar size="long" />
-                </dt>
-                <dd className={note}>
-                  <Bar />
-                </dd>
-                <dd className={price}>
-                  <Bar size="short" />
-                </dd>
-              </div>
-            ))}
-      </dl>
+      {pictured.length > 0 && (
+        <div className={body}>
+          <MenuPhotos items={pictured} look={menuLook} />
+        </div>
+      )}
+      {(items.length > 0 || !all.length) && (
+        <dl className={cn(rule, body, "ez:m-0 ez:border-t")}>
+          {items.length
+            ? items.map((item) => (
+                <div key={item.id} className={priceRow}>
+                  <dt data-script={scriptOf(item.name)} className={name(!withNote)}>{item.name}</dt>
+                  {withNote && <dd data-script={scriptOf(item.category?.trim() || null)} className={note}>{item.category?.trim() || null}</dd>}
+                  <dd className={price}><Won value={item.price} /></dd>
+                </div>
+              ))
+            : [0, 1, 2].map((i) => (
+                <div key={i} className={priceRow}>
+                  <dt className={name(false)}>
+                    <Bar size="long" />
+                  </dt>
+                  <dd className={note}>
+                    <Bar />
+                  </dd>
+                  <dd className={price}>
+                    <Bar size="short" />
+                  </dd>
+                </div>
+              ))}
+        </dl>
+      )}
     </section>
   );
 }

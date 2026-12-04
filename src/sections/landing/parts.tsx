@@ -1,6 +1,7 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
+import { hasCoords, StoreMap } from "../../blocks/store-map";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { focusRing, textLink } from "../../utils/styles";
@@ -230,10 +231,11 @@ export function StoreBlock({ data, title, id }: SectionProps<"store_info"> & { t
   );
 }
 
-export function LocationBlock({ data, title, id }: SectionProps<"location"> & { title: string; id: string }) {
+export function LocationBlock({ data, context, title, id }: SectionProps<"location"> & { title: string; id: string }) {
   return (
     <section data-slot="location" id={id} data-blank={data.address ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg">
       <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
+      {data.address && hasCoords(data) && <StoreMap address={data.address} lat={data.lat} lng={data.lng} name={context.storeName} logo={context.logo} href={data.href} caption={false} className="ez:rounded-md" />}
       <InfoList rows={visitRows(data)} />
       <VisitActions data={data} />
     </section>

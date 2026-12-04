@@ -11,13 +11,14 @@ import { Bar, BlankButton, BlankPrice, BlankStars, Lines } from "../kit";
 import type { FooterLink } from "../shop/types";
 import type { Room } from "../template/data";
 import { DateInput, DateText, GuestSelect, NightsText, SelectedDot, StayForm } from "./booking";
-import { MAP_LABEL, SampleMap } from "./map";
+import { StoreMap } from "../../blocks/store-map";
 import { StayNavLinks } from "./nav";
 import { addOnView, roomNotes, ROOMS_HREF, roomView, sameExtra, STAY_TITLE, stayDates } from "./shared";
 import type { StayFooterProps, StayHeaderProps, StayListProps, StaySearch } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
+import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 
@@ -381,7 +382,7 @@ type ReviewItem = NonNullable<SectionProps<"reviews">["data"]["items"]>[number];
 
 const reviewCard = "ez:fx-round-lg ez:flex ez:min-h-60 ez:min-w-0 ez:flex-col ez:bg-surface-alt ez:px-8 ez:pt-8 ez:pb-7 ez:md:min-h-68";
 
-function ReviewCard({ item, room }: { item: ReviewItem; room?: string }) {
+function ReviewCard({ item, room }: { item: ReviewItem; room?: SectionProps<"reviews">["context"]["products"][number] }) {
   return (
     <article className={reviewCard}>
       <span role="img" aria-label={`별점 ${item.rating}점`} className="ez:inline-flex ez:items-center ez:gap-1.5 ez:text-site-note ez:text-muted">
@@ -389,7 +390,8 @@ function ReviewCard({ item, room }: { item: ReviewItem; room?: string }) {
         {item.rating.toFixed(1)}
       </span>
       <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:mt-4.5 ez:line-clamp-4 ez:text-site-item ez:leading-relaxed ez:whitespace-pre-line ez:text-fg">{item.body}</p>
-      <span className="ez:mt-auto ez:truncate ez:pt-5.5 ez:text-site-small ez:text-site-off">{[item.name, room, item.date].filter(Boolean).join(" · ")}</span>
+      <ReviewPhotos photos={item.photos} max={3} className="ez:mt-4.5" />
+      <ReviewMeta product={room} name={item.name} date={item.date} subClassName="ez:text-site-off" className="ez:mt-auto ez:pt-5.5" />
     </article>
   );
 }
@@ -416,22 +418,20 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
       <Head title={STAY_TITLE.reviews} aside={aside} />
       <div className="ez:grid ez:grid-cols-1 ez:gap-4 ez:md:grid-cols-3 ez:md:gap-6">
         {items.length
-          ? items.map((r, i) => <ReviewCard key={`${r.name}-${r.date ?? ""}-${i}`} item={r} room={r.product ? context.products.find((p) => p.id === r.product)?.name : undefined} />)
+          ? items.map((r, i) => <ReviewCard key={`${r.name}-${r.date ?? ""}-${i}`} item={r} room={r.product ? context.products.find((p) => p.id === r.product) : undefined} />)
           : [0, 1, 2].map((i) => <BlankReview key={i} />)}
       </div>
     </section>
   );
 }
 
-const mapTile =
-  "ez:fx-round-md ez:relative ez:flex ez:min-h-70 ez:items-center ez:justify-center ez:overflow-hidden ez:border ez:border-solid ez:border-glass-edge ez:bg-glass ez:text-muted ez:lg:min-h-95";
+const mapTile = "ez:fx-round-md ez:border ez:border-solid ez:border-glass-edge ez:bg-glass ez:lg:aspect-auto ez:lg:min-h-95";
 
 const infoRow = cn(hair, "ez:flex ez:justify-between ez:gap-6 ez:border-b ez:py-4.5");
 
-export function Location({ data }: SectionProps<"location">) {
+export function Location({ data, context }: SectionProps<"location">) {
   const address = data.address?.trim() || null;
   const phone = address ? data.phone?.trim() || null : null;
-  const pin = <Icon name="pin" className="ez:size-8" />;
   return (
     <section data-slot="location" id="location" data-variant="aurora" data-blank={address ? undefined : ""} className="ez:grid ez:gap-9 ez:text-fg">
       <Head title={STAY_TITLE.location} />
@@ -465,14 +465,7 @@ export function Location({ data }: SectionProps<"location">) {
             </div>
           )}
         </div>
-        {address && data.href ? (
-          <a href={data.href} target="_blank" rel="noopener" aria-label={MAP_LABEL} className={cn(mapTile, "ez:text-fg", focusRing)}>
-            <SampleMap />
-            <span className="ez:relative">{pin}</span>
-          </a>
-        ) : (
-          <div className={mapTile}>{pin}</div>
-        )}
+        <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={address ? data.href : null} caption={false} className={mapTile} />
       </div>
     </section>
   );

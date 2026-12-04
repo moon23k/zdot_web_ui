@@ -11,13 +11,14 @@ import { Bar, BlankButton, BlankPrice, BlankStars, Lines } from "../kit";
 import type { FooterLink } from "../shop/types";
 import type { Room } from "../template/data";
 import { DateInput, DateText, GuestSelect, NightsText, SelectedDot, StayForm } from "./booking";
-import { MAP_LABEL, SampleMap } from "./map";
+import { StoreMap } from "../../blocks/store-map";
 import { StayNavLinks } from "./nav";
 import { addOnView, roomNotes, ROOMS_HREF, roomView, sameExtra, STAY_TITLE, stayDates } from "./shared";
 import type { RoomView, StayFooterProps, StayHeaderProps, StayListProps, StaySearch } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
+import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 
@@ -369,7 +370,8 @@ function ReviewColumn({ item, room }: { item: ReviewItem; room?: ReviewRoom }) {
         <span className={figure}>{item.rating.toFixed(1)}</span>
       </span>
       <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:mt-4.5 ez:line-clamp-4 ez:text-site-item ez:leading-relaxed ez:text-fg">{item.body}</p>
-      <span className="ez:mt-8 ez:truncate ez:text-site-small ez:text-site-off">{[item.name, room?.name, item.date].filter(Boolean).join(" · ")}</span>
+      <ReviewPhotos photos={item.photos} max={3} className="ez:mt-4.5" />
+      <ReviewMeta product={room} name={item.name} date={item.date} subClassName="ez:text-site-off" className="ez:mt-8" />
     </article>
   );
 }
@@ -412,7 +414,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
 
 const infoRow = cn(line, "ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:border-b ez:py-5 ez:text-site-item");
 
-export function Location({ data }: SectionProps<"location">) {
+export function Location({ data, context }: SectionProps<"location">) {
   const address = data.address?.trim() || null;
   const phone = address ? data.phone || null : null;
   const href = address ? data.href || null : null;
@@ -440,7 +442,7 @@ export function Location({ data }: SectionProps<"location">) {
           {(href || phone) && (
             <div className="ez:mt-auto ez:flex ez:flex-wrap ez:gap-2.5 ez:pt-7">
               {href && (
-                <ButtonLink href={href} target="_blank" rel="noopener" aria-label={MAP_LABEL} className="ez:h-12 ez:min-h-0 ez:px-6 ez:text-site-body">
+                <ButtonLink href={href} target="_blank" rel="noopener" className="ez:h-12 ez:min-h-0 ez:px-6 ez:text-site-body">
                   {STAY_TITLE.map}
                 </ButtonLink>
               )}
@@ -453,18 +455,7 @@ export function Location({ data }: SectionProps<"location">) {
             </div>
           )}
         </div>
-        <div className="ez:relative ez:min-h-75 ez:fx-round-md ez:overflow-hidden ez:border ez:border-solid ez:border-site-line ez:bg-deep ez:lg:min-h-100">
-          {href ? (
-            <>
-              <SampleMap className="ez:invert ez:hue-rotate-180" />
-              <span aria-hidden="true" className="ez:fx-ring ez:absolute ez:top-1/2 ez:left-1/2 ez:size-3.5 ez:-translate-1/2 ez:rounded-full ez:bg-primary" />
-            </>
-          ) : (
-            <span aria-hidden="true" className="ez:absolute ez:inset-0 ez:flex ez:items-center ez:justify-center ez:text-site-off">
-              <Icon name="pin" className="ez:size-8" />
-            </span>
-          )}
-        </div>
+        <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={href} caption={false} className="ez:fx-round-md ez:border ez:border-solid ez:border-site-line ez:bg-deep ez:lg:aspect-auto ez:lg:min-h-100" />
       </div>
     </section>
   );

@@ -17,9 +17,11 @@ import { AmenityIcon } from "./icons";
 import { StayNavLinks } from "./nav";
 import { addOnView, roomNotes, ROOMS_HREF, roomView, STAY_TITLE } from "./shared";
 import type { AddOnView, StayFooterProps, StayHeaderProps, StayListProps } from "./types";
-import { MAP_LABEL, SampleMap } from "./map";
+import { AddOnThumb } from "./add-on-thumb";
+import { StoreMap } from "../../blocks/store-map";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const CARD_SIZES = "(max-width: 1024px) 50vw, 320px";
 const CARD_SIZES_WIDE = "(max-width: 1024px) 50vw, 640px";
@@ -416,9 +418,12 @@ const addOnRow = "ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:g
 function AddOnText({ a }: { a: AddOnView }) {
   return (
     <>
-      <span className="ez:grid ez:min-w-0 ez:gap-0.5">
-        <span data-script={scriptOf(a.name)} className="ez:text-site-lead ez:font-normal ez:text-fg">{a.name}</span>
-        <span className="ez:text-site-small ez:text-muted">{`${a.unit} · ${a.pay}`}</span>
+      <span className="ez:flex ez:min-w-0 ez:items-center ez:gap-4">
+        <AddOnThumb src={a.image} className="ez:size-14" />
+        <span className="ez:grid ez:min-w-0 ez:gap-0.5">
+          <span data-script={scriptOf(a.name)} className="ez:text-site-lead ez:font-normal ez:text-fg">{a.name}</span>
+          <span className="ez:text-site-small ez:text-muted">{`${a.unit} · ${a.pay}`}</span>
+        </span>
       </span>
       <span className="ez:text-site-lead ez:text-fg"><Won value={a.price} /></span>
     </>
@@ -585,24 +590,14 @@ export function Info({ data }: SectionProps<"house_rules">) {
   );
 }
 
-const placeTile = "ez:flex ez:min-h-54 ez:items-center ez:justify-center ez:rounded-lg ez:bg-surface-alt ez:text-muted";
-
-export function Location({ data }: SectionProps<"location">) {
+export function Location({ data, context }: SectionProps<"location">) {
   const address = data.address?.trim() || null;
   const blank = !address;
-  const pin = <Icon name="pin" className="ez:size-8" />;
   return (
     <section data-slot="location" id="location" data-blank={blank ? "" : undefined} className="ez:grid ez:gap-7 ez:text-fg">
       <Head title={STAY_TITLE.location} />
       <div className="ez:grid ez:grid-cols-1 ez:gap-3 ez:md:grid-cols-2 ez:md:gap-4 ez:lg:grid-cols-[17fr_8fr]">
-        {!blank && data.href ? (
-          <a href={data.href} target="_blank" rel="noopener" aria-label={MAP_LABEL} className={cn(placeTile, "ez:relative ez:overflow-hidden ez:text-fg", focusRing)}>
-            <SampleMap />
-            <span className="ez:relative">{pin}</span>
-          </a>
-        ) : (
-          <div className={placeTile}>{pin}</div>
-        )}
+        <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={address ? data.href : null} className="ez:rounded-lg ez:md:aspect-auto ez:md:min-h-54" />
         <dl data-el="box" className="ez:m-0 ez:flex ez:min-h-54 ez:min-w-0 ez:flex-col ez:justify-between ez:gap-7 ez:rounded-lg ez:bg-surface-alt ez:px-7 ez:py-7 ez:md:px-8">
           <div className="ez:grid ez:gap-2">
             <dt className="ez:text-site-small ez:text-muted">{STAY_TITLE.address}</dt>
@@ -668,15 +663,13 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
       <Head title={STAY_TITLE.reviews} aside={aside} />
       <div className={reviewGrid}>
         {items.map((item, i) => {
-          const room = item.product ? context.products.find((p) => p.id === item.product)?.name : null;
+          const room = item.product ? context.products.find((p) => p.id === item.product) : undefined;
           return (
             <article key={`${item.name}-${i}`} className={reviewCard}>
               <StarRow rating={item.rating} className="ez:text-muted" />
               <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:mt-4 ez:line-clamp-5 ez:text-site-lead ez:leading-relaxed ez:text-muted">{item.body}</p>
-              <div className="ez:mt-auto ez:flex ez:items-baseline ez:justify-between ez:gap-3 ez:pt-5">
-                <span data-script={scriptOf(room ?? item.name)} className="ez:truncate ez:text-site-lead ez:font-normal ez:text-fg">{room ?? item.name}</span>
-                {item.date && <span className="ez:shrink-0 ez:text-site-small ez:text-muted">{item.date}</span>}
-              </div>
+              <ReviewPhotos photos={item.photos} max={3} className="ez:mt-4" />
+              <ReviewMeta product={room} name={item.name} date={item.date} tone={i} className="ez:mt-auto ez:pt-5" />
             </article>
           );
         })}

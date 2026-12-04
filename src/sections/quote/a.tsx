@@ -15,6 +15,7 @@ import { OPTION_GRID, OptionCell, StarterForm, starterState } from "./starter";
 import type { CaseFact, CaseView, QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
+import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 
@@ -386,12 +387,8 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
             >
               {r ? <StarRow rating={r.rating} className="ez:text-fg" /> : <BlankStars />}
               {r ? <p data-el="body" className="ez:m-0 ez:min-h-[2lh] ez:text-pretty ez:text-fg">{r.body}</p> : <Lines />}
-              {r && (
-                <span className="ez:mt-1 ez:grid ez:gap-1">
-                  {product?.name && <span data-script={scriptOf(product.name)} className="ez:text-site-note ez:font-normal ez:text-fg">{product.name}</span>}
-                  <span className="ez:text-site-small ez:text-muted">{[r.name, r.date].filter(Boolean).join(" · ")}</span>
-                </span>
-              )}
+              {r && <ReviewPhotos photos={r.photos} max={3} />}
+              {r && <ReviewMeta product={product} name={r.name} date={r.date} tone={i} className="ez:mt-1" />}
             </li>
           );
         })}

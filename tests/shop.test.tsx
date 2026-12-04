@@ -136,7 +136,7 @@ describe("shop page edges", () => {
     ];
     const cards = view("b", 2, [{ kind: "reviews", data: { items: reviews } }]).querySelectorAll('[data-slot="reviews"] article');
     expect(cards).toHaveLength(2);
-    expect(cards[0].querySelector('[data-slot="photo"]')).toBeNull();
+    expect(cards[0].querySelector('[data-slot="review-meta"] [data-slot="photo"]')).not.toBeNull();
     const c = render(<SiteRenderer page={{ sections: [{ kind: "best_grid", data: { items: items.slice(0, 2) } }], arranged: true }} context={{ products: [], categories: [], faqs: [], shipping: null }} template={resolveTemplate("shop", "c")} />).container;
     expect(c.querySelector('[data-slot="product-card"]')?.parentElement?.parentElement?.className).not.toContain("justify-center");
     const a = view("a", 4, [{ kind: "product_grid", data: {} }]);

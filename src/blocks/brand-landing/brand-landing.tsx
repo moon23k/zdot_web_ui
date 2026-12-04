@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import { Icon, type IconName } from "../../components/icon";
 import { Photo } from "../../components/photo";
 import { Won } from "../../components/price";
+import { NeighborCards } from "../neighbor-card";
+import { hasCoords, StoreMap } from "../store-map";
 import { mapHref } from "../../sections/class/shared";
 import { paragraphs, telHref } from "../../sections/landing/shared";
 import { NEIGHBOR_STORES_TITLE } from "../../sections/neighbor-stores";
@@ -194,7 +196,7 @@ function Signature({ items }: { items: BrandPage["signature"] }) {
 
 const row = "ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:border-0 ez:border-t ez:border-solid ez:border-fg/15 ez:py-4 ez:text-site-body ez:last:border-b";
 
-function Visit({ visit, contacts }: { visit: BrandVisit; contacts: Contact[] }) {
+function Visit({ visit, contacts, name, logo }: { visit: BrandVisit; contacts: Contact[]; name: string; logo: string | null }) {
   const hours = visit.hours?.trim() || null;
   const rows: [string, ReactNode][] = [];
   if (visit.address?.trim()) rows.push([BRAND_LABEL.address, visit.address]);
@@ -214,36 +216,22 @@ function Visit({ visit, contacts }: { visit: BrandVisit; contacts: Contact[] }) 
     ]);
   }
   if (visit.closed?.trim()) rows.push([BRAND_LABEL.closed, visit.closed]);
+  const map = hasCoords(visit);
   return (
-    <>
-      <dl className="ez:m-0">
-        {rows.map(([label, value]) => (
-          <div key={label} className={row}>
-            <dt className="ez:shrink-0 ez:text-fg/60">{label}</dt>
-            <dd className="ez:m-0 ez:text-right">{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <Contacts items={contacts} className="ez:mt-8 ez:hidden ez:justify-start ez:lg:flex" />
-    </>
-  );
-}
-
-function Neighbors({ items }: { items: NonNullable<NonNullable<BrandPage["neighbors"]>["items"]> }) {
-  return (
-    <ul className="ez:m-0 ez:list-none ez:p-0">
-      {items.map((s, i) => (
-        <li key={`${s.url}-${i}`} className={cn(row, "ez:block ez:p-0")}>
-          <a href={s.url} className={cn("ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:py-4 ez:text-fg ez:no-underline", focusRing)}>
-            <span className="ez:flex ez:min-w-0 ez:items-baseline ez:gap-2.5">
-              <span data-script={scriptOf(s.name)} className="ez:truncate">{s.name}</span>
-              {s.dong && <span className="ez:shrink-0 ez:text-site-note ez:text-fg/60">{s.dong}</span>}
-            </span>
-            <span className="ez:shrink-0 ez:text-site-note ez:text-primary">{s.perk}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <div className={cn(map && "ez:grid ez:gap-6 ez:lg:grid-cols-[3fr_2fr] ez:lg:gap-10")}>
+      {map && <StoreMap address={visit.address} lat={visit.lat} lng={visit.lng} name={name} logo={logo} className="ez:rounded-sm" />}
+      <div className="ez:min-w-0">
+        <dl className="ez:m-0">
+          {rows.map(([label, value]) => (
+            <div key={label} className={row}>
+              <dt className="ez:shrink-0 ez:text-fg/60">{label}</dt>
+              <dd className="ez:m-0 ez:text-right">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <Contacts items={contacts} className="ez:mt-8 ez:hidden ez:justify-start ez:lg:flex" />
+      </div>
+    </div>
   );
 }
 
@@ -378,12 +366,12 @@ export function BrandLanding({ brand, shopHref = "/shop", legal }: { brand: Bran
       )}
       {visit && (
         <Section id={BRAND_ID.visit} slot="brand-visit" label={BRAND_LABEL.visit}>
-          <Visit visit={visit} contacts={contacts} />
+          <Visit visit={visit} contacts={contacts} name={brand.name} logo={brand.logo_url} />
         </Section>
       )}
       {neighbors && (
         <Section slot="brand-neighbors" label={BRAND_LABEL.neighbors}>
-          <Neighbors items={neighbors} />
+          <NeighborCards items={neighbors} from={brand.name} className="ez:md:grid-cols-2 ez:lg:grid-cols-3" />
         </Section>
       )}
       {courses && (

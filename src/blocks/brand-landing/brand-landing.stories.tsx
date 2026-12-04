@@ -28,9 +28,10 @@ export const Neighbors: StoryObj = {
       brand={{
         ...full,
         courses: null,
+        visit: { ...full.visit, lat: 37.5445, lng: 127.0557 },
         neighbors: {
           items: [
-            { name: "온기베이커리", dong: "성수동", perk: "1,000원 할인", url: "https://ongi.example.com" },
+            { name: "온기베이커리", dong: "성수동", perk: "1,000원 할인", url: "https://ongi.example.com", trade: "베이커리", distance_m: 166, logo_url: full.logo_url, cover_url: full.signature[0]?.image_url ?? null },
             { name: "모노 플라워", dong: "성수동", perk: "엽서 증정", url: "https://mono.example.com" },
           ],
         },

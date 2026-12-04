@@ -17,9 +17,11 @@ import { AmenityIcon } from "./icons";
 import { StayNavLinks } from "./nav";
 import { addOnView, roomNotes, ROOMS_HREF, roomView, sameExtra, STAY_TITLE, stayDates } from "./shared";
 import type { RoomView, StayFooterProps, StayHeaderProps, StayListProps, StaySearch } from "./types";
-import { MAP_LABEL, SampleMap } from "./map";
+import { AddOnThumb } from "./add-on-thumb";
+import { StoreMap } from "../../blocks/store-map";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 
@@ -455,13 +457,16 @@ export function AddOns({ data }: SectionProps<"add_ons">) {
       <ul className={cn("ez:m-0 ez:grid ez:list-none ez:overflow-hidden ez:rounded-md ez:bg-surface-alt ez:p-0", ADDON_COLS[cols])}>
         {items.length
           ? items.map((a, i) => (
-              <li key={`${a.name}-${i}`} className={cn(line, "ez:grid ez:content-center ez:gap-1 ez:px-6 ez:py-6 ez:md:min-h-30 ez:md:px-8", addOnEdge(i, cols))}>
-                <span data-script={scriptOf(a.name)} className="ez:text-site-body ez:font-normal ez:text-fg">{a.name}</span>
-                <span className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-1">
-                  <span className="ez:text-site-body ez:text-fg"><Won value={a.price} /></span>
-                  <span className="ez:text-site-small ez:text-muted">/ {a.unit}</span>
+              <li key={`${a.name}-${i}`} className={cn(line, "ez:flex ez:items-center ez:gap-5 ez:px-6 ez:py-6 ez:md:min-h-30 ez:md:px-8", addOnEdge(i, cols))}>
+                <AddOnThumb src={a.image} />
+                <span className="ez:grid ez:min-w-0 ez:gap-1">
+                  <span data-script={scriptOf(a.name)} className="ez:text-site-body ez:font-normal ez:text-fg">{a.name}</span>
+                  <span className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-1">
+                    <span className="ez:text-site-body ez:text-fg"><Won value={a.price} /></span>
+                    <span className="ez:text-site-small ez:text-muted">/ {a.unit}</span>
+                  </span>
+                  <span data-script={scriptOf(a.pay)} className="ez:text-site-small ez:text-muted">{a.pay}</span>
                 </span>
-                <span data-script={scriptOf(a.pay)} className="ez:text-site-small ez:text-muted">{a.pay}</span>
               </li>
             ))
           : [0, 1, 2].map((i) => (
@@ -576,7 +581,8 @@ function ReviewCard({ item, room }: { item: ReviewItem; room?: ReviewRoom }) {
       <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-1.5">
         <StarRow rating={item.rating} className="ez:text-muted" />
         <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:line-clamp-2 ez:text-site-body ez:text-muted">{item.body}</p>
-        <p data-el="body" className="ez:m-0 ez:truncate ez:text-site-small ez:text-muted">{[room?.name ?? item.name, item.date].filter(Boolean).join(" · ")}</p>
+        <ReviewPhotos photos={item.photos} max={3} className="ez:mt-2" />
+        <ReviewMeta product={room} name={item.name} date={item.date} className="ez:mt-2" />
       </div>
     </article>
   );
@@ -628,23 +634,13 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
   );
 }
 
-const mapBox = "ez:flex ez:min-h-56 ez:items-center ez:justify-center ez:rounded-md ez:bg-surface-alt ez:text-muted ez:lg:min-h-0";
-
-export function Location({ data }: SectionProps<"location">) {
+export function Location({ data, context }: SectionProps<"location">) {
   const address = data.address?.trim() || null;
-  const pin = <Icon name="pin" className="ez:size-8" />;
   return (
     <section data-slot="location" id="location" data-variant="catalog" data-blank={address ? undefined : ""} className="ez:text-fg">
       <Head title={STAY_TITLE.location} />
       <div className="ez:grid ez:gap-5 ez:lg:h-70 ez:lg:grid-cols-[minmax(0,1fr)_23.75rem]">
-        {address && data.href ? (
-          <a href={data.href} target="_blank" rel="noopener" aria-label={MAP_LABEL} className={cn(mapBox, "ez:relative ez:overflow-hidden ez:text-fg ez:no-underline", focusRing)}>
-            <SampleMap />
-            <span className="ez:relative">{pin}</span>
-          </a>
-        ) : (
-          <div className={mapBox}>{pin}</div>
-        )}
+        <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={address ? data.href : null} className="ez:rounded-md ez:lg:aspect-auto ez:lg:h-full" />
         <dl className={cn(line, "ez:m-0 ez:flex ez:flex-col ez:self-start ez:border-t")}>
           <div className={cn(line, "ez:grid ez:gap-1 ez:border-b ez:py-5")}>
             <dt className="ez:text-site-small ez:text-muted">{STAY_TITLE.address}</dt>

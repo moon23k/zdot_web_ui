@@ -172,7 +172,7 @@ const UNIT: Record<AddOn["unit"], string> = { stay: "1회", night: "1박", hour:
 const PAY: Record<AddOn["pay_at"], string> = { online: "예약 시 결제", onsite: "현장 결제" };
 
 export function addOnView(a: AddOn): AddOnView {
-  return { name: a.name, price: `${won(a.price)}${a.vary ? "부터" : ""}`, unit: UNIT[a.unit], pay: PAY[a.pay_at] };
+  return { name: a.name, price: `${won(a.price)}${a.vary ? "부터" : ""}`, unit: UNIT[a.unit], pay: PAY[a.pay_at], image: a.image ?? null };
 }
 
 export function sameExtra(rooms: Room[]): string | null {

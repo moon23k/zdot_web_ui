@@ -18,6 +18,7 @@ import type { FooterLink, ShopFooterProps, ShopHeaderProps, ShopListProps } from
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { iconStroke } from "../../components/icon/icon";
+import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 
@@ -568,7 +569,8 @@ function ReviewCard({ item, product }: { item: ReviewItem; product?: ProductSumm
       <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-1.5">
         <StarRow rating={item.rating} className="ez:text-muted" />
         <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:line-clamp-2 ez:min-h-12 ez:text-site-body ez:text-pretty ez:text-fg">{item.body}</p>
-        <p data-el="body" data-script={scriptOf(product?.name ?? item.name)} className="ez:m-0 ez:truncate ez:text-site-small ez:text-muted">{product?.name ?? item.name}</p>
+        <ReviewPhotos photos={item.photos} max={3} className="ez:mt-2" />
+        <ReviewMeta product={product} name={item.name} date={item.date} className="ez:mt-2" />
       </div>
     </article>
   );

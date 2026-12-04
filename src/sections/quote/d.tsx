@@ -18,6 +18,7 @@ import type { QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
+import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 
@@ -345,8 +346,8 @@ export function Process({ data }: SectionProps<"process_steps">) {
 
 const reviewCard = "ez:fx-round-lg ez:flex ez:min-h-60 ez:min-w-0 ez:flex-col ez:bg-surface-alt ez:px-8 ez:pt-8 ez:pb-7 ez:md:min-h-68";
 
-function productOf(products: ProductSummary[], review: Review): string | undefined {
-  return review.product ? products.find((p) => p.id === review.product)?.name : undefined;
+function productOf(products: ProductSummary[], review: Review): ProductSummary | undefined {
+  return review.product ? products.find((p) => p.id === review.product) : undefined;
 }
 
 export function Reviews({ data, context }: SectionProps<"reviews">) {
@@ -365,7 +366,8 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
                   {r.rating.toFixed(1)}
                 </span>
                 <p data-el="body" data-script={scriptOf(r.body)} className="ez:m-0 ez:mt-4.5 ez:line-clamp-4 ez:text-site-item ez:leading-relaxed ez:whitespace-pre-line ez:text-fg">{r.body}</p>
-                <span className="ez:mt-auto ez:truncate ez:pt-5.5 ez:text-site-small ez:text-site-off">{[r.name, productOf(context.products, r), r.date].filter(Boolean).join(" · ")}</span>
+                <ReviewPhotos photos={r.photos} max={3} className="ez:mt-4.5" />
+                <ReviewMeta product={productOf(context.products, r)} name={r.name} date={r.date} tone={i} subClassName="ez:text-site-off" className="ez:mt-auto ez:pt-5.5" />
               </article>
             ))
           : [0, 1, 2].map((i) => (

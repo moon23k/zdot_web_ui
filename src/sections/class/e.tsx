@@ -12,7 +12,7 @@ import { focusRing } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
 import { fillCols, linkTarget } from "../shop/shared";
 import type { FooterLink } from "../shop/types";
-import { MAP_LABEL, SampleMap } from "../stay/map";
+import { StoreMap } from "../../blocks/store-map";
 import type { ClassCard, Session } from "../template/data";
 import { DayStrip, SessionGroups } from "./e-days";
 import { ClassNavLinks } from "./nav";
@@ -20,6 +20,7 @@ import { bookable, CLASS_TITLE, CLASSES_HREF, mapHref, SCHEDULE_HREF, sessionVie
 import type { ClassFooterProps, ClassHeaderProps, ClassListProps } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const bleed = "ez:mx-[calc(50%-50vw)]";
 
@@ -370,7 +371,7 @@ type ReviewItem = NonNullable<SectionProps<"reviews">["data"]["items"]>[number];
 
 const reviewCol = "ez:grid ez:min-w-0 ez:content-start ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-6";
 
-function Review({ item, cls }: { item: ReviewItem; cls?: string }) {
+function Review({ item, cls }: { item: ReviewItem; cls?: SectionProps<"reviews">["context"]["products"][number] }) {
   return (
     <article className={reviewCol}>
       <span className="ez:inline-flex ez:items-center ez:gap-1.5 ez:text-site-small ez:text-muted">
@@ -381,7 +382,8 @@ function Review({ item, cls }: { item: ReviewItem; cls?: string }) {
         {item.rating.toFixed(1)}
       </span>
       <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:mt-4 ez:line-clamp-4 ez:min-h-[4lh] ez:text-site-item ez:leading-relaxed ez:text-pretty ez:text-fg">{item.body}</p>
-      <span className="ez:mt-5 ez:truncate ez:text-site-small ez:text-site-off">{[item.name, cls, item.date].filter(Boolean).join(" · ")}</span>
+      <ReviewPhotos photos={item.photos} max={3} className="ez:mt-4" />
+      <ReviewMeta product={cls} name={item.name} date={item.date} subClassName="ez:text-site-off" className="ez:mt-5" />
     </article>
   );
 }
@@ -408,7 +410,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
       <Head text={CLASS_TITLE.reviews} aside={parts.length ? <span data-script={scriptOf(parts.join(" · "))} className="ez:text-site-small ez:text-site-off">{parts.join(" · ")}</span> : undefined} />
       <div className="ez:grid ez:gap-x-6 ez:gap-y-10 ez:md:grid-cols-3">
         {items.length
-          ? items.map((r, i) => <Review key={`${r.name}-${r.date ?? ""}-${i}`} item={r} cls={r.product ? context.products.find((p) => p.id === r.product)?.name : undefined} />)
+          ? items.map((r, i) => <Review key={`${r.name}-${r.date ?? ""}-${i}`} item={r} cls={r.product ? context.products.find((p) => p.id === r.product) : undefined} />)
           : [0, 1, 2].map((i) => <BlankReview key={i} />)}
       </div>
     </section>
@@ -424,13 +426,7 @@ function InfoRow({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-const mapBox = "ez:relative ez:flex ez:min-h-75 ez:items-center ez:justify-center ez:bg-deep ez:lg:min-h-100";
-
-function Pin() {
-  return <span aria-hidden="true" className="ez:fx-ring ez:relative ez:size-3.5 ez:rounded-full ez:bg-primary" />;
-}
-
-export function Location({ data }: SectionProps<"location">) {
+export function Location({ data, context }: SectionProps<"location">) {
   const address = data.address?.trim() || null;
   const href = address ? (data.href ?? mapHref(address)) : null;
   const phone = address ? data.phone?.trim() || null : null;
@@ -463,16 +459,7 @@ export function Location({ data }: SectionProps<"location">) {
           )}
         </div>
         <div className={cn(panel, "ez:border-site-line")}>
-          {href ? (
-            <a href={href} target="_blank" rel="noopener" aria-label={MAP_LABEL} className={cn(mapBox, "ez:h-full ez:no-underline", focusRing)}>
-              <SampleMap className="ez:opacity-40 ez:grayscale ez:invert" />
-              <Pin />
-            </a>
-          ) : (
-            <div className={cn(mapBox, "ez:h-full")}>
-              <Icon name="pin" className="ez:size-8 ez:text-site-off" />
-            </div>
-          )}
+          <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={href} caption={false} className="ez:h-full ez:bg-deep ez:lg:aspect-auto ez:lg:min-h-100" />
         </div>
       </div>
     </section>

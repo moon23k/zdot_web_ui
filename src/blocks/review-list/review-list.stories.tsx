@@ -25,3 +25,8 @@ function EmptyExample() {
 export const Default: StoryObj = { render: () => <DefaultExample /> };
 
 export const Empty: StoryObj = { render: () => <EmptyExample /> };
+
+export const Photos: StoryObj = {
+  name: "손님 사진",
+  render: () => <ReviewList items={reviews.map((r, i) => (i === 0 ? { ...r, photos: ["https://picsum.photos/seed/zdot-r1/400/400", "https://picsum.photos/seed/zdot-r2/400/400", "https://picsum.photos/seed/zdot-r3/400/400"] } : r))} />,
+};

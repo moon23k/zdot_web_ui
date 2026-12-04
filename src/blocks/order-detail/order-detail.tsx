@@ -5,6 +5,7 @@ import { cn } from "../../utils/cn";
 import { kstDate, kstSchedule } from "../../utils/format";
 import { focusRing } from "../../utils/styles";
 import { DepositInfo } from "../parts/deposit-info";
+import { hasCoords, StoreMap } from "../store-map";
 import { LineItem, lineList } from "../parts/line-item";
 import { Status } from "../parts/status";
 import { SummaryRows, type SummaryRow } from "../parts/summary-rows";
@@ -71,7 +72,8 @@ export type OrderView = Pick<
 > & {
   ship_phone?: string | null;
   fulfillment?: Schemas["OrderOut"]["fulfillment"];
-  pickup?: Schemas["PickupOut"] | null;
+  pickup?: (Schemas["PickupOut"] & { lat?: number | null; lng?: number | null }) | null;
+  logo?: string | null;
   ready_at?: string | null;
   deposit?: Schemas["DepositOut"] | null;
   items: OrderItemView[];
@@ -266,6 +268,7 @@ export function OrderDetail({
               <span>{order.pickup.name}</span>
               <span data-script={scriptOf(order.pickup.address)} className="ez:text-site-small">{order.pickup.address}</span>
               {order.pickup.hours && <span data-script={scriptOf(order.pickup.hours)} className="ez:text-site-small ez:text-muted">{order.pickup.hours}</span>}
+              {hasCoords(order.pickup) && <StoreMap address={order.pickup.address} lat={order.pickup.lat} lng={order.pickup.lng} name={order.pickup.name} logo={order.logo} className="ez:mt-2.5 ez:rounded-md" />}
             </div>
           )}
           {(order.ship_address || order.shipments.length > 0) && (

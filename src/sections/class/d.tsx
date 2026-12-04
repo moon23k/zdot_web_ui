@@ -9,7 +9,7 @@ import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
-import { MAP_LABEL, SampleMap } from "../stay/map";
+import { StoreMap } from "../../blocks/store-map";
 import { fillCols, lastOdd, linkTarget } from "../shop/shared";
 import type { FooterLink } from "../shop/types";
 import type { ClassCard, Session } from "../template/data";
@@ -19,6 +19,7 @@ import { CLASS_TITLE, CLASSES_HREF, mapHref, SCHEDULE_HREF, sessionView } from "
 import type { ClassFooterProps, ClassHeaderProps, ClassListProps, SessionView } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const CARD_SIZES = "(max-width: 1024px) 50vw, 440px";
 
@@ -384,7 +385,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
       <div className={cn("ez:grid ez:grid-cols-1 ez:gap-3 ez:md:gap-6", fillCols(items.length || 3))}>
         {items.length
           ? items.map((r, i) => {
-              const cls = r.product ? context.products.find((p) => p.id === r.product)?.name : null;
+              const cls = r.product ? context.products.find((p) => p.id === r.product) : undefined;
               return (
                 <article key={`${r.name}-${r.date ?? ""}-${i}`} className={reviewCard}>
                   <span role="img" aria-label={`별점 ${r.rating}점`} className="ez:inline-flex ez:items-center ez:gap-1.5 ez:text-site-note ez:text-muted">
@@ -394,7 +395,8 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
                     {r.rating.toFixed(1)}
                   </span>
                   <p data-el="body" data-script={scriptOf(r.body)} className="ez:m-0 ez:mt-4.5 ez:line-clamp-4 ez:text-site-item ez:leading-relaxed ez:text-pretty ez:text-fg">{r.body}</p>
-                  <span data-script={scriptOf([r.name, cls].filter(Boolean).join(" · "))} className="ez:mt-auto ez:truncate ez:pt-5.5 ez:text-site-small ez:text-site-off">{[r.name, cls].filter(Boolean).join(" · ")}</span>
+                  <ReviewPhotos photos={r.photos} max={3} className="ez:mt-4.5" />
+                  <ReviewMeta product={cls} name={r.name} date={r.date} tone={i} subClassName="ez:text-site-off" className="ez:mt-auto ez:pt-5.5" />
                 </article>
               );
             })
@@ -412,9 +414,9 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
   );
 }
 
-const mapTile = "ez:relative ez:flex ez:min-h-60 ez:items-center ez:justify-center ez:overflow-hidden ez:fx-round-md ez:border ez:border-solid ez:border-glass-edge ez:bg-glass ez:text-muted ez:lg:min-h-95";
+const mapTile = "ez:fx-round-md ez:border ez:border-solid ez:border-glass-edge ez:bg-glass ez:lg:aspect-auto ez:lg:min-h-95";
 
-export function Location({ data }: SectionProps<"location">) {
+export function Location({ data, context }: SectionProps<"location">) {
   const address = data.address?.trim() || null;
   const blank = !address;
   const phone = blank ? null : data.phone?.trim() || null;
@@ -459,16 +461,7 @@ export function Location({ data }: SectionProps<"location">) {
             </div>
           )}
         </div>
-        {map ? (
-          <a href={map} target="_blank" rel="noopener noreferrer" aria-label={MAP_LABEL} className={cn(mapTile, focusRing)}>
-            <SampleMap />
-            <span aria-hidden="true" className="ez:relative ez:size-4.5 ez:rounded-full ez:bg-primary ez:shadow-[0_0_0_8px_var(--ezd-glow-soft)]" />
-          </a>
-        ) : (
-          <div className={mapTile}>
-            <Icon name="pin" className="ez:size-8" />
-          </div>
-        )}
+        <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={map} caption={false} className={mapTile} />
       </div>
     </section>
   );

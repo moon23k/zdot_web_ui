@@ -51,7 +51,7 @@ export type Room = {
   book?: string | null;
 };
 
-export type AddOn = { name: string; price: number; vary?: boolean; unit: "stay" | "night" | "hour"; pay_at: "online" | "onsite" };
+export type AddOn = { name: string; price: number; vary?: boolean; unit: "stay" | "night" | "hour"; pay_at: "online" | "onsite"; image?: string | null };
 
 export type CancelData = { rows?: Row[]; groups?: { title: string; rows: Row[] }[] };
 
@@ -71,7 +71,7 @@ export type MenuItem = { id: string; name: string; price: string; image?: string
 
 export type MenuGroup = { id: string | null; name: string | null; items: MenuItem[] };
 
-export type Review = { rating: number; body: string; name: string; date?: string; product?: string | null };
+export type Review = { rating: number; body: string; name: string; date?: string; product?: string | null; photos?: string[] | null };
 
 export type TemplateSectionData = {
   photo_band: { image?: string | null; images?: string[]; body?: string | null };
@@ -80,7 +80,7 @@ export type TemplateSectionData = {
   curation: { items?: Tile[]; image?: string | null };
   best_grid: { items?: ProductSummary[] };
   shop_guide: { phone?: string | null; hours?: string | null; returns?: string | null; inquiry?: string | null };
-  store_info: { title?: string | null; address?: string | null; hours?: string | null; phone?: string | null; image?: string | null; href?: string | null; links?: PlaceLink[]; company?: { label: string; value: string }[] };
+  store_info: { title?: string | null; address?: string | null; lat?: number | null; lng?: number | null; hours?: string | null; phone?: string | null; image?: string | null; href?: string | null; links?: PlaceLink[]; company?: { label: string; value: string }[] };
   reviews: { average?: number | null; count?: number | null; items?: Review[] };
   trust_line: { items?: string[]; figures?: QuoteFigures };
   process_steps: { steps?: string[] };
@@ -93,7 +93,7 @@ export type TemplateSectionData = {
   amenities: { items?: { name: string; group?: string }[] };
   house_rules: { check_in?: string | null; check_out?: string | null; rules?: string[]; cancel?: CancelData };
   pay_plan: CancelData;
-  location: { address?: string | null; note?: string | null; href?: string | null; phone?: string | null; hours?: string | null; cancel?: string | null; returns?: string | null; links?: PlaceLink[]; image?: string | null };
+  location: { address?: string | null; lat?: number | null; lng?: number | null; note?: string | null; href?: string | null; phone?: string | null; hours?: string | null; cancel?: string | null; returns?: string | null; links?: PlaceLink[]; image?: string | null };
   add_ons: { items?: AddOn[]; image?: string | null };
   room_list: { rooms?: Room[] };
   price_tiers: { items?: Row[] };

@@ -15,10 +15,11 @@ import { AmenityIcon } from "./icons";
 import { StayNavLinks } from "./nav";
 import { roomNotes, ROOMS_HREF, roomView, STAY_TITLE, stayDates } from "./shared";
 import type { RoomView, StayFooterProps, StayHeaderProps, StayListProps } from "./types";
-import { MAP_LABEL, SampleMap } from "./map";
+import { StoreMap } from "../../blocks/store-map";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
+import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const bleed = "ez:mx-[calc(50%-50vw)]";
 
@@ -535,22 +536,13 @@ export function Wide({ data }: SectionProps<"photo_band">) {
   );
 }
 
-export function Location({ data }: SectionProps<"location">) {
+export function Location({ data, context }: SectionProps<"location">) {
   const address = data.address?.trim() || null;
-  const map = "ez:flex ez:h-75 ez:w-full ez:items-center ez:justify-center ez:bg-surface-alt ez:text-muted ez:lg:h-120";
-  const pin = <Icon name="pin" className="ez:size-10" />;
   return (
     <section data-slot="location" id="location" data-blank={address ? undefined : ""} className="ez:grid ez:text-fg">
       <Head title={STAY_TITLE.location} />
       <div className={cn(body, "ez:grid ez:items-start ez:gap-x-18 ez:gap-y-8 ez:lg:grid-cols-[2fr_1fr]")}>
-        {address && data.href ? (
-          <a href={data.href} target="_blank" rel="noopener" aria-label={MAP_LABEL} className={cn(map, "ez:relative ez:overflow-hidden ez:text-fg ez:no-underline", focusRing)}>
-            <SampleMap />
-            <span className="ez:relative">{pin}</span>
-          </a>
-        ) : (
-          <div className={map}>{pin}</div>
-        )}
+        <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={address ? data.href : null} />
         <dl className={cn(line, "ez:m-0 ez:border-t")}>
           <div className={cn(line, "ez:grid ez:gap-1.5 ez:border-b ez:py-5")}>
             <dt className="ez:text-site-note ez:text-muted">{STAY_TITLE.address}</dt>
@@ -576,7 +568,7 @@ export function Location({ data }: SectionProps<"location">) {
 
 export function Reviews({ data, context }: SectionProps<"reviews">) {
   const items = (data.items ?? []).slice(0, 3);
-  const room = (id?: string | null) => (id ? context.products.find((p) => p.id === id)?.name : undefined);
+  const room = (id?: string | null) => (id ? context.products.find((p) => p.id === id) : undefined);
   return (
     <section data-slot="reviews" id="reviews" data-blank={items.length ? undefined : ""} className="ez:grid ez:text-fg">
       <Head title={STAY_TITLE.reviews} />
@@ -599,13 +591,13 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
       <div className="ez:mt-10 ez:-mx-3 ez:flex ez:flex-wrap ez:justify-center ez:gap-y-10 ez:lg:mt-14">
         {items.length
           ? items.map((r, i) => {
-              const meta = [room(r.product) ?? r.name, r.date].filter((t): t is string => Boolean(t));
               return (
                 <div key={`${r.name}-${i}`} className="ez:w-full ez:px-3 ez:md:w-1/3">
                   <article className={cn(line, "ez:grid ez:content-start ez:gap-5 ez:border-t ez:pt-8")}>
                     <StarRow rating={r.rating} className="ez:text-muted" />
                     <p data-el="body" data-script={scriptOf(r.body)} className="ez:m-0 ez:line-clamp-4 ez:text-site-item ez:font-normal ez:leading-relaxed">{r.body}</p>
-                    {meta.length > 0 && <Small items={meta} className="ez:mt-1" />}
+                    <ReviewPhotos photos={r.photos} max={3} />
+                    <ReviewMeta product={room(r.product)} name={r.name} date={r.date} tone={i} className="ez:mt-1" />
                   </article>
                 </div>
               );

@@ -9,7 +9,7 @@ import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
-import { MAP_LABEL, SampleMap } from "../stay/map";
+import { StoreMap } from "../../blocks/store-map";
 import { fillCols, linkTarget } from "../shop/shared";
 import type { FooterLink } from "../shop/types";
 import type { ClassCard, Session } from "../template/data";
@@ -20,6 +20,7 @@ import type { ClassFooterProps, ClassHeaderProps, ClassListProps, SessionView } 
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { iconStroke } from "../../components/icon/icon";
+import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const WEEK = "일월화수목금토";
 
@@ -379,10 +380,8 @@ function ReviewCard({ item, cls }: { item: ReviewItem; cls?: ReviewClass }) {
       <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-1.5">
         <StarRow rating={item.rating} className="ez:text-muted" />
         <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:line-clamp-2 ez:text-site-body ez:text-fg">{item.body}</p>
-        <p data-el="body" className="ez:m-0 ez:flex ez:min-w-0 ez:gap-2 ez:text-site-small ez:text-muted">
-          {cls && <span className="ez:truncate">{cls.name}</span>}
-          <span className="ez:shrink-0">{[item.name, item.date].filter(Boolean).join(" · ")}</span>
-        </p>
+        <ReviewPhotos photos={item.photos} max={3} className="ez:mt-2" />
+        <ReviewMeta product={cls} name={item.name} date={item.date} className="ez:mt-2" />
       </div>
     </article>
   );
@@ -473,23 +472,13 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-const mapBox = "ez:flex ez:min-h-40 ez:items-center ez:justify-center ez:bg-surface-alt ez:text-muted";
-
-export function Location({ data }: SectionProps<"location">) {
+export function Location({ data, context }: SectionProps<"location">) {
   const address = data.address?.trim() || null;
   const href = address ? (data.href ?? mapHref(address)) : null;
-  const pin = <Icon name="pin" className="ez:size-8" />;
   return (
     <section data-slot="location" id="location" data-variant="catalog" data-blank={address ? undefined : ""} className="ez:text-fg">
       <div className="ez:grid ez:overflow-hidden ez:rounded-md ez:border ez:border-solid ez:border-site-line ez:lg:h-42 ez:lg:grid-cols-[26.25rem_minmax(0,1fr)]">
-        {href ? (
-          <a href={href} target="_blank" rel="noopener" aria-label={MAP_LABEL} className={cn(mapBox, "ez:relative ez:overflow-hidden ez:text-fg ez:no-underline", focusRing)}>
-            <SampleMap />
-            <span className="ez:relative">{pin}</span>
-          </a>
-        ) : (
-          <div className={mapBox}>{pin}</div>
-        )}
+        <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={href} caption={false} className="ez:lg:aspect-auto ez:lg:h-full" />
         <div className="ez:grid ez:items-center ez:gap-x-8 ez:gap-y-5 ez:p-6 ez:lg:grid-cols-[9.375rem_minmax(0,1fr)_auto] ez:lg:px-10 ez:lg:py-0">
           <h2 data-el="title" className={heading}>{CLASS_TITLE.location}</h2>
           <dl className="ez:m-0 ez:grid ez:gap-4 ez:md:flex ez:md:flex-wrap ez:md:gap-x-12">

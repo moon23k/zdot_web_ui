@@ -4,6 +4,7 @@ import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { Bar, Pic } from "../kit";
 import { caseHref, menuItems } from "../landing/shared";
+import { menuSplit, MenuPhotos, nightMenuLook } from "../landing/menu-photos";
 import { NightAbout, NightBox, NightHead, NightHero, nightHair, nightHours, nightRule, NightVisit } from "../place/e";
 import type { Case, MenuItem } from "../template/data";
 import { OFFICE_ID, OFFICE_TITLE } from "./shared";
@@ -29,33 +30,38 @@ const planName = "ez:m-0 ez:mt-6 ez:font-display ez:text-site-heading ez:text-fg
 const planPrice = "ez:m-0 ez:mt-2.5 ez:font-display ez:text-site-name ez:text-fg ez:lg:text-site-display-md";
 
 export function Menu({ data }: SectionProps<"menu">) {
-  const items = menuItems((data.groups ?? []).filter((g) => g.items.length));
-  const shown: (MenuItem | null)[] = items.length ? items : [null, null, null, null];
+  const groups = (data.groups ?? []).filter((g) => g.items.length);
+  const items = menuItems(groups);
+  const { pictured, listed } = menuSplit(groups);
+  const shown: (MenuItem | null)[] = items.length ? menuItems(listed) : [null, null, null, null];
   return (
     <section data-slot="menu" id={OFFICE_ID.services} data-blank={items.length ? undefined : ""} className="ez:grid ez:gap-7 ez:text-fg">
       <NightHead title={OFFICE_TITLE.services} />
-      <ul className={cn(nightRule, "ez:m-0 ez:grid ez:list-none ez:border-y ez:p-0 ez:lg:grid-cols-4")}>
-        {shown.map((m, i) => (
-          <li key={m ? m.id : i} aria-hidden={m ? undefined : "true"} className={plan}>
-            <span className={planNo}>{String(i + 1).padStart(2, "0")}</span>
-            {m ? (
-              <>
-                <h3 data-script={scriptOf(m.name)} className={planName}>{m.name}</h3>
-                {m.price && <p data-el="body" className={planPrice}><Won value={m.price} /></p>}
-              </>
-            ) : (
-              <>
-                <span className={planName}>
-                  <Bar />
-                </span>
-                <span className={planPrice}>
-                  <Bar size="short" />
-                </span>
-              </>
-            )}
-          </li>
-        ))}
-      </ul>
+      <MenuPhotos items={pictured} look={nightMenuLook} />
+      {shown.length > 0 && (
+        <ul className={cn(nightRule, "ez:m-0 ez:grid ez:list-none ez:border-y ez:p-0 ez:lg:grid-cols-4")}>
+          {shown.map((m, i) => (
+            <li key={m ? m.id : i} aria-hidden={m ? undefined : "true"} className={plan}>
+              <span className={planNo}>{String(i + 1).padStart(2, "0")}</span>
+              {m ? (
+                <>
+                  <h3 data-script={scriptOf(m.name)} className={planName}>{m.name}</h3>
+                  {m.price && <p data-el="body" className={planPrice}><Won value={m.price} /></p>}
+                </>
+              ) : (
+                <>
+                  <span className={planName}>
+                    <Bar />
+                  </span>
+                  <span className={planPrice}>
+                    <Bar size="short" />
+                  </span>
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

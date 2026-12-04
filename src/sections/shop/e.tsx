@@ -20,6 +20,7 @@ import { SHELF_DEFAULTS, SHELF_RATIO, shelfCols, shelfOf, shelfSizes, shelfView,
 import type { CatalogPromo, FooterLink, ShopFooterProps, ShopHeaderProps, ShopListProps } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const bleed = "ez:mx-[calc(50%-50vw)]";
 
@@ -444,7 +445,7 @@ type ReviewItem = NonNullable<SectionProps<"reviews">["data"]["items"]>[number];
 
 const reviewCol = "ez:grid ez:min-w-0 ez:content-start ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-6";
 
-function Review({ item, product }: { item: ReviewItem; product?: string }) {
+function Review({ item, product }: { item: ReviewItem; product?: SectionProps<"reviews">["context"]["products"][number] }) {
   return (
     <article className={reviewCol}>
       <span className="ez:inline-flex ez:items-center ez:gap-1.5 ez:text-site-small ez:text-muted">
@@ -455,7 +456,8 @@ function Review({ item, product }: { item: ReviewItem; product?: string }) {
         {item.rating.toFixed(1)}
       </span>
       <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:mt-4 ez:line-clamp-4 ez:min-h-[4lh] ez:text-site-item ez:leading-relaxed ez:text-pretty ez:text-fg">{item.body}</p>
-      <span data-script={scriptOf([item.name, product].filter(Boolean).join(" · "))} className="ez:mt-5 ez:truncate ez:text-site-small ez:text-site-off">{[item.name, product].filter(Boolean).join(" · ")}</span>
+      <ReviewPhotos photos={item.photos} max={3} className="ez:mt-4" />
+      <ReviewMeta product={product} name={item.name} date={item.date} subClassName="ez:text-site-off" className="ez:mt-5" />
     </article>
   );
 }
@@ -487,7 +489,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
       <Head text={SHOP_TITLE.reviews} aside={summary ? <span data-script={scriptOf(summary)} className="ez:text-site-small ez:text-site-off">{summary}</span> : undefined} />
       <div className="ez:grid ez:gap-x-6 ez:gap-y-10 ez:md:grid-cols-3">
         {items.length
-          ? items.map((r, i) => <Review key={`${r.name}-${r.date ?? ""}-${i}`} item={r} product={r.product ? context.products.find((p) => p.id === r.product)?.name : undefined} />)
+          ? items.map((r, i) => <Review key={`${r.name}-${r.date ?? ""}-${i}`} item={r} product={r.product ? context.products.find((p) => p.id === r.product) : undefined} />)
           : [0, 1, 2].map((i) => <BlankReview key={i} />)}
       </div>
     </section>

@@ -19,6 +19,7 @@ import type { PlaceFooterProps, PlaceHeaderProps } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
+import { menuSplit, MenuPhotos, type MenuPhotoLook } from "../landing/menu-photos";
 
 const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 
@@ -283,14 +284,13 @@ function MenuColumn({
   group: MenuGroup | null;
   index: number;
 }) {
-  const cover = group?.items.find((i) => i.image)?.image ?? null;
   return (
     <div className="ez:grid ez:min-w-0 ez:content-start">
-      <Pic src={cover} ratio={1.5} tone={index} />
+      {!group && <Pic ratio={1.5} tone={index} className="ez:mb-8" />}
       {group ? (
-        group.name && <h3 data-script={scriptOf(group.name)} className={cn(title, "ez:mt-8")}>{group.name}</h3>
+        group.name && <h3 data-script={scriptOf(group.name)} className={title}>{group.name}</h3>
       ) : (
-        <span className="ez:mt-8 ez:text-site-heading ez:lg:text-site-title">
+        <span className="ez:text-site-heading ez:lg:text-site-title">
           <Bar size="short" />
         </span>
       )}
@@ -319,10 +319,19 @@ function MenuColumn({
   );
 }
 
+const menuLook: MenuPhotoLook = {
+  list: "ez:gap-x-gutter ez:gap-y-10 ez:md:grid-cols-2 ez:lg:grid-cols-3",
+  ratio: 1.5,
+  row: "ez:gap-6 ez:pt-5",
+  name: "ez:text-site-item ez:font-normal ez:text-fg",
+  price: "ez:text-muted",
+};
+
 export function Menu({ data }: SectionProps<"menu">) {
   const groups = (data.groups ?? []).filter((g) => g.items.length);
   const empty = !menuItems(groups).length;
-  const shown: (MenuGroup | null)[] = empty ? [null, null, null] : groups;
+  const { pictured, listed } = menuSplit(groups, 3);
+  const shown: (MenuGroup | null)[] = empty ? [null, null, null] : listed;
   return (
     <section
       data-slot="menu"
@@ -331,11 +340,14 @@ export function Menu({ data }: SectionProps<"menu">) {
       className="ez:grid ez:gap-12 ez:text-fg ez:lg:gap-16"
     >
       <h2 data-el="title" className={display}>{PLACE_TITLE.menu}</h2>
-      <div className="ez:grid ez:gap-x-gutter ez:gap-y-16 ez:md:grid-cols-2 ez:lg:grid-cols-3">
-        {shown.map((g, i) => (
-          <MenuColumn key={g ? g.id ?? "rest" : i} group={g} index={i} />
-        ))}
-      </div>
+      <MenuPhotos items={pictured} look={menuLook} />
+      {shown.length > 0 && (
+        <div className="ez:grid ez:gap-x-gutter ez:gap-y-16 ez:md:grid-cols-2 ez:lg:grid-cols-3">
+          {shown.map((g, i) => (
+            <MenuColumn key={g ? g.id ?? "rest" : i} group={g} index={i} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

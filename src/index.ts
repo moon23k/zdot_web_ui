@@ -57,6 +57,9 @@ export { PayWidget, payOf, type PayRequest, type PaySetting, type PayShape } fro
 export { DepositInfo } from "./blocks/parts/deposit-info";
 export { OrderNumber } from "./blocks/parts/deposit-info";
 export { OrderList, type OrderRow } from "./blocks/order-list";
+export { OrderDoneItems, type OrderDoneItem } from "./blocks/order-done";
+export { CouponTicket, type CouponTicketData } from "./blocks/coupon-ticket";
+export { EstimateDoc, type EstimateDocItem, type EstimateDocRow } from "./blocks/estimate-doc";
 export {
   OrderDetail,
   ORDER_ACTIONS,
@@ -69,6 +72,9 @@ export {
 export { GuestLookupForm } from "./blocks/guest-lookup-form";
 export { ReviewForm } from "./blocks/review-form";
 export { ReviewList, type ReviewItem } from "./blocks/review-list";
+export { REVIEW_PHOTO_MAX, ReviewCard, ReviewMeta, ReviewPhotos, type ReviewProduct } from "./blocks/review-card";
+export { hasCoords, STORE_MAP_LABEL, StoreMap, storeMapHref, StorePin, type StoreMapPlace } from "./blocks/store-map";
+export { BlankNeighborCard, distanceText, NeighborCard, NeighborCards } from "./blocks/neighbor-card";
 export {
   DetailDoc,
   DETAIL_FONTS,

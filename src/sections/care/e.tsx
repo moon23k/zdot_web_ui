@@ -3,6 +3,7 @@ import { homeHref } from "../../utils/home";
 import { cn } from "../../utils/cn";
 import { Pic } from "../kit";
 import { menuItems } from "../landing/shared";
+import { menuSplit, MenuPhotos, nightMenuLook } from "../landing/menu-photos";
 import { NightBox, NightHead, NightHero, nightHair, nightHours, NightTable, NightVisit } from "../place/e";
 import { CARE_ID, CARE_TITLE, careMenuTitle } from "./shared";
 
@@ -16,10 +17,12 @@ export function Hero(props: SectionProps<"hero">) {
 export function Menu({ data }: SectionProps<"menu">) {
   const groups = (data.groups ?? []).filter((g) => g.items.length);
   const empty = !menuItems(groups).length;
+  const { pictured, listed } = menuSplit(groups);
   return (
     <section data-slot="menu" id={CARE_ID.menu} data-blank={empty ? "" : undefined} className="ez:grid ez:gap-7 ez:text-fg">
       <NightHead title={careMenuTitle("night")} />
-      <NightTable groups={groups} />
+      <MenuPhotos items={pictured} look={nightMenuLook} />
+      {(empty || listed.length > 0) && <NightTable groups={listed} />}
     </section>
   );
 }

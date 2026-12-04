@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
+import { ReviewCard } from "../../blocks/review-card";
+import { hasCoords, StoreMap } from "../../blocks/store-map";
 import { ButtonLink } from "../../components/button";
 import type { SectionProps } from "../../renderer/registry";
-import { Photo } from "../../components/photo";
 import { cn } from "../../utils/cn";
 import { countSup, numeral } from "../../utils/styles";
-import { StarRow } from "../../components/star-row";
 import type { Review } from "./data";
-import { Bar, BlankStars, Lines, Pairs, Pic, Split } from "../kit";
+import { Bar, Lines, Pairs, Pic, Split } from "../kit";
 import { reviewWord } from "../../utils/words";
 import { scriptOf } from "../../utils/writing";
 
@@ -44,19 +44,7 @@ function GalleryReviews({
       <div className="ez:grid ez:gap-x-12 ez:md:grid-cols-3">
         {(items.length ? items.slice(0, 3) : [null, null, null]).map((r, i) => {
           const product = r?.product ? products.find((p) => p.id === r.product) : undefined;
-          return (
-            <article key={r ? `${r.name}-${r.body}` : i} className="ez:flex ez:flex-col ez:gap-5 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:py-8">
-              {r ? <StarRow rating={r.rating} /> : <BlankStars />}
-              {r ? <p data-el="body" data-script={scriptOf(r.body)} className="ez:m-0 ez:min-h-18.5 ez:text-site-item ez:font-normal">{r.body}</p> : <Lines />}
-              <span className="ez:flex ez:items-center ez:gap-3.5">
-                {product && <Photo src={product.cover_url} alt="" sizes="52px" tone={i} className="ez:size-13 ez:rounded-sm" />}
-                <span className="ez:flex ez:flex-col ez:text-site-small">
-                  {product && <span>{product.name}</span>}
-                  <span className="ez:text-muted">{r ? [r.name, r.date].filter(Boolean).join(" · ") : <Bar size="short" />}</span>
-                </span>
-              </span>
-            </article>
-          );
+          return <ReviewCard key={r ? `${r.name}-${r.body}` : i} review={r} product={product} tone={i} />;
         })}
       </div>
     </section>
@@ -166,13 +154,15 @@ export function Gallery({ data, variant }: SectionProps<"gallery">) {
   );
 }
 
-export function Location({ data }: SectionProps<"location">) {
+export function Location({ data, context }: SectionProps<"location">) {
+  const map = Boolean(data.address) && hasCoords(data);
   return (
     <Split slot="location" id="location" title="오시는 길" blank={!data.address}>
       <div className="ez:grid ez:justify-items-start ez:gap-5">
+        {map && <StoreMap address={data.address} lat={data.lat} lng={data.lng} name={context.storeName} logo={context.logo} href={data.href} className="ez:rounded-md" />}
         <p data-el="body" data-script={scriptOf(data.address)} className="ez:m-0 ez:text-site-heading">{data.address ?? <Bar size="long" />}</p>
         {data.note && <p data-el="body" className="ez:m-0 ez:text-muted">{data.note}</p>}
-        {data.href && (
+        {data.href && !map && (
           <ButtonLink href={data.href} variant="outline" size="sm">
             지도 보기
           </ButtonLink>

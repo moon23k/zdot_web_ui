@@ -7,6 +7,7 @@ import { countSup, focusRing, textLink } from "../../utils/styles";
 import { Bar, Pairs, Pic, type Row } from "../kit";
 import type { Tile } from "./data";
 import { scriptOf } from "../../utils/writing";
+import { hasCoords, StoreMap } from "../../blocks/store-map";
 
 function GalleryTiles({ items }: { items: (Tile & { count?: number | null })[] }) {
   if (!items.length) {
@@ -121,13 +122,16 @@ function StoreTitle({ children }: { children: string }) {
   return <h2 data-el="title" className="ez:m-0 ez:font-display ez:text-site-section">{children}</h2>;
 }
 
-export function StoreInfo({ data }: SectionProps<"store_info">) {
+export function StoreInfo({ data, context }: SectionProps<"store_info">) {
   const empty = !data.address;
-  const photo = data.image || empty;
+  const map = !data.image && !empty && hasCoords(data);
+  const photo = data.image || empty || map;
   return (
     <section data-slot="store-info" data-blank={empty ? "" : undefined} className="ez:mx-[calc(50%-50vw)] ez:bg-surface-alt ez:text-fg">
       <div className={cn("ez:mx-auto ez:grid ez:max-w-wrap ez:gap-8 ez:px-page ez:py-16 ez:lg:items-center ez:lg:gap-gutter ez:lg:py-24", photo ? "ez:lg:grid-cols-[7fr_5fr]" : "ez:lg:grid-cols-[4fr_8fr]")}>
-        {photo ? (
+        {map ? (
+          <StoreMap address={data.address} lat={data.lat} lng={data.lng} name={data.title ?? context.storeName} logo={context.logo} className="ez:rounded-lg" />
+        ) : photo ? (
           <div className="ez:relative">
             <Pic src={data.image} ratio={1.6} tone={3} />
             {data.title && !empty && (
@@ -143,7 +147,7 @@ export function StoreInfo({ data }: SectionProps<"store_info">) {
         <div className={cn("ez:grid ez:gap-7", photo && "ez:lg:pl-14")}>
           {photo && <StoreTitle>매장 안내</StoreTitle>}
           <Pairs rows={storeRows(data)} />
-          <Directions address={data.address} className="ez:bg-surface" />
+          {!map && <Directions address={data.address} className="ez:bg-surface" />}
         </div>
       </div>
     </section>

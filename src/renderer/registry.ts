@@ -21,11 +21,21 @@ export type SiteContext = {
   shipping: Shipping | null;
   main?: string;
   storeName?: string;
+  logo?: string | null;
   shelf?: ShelfSetting | null;
   home?: string | null;
 };
 
-export type NeighborStore = { name: string; dong: string | null; perk: string; url: string };
+export type NeighborStore = {
+  name: string;
+  dong: string | null;
+  perk: string;
+  url: string;
+  trade?: string | null;
+  logo_url?: string | null;
+  cover_url?: string | null;
+  distance_m?: number | null;
+};
 
 export type NeighborStoresData = { items: NeighborStore[] | null };
 

@@ -96,6 +96,10 @@ export interface Schemas {
   ClaimReason: "change_of_mind" | "defective" | "wrong_item" | "damaged" | "late" | "other";
   ClaimRequester: "customer" | "partner";
   ClaimStatus: "requested" | "collecting" | "collected" | "held" | "completed" | "rejected" | "withdrawn";
+  CustomerMessageResultOut: {
+    status: "sent" | "failed" | "skipped" | "queued";
+    reason?: ("no_phone" | "duplicate") | null;
+  };
   CustomerProduct: {
     id: string;
     name: string;
@@ -283,6 +287,7 @@ export interface Schemas {
     prepared_at?: string | null;
     reshipments: Schemas["ShipmentOut"][];
     claims: Schemas["OrderClaimOut"][];
+    customer_message?: Schemas["CustomerMessageResultOut"] | null;
   };
   OrderStatus: "pending_payment" | "paid" | "preparing" | "shipped" | "delivered" | "completed" | "canceled";
   OrderSummary: {
@@ -322,6 +327,7 @@ export interface Schemas {
     reply: string | null;
     replied_at: string | null;
     created_at: string;
+    photos: string[];
   };
   RefundPreview: {
     cash: number;

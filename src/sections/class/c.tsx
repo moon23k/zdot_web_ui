@@ -9,7 +9,7 @@ import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
-import { MAP_LABEL, SampleMap } from "../stay/map";
+import { StoreMap } from "../../blocks/store-map";
 import { fillCols, lastOdd, linkTarget, ROW_ITEM } from "../shop/shared";
 import type { FooterLink } from "../shop/types";
 import type { ClassCard, Session } from "../template/data";
@@ -18,6 +18,7 @@ import { CLASS_TITLE, CLASSES_HREF, mapHref, SCHEDULE_HREF, sessionView } from "
 import type { ClassFooterProps, ClassHeaderProps, ClassListProps, SessionView } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const CARD_SIZES = "(max-width: 1024px) 50vw, 420px";
 
@@ -428,16 +429,13 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
       <Head title={CLASS_TITLE.reviews} />
       <div className={cn("ez:grid ez:grid-cols-1 ez:gap-3 ez:md:gap-4", fillCols(items.length))}>
         {items.map((item, i) => {
-          const name = item.product ? context.products.find((p) => p.id === item.product)?.name : null;
+          const cls = item.product ? context.products.find((p) => p.id === item.product) : undefined;
           return (
             <article key={`${item.name}-${i}`} className={reviewCard}>
               <StarRow rating={item.rating} className="ez:text-muted" />
               <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:mt-4.5 ez:line-clamp-4 ez:text-site-lead ez:leading-relaxed ez:text-fg">{item.body}</p>
-              {name && <span data-script={scriptOf(name)} className="ez:mt-1 ez:truncate ez:text-site-lead ez:text-muted">{name}</span>}
-              <div className="ez:mt-auto ez:flex ez:items-baseline ez:justify-between ez:gap-3 ez:pt-6 ez:text-site-small ez:text-muted">
-                <span className="ez:truncate">{item.name}</span>
-                {item.date && <span className="ez:shrink-0">{item.date}</span>}
-              </div>
+              <ReviewPhotos photos={item.photos} max={3} className="ez:mt-4" />
+              <ReviewMeta product={cls} name={item.name} date={item.date} tone={i} className="ez:mt-auto ez:pt-6" />
             </article>
           );
         })}
@@ -488,15 +486,12 @@ function GuideItem({ cell }: { cell: GuideCell }) {
   );
 }
 
-const placeTile = "ez:flex ez:min-h-54 ez:items-center ez:justify-center ez:rounded-lg ez:bg-surface-alt ez:text-muted ez:lg:min-h-85";
-
-export function Location({ data }: SectionProps<"location">) {
+export function Location({ data, context }: SectionProps<"location">) {
   const address = data.address?.trim() || null;
   const blank = !address;
   const phone = blank ? null : data.phone?.trim() || null;
   const hours = blank ? null : data.hours?.trim() || null;
   const map = address ? data.href || mapHref(address) : null;
-  const pin = <Icon name="pin" className="ez:size-11" />;
   const center = [phone, hours].filter(Boolean).join(" · ") || null;
   const cells: GuideCell[] = [
     { icon: "calendar", label: CLASS_TITLE.cancel, value: blank ? null : data.cancel?.trim() || null, href: blank ? null : data.returns },
@@ -509,14 +504,7 @@ export function Location({ data }: SectionProps<"location">) {
   return (
     <section data-slot="location" id="location" data-blank={blank ? "" : undefined} className="ez:grid ez:gap-3 ez:text-fg ez:md:gap-4">
       <div className="ez:grid ez:grid-cols-1 ez:gap-3 ez:md:grid-cols-2 ez:md:gap-4 ez:lg:grid-cols-[13fr_8fr]">
-        {map ? (
-          <a href={map} target="_blank" rel="noopener noreferrer" aria-label={MAP_LABEL} className={cn(placeTile, "ez:relative ez:overflow-hidden ez:text-fg", focusRing)}>
-            <SampleMap />
-            <span className="ez:relative">{pin}</span>
-          </a>
-        ) : (
-          <div className={placeTile}>{pin}</div>
-        )}
+        <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={map} caption={false} className="ez:rounded-lg ez:md:aspect-auto ez:md:min-h-54 ez:lg:min-h-85" />
         <div data-el="box" className="ez:flex ez:min-w-0 ez:flex-col ez:gap-7 ez:rounded-lg ez:bg-surface-alt ez:p-7 ez:md:px-10 ez:md:py-9">
           <div className="ez:grid ez:gap-5">
             <h2 data-el="title" className={sectionTitle}>{CLASS_TITLE.location}</h2>

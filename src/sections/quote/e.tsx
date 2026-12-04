@@ -17,6 +17,7 @@ import type { QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
+import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 
@@ -445,7 +446,8 @@ function ReviewColumn({ item, product }: { item: ReviewItem; product?: ReviewPro
         <span className={figure}>{average(item.rating)}</span>
       </span>
       <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:mt-4.5 ez:line-clamp-4 ez:text-site-item ez:leading-relaxed ez:whitespace-pre-line ez:text-fg">{item.body}</p>
-      <span className="ez:mt-8 ez:truncate ez:text-site-small ez:text-site-off">{[item.name, product?.name, item.date].filter(Boolean).join(" · ")}</span>
+      <ReviewPhotos photos={item.photos} max={3} className="ez:mt-4.5" />
+      <ReviewMeta product={product} name={item.name} date={item.date} subClassName="ez:text-site-off" className="ez:mt-8" />
     </article>
   );
 }

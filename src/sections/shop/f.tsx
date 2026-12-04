@@ -18,6 +18,7 @@ import { SHELF_DEFAULTS, SHELF_RATIO, shelfCols, shelfOf, shelfSizes, shelfView,
 import type { FooterLink, ShopFooterProps, ShopHeaderProps, ShopListProps } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const CARD_SIZES = "(max-width: 1024px) 50vw, 320px";
 
@@ -449,7 +450,8 @@ function ReviewCard({ item, product }: { item: ReviewItem; product?: ProductSumm
     <article className={reviewCell}>
       <StarRow rating={item.rating} className="ez:text-muted" />
       <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:line-clamp-4 ez:text-site-item ez:leading-relaxed ez:text-pretty ez:text-fg">{item.body}</p>
-      <p data-el="body" data-script={scriptOf([item.name, product?.name].filter(Boolean).join(" · "))} className="ez:m-0 ez:truncate ez:text-site-small ez:text-site-off">{[item.name, product?.name].filter(Boolean).join(" · ")}</p>
+      <ReviewPhotos photos={item.photos} max={3} />
+      <ReviewMeta product={product} name={item.name} date={item.date} subClassName="ez:text-site-off" />
     </article>
   );
 }

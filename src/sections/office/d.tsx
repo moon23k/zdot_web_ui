@@ -6,6 +6,7 @@ import { focusRing } from "../../utils/styles";
 import { Bar, Pic } from "../kit";
 import { visitRows } from "../landing/parts";
 import { caseHref, menuItems } from "../landing/shared";
+import { auroraMenuLook, menuSplit, MenuPhotos } from "../landing/menu-photos";
 import type { Case, MenuItem } from "../template/data";
 import { AuroraHero, AuroraIntro, AuroraStore, card as photoCard, glass, Head, wash } from "../place/d-parts";
 import { OFFICE_ID, OFFICE_TITLE } from "./shared";
@@ -23,32 +24,38 @@ export function Hero(props: SectionProps<"hero">) {
 }
 
 export function Menu({ data }: SectionProps<"menu">) {
-  const items = menuItems((data.groups ?? []).filter((g) => g.items.length));
-  const shown: (MenuItem | null)[] = items.length ? items : [null, null, null, null];
+  const groups = (data.groups ?? []).filter((g) => g.items.length);
+  const items = menuItems(groups);
+  const { pictured, listed } = menuSplit(groups);
+  const rest = menuItems(listed);
+  const shown: (MenuItem | null)[] = items.length ? rest : [null, null, null, null];
   return (
     <section data-slot="menu" id={OFFICE_ID.services} data-blank={items.length ? undefined : ""} className="ez:grid ez:gap-9 ez:text-fg">
       <Head title={OFFICE_TITLE.services} />
-      <div className={wash}>
-        <ul className="ez:m-0 ez:grid ez:list-none ez:gap-4 ez:p-0 ez:md:grid-cols-2 ez:lg:grid-cols-4">
-          {shown.map((m, i) =>
-            m ? (
-              <li key={m.id} className={card}>
-                <h3 data-script={scriptOf(m.name)} className="ez:m-0 ez:text-site-item ez:font-normal">{m.name}</h3>
-                {m.price && <p data-el="body" className={price}><Won value={m.price} /></p>}
-              </li>
-            ) : (
-              <li key={i} aria-hidden="true" className={card}>
-                <span className="ez:text-site-item">
-                  <Bar />
-                </span>
-                <span className="ez:text-site-page-sm">
-                  <Bar size="short" />
-                </span>
-              </li>
-            ),
-          )}
-        </ul>
-      </div>
+      <MenuPhotos items={pictured} look={auroraMenuLook} />
+      {shown.length > 0 && (
+        <div className={wash}>
+          <ul className="ez:m-0 ez:grid ez:list-none ez:gap-4 ez:p-0 ez:md:grid-cols-2 ez:lg:grid-cols-4">
+            {shown.map((m, i) =>
+              m ? (
+                <li key={m.id} className={card}>
+                  <h3 data-script={scriptOf(m.name)} className="ez:m-0 ez:text-site-item ez:font-normal">{m.name}</h3>
+                  {m.price && <p data-el="body" className={price}><Won value={m.price} /></p>}
+                </li>
+              ) : (
+                <li key={i} aria-hidden="true" className={card}>
+                  <span className="ez:text-site-item">
+                    <Bar />
+                  </span>
+                  <span className="ez:text-site-page-sm">
+                    <Bar size="short" />
+                  </span>
+                </li>
+              ),
+            )}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }

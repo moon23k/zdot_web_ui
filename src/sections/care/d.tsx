@@ -4,6 +4,7 @@ import { Pic } from "../kit";
 import { menuItems } from "../landing/shared";
 import type { MenuGroup } from "../template/data";
 import { AuroraHero, AuroraStore, big, Head, MenuPanel } from "../place/d-parts";
+import { auroraMenuLook, menuSplit, MenuPhotos } from "../landing/menu-photos";
 import { CARE_ID, CARE_TITLE, careMenuTitle } from "./shared";
 
 export { AuroraFooter as Footer, AuroraHeader as Header } from "../place/d-parts";
@@ -17,11 +18,15 @@ export function Hero(props: SectionProps<"hero">) {
 export function Menu({ data }: SectionProps<"menu">) {
   const groups = (data.groups ?? []).filter((g) => g.items.length);
   const empty = !menuItems(groups).length;
-  const shown: (MenuGroup | null)[] = empty ? [null, null, null] : groups;
+  const { pictured, listed } = menuSplit(groups);
+  const shown: (MenuGroup | null)[] = empty ? [null, null, null] : listed;
   return (
     <section data-slot="menu" id={CARE_ID.menu} data-blank={empty ? "" : undefined} className="ez:grid ez:gap-9 ez:text-fg">
       <Head title={careMenuTitle(SKIN)} />
-      <MenuPanel groups={shown} />
+      <div className="ez:grid ez:gap-16">
+        <MenuPhotos items={pictured} look={auroraMenuLook} />
+        {shown.length > 0 && <MenuPanel groups={shown} />}
+      </div>
     </section>
   );
 }

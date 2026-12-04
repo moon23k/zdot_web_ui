@@ -7,7 +7,7 @@ export type BrandCover = { kind: "scene" | "photo"; scene?: string | null; url: 
 
 export type BrandScene = { scene: string; label: string; url: string };
 
-export type BrandVisit = { address?: string | null; hours?: string | null; closed?: string | null; open_now?: boolean | null };
+export type BrandVisit = { address?: string | null; hours?: string | null; closed?: string | null; open_now?: boolean | null; lat?: number | null; lng?: number | null };
 
 export type BrandLinks = { phone?: string | null; kakao?: string | null; naver_booking?: string | null; instagram?: string | null };
 

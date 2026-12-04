@@ -2,6 +2,7 @@ import { StarRow } from "../../components/star-row";
 import { kstDate } from "../../utils/format";
 import { countSup, figure } from "../../utils/styles";
 import { lineList } from "../parts/line-item";
+import { ReviewPhotos } from "../review-card";
 
 export type ReviewItem = {
   id: string;
@@ -11,6 +12,7 @@ export type ReviewItem = {
   created_at: string;
   author?: string | null;
   option?: string | null;
+  photos?: string[] | null;
 };
 
 function Spread({ items }: { items: ReviewItem[] }) {
@@ -77,6 +79,7 @@ export function ReviewList({
                   {r.option && <span className="ez:text-muted">{r.option}</span>}
                 </div>
                 <p className="ez:m-0 ez:whitespace-pre-line">{r.body}</p>
+                <ReviewPhotos photos={r.photos} />
                 {r.reply && (
                   <p className="ez:m-0 ez:ml-3 ez:rounded-sm ez:bg-surface ez:px-4 ez:py-3 ez:text-site-small">
                     <span>판매자</span> {r.reply}

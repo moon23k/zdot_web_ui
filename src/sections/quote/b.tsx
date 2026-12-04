@@ -17,6 +17,7 @@ import type { QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
+import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const line = "ez:border-0 ez:border-solid ez:border-site-line";
 
@@ -467,7 +468,8 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
                   <StarRow rating={r.rating} className="ez:text-muted" />
                   <div className="ez:grid ez:content-start ez:gap-2.5 ez:md:col-span-4">
                     <p data-el="body" data-script={scriptOf(r.body)} className="ez:m-0 ez:text-site-item ez:text-fg ez:whitespace-pre-line">{r.body}</p>
-                    {product && <span data-script={scriptOf(product.name)} className="ez:text-site-note ez:text-muted">{product.name}</span>}
+                    <ReviewPhotos photos={r.photos} />
+                    {product && <ReviewMeta product={product} tone={i} />}
                   </div>
                   <div className="ez:grid ez:content-start ez:gap-0.5 ez:text-site-note ez:md:text-right">
                     <span className="ez:text-fg">{r.name}</span>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { Button } from "../../components/button";
@@ -15,6 +16,7 @@ export type InquiryRow = {
   preview: string;
   product_name?: string | null;
   order_number?: string | null;
+  image_url?: string | null;
   last_message_at: string;
 };
 
@@ -116,8 +118,14 @@ export function InquiryList({
         <li key={q.id}>
           <NextLink
             href={href(q.id)}
-            className="ez:grid ez:gap-0.5 ez:border-0 ez:border-b ez:border-solid ez:border-primary-border ez:py-3.5 ez:text-fg ez:no-underline ez:hover:bg-surface-alt"
+            className={cn(
+              "ez:grid ez:gap-0.5 ez:border-0 ez:border-b ez:border-solid ez:border-primary-border ez:py-3.5 ez:text-fg ez:no-underline ez:hover:bg-surface-alt",
+              q.image_url && "ez:grid-cols-[auto_minmax(0,1fr)] ez:items-center ez:gap-x-4"
+            )}
           >
+            {q.image_url && (
+              <Photo src={q.image_url} alt="" sizes="56px" className="ez:row-span-2 ez:w-14 ez:aspect-[4/5]" />
+            )}
             <span className="ez:flex ez:items-baseline ez:justify-between ez:gap-3">
               <span className="ez:line-clamp-1">
                 {q.preview}
@@ -149,15 +157,25 @@ export function InquiryList({
   );
 }
 
+function StoreLogo({ src }: { src: string }) {
+  return (
+    <span data-slot="inquiry-logo" className="ez:relative ez:size-6 ez:shrink-0 ez:overflow-hidden ez:rounded-full ez:border ez:border-solid ez:border-site-line ez:bg-surface">
+      <Image src={src} alt="" fill unoptimized sizes="24px" className="ez:object-contain" />
+    </span>
+  );
+}
+
 export function InquiryThread({
   messages,
   store,
   header,
   footer,
   label,
+  logo,
 }: {
   messages: InquiryMessageView[];
   store: string;
+  logo?: string | null;
   header?: ReactNode;
   footer?: ReactNode;
   label?: string;
@@ -181,6 +199,7 @@ export function InquiryThread({
             )}
           >
             <span className="ez:flex ez:items-center ez:gap-2 ez:text-site-small ez:text-muted">
+              {m.author !== "customer" && logo && <StoreLogo src={logo} />}
               <span className="ez:font-normal ez:text-fg">
                 {m.author === "customer" ? "나" : store}
               </span>

@@ -23,6 +23,8 @@ const rows: InquiryRow[] = [
     needs_partner: true,
     preview: "사이즈 교환 되나요?",
     order_number: "20261028-00004",
+    product_name: "린넨 셔츠",
+    image_url: "/sample/p1.jpg",
     last_message_at: "2026-10-27T03:00:00Z",
   },
 ];
@@ -53,6 +55,7 @@ function ThreadExample() {
   return (
     <InquiryThread
       store="달빛 디저트"
+      logo="/sample/p2.jpg"
       messages={messages}
       header={
         <InquiryGreeting

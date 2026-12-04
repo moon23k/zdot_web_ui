@@ -68,4 +68,4 @@ export type RoomView = {
   book: string | null;
 };
 
-export type AddOnView = { name: string; price: string; unit: string; pay: string };
+export type AddOnView = { name: string; price: string; unit: string; pay: string; image: string | null };

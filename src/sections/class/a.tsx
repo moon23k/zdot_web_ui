@@ -10,7 +10,7 @@ import { cn } from "../../utils/cn";
 import { focusRing, textLink } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
 import { lastOdd, linkTarget, ROW_ITEM } from "../shop/shared";
-import { MAP_LABEL, SampleMap } from "../stay/map";
+import { StoreMap } from "../../blocks/store-map";
 import type { FooterLink } from "../shop/types";
 import type { ClassCard, Session } from "../template/data";
 import { ClassNavLinks } from "./nav";
@@ -339,10 +339,8 @@ export function Story({ data, context }: SectionProps<"testimonial">) {
   );
 }
 
-export function Location({ data }: SectionProps<"location">) {
+export function Location({ data, context }: SectionProps<"location">) {
   const address = data.address?.trim() || null;
-  const map = "ez:flex ez:h-75 ez:w-full ez:items-center ez:justify-center ez:bg-surface-alt ez:text-muted ez:lg:h-130";
-  const pin = <Icon name="pin" className="ez:size-9" />;
   const rows: [string, ReactNode][] = address
     ? [
         [CLASS_TITLE.address, address],
@@ -365,14 +363,7 @@ export function Location({ data }: SectionProps<"location">) {
       ];
   return (
     <section data-slot="location" id="location" data-blank={address ? undefined : ""} className="ez:grid ez:items-start ez:gap-x-gutter ez:gap-y-10 ez:text-fg ez:lg:grid-cols-2">
-      {address && data.href ? (
-        <a href={data.href} target="_blank" rel="noopener" aria-label={MAP_LABEL} className={cn(map, "ez:relative ez:overflow-hidden ez:text-fg ez:no-underline", focusRing)}>
-          <SampleMap />
-          <span className="ez:relative">{pin}</span>
-        </a>
-      ) : (
-        <div className={map}>{pin}</div>
-      )}
+      <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={address ? data.href : null} caption={false} className="ez:lg:aspect-auto ez:lg:h-130" />
       <div className="ez:grid ez:content-start ez:gap-10 ez:lg:gap-12 ez:lg:pt-6 ez:lg:pl-18">
         <Head title={CLASS_TITLE.location} align="start" />
         <dl className="ez:m-0 ez:grid ez:grid-cols-[auto_minmax(0,1fr)] ez:gap-x-10 ez:gap-y-5.5">

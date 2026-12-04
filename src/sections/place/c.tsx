@@ -14,6 +14,7 @@ import type { PlaceFooterProps, PlaceHeaderProps } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
+import { menuSplit, MenuPhotos, type MenuPhotoLook } from "../landing/menu-photos";
 
 const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 
@@ -228,9 +229,18 @@ export function Store({ data }: SectionProps<"store_info">) {
   );
 }
 
+const menuLook: MenuPhotoLook = {
+  list: "ez:gap-x-gutter ez:gap-y-10 ez:sm:grid-cols-2 ez:lg:grid-cols-3",
+  ratio: 1.5,
+  row: "ez:gap-6 ez:pt-4 ez:text-site-note ez:leading-relaxed",
+  name: "ez:text-fg",
+  price: "ez:text-fg",
+};
+
 export function Menu({ data }: SectionProps<"menu">) {
   const groups = (data.groups ?? []).filter((g) => g.items.length);
   const empty = !menuItems(groups).length;
+  const { pictured, listed } = menuSplit(groups, 3);
   return (
     <section data-slot="menu" data-variant="showroom" id={PLACE_ID.menu} data-blank={empty ? "" : undefined} className="ez:grid ez:gap-12 ez:text-fg">
       <Lead title={PLACE_TITLE.menu} />
@@ -249,21 +259,26 @@ export function Menu({ data }: SectionProps<"menu">) {
           ))}
         </dl>
       ) : (
-        <div className="ez:grid ez:gap-x-gutter ez:gap-y-12 ez:sm:grid-cols-2 ez:lg:grid-cols-3">
-          {groups.map((g) => (
-            <div key={g.id ?? "rest"} className="ez:grid ez:min-w-0 ez:content-start ez:gap-3">
-              {g.name && <h3 data-script={scriptOf(g.name)} className={cn(label, "ez:m-0")}>{g.name}</h3>}
-              <dl className="ez:m-0 ez:grid ez:gap-1.5">
-                {g.items.map((item) => (
-                  <div key={item.id} className="ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:text-site-note ez:leading-relaxed">
-                    <dt className="ez:min-w-0 ez:text-fg">{item.name}</dt>
-                    <dd className="ez:m-0 ez:shrink-0 ez:text-fg"><Won value={item.price} /></dd>
-                  </div>
-                ))}
-              </dl>
+        <>
+          <MenuPhotos items={pictured} look={menuLook} />
+          {listed.length > 0 && (
+            <div className="ez:grid ez:gap-x-gutter ez:gap-y-12 ez:sm:grid-cols-2 ez:lg:grid-cols-3">
+              {listed.map((g) => (
+                <div key={g.id ?? "rest"} className="ez:grid ez:min-w-0 ez:content-start ez:gap-3">
+                  {g.name && <h3 data-script={scriptOf(g.name)} className={cn(label, "ez:m-0")}>{g.name}</h3>}
+                  <dl className="ez:m-0 ez:grid ez:gap-1.5">
+                    {g.items.map((item) => (
+                      <div key={item.id} className="ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:text-site-note ez:leading-relaxed">
+                        <dt className="ez:min-w-0 ez:text-fg">{item.name}</dt>
+                        <dd className="ez:m-0 ez:shrink-0 ez:text-fg"><Won value={item.price} /></dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          )}
+        </>
       )}
     </section>
   );

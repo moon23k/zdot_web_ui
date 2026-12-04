@@ -1,4 +1,4 @@
-import type { NavCategory } from "../../blocks/site-header/header-nav";
+import type { NavCategory } from "../../blocks/site-header/nav-items";
 import type { Business } from "../../types";
 import { legalLine, termLinks } from "../shop/shared";
 import type { FooterLink } from "../shop/types";

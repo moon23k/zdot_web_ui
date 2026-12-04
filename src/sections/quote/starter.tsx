@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "../../utils/cn";
+import { pickOn } from "../../utils/styles";
 import type { QuoteStarter } from "../template/data";
 import { QUOTE_HREF, QUOTE_TITLE } from "./shared";
 
@@ -24,8 +25,9 @@ export function OptionCell({ name, value, className, labelClassName }: { name: s
   return (
     <label
       className={cn(
-        "ez:relative ez:flex ez:min-w-0 ez:cursor-pointer ez:items-center ez:justify-center ez:rounded-chip ez:border ez:border-solid ez:px-2 ez:text-center ez:break-keep ez:has-checked:border-primary ez:has-focus-visible:outline-2 ez:has-focus-visible:outline-offset-2 ez:has-focus-visible:outline-primary",
+        "ez:relative ez:flex ez:min-w-0 ez:cursor-pointer ez:items-center ez:justify-center ez:rounded-chip ez:border ez:border-solid ez:px-2 ez:text-center ez:break-keep ez:has-focus-visible:outline-2 ez:has-focus-visible:outline-offset-2 ez:has-focus-visible:outline-primary",
         className,
+        pickOn,
       )}
     >
       <input type="radio" name={name} value={value} className="ez:sr-only" />

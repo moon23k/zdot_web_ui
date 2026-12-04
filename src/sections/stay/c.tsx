@@ -1,18 +1,20 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { MoreLink } from "../../blocks/catalog-nav";
+import { MobileNav } from "../../blocks/site-header/mobile-nav";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
-import { Button } from "../../components/button";
+import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { Photo } from "../../components/photo";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
-import { focusRing } from "../../utils/styles";
+import { focusRing, moreLink as moreText } from "../../utils/styles";
 import { Bar, BlankButton, BlankPrice, BlankStars, Lines } from "../kit";
 import { lastOdd, linkTarget, ROW_ITEM } from "../shop/shared";
 import type { FooterLink } from "../shop/types";
 import type { Room } from "../template/data";
-import { DateInput, DateText, GuestSelect, NightsText, SelectedDot, StayForm } from "./booking";
+import { DateInput, DateText, GuestStepper, NightsText, SelectedDot, StayForm } from "./booking";
 import { AmenityIcon } from "./icons";
 import { StayNavLinks } from "./nav";
 import { addOnView, roomNotes, ROOMS_HREF, roomView, STAY_TITLE } from "./shared";
@@ -28,12 +30,6 @@ const CARD_SIZES_WIDE = "(max-width: 1024px) 50vw, 640px";
 
 const iconLink = cn("ez:relative ez:inline-flex ez:h-10 ez:min-w-10 ez:items-center ez:justify-center ez:text-fg ez:no-underline", focusRing);
 
-const action = cn(
-  "ez:inline-flex ez:h-11.5 ez:cursor-pointer ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:border-0 ez:px-6 ez:font-body ez:text-site-lead ez:font-medium ez:whitespace-nowrap ez:text-fg ez:no-underline",
-  focusRing,
-);
-
-const moreLink = cn("ez:inline-flex ez:items-center ez:gap-2 ez:text-site-lead ez:font-normal ez:text-fg ez:no-underline ez:hover:underline ez:underline-offset-4", focusRing);
 
 const sectionTitle = "ez:m-0 ez:text-site-section ez:text-fg";
 
@@ -45,10 +41,9 @@ function Head({ title, aside, href }: { title: string; aside?: ReactNode; href?:
         {aside}
       </div>
       {href && (
-        <NextLink href={href} className={cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1 ez:text-site-lead ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
+        <MoreLink href={href} className="ez:shrink-0">
           {STAY_TITLE.more}
-          <Icon name="next" size="sm" />
-        </NextLink>
+        </MoreLink>
       )}
     </div>
   );
@@ -68,11 +63,12 @@ export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
           <NextLink href={links.account.href} aria-label={links.account.label} className={iconLink}>
             <Icon name="user" />
           </NextLink>
-          <NextLink href={links.book.href} className={cn(action, "ez:ml-2.5 ez:h-10 ez:bg-surface-alt ez:px-5")}>
+          <ButtonLink href={links.book.href} variant="outline" size="sm" className="ez:ml-2.5">
             {links.book.label}
-          </NextLink>
+          </ButtonLink>
         </div>
       </div>
+      <MobileNav items={nav} />
     </header>
   );
 }
@@ -141,8 +137,6 @@ const fieldFocus = "ez:has-focus-visible:outline-2 ez:has-focus-visible:outline-
 
 const fieldLabel = "ez:text-site-small ez:text-muted";
 
-const guestSelect = "ez:m-0 ez:cursor-pointer ez:appearance-none ez:border-0 ez:bg-transparent ez:p-0 ez:font-body ez:text-site-lead ez:text-fg ez:outline-none";
-
 function DateField({ which, nights, className }: { which: "check_in" | "check_out"; nights?: boolean; className?: string }) {
   return (
     <label className={cn(field, fieldFocus, className)}>
@@ -161,14 +155,15 @@ function GuestField({ className }: { className?: string }) {
   return (
     <div className={cn(field, fieldFocus, className)}>
       <span className={fieldLabel}>{STAY_TITLE.guests}</span>
-      <span className="ez:flex ez:items-baseline ez:gap-1 ez:whitespace-nowrap ez:text-site-lead">
-        {STAY_TITLE.adults}
-        <GuestSelect who="adults" className={guestSelect} />
-        <span aria-hidden="true" className="ez:px-1 ez:text-muted">
-          ·
+      <span className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-4 ez:gap-y-2 ez:whitespace-nowrap ez:text-site-lead">
+        <span className="ez:inline-flex ez:items-center ez:gap-2">
+          {STAY_TITLE.adults}
+          <GuestStepper who="adults" />
         </span>
-        {STAY_TITLE.children}
-        <GuestSelect who="children" className={guestSelect} />
+        <span className="ez:inline-flex ez:items-center ez:gap-2">
+          {STAY_TITLE.children}
+          <GuestStepper who="children" />
+        </span>
       </span>
     </div>
   );
@@ -189,8 +184,6 @@ const heroFields = "ez:grid ez:grid-cols-2 ez:gap-2 ez:xl:grid-cols-[minmax(0,1f
 
 const heroGuest = "ez:col-span-2 ez:xl:col-span-1";
 
-const heroGo = "ez:h-11.5 ez:min-h-0 ez:gap-2 ez:px-6";
-
 function HeroBooking({ max, href }: { max: number | null; href?: string | null }) {
   if (!max) {
     return (
@@ -200,7 +193,7 @@ function HeroBooking({ max, href }: { max: number | null; href?: string | null }
           <BlankField label={STAY_TITLE.dateOut} />
           <BlankField label={STAY_TITLE.guests} className={heroGuest} />
         </div>
-        <BlankButton variant="outline" className={cn(action, "ez:min-h-0 ez:w-full ez:border-transparent ez:bg-surface ez:text-muted")}>
+        <BlankButton variant="outline" className="ez:w-full">
           {STAY_TITLE.find}
         </BlankButton>
       </div>
@@ -214,7 +207,7 @@ function HeroBooking({ max, href }: { max: number | null; href?: string | null }
           <DateField which="check_out" />
           <GuestField className={heroGuest} />
         </div>
-        <Button type="submit" block className={heroGo}>
+        <Button type="submit" block>
           {STAY_TITLE.find}
         </Button>
       </StayForm>
@@ -235,10 +228,7 @@ function HeroRoom({ room }: { room: Room }) {
         {r.guests && <span className="ez:mt-1 ez:text-site-small ez:text-muted">{r.guests}</span>}
         <span className={cn("ez:mt-3 ez:text-site-item", out && "ez:text-muted")}><Won value={r.from} /></span>
         {roomNotes(r).length > 0 && <span data-script={scriptOf(roomNotes(r).join(" · "))} className="ez:mt-0.5 ez:text-site-small ez:text-muted">{roomNotes(r).join(" · ")}</span>}
-        <span className="ez:mt-auto ez:inline-flex ez:items-center ez:gap-2 ez:pt-4 ez:text-site-lead ez:font-normal">
-          {STAY_TITLE.view}
-          <Icon name="right" size="sm" />
-        </span>
+        <span className={cn(moreText, "ez:mt-auto ez:self-start ez:pt-4")}>{STAY_TITLE.view}</span>
       </span>
     </NextLink>
   );
@@ -463,10 +453,7 @@ export function AddOns({ data }: SectionProps<"add_ons">) {
               <Bar size="short" />
             </span>
           ) : (
-            <NextLink href={ROOMS_HREF} className={moreLink}>
-              {STAY_TITLE.view}
-              <Icon name="right" size="sm" />
-            </NextLink>
+            <MoreLink href={ROOMS_HREF}>{STAY_TITLE.view}</MoreLink>
           )}
         </div>
       </div>
@@ -733,9 +720,9 @@ function ListCard({ room, eager }: { room: Room; eager?: boolean }) {
             {notes && <span data-script={scriptOf(notes)} className="ez:text-site-small ez:text-muted">{notes}</span>}
           </div>
           {r.book && (
-            <NextLink href={r.book} className={cn(action, "ez:bg-surface-alt")}>
+            <ButtonLink href={r.book} variant="outline">
               {STAY_TITLE.book}
-            </NextLink>
+            </ButtonLink>
           )}
         </div>
       </div>
@@ -822,7 +809,7 @@ export function List({ title, count, crumbs, search, rooms, peak, addOns, photo 
         <DateField which="check_in" className="ez:md:px-5" />
         <DateField which="check_out" nights className="ez:md:px-5" />
         <GuestField className="ez:col-span-2 ez:md:px-5 ez:lg:col-span-1" />
-        <Button type="submit" className={cn(heroGo, "ez:col-span-2 ez:lg:col-span-1 ez:lg:mr-2 ez:lg:ml-3")}>
+        <Button type="submit" className="ez:col-span-2 ez:lg:col-span-1 ez:lg:mr-2 ez:lg:ml-3">
           {STAY_TITLE.change}
         </Button>
       </StayForm>

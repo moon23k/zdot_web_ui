@@ -27,6 +27,7 @@ export const AllVariants: StoryObj<typeof meta> = {
         <Row>
           <Button size="sm">작게</Button>
           <Button size="md">보통</Button>
+          <Button size="lg">넓게</Button>
         </Row>
       </Section>
       <Section title="loading · disabled · link">

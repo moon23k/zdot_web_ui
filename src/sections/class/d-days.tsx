@@ -1,10 +1,10 @@
 "use client";
 
-import NextLink from "next/link";
 import { useId } from "react";
+import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { cn } from "../../utils/cn";
-import { focusRing } from "../../utils/styles";
+import { cellOn } from "../../utils/styles";
 import { Bar, BlankPrice } from "../kit";
 import type { Session } from "../template/data";
 import { useScheduleDays } from "./days";
@@ -19,7 +19,6 @@ const hair = "ez:border-0 ez:border-solid ez:border-hairline";
 
 const insetRing = "ez:outline-none ez:focus-visible:outline-2 ez:focus-visible:-outline-offset-2 ez:focus-visible:outline-primary";
 
-const slot = "ez:inline-flex ez:h-10 ez:items-center ez:justify-center ez:rounded-button ez:px-5 ez:text-site-note ez:font-medium ez:whitespace-nowrap ez:no-underline ez:lg:w-full ez:lg:px-0";
 
 const rowGrid =
   "ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-x-4 ez:gap-y-1 ez:border-t ez:py-4 ez:lg:h-21 ez:lg:grid-cols-[6rem_minmax(0,1fr)_10rem_10rem_8.75rem_6.25rem] ez:lg:gap-x-0 ez:lg:py-0";
@@ -55,11 +54,13 @@ function SessionRow({ session }: { session: Session }) {
       </span>
       <span className="ez:pr-6 ez:text-right ez:text-site-body ez:text-fg ez:max-lg:hidden"><Won value={v.price} /></span>
       {v.full ? (
-        <span className={cn(slot, "ez:bg-surface ez:text-site-off")}>{CLASS_TITLE.full}</span>
+        <Button variant="outline" size="sm" disabled tabIndex={-1} aria-hidden="true" className="ez:lg:w-full">
+          {CLASS_TITLE.full}
+        </Button>
       ) : (
-        <NextLink href={v.href} aria-label={`${v.name} ${v.time} ${CLASS_TITLE.book}`} className={cn(slot, "ez:bg-surface-alt ez:text-fg ez:hover:bg-surface", focusRing)}>
+        <ButtonLink href={v.href} aria-label={`${v.name} ${v.time} ${CLASS_TITLE.book}`} variant="outline" size="sm" className="ez:lg:w-full">
           {CLASS_TITLE.book}
-        </NextLink>
+        </ButtonLink>
       )}
     </li>
   );
@@ -150,14 +151,14 @@ export function DayBoard({ sessions }: { sessions: Session[] }) {
                 aria-label={`${d.month}월 ${d.date}일 ${d.weekday}요일${d.count ? `, 수업 ${d.count}개` : ""}`}
                 className={cn(
                   "ez:flex ez:h-16 ez:min-w-0 ez:flex-col ez:items-center ez:justify-center ez:gap-0.5 ez:rounded-lg ez:border-0 ez:bg-transparent ez:p-0 ez:font-body ez:cursor-pointer ez:disabled:cursor-default ez:md:h-21",
-                  on && "ez:fx-lift ez:bg-surface-alt",
+                  on && cellOn,
                   insetRing,
                 )}
               >
                 <span className={cn("ez:text-site-small", on ? "ez:text-fg" : "ez:text-muted")}>{d.weekday}</span>
                 <span
                   aria-hidden="true"
-                  className={cn("ez:text-site-item ez:md:text-site-heading", on ? "ez:font-medium ez:text-fg" : d.count ? "ez:text-muted" : "ez:text-site-off")}
+                  className={cn("ez:text-site-item ez:md:text-site-heading", on ? "ez:font-medium ez:text-primary" : d.count ? "ez:text-muted" : "ez:text-site-off")}
                 >
                   {d.date}
                 </span>

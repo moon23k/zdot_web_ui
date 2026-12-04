@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { Button } from "../../components/button";
 import { Sheet } from "../../components/sheet";
+import { BuyBar } from "../buy-bar";
 import { cn } from "../../utils/cn";
 import { pointTag } from "../../utils/styles";
 import { Won } from "../../components/price";
@@ -40,15 +41,11 @@ export function BookingFrame({ action, main, card, bar }: { action: string; main
       <div className="ez:min-w-0">
         <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-12 ez:lg:gap-16">{main}</div>
         {bar && (
-          <div
-            data-slot="booking-bar"
-            className="ez:sticky ez:bottom-0 ez:z-40 ez:mx-[calc(50%-50vw)] ez:mt-10 ez:flex ez:items-center ez:justify-between ez:gap-4 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:bg-surface ez:px-page ez:pt-3 ez:pb-[max(0.75rem,env(safe-area-inset-bottom))] ez:lg:hidden"
-          >
-            {bar.amount ? <Amount amount={bar.amount} unit={bar.unit} /> : <span />}
-            <Button type="button" aria-haspopup="dialog" className="ez:w-1/2 ez:shrink-0" onClick={() => setOpen(true)}>
+          <BuyBar amount={bar.amount} unit={bar.unit} mobileOnly>
+            <Button type="button" aria-haspopup="dialog" block={!bar.amount} className={bar.amount ? "ez:w-1/2 ez:shrink-0" : undefined} onClick={() => setOpen(true)}>
               {bar.label}
             </Button>
-          </div>
+          </BuyBar>
         )}
         {bar && <div ref={setHost} data-slot="booking-sheet-host" />}
       </div>

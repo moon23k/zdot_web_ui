@@ -10,11 +10,12 @@ function family(name: string | undefined): string {
   return name ? `"${name}", ${SYSTEM_FONT}` : SYSTEM_FONT;
 }
 
+const BUTTON_CAP = 14;
+
 function buttonRadius(design: Design): string {
   const shape = design.shape ?? {};
-  if (shape.button_shape === "pill") return "999px";
   if (shape.button_shape === "square") return `${shape.radius_sm ?? 2}px`;
-  return `${shape.radius_md ?? SYSTEM_RADIUS.md}px`;
+  return `${Math.min(shape.radius_md ?? SYSTEM_RADIUS.md, BUTTON_CAP)}px`;
 }
 
 function chipRadius(design: Design): string {
@@ -391,7 +392,7 @@ export function applyTemplate(design: Design | null | undefined, template: Templ
   return {
     ...d,
     font: siteFont(d.font),
-    shape: d.shape?.button_shape ? { ...d.shape, line: 0 } : look.shape ? SHAPES[look.shape] : { radius_sm: 8, radius_md: 14, radius_lg: PHOTO_CORNER[String(look.radius)] ?? 0, button_shape: "pill", line: 0 },
+    shape: look.shape ? SHAPES[look.shape] : d.shape?.button_shape ? { ...d.shape, line: 0 } : { radius_sm: 8, radius_md: BUTTON_CAP, radius_lg: PHOTO_CORNER[String(look.radius)] ?? 0, button_shape: "rounded", line: 0 },
     color: look.kit === "off" ? plainKit(color) : color,
   };
 }

@@ -1,6 +1,8 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { ProductGrid } from "../../blocks/product-grid";
+import { CatalogTabs, LoadMore, MoreLink, SortMenu } from "../../blocks/catalog-nav";
+import { MobileNav } from "../../blocks/site-header/mobile-nav";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Icon } from "../../components/icon";
 import { Photo } from "../../components/photo";
@@ -23,11 +25,6 @@ import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 
 const heading = "ez:m-0 ez:font-body ez:text-site-heading ez:text-fg";
-
-const tlink = cn(
-  "ez:inline-flex ez:self-start ez:border-0 ez:border-b ez:border-solid ez:border-site-edge ez:pb-0.5 ez:text-site-lead ez:text-muted ez:no-underline ez:hover:border-fg ez:hover:text-fg",
-  focusRing,
-);
 
 const iconLink = cn("ez:relative ez:inline-flex ez:h-10 ez:min-w-10 ez:items-center ez:justify-center ez:gap-1 ez:px-2 ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
@@ -104,6 +101,7 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
           </span>
         </nav>
       </div>
+      <MobileNav items={[nav.all, nav.fresh, nav.best, ...nav.categories]} />
     </header>
   );
 }
@@ -158,7 +156,7 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
 function Price({ rate, price, list, soldOut }: { rate: number; price: string; list: string | null; soldOut: boolean }) {
   return (
     <span className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-1.5">
-      {rate > 0 && <span className="ez:text-site-figure ez:font-medium ez:text-fg">{rate}%</span>}
+      {rate > 0 && <span className="ez:text-site-figure ez:text-fg">{rate}%</span>}
       <span className={cn("ez:text-site-figure ez:font-normal", soldOut ? "ez:text-muted" : "ez:text-fg")}><Won value={price} /></span>
       {list && (
         <s className="ez:text-site-small ez:text-muted">
@@ -226,10 +224,7 @@ function Head({ title, href }: { title: string; href?: string }) {
     <div className="ez:mb-6 ez:flex ez:items-end ez:justify-between ez:gap-3">
       <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
       {href && (
-        <NextLink href={href} className={cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-0.5 ez:text-site-note ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
-          {SHOP_TITLE.more}
-          <Icon name="next" size="sm" />
-        </NextLink>
+        <MoreLink href={href} className="ez:shrink-0">{SHOP_TITLE.more}</MoreLink>
       )}
     </div>
   );
@@ -316,37 +311,16 @@ export function List({ title, count, crumbs, tabs, sorts, products, more, search
       </div>
       {search && <div className="ez:pt-6">{search}</div>}
       <div className="ez:grid ez:grid-cols-1 ez:gap-x-10 ez:lg:grid-cols-[13.75rem_minmax(0,1fr)]">
-        <nav aria-label="카테고리" className="ez:min-w-0 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-3 ez:lg:self-start ez:lg:border-b-0 ez:lg:pt-7">
-          <h2 data-el="title" className="ez:m-0 ez:mb-3 ez:font-body ez:text-site-body ez:font-normal ez:text-fg ez:max-lg:sr-only">{SHOP_TITLE.categories}</h2>
-          <ul className="ez:m-0 ez:flex ez:list-none ez:gap-6 ez:overflow-x-auto ez:p-0 ez:lg:grid ez:lg:gap-0 ez:lg:overflow-visible">
-            {tabs.map((t) => (
-              <li key={t.href} className="ez:shrink-0">
-                <NextLink
-                  href={t.href}
-                  aria-current={t.on ? "page" : undefined}
-                  className={cn("ez:flex ez:min-h-11 ez:items-center ez:gap-2 ez:whitespace-nowrap ez:text-site-body ez:no-underline ez:lg:min-h-8", t.on ? "ez:text-fg" : "ez:text-muted ez:hover:text-fg", focusRing)}
-                >
-                  <Icon name="check" size="sm" className={cn("ez:text-primary", !t.on && "ez:invisible ez:max-lg:hidden")} />
-                  <span className="ez:lg:flex-1">{t.label}</span>
-                  {t.count != null && <span className="ez:text-site-small ez:text-muted">{t.count}</span>}
-                </NextLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <CatalogTabs
+          items={tabs}
+          layout="side"
+          title={<h2 data-el="title" className="ez:m-0 ez:mb-3 ez:font-body ez:text-site-body ez:font-normal ez:text-fg ez:max-lg:sr-only">{SHOP_TITLE.categories}</h2>}
+          className="ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-3 ez:lg:self-start ez:lg:border-b-0 ez:lg:pt-7"
+        />
         <div className="ez:min-w-0">
-          <nav aria-label="정렬" className="ez:mb-2 ez:flex ez:min-h-16 ez:flex-wrap ez:items-center ez:gap-x-6">
-            {sorts.map((s) => (
-              <NextLink
-                key={s.href}
-                href={s.href}
-                aria-current={s.on ? "true" : undefined}
-                className={cn("ez:inline-flex ez:min-h-11 ez:items-center ez:text-site-body ez:no-underline", s.on ? "ez:font-medium ez:text-fg" : "ez:text-muted ez:hover:text-fg", focusRing)}
-              >
-                {s.label}
-              </NextLink>
-            ))}
-          </nav>
+          <div className="ez:mb-2 ez:flex ez:min-h-16 ez:items-center ez:justify-end">
+            <SortMenu items={sorts} />
+          </div>
           {products.length ? (
             <div className={cn(listGap, shelfCols(shelf, "ez:md:grid-cols-3"))}>
               {products.map((p, i) => (
@@ -356,31 +330,7 @@ export function List({ title, count, crumbs, tabs, sorts, products, more, search
           ) : (
             <ProductGrid products={[]} emptyHref={emptyHref} />
           )}
-          {products.length > 0 && (count != null || more) && (
-            <div className="ez:mt-16 ez:flex ez:flex-col ez:items-center ez:gap-3.5">
-              {count != null && count > 0 && (
-                <>
-                  <p data-el="body" className="ez:m-0 ez:text-site-note ez:text-muted ez:tabular-nums">
-                    <span className="ez:font-normal ez:text-fg">{Math.min(products.length, count)}</span> / {count}
-                  </p>
-                  <span aria-hidden="true" className="ez:block ez:h-0.5 ez:w-50 ez:overflow-hidden ez:rounded-full ez:bg-site-line">
-                    <span className="ez:block ez:h-full ez:rounded-full ez:bg-muted" style={{ width: `${Math.min(100, (products.length / count) * 100)}%` }} />
-                  </span>
-                </>
-              )}
-              {more && (
-                <NextLink
-                  href={more}
-                  className={cn(
-                    "ez:inline-flex ez:h-12 ez:items-center ez:rounded-sm ez:bg-surface-alt ez:px-10 ez:text-site-body ez:font-medium ez:text-fg ez:no-underline",
-                    focusRing,
-                  )}
-                >
-                  더 보기
-                </NextLink>
-              )}
-            </div>
-          )}
+          {products.length > 0 && <LoadMore href={more} shown={products.length} total={count} />}
         </div>
       </div>
     </div>
@@ -454,9 +404,7 @@ export function Hero({ data }: SectionProps<"hero">) {
                 {data.sub}
               </p>
             )}
-            <NextLink href={data.href ?? PRODUCTS_HREF} className={cn(tlink, "ez:mt-3")}>
-              {SHOP_TITLE.more}
-            </NextLink>
+            <MoreLink href={data.href ?? PRODUCTS_HREF} className="ez:mt-3 ez:self-start">{SHOP_TITLE.more}</MoreLink>
           </div>
         )}
       </div>
@@ -537,9 +485,7 @@ export function Strip({ data, context }: SectionProps<"photo_band">) {
   const copy: ReactNode = image ? (
     <>
       {name ? <p data-el="body" data-script={scriptOf(name)} className="ez:m-0 ez:text-site-heading ez:text-fg">{name}</p> : null}
-      <NextLink href={PRODUCTS_HREF} className={tlink}>
-        {SHOP_TITLE.more}
-      </NextLink>
+      <MoreLink href={PRODUCTS_HREF}>{SHOP_TITLE.more}</MoreLink>
     </>
   ) : (
     <span className="ez:w-3/5 ez:text-site-heading">

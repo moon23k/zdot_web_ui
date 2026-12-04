@@ -1,10 +1,10 @@
 "use client";
 
-import NextLink from "next/link";
 import { useId } from "react";
+import { ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { cn } from "../../utils/cn";
-import { focusRing } from "../../utils/styles";
+import { cellOn } from "../../utils/styles";
 import type { Session } from "../template/data";
 import { useScheduleDays } from "./days";
 import { CLASS_TITLE, sessionView } from "./shared";
@@ -15,11 +15,6 @@ import { scriptOf } from "../../utils/writing";
 const WEEK = "일월화수목금토";
 
 const insetRing = "ez:outline-none ez:focus-visible:outline-2 ez:focus-visible:-outline-offset-2 ez:focus-visible:outline-primary";
-
-const soft = cn(
-  "ez:inline-flex ez:h-10 ez:items-center ez:justify-center ez:rounded-sm ez:border ez:border-solid ez:border-site-edge ez:bg-transparent ez:px-4 ez:font-body ez:text-site-note ez:font-medium ez:whitespace-nowrap ez:text-fg ez:no-underline ez:hover:border-muted",
-  focusRing,
-);
 
 const price = "ez:text-site-figure ez:font-normal ez:text-fg";
 
@@ -69,9 +64,9 @@ function Row({ session }: { session: Session }) {
       {v.full ? (
         <span aria-hidden="true" />
       ) : (
-        <NextLink href={v.href} aria-label={`${v.name} ${v.time} ${CLASS_TITLE.book}`} className={cn(soft, "ez:lg:w-full")}>
+        <ButtonLink href={v.href} aria-label={`${v.name} ${v.time} ${CLASS_TITLE.book}`} variant="outline" size="sm" className="ez:lg:w-full">
           {CLASS_TITLE.book}
-        </NextLink>
+        </ButtonLink>
       )}
     </li>
   );
@@ -124,17 +119,16 @@ export function DayStrip({ sessions }: { sessions: Session[] }) {
                 className={cn(
                   "ez:flex ez:min-w-0 ez:flex-col ez:items-center ez:gap-0.5 ez:border-0 ez:bg-transparent ez:px-0 ez:pt-2.5 ez:pb-3 ez:font-body ez:cursor-pointer ez:disabled:cursor-default ez:md:pt-3.5 ez:md:pb-4",
                   i > 0 && "ez:border-l ez:border-solid ez:border-site-line",
-                  on && "ez:bg-surface-alt",
+                  on && cellOn,
                   insetRing,
                 )}
               >
                 <span className="ez:relative ez:text-site-small ez:text-muted">
                   {d.weekday}
-                  {on && <span aria-hidden="true" className="ez:absolute ez:-top-0.5 ez:-right-2.5 ez:size-1.5 ez:rounded-full ez:bg-primary" />}
                 </span>
                 <span
                   aria-hidden="true"
-                  className={cn("ez:text-site-item ez:md:text-site-heading", on ? "ez:font-medium ez:text-fg" : d.count ? "ez:font-normal ez:text-fg" : "ez:font-normal ez:text-muted")}
+                  className={cn("ez:text-site-item ez:md:text-site-heading", on ? "ez:font-medium ez:text-primary" : d.count ? "ez:font-normal ez:text-fg" : "ez:font-normal ez:text-muted")}
                 >
                   {d.date}
                 </span>

@@ -1,12 +1,14 @@
 import NextLink from "next/link";
 import { Fragment, type ReactNode } from "react";
+import { CatalogTabs, MoreLink } from "../../blocks/catalog-nav";
+import { MobileNav } from "../../blocks/site-header/mobile-nav";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
-import { focusRing, textLink } from "../../utils/styles";
+import { focusRing, textLink, moreLink } from "../../utils/styles";
 import { Bar, BlankButton, BlankPrice, BlankStars, Lines, Pic } from "../kit";
 import type { Case, QuoteFigures, QuoteStarter, TemplateSectionData } from "../template/data";
 import { QuoteNavLinks } from "./nav";
@@ -119,10 +121,7 @@ function SectionHead({ title, count, more }: { title: string; count?: number; mo
         {count ? <span className="ez:ml-3 ez:font-body ez:text-site-counter ez:text-muted">{count}</span> : null}
       </h2>
       {more && (
-        <NextLink href={CASES_HREF} className={cn(textLink, "ez:text-site-body", focusRing)}>
-          {QUOTE_TITLE.more}
-          <Icon name="right" size="sm" />
-        </NextLink>
+        <MoreLink href={CASES_HREF}>{QUOTE_TITLE.more}</MoreLink>
       )}
     </div>
   );
@@ -148,11 +147,12 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
           <NextLink href={links.lookup.href} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg ez:max-md:hidden", focusRing)}>
             {links.lookup.label}
           </NextLink>
-          <ButtonLink href={links.request.href} variant="outline" className="ez:h-10 ez:min-h-0 ez:px-4.5 ez:text-site-body">
+          <ButtonLink href={links.request.href} variant="outline" size="sm">
             {links.request.label}
           </ButtonLink>
         </div>
       </div>
+      <MobileNav items={nav} />
     </header>
   );
 }
@@ -193,9 +193,8 @@ export function Hero({ data, context }: SectionProps<"hero">) {
             </BlankButton>
           ) : (
             <div className="ez:flex ez:flex-wrap ez:items-center ez:gap-7">
-              <ButtonLink href={QUOTE_HREF} variant="outline" className="ez:h-14 ez:px-7 ez:text-site-item">
+              <ButtonLink href={QUOTE_HREF} variant="outline" size="lg">
                 {QUOTE_TITLE.request}
-                <Icon name="right" size="sm" />
               </ButtonLink>
               <NextLink href={CASES_HREF} className={cn(textLink, "ez:text-site-body", focusRing)}>
                 {QUOTE_TITLE.cases}
@@ -251,9 +250,8 @@ function Record({ c }: { c: Case | null }) {
         {view ? <h3 data-script={scriptOf(view.title)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-fg ez:md:text-site-title">{view.title}</h3> : <Bar size="long" className="ez:text-site-heading ez:md:text-site-title" />}
         <FactTable facts={view?.facts ?? []} blank={!view} />
         {view && (
-          <NextLink href={view.href} aria-label={`${view.title} ${QUOTE_TITLE.view}`} className={cn(textLink, "ez:mt-auto ez:text-site-body", focusRing)}>
+          <NextLink href={view.href} aria-label={`${view.title} ${QUOTE_TITLE.view}`} className={cn(moreLink, "ez:mt-auto", focusRing)}>
             {QUOTE_TITLE.view}
-            <Icon name="right" size="sm" />
           </NextLink>
         )}
       </div>
@@ -483,9 +481,8 @@ function Starter({ data }: { data: QuoteStarter }) {
       ))}
       <Rest names={data.rest} />
       <div className="ez:grid ez:gap-4 ez:pt-1">
-        <Button type="submit" className="ez:h-14 ez:justify-self-start ez:px-7 ez:text-site-item">
+        <Button type="submit" size="lg" className="ez:justify-self-start">
           {QUOTE_TITLE.request}
-          <Icon name="right" size="sm" />
         </Button>
       </div>
     </StarterForm>
@@ -618,21 +615,7 @@ export function List({ title, count, tabs, cases, request, storeName }: QuoteLis
         {title}
         <span className="ez:ml-3.5 ez:font-body ez:text-site-heading ez:text-muted">{count}</span>
       </h1>
-      {tabs.length > 1 && (
-        <nav aria-label={QUOTE_TITLE.category} className="ez:mt-10 ez:flex ez:flex-wrap ez:gap-x-9 ez:gap-y-3 ez:pb-4 ez:lg:mt-12">
-          {tabs.map((t) => (
-            <NextLink
-              key={t.href}
-              href={t.href}
-              aria-current={t.on ? "page" : undefined}
-              className={cn("ez:inline-flex ez:items-baseline ez:gap-1.5 ez:text-site-item ez:font-normal ez:text-muted ez:no-underline ez:hover:text-fg", t.on && "ez:font-medium ez:text-fg", focusRing)}
-            >
-              {t.label}
-              {t.count != null && t.count > 0 && <span className="ez:text-site-small ez:font-normal ez:text-muted">{t.count}</span>}
-            </NextLink>
-          ))}
-        </nav>
-      )}
+      {tabs.length > 1 && <CatalogTabs items={tabs.map((t) => ({ ...t, count: t.count || null }))} label={QUOTE_TITLE.category} size="lead" className="ez:mt-10 ez:pb-4 ez:lg:mt-12" />}
       <ul className={cn(rule, "ez:m-0 ez:list-none ez:border-t ez:p-0", tabs.length > 1 ? "" : "ez:mt-10 ez:lg:mt-12")}>
         {cases.map((c) => (
           <ListRow key={c.id} c={c} />

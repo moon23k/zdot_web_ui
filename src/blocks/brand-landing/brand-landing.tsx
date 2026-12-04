@@ -10,6 +10,7 @@ import { mapHref } from "../../sections/class/shared";
 import { paragraphs, telHref } from "../../sections/landing/shared";
 import { NEIGHBOR_STORES_TITLE } from "../../sections/neighbor-stores";
 import { ScopedRoot, scopedVars } from "../../theme/theme-root";
+import { ButtonLink } from "../../components/button";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { scriptOf } from "../../utils/writing";
@@ -137,14 +138,9 @@ function Logo({ name, src, className }: { name: string; src: string | null; clas
 
 function ShopLink({ href, className }: { href: string; className?: string }) {
   return (
-    <NextLink
-      href={href}
-      data-slot="brand-shop"
-      className={cn("ez:inline-flex ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:bg-primary ez:text-site-body ez:text-on-primary ez:no-underline ez:hover:bg-primary-hover", focusRing, className)}
-    >
+    <ButtonLink href={href} data-slot="brand-shop" className={className}>
       {BRAND_LABEL.shop}
-      <Icon name="right" size="sm" />
-    </NextLink>
+    </ButtonLink>
   );
 }
 
@@ -328,7 +324,7 @@ export function BrandLanding({ brand, shopHref = "/shop", legal }: { brand: Bran
           )}
           <Contacts items={contacts} className="ez:mt-7.5 ez:lg:hidden" />
           <div className="ez:mt-9 ez:hidden ez:items-center ez:gap-3 ez:lg:flex">
-            <ShopLink href={shopHref} className="ez:h-13 ez:px-7" />
+            <ShopLink href={shopHref} />
             <ShareButton url={brand.share.url} title={brand.name} text={tagline} className="ez:size-13" />
           </div>
         </div>
@@ -380,8 +376,8 @@ export function BrandLanding({ brand, shopHref = "/shop", legal }: { brand: Bran
         </Section>
       )}
       {legal ? <BrandFooter {...legalOf(legal)} className={cn(wrap, "ez:pt-14 ez:pb-8 ez:lg:pt-24 ez:lg:pb-14")} /> : <div className="ez:h-14 ez:lg:h-24" />}
-      <div data-slot="brand-bar" className="ez:sticky ez:bottom-0 ez:z-10 ez:mt-auto ez:flex ez:gap-2.5 ez:bg-linear-to-t ez:from-surface ez:from-70% ez:to-transparent ez:px-4 ez:pt-3 ez:pb-[max(1.625rem,env(safe-area-inset-bottom))] ez:lg:hidden">
-        <ShopLink href={shopHref} className="ez:h-13.5 ez:flex-1" />
+      <div data-slot="brand-bar" className="ez:sticky ez:bottom-0 ez:z-10 ez:mt-auto ez:flex ez:gap-2.5 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:bg-surface ez:px-4 ez:pt-3 ez:pb-[max(1.625rem,env(safe-area-inset-bottom))] ez:lg:hidden">
+        <ShopLink href={shopHref} className="ez:flex-1" />
         <ShareButton url={brand.share.url} title={brand.name} text={tagline} className="ez:size-13.5" />
       </div>
     </ScopedRoot>

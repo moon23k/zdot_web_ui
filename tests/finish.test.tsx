@@ -282,12 +282,13 @@ describe("수업 달력의 표시", () => {
     expect(root.querySelector("[data-slot=calendar-legend]")).toBeNull();
   });
 
-  it("고른 날은 메인 컬러 1px 테두리 하나, 면 · 글자색 없이", () => {
+  it("고른 날은 흰 면 + 메인 컬러 1px 테두리 + 메인 컬러 글자", () => {
     const root = render(<Calendar days={days} value={{ start: "2026-11-04" }} availability />).container;
     const picked = cell(root, 4).className;
-    expect(picked).toContain("ez:shadow-[inset_0_0_0_1px_var(--ezd-primary)]");
+    expect(picked).toContain("ez:ring-primary");
+    expect(picked).toContain("ez:bg-surface");
     expect(picked).not.toContain("ez:bg-point-soft");
-    expect(picked).not.toContain("ez:text-primary");
+    expect(picked).toContain("ez:text-primary");
   });
 
   it("마감 표시를 켜지 않은 달력은 취소선 그대로", () => {

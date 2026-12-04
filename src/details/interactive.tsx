@@ -4,6 +4,8 @@ import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { Button, ButtonLink } from "../components/button";
 import { Fold, statusText } from "../sections/kit";
 import { cn } from "../utils/cn";
+import { tabOn } from "../utils/styles";
+import { OptionPicker } from "../blocks/option-picker";
 import type { DetailData } from "./data";
 import { Won } from "../components/price";
 import { scriptOf } from "../utils/writing";
@@ -43,8 +45,8 @@ export function Info({ data, variant }: DetailBlockProps) {
               tabIndex={tab === i ? 0 : -1}
               onClick={() => setTab(i)}
               className={cn(
-                "ez:-mb-px ez:min-h-14 ez:shrink-0 ez:cursor-pointer ez:border-0 ez:border-b ez:border-solid ez:bg-transparent ez:px-0 ez:font-body ez:text-site-lead ez:text-fg",
-                tab === i ? "ez:border-primary ez:font-medium" : "ez:border-transparent ez:text-muted",
+                "ez:min-h-14 ez:shrink-0 ez:cursor-pointer ez:border-0 ez:bg-transparent ez:px-0 ez:font-body ez:text-site-lead ez:text-fg",
+                tab === i ? tabOn : "ez:text-muted",
               )}
             >
               {it.title}
@@ -113,16 +115,7 @@ export function QuoteForm({ data, variant }: DetailBlockProps) {
         {f.groups.map((g) => (
           <fieldset key={g.label} className="ez:m-0 ez:grid ez:gap-2 ez:border-0 ez:p-0">
             <legend className="ez:mb-2 ez:font-normal">{g.label}</legend>
-            <div className="ez:flex ez:flex-wrap ez:gap-2">
-              {g.options.map((o, i) => (
-                <label key={o} className="ez:cursor-pointer">
-                  <input type="radio" name={g.label} value={o} defaultChecked={i === 0} className="ez:peer ez:sr-only" />
-                  <span className="ez:inline-flex ez:min-h-11 ez:items-center ez:rounded-chip ez:border ez:border-solid ez:border-primary-border ez:px-4 ez:peer-checked:border-primary ez:peer-checked:font-medium ez:peer-checked:text-primary">
-                    {o}
-                  </span>
-                </label>
-              ))}
-            </div>
+            <OptionPicker name={g.label} defaultValue={g.options[0]} items={g.options.map((o) => ({ value: o, label: o }))} />
           </fieldset>
         ))}
         {variant === "steps" && (

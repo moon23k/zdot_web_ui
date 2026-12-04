@@ -64,11 +64,7 @@ describe("proportional figures", () => {
     "src/components/quantity/quantity.tsx": "수량 조절기 수량",
     "src/blocks/product-gallery/product-gallery.tsx": "사진을 넘길 때 바뀌는 순번",
     "src/blocks/review-form/review-form.tsx": "글자 수 카운터",
-    "src/sections/shop/b.tsx": "더 보기 진행률",
-    "src/sections/shop/c.tsx": "더 보기 진행률",
-    "src/sections/shop/d.tsx": "더 보기 진행률",
-    "src/sections/shop/e.tsx": "더 보기 진행률",
-    "src/sections/shop/f.tsx": "더 보기 진행률",
+    "src/blocks/catalog-nav/catalog-nav.tsx": "더 보기 진행률",
   };
   const files = ["src/sections", "src/blocks", "src/components", "src/details", "src/utils"].flatMap((dir) =>
     readdirSync(dir, { recursive: true, encoding: "utf8" })

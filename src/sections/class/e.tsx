@@ -1,7 +1,9 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { CatalogTabs, MoreLink, SortMenu } from "../../blocks/catalog-nav";
+import { MobileNav } from "../../blocks/site-header/mobile-nav";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
-import { buttonVariants, ButtonLink } from "../../components/button";
+import { ButtonLink } from "../../components/button";
 import { EmptyState } from "../../components/empty-state";
 import { Icon } from "../../components/icon";
 import { Photo } from "../../components/photo";
@@ -32,10 +34,6 @@ const panel = "ez:fx-round-md ez:overflow-hidden ez:border ez:border-solid";
 
 const title = "ez:m-0 ez:text-site-section ez:text-fg ez:lg:text-site-page";
 
-const more = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1.5 ez:text-site-small ez:text-site-off ez:no-underline ez:hover:text-fg", focusRing);
-
-const lineButton = "ez:border-site-line ez:font-normal";
-
 const topLink = cn("ez:relative ez:inline-flex ez:h-10 ez:min-w-10 ez:items-center ez:justify-center ez:gap-1.5 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg ez:lg:min-w-0", focusRing);
 
 const price = "ez:text-site-body ez:whitespace-nowrap ez:text-fg";
@@ -51,10 +49,9 @@ function Head({ text, aside }: { text: string; aside?: ReactNode }) {
 
 function More({ href, label = CLASS_TITLE.more }: { href: string; label?: string }) {
   return (
-    <NextLink href={href} className={more}>
+    <MoreLink href={href} className="ez:shrink-0">
       {label}
-      <Icon name="right" size="sm" />
-    </NextLink>
+    </MoreLink>
   );
 }
 
@@ -88,6 +85,7 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
           </ButtonLink>
         </div>
       </div>
+      <MobileNav items={[nav.classes, ...nav.kinds, ...nav.anchors]} />
     </header>
   );
 }
@@ -210,7 +208,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
         <div aria-hidden="true" className="ez:fx-orb ez:z-1" />
         <div className={cn(wrap, "ez:relative ez:z-2 ez:flex ez:h-152 ez:flex-col ez:items-center ez:pt-12 ez:text-center ez:lg:h-203 ez:lg:pt-21")}>
           {name ? (
-            <p data-el="body" data-script={scriptOf(name)} className="ez:fx-fade ez:fx-title-xl ez:m-0 ez:max-w-full ez:break-keep">{name}</p>
+            <p data-el="body" data-script={scriptOf(name)} className="ez:fx-title-xl ez:m-0 ez:max-w-full ez:break-keep">{name}</p>
           ) : (
             <span className="ez:fx-title-xl">
               <Bar size="long" strong />
@@ -233,7 +231,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
               <ButtonLink href={data.href ?? CLASSES_HREF}>
                 {CLASS_TITLE.all}
               </ButtonLink>
-              <ButtonLink href={SCHEDULE_HREF} variant="outline" className={lineButton}>
+              <ButtonLink href={SCHEDULE_HREF} variant="outline">
                 {CLASS_TITLE.scheduleShort}
               </ButtonLink>
             </div>
@@ -446,14 +444,13 @@ export function Location({ data, context }: SectionProps<"location">) {
           </dl>
           {href && (
             <div className="ez:mt-7 ez:flex ez:flex-wrap ez:gap-2.5 ez:lg:mt-auto ez:lg:pt-7">
-              <a href={href} target="_blank" rel="noopener" className={buttonVariants()}>
+              <ButtonLink href={href} target="_blank" rel="noopener">
                 {CLASS_TITLE.map}
-              </a>
+              </ButtonLink>
               {phone && (
-                <a href={`tel:${phone}`} className={cn(buttonVariants({ variant: "outline" }), lineButton)}>
-                  <Icon name="phone" size="sm" />
+                <ButtonLink href={`tel:${phone}`} variant="outline">
                   {CLASS_TITLE.phone}
-                </a>
+                </ButtonLink>
               )}
             </div>
           )}
@@ -479,8 +476,6 @@ function Upcoming({ sessions, href }: { sessions: Session[]; href: string }) {
     </section>
   );
 }
-
-const listTab = cn("ez:inline-flex ez:shrink-0 ez:items-baseline ez:gap-1.5 ez:py-3 ez:text-site-lead ez:no-underline ez:hover:text-fg", focusRing);
 
 export function List({ view, title: heading, count, crumbs, tabs, sorts, classes, sessions, links, search, emptyHref }: ClassListProps) {
   const schedule = view === "schedule";
@@ -509,30 +504,8 @@ export function List({ view, title: heading, count, crumbs, tabs, sorts, classes
       </div>
       {search && <div className="ez:mt-6">{search}</div>}
       <div className="ez:mt-8 ez:flex ez:flex-wrap ez:items-center ez:justify-between ez:gap-x-6 ez:border-0 ez:border-b ez:border-solid ez:border-site-line">
-        <nav aria-label="카테고리" className="ez:-mx-page ez:flex ez:min-w-0 ez:gap-7 ez:overflow-x-auto ez:px-page ez:whitespace-nowrap ez:md:mx-0 ez:md:px-0">
-          {tabs.map((t) => (
-            <NextLink key={t.href} href={t.href} aria-current={t.on ? "page" : undefined} className={cn(listTab, t.on ? "ez:fx-tab ez:text-fg" : "ez:text-site-off")}>
-              {t.label}
-              {t.count != null && <span className="ez:text-site-small ez:text-site-off">{t.count}</span>}
-            </NextLink>
-          ))}
-        </nav>
-        {schedule ? (
-          <More href={links.classes} label={CLASS_TITLE.all} />
-        ) : (
-          <nav aria-label="정렬" className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-5">
-            {sorts.map((s) => (
-              <NextLink
-                key={s.href}
-                href={s.href}
-                aria-current={s.on ? "true" : undefined}
-                className={cn("ez:inline-flex ez:min-h-11 ez:items-center ez:text-site-body ez:no-underline ez:hover:text-fg", s.on ? "ez:text-fg" : "ez:text-site-off", focusRing)}
-              >
-                {s.label}
-              </NextLink>
-            ))}
-          </nav>
-        )}
+        <CatalogTabs items={tabs} size="lead" />
+        {schedule ? <More href={links.classes} label={CLASS_TITLE.all} /> : <SortMenu items={sorts} />}
       </div>
       <div className="ez:mt-9">
         {empty ? (

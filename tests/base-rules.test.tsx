@@ -167,9 +167,23 @@ describe("R4 corners", () => {
     expect([vars["--ezd-button-radius"], vars["--ezd-radius-sm"], vars["--ezd-radius-md"], vars["--ezd-radius-lg"]]).toEqual(["14px", "14px", "14px", "14px"]);
   });
 
+  it("caps a pill kit button at 14px and keeps the template corner on every design", () => {
+    const kit = { shape: { radius_sm: 11, radius_md: 22, radius_lg: 38, button_shape: "pill" as const } };
+    for (const kind of ["shop", "class", "stay", "quote"] as const) {
+      for (const letter of ["a", "b", "c", "d", "e"] as const) {
+        const template = resolveTemplate(kind, letter);
+        const vars = designVars(applyTemplate(kit, template));
+        expect(parseFloat(vars["--ezd-button-radius"]!)).toBeLessThanOrEqual(14);
+        expect(vars["--ezd-button-radius"]).toBe(designVars(applyTemplate({}, template))["--ezd-button-radius"]);
+      }
+    }
+    expect(parseFloat(designVars(kit)["--ezd-button-radius"]!)).toBeLessThanOrEqual(14);
+  });
+
   it("caps chips at 6px so a pill button never makes a pill chip", () => {
     const pill = designVars({ shape: { radius_sm: 11, radius_md: 22, radius_lg: 38, button_shape: "pill" } });
-    expect([pill["--ezd-button-radius"], pill["--ezd-chip-radius"]]).toEqual(["999px", "6px"]);
+    expect(parseFloat(pill["--ezd-button-radius"]!)).toBeLessThanOrEqual(14);
+    expect(pill["--ezd-chip-radius"]).toBe("6px");
     const square = designVars(applyTemplate({}, resolveTemplate("shop", "a")));
     const soft = designVars(applyTemplate({}, resolveTemplate("shop", "b")));
     const round = designVars(applyTemplate({}, resolveTemplate("shop", "c")));
@@ -285,5 +299,21 @@ describe("empty state", () => {
     expect(start.className).toContain("ez:text-left");
     expect(start.className).not.toContain("ez:text-center");
     expect(start.querySelector("p")?.className).toContain("ez:text-muted");
+  });
+});
+
+describe("web-weight", () => {
+  it("단가는 400, 합계만 500", async () => {
+    const { Price } = await import("../src/components/price");
+    const { totalWeight } = await import("../src/utils/styles");
+    const { container } = render(<Price value={52000} list={60000} />);
+    expect(container.querySelector("strong")!.className).toContain("ez:font-normal");
+    expect(totalWeight).toBe("ez:font-medium");
+  });
+
+  it("eslint 가 제목 · 가격의 500 을 막는다", () => {
+    const config = css("../eslint.config.mjs");
+    expect(config).toContain("HEADING_WEIGHT");
+    expect(config).toContain("PRICE_WEIGHT");
   });
 });

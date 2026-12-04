@@ -1,5 +1,7 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { CatalogTabs, MoreLink } from "../../blocks/catalog-nav";
+import { MobileNav } from "../../blocks/site-header/mobile-nav";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
@@ -25,15 +27,6 @@ const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 const h2 = "ez:m-0 ez:text-site-section ez:text-fg ez:md:text-site-page";
 
 const hair = "ez:border-0 ez:border-solid ez:border-hairline";
-
-const more = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1.5 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
-
-const glassLink = cn(
-  "ez:fx-glass ez:inline-flex ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:font-body ez:text-site-body ez:font-medium ez:whitespace-nowrap ez:text-fg ez:no-underline",
-  focusRing,
-);
-
-const big = "ez:fx-press ez:min-h-13 ez:px-7 ez:text-site-body";
 
 const sky = "ez:fx-aurora ez:absolute ez:-top-40 ez:left-[calc(50%-50vw)] ez:-z-1 ez:h-285 ez:w-screen";
 
@@ -89,12 +82,13 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
             <NextLink href={links.lookup.href} className={cn("ez:whitespace-nowrap ez:text-muted ez:no-underline ez:hover:text-fg ez:max-md:hidden", focusRing)}>
               {links.lookup.label}
             </NextLink>
-            <ButtonLink href={links.request.href} className="ez:min-h-10 ez:px-5 ez:text-site-body ez:lg:min-h-11">
+            <ButtonLink href={links.request.href} size="sm">
               {links.request.label}
             </ButtonLink>
           </div>
         </div>
       </div>
+      <MobileNav items={nav} className="ez:mt-3 ez:border-t-0" />
     </header>
   );
 }
@@ -156,18 +150,18 @@ export function Hero({ data, context }: SectionProps<"hero">) {
         )}
         {blank ? (
           <div className="ez:mt-10 ez:flex ez:gap-3">
-            <BlankButton variant="outline" className={cn(big, "ez:border-transparent ez:bg-glass ez:text-muted ez:shadow-none")}>
+            <BlankButton variant="outline">
               {QUOTE_TITLE.request}
             </BlankButton>
           </div>
         ) : (
           <div className="ez:mt-10 ez:flex ez:flex-wrap ez:gap-3">
-            <ButtonLink href={QUOTE_HREF} className={big}>
+            <ButtonLink href={QUOTE_HREF}>
               {QUOTE_TITLE.request}
             </ButtonLink>
-            <NextLink href={CASES_HREF} className={cn(glassLink, "ez:min-h-13 ez:px-7")}>
+            <ButtonLink href={CASES_HREF} variant="outline">
               {QUOTE_TITLE.cases}
-            </NextLink>
+            </ButtonLink>
           </div>
         )}
       </div>
@@ -205,7 +199,6 @@ function BlankTile({ tone }: { tone: number }) {
   );
 }
 
-const tab = cn("ez:inline-flex ez:items-baseline ez:gap-1.5 ez:pb-1 ez:text-site-body ez:text-site-off ez:no-underline ez:hover:text-fg", focusRing);
 
 function categoriesOf(cases: Case[]): string[] {
   return [...new Set(cases.map((c) => c.category?.trim()).filter((c): c is string => Boolean(c)))];
@@ -219,21 +212,11 @@ export function Cases({ data }: SectionProps<"case_grid">) {
   const kinds = categoriesOf(all);
   const aside =
     kinds.length > 1 ? (
-      <nav aria-label={QUOTE_TITLE.category} className="ez:flex ez:flex-wrap ez:gap-x-7 ez:gap-y-2">
-        <NextLink href={CASES_HREF} className={cn(tab, "ez:font-medium ez:text-fg")}>
-          {QUOTE_TITLE.all}
-        </NextLink>
-        {kinds.map((k) => (
-          <NextLink key={k} href={`${CASES_HREF}?category=${encodeURIComponent(k)}`} className={tab}>
-            {k}
-          </NextLink>
-        ))}
-      </nav>
+      <CatalogTabs label={QUOTE_TITLE.category} items={[{ label: QUOTE_TITLE.all, href: CASES_HREF, on: true }, ...kinds.map((k) => ({ label: k, href: `${CASES_HREF}?category=${encodeURIComponent(k)}` }))]} />
     ) : all.length ? (
-      <NextLink href={CASES_HREF} className={more}>
+      <MoreLink href={CASES_HREF} className="ez:shrink-0">
         {QUOTE_TITLE.more}
-        <Icon name="right" size="sm" />
-      </NextLink>
+      </MoreLink>
     ) : undefined;
   return (
     <section data-slot="case-grid" id="cases" data-variant="aurora" data-blank={all.length ? undefined : ""} className="ez:grid ez:gap-9 ez:text-fg">
@@ -404,7 +387,7 @@ function StarterBody({ data }: { data: QuoteStarter }) {
             </span>
           ))}
         </div>
-        <BlankButton variant="outline" className={cn(big, "ez:mt-5 ez:w-full ez:border-transparent ez:bg-glass ez:text-muted ez:shadow-none")}>
+        <BlankButton variant="outline" className="ez:mt-5 ez:w-full">
           {QUOTE_TITLE.request}
         </BlankButton>
       </div>
@@ -444,7 +427,7 @@ function StarterBody({ data }: { data: QuoteStarter }) {
           ))}
         </p>
       ) : null}
-      <Button type="submit" block className={big}>
+      <Button type="submit" block>
         {QUOTE_TITLE.request}
       </Button>
     </StarterForm>
@@ -592,13 +575,13 @@ function ListRequest({ data, storeName }: { data: QuoteStarter; storeName?: stri
       <p data-el="body" data-script={scriptOf(storeName || QUOTE_TITLE.request)} className="ez:m-0 ez:text-site-section ez:break-keep ez:text-fg ez:md:text-site-page">{storeName || QUOTE_TITLE.request}</p>
       <div className="ez:fx-glass ez:fx-round-md ez:grid ez:gap-5 ez:p-6 ez:md:p-8">
         {state === "open" ? (
-          <ButtonLink href={data.href ?? QUOTE_HREF} block className={big}>
+          <ButtonLink href={data.href ?? QUOTE_HREF} block>
             {QUOTE_TITLE.request}
           </ButtonLink>
         ) : state === "closed" ? (
           <p data-el="body" className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg">{QUOTE_TITLE.closed}</p>
         ) : (
-          <BlankButton variant="outline" className={cn(big, "ez:w-full ez:border-transparent ez:bg-glass ez:text-muted ez:shadow-none")}>
+          <BlankButton variant="outline" className="ez:w-full">
             {QUOTE_TITLE.request}
           </BlankButton>
         )}
@@ -618,21 +601,7 @@ export function List({ title, count, tabs, cases, rating, request, storeName }: 
         </h1>
         {rating && rating.count > 0 && <Rating value={rating.average} count={rating.count} className="ez:pb-1.5" />}
       </div>
-      {tabs.length > 1 && (
-        <nav aria-label={QUOTE_TITLE.category} className={cn(hair, "ez:mt-8 ez:flex ez:flex-wrap ez:gap-x-8 ez:gap-y-2 ez:border-b")}>
-          {tabs.map((t) => (
-            <NextLink
-              key={t.href}
-              href={t.href}
-              aria-current={t.on ? "page" : undefined}
-              className={cn("ez:inline-flex ez:items-baseline ez:gap-1.5 ez:pb-3.5 ez:text-site-body ez:text-site-off ez:no-underline ez:hover:text-fg", t.on && "ez:fx-tab ez:font-medium ez:text-fg", focusRing)}
-            >
-              {t.label}
-              {t.count ? <span className="ez:text-site-small ez:font-normal ez:text-muted">{t.count}</span> : null}
-            </NextLink>
-          ))}
-        </nav>
-      )}
+      {tabs.length > 1 && <CatalogTabs items={tabs.map((t) => ({ ...t, count: t.count || null }))} label={QUOTE_TITLE.category} className={cn(hair, "ez:mt-8 ez:border-b")} />}
       <div className={cn("ez:grid ez:grid-cols-1 ez:gap-x-6 ez:gap-y-8 ez:sm:grid-cols-2 ez:lg:grid-cols-3", tabs.length > 1 ? "ez:mt-10" : "ez:mt-9")}>
         {cases.map((c, i) => (
           <ListTile key={c.id} c={c} tone={i} />

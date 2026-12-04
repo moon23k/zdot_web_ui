@@ -1,5 +1,7 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { CatalogTabs, SortMenu } from "../../blocks/catalog-nav";
+import { MobileNav } from "../../blocks/site-header/mobile-nav";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { EmptyState } from "../../components/empty-state";
 import { Icon } from "../../components/icon";
@@ -7,7 +9,7 @@ import { Photo } from "../../components/photo";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
-import { focusRing, textLink } from "../../utils/styles";
+import { focusRing, moreLink } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
 import { lastOdd, linkTarget, ROW_ITEM } from "../shop/shared";
 import { StoreMap } from "../../blocks/store-map";
@@ -23,7 +25,7 @@ const bleed = "ez:mx-[calc(50%-50vw)]";
 
 const line = "ez:border-0 ez:border-solid ez:border-site-line";
 
-const link = cn(textLink, "ez:font-normal ez:text-site-body");
+const link = moreLink;
 
 const body = "ez:mt-8 ez:lg:mt-14";
 
@@ -195,6 +197,7 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
           </div>
         </div>
       </div>
+      <MobileNav items={[nav.classes, ...nav.anchors]} />
     </header>
   );
 }
@@ -475,47 +478,22 @@ export function List({ view, title, count, crumbs, tabs, sorts, classes, session
         <Crumbs items={crumbs} />
         <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:mt-5 ez:font-display ez:text-site-page-sm ez:lg:mt-7 ez:lg:text-site-display-md">{title}</h1>
         {search && <div className="ez:mt-8 ez:w-full ez:max-w-130 ez:text-left">{search}</div>}
-        {tabs.length > 1 && (
-          <nav aria-label={CLASS_TITLE.kinds} className="ez:mt-8 ez:flex ez:flex-wrap ez:justify-center ez:gap-x-10 ez:gap-y-1 ez:text-site-body ez:lg:mt-11">
-            {tabs.map((t) => (
-              <NextLink
-                key={t.href}
-                href={t.href}
-                aria-current={t.on ? "page" : undefined}
-                className={cn("ez:inline-flex ez:min-h-11 ez:items-center ez:gap-1.5 ez:no-underline ez:hover:text-fg", t.on ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}
-              >
-                {t.label}
-                {t.count != null && <span className="ez:text-site-small ez:font-normal ez:text-muted">{t.count}</span>}
-              </NextLink>
-            ))}
-          </nav>
-        )}
+        {tabs.length > 1 && <CatalogTabs label={CLASS_TITLE.kinds} items={tabs} align="center" className="ez:mt-8 ez:w-full ez:lg:mt-11" />}
       </div>
       <div className={cn(line, "ez:mt-10 ez:flex ez:flex-wrap ez:items-center ez:justify-between ez:gap-x-6 ez:gap-y-2 ez:border-y ez:py-3 ez:text-site-body ez:lg:mt-16")}>
         {schedule ? (
           <span className="ez:text-muted">
-            {CLASS_TITLE.scheduleShort} <b className="ez:font-medium ez:text-fg">{sessions.length}</b>개
+            {CLASS_TITLE.scheduleShort} <b className="ez:font-normal ez:text-fg">{sessions.length}</b>개
           </span>
         ) : count != null ? (
           <span className="ez:text-muted">
-            {CLASS_TITLE.classes} <b className="ez:font-medium ez:text-fg">{count}</b>개
+            {CLASS_TITLE.classes} <b className="ez:font-normal ez:text-fg">{count}</b>개
           </span>
         ) : (
           <span />
         )}
         {!schedule && sorts.length > 0 && (
-          <nav aria-label="정렬" className="ez:flex ez:flex-wrap ez:gap-x-7">
-            {sorts.map((s) => (
-              <NextLink
-                key={s.href}
-                href={s.href}
-                aria-current={s.on ? "true" : undefined}
-                className={cn("ez:inline-flex ez:min-h-11 ez:items-center ez:no-underline ez:hover:text-fg", s.on ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}
-              >
-                {s.label}
-              </NextLink>
-            ))}
-          </nav>
+          <SortMenu items={sorts} />
         )}
       </div>
       <div className="ez:mt-10 ez:lg:mt-14">

@@ -3,6 +3,7 @@
 import { Checkbox as CheckboxPrimitive } from "radix-ui";
 import { useMemo, useState } from "react";
 import { Button, ButtonLink } from "../../components/button";
+import { BuyBar } from "../buy-bar";
 import { EmptyState } from "../../components/empty-state";
 import type { CartLineData as Line } from "../../types";
 import { Icon } from "../../components/icon";
@@ -13,14 +14,14 @@ import { countSup, focusRing, textLink } from "../../utils/styles";
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { CartLine } from "../cart-line";
-import { BagIcon, emptyAction } from "../parts/empty-icons";
+import { BagIcon } from "../parts/empty-icons";
 import { lineList } from "../parts/line-item";
 import { SummaryRows } from "../parts/summary-rows";
 import { iconStroke } from "../../components/icon/icon";
 
 const boxClass = cn(
   "ez:size-5 ez:shrink-0 ez:box-border ez:p-0 ez:rounded-[min(var(--ezd-button-radius),6px)] ez:border ez:border-solid ez:border-site-faint ez:bg-surface ez:text-primary ez:cursor-pointer",
-  "ez:data-[state=checked]:border-primary ez:data-[state=checked]:bg-point-soft",
+  "ez:data-[state=checked]:border-primary ez:data-[state=checked]:bg-surface",
   "ez:disabled:cursor-not-allowed ez:disabled:border-primary-border ez:disabled:bg-deep",
   focusRing,
 );
@@ -98,7 +99,7 @@ export function CartView({
       <div data-slot="cart-view" className="ez:text-fg">
         {head}
         <EmptyState icon={<BagIcon />} title="장바구니가 비어 있어요">
-          <ButtonLink href="/products" className={emptyAction}>
+          <ButtonLink href="/products">
             쇼핑하기
           </ButtonLink>
         </EmptyState>
@@ -195,16 +196,17 @@ export function CartView({
             total={{ label: "합계", value: total }}
           />
           <div className="ez:grid ez:justify-items-center ez:gap-4">
-            {picked.length ? (
-              <ButtonLink href={`${checkoutHref}?items=${ids.map(encodeURIComponent).join(",")}`} block>
-                주문하기
-                <Icon name="right" size="sm" />
-              </ButtonLink>
-            ) : (
-              <Button block disabled>
-                주문하기
-              </Button>
-            )}
+            <BuyBar amount={picked.length ? total : null} className="ez:w-full ez:box-border">
+              {picked.length ? (
+                <ButtonLink href={`${checkoutHref}?items=${ids.map(encodeURIComponent).join(",")}`} block>
+                  주문하기
+                </ButtonLink>
+              ) : (
+                <Button block disabled>
+                  주문하기
+                </Button>
+              )}
+            </BuyBar>
             <NextLink href="/products" className={cn(textLink, "ez:text-site-small")}>
               쇼핑 계속하기
             </NextLink>

@@ -1,6 +1,9 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { CatalogTabs, MoreLink, SortMenu } from "../../blocks/catalog-nav";
+import { MobileNav } from "../../blocks/site-header/mobile-nav";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
+import { ButtonLink } from "../../components/button";
 import { EmptyState } from "../../components/empty-state";
 import { Icon } from "../../components/icon";
 import { Photo } from "../../components/photo";
@@ -27,18 +30,6 @@ const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 
 const sectionTitle = "ez:m-0 ez:text-site-section ez:text-fg ez:lg:text-site-display-md";
 
-const button = "ez:inline-flex ez:shrink-0 ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:text-site-body ez:font-medium ez:whitespace-nowrap ez:no-underline";
-
-const primaryButton = cn("ez:fx-press ez:h-12 ez:bg-primary ez:px-7 ez:text-on-primary ez:lg:h-13", button, focusRing);
-
-const glassButton = cn("ez:fx-glass ez:h-12 ez:px-7 ez:text-fg ez:lg:h-13", button, focusRing);
-
-const whiteButton = cn("ez:h-12 ez:bg-surface-alt ez:px-7 ez:text-fg ez:lg:h-13", button, focusRing);
-
-const headerButton = cn("ez:fx-press ez:h-11 ez:bg-primary ez:px-5 ez:text-on-primary ez:max-lg:hidden", button, focusRing);
-
-const moreLink = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1.5 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
-
 const textLink = cn("ez:inline-flex ez:h-10 ez:items-center ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 const iconLink = cn("ez:relative ez:inline-flex ez:size-10 ez:items-center ez:justify-center ez:text-fg ez:no-underline ez:lg:hidden", focusRing);
@@ -62,10 +53,9 @@ function Head({ title, aside }: { title: string; aside?: ReactNode }) {
 
 function More({ href, label = CLASS_TITLE.more }: { href: string; label?: string }) {
   return (
-    <NextLink href={href} className={moreLink}>
+    <MoreLink href={href} className="ez:shrink-0">
       {label}
-      <Icon name="right" size="sm" />
-    </NextLink>
+    </MoreLink>
   );
 }
 
@@ -102,12 +92,13 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
             <NextLink href={links.account.href} aria-label={links.account.label} className={iconLink}>
               <Icon name="user" />
             </NextLink>
-            <NextLink href={SCHEDULE_HREF} className={headerButton}>
+            <ButtonLink href={SCHEDULE_HREF} size="sm" className="ez:max-lg:hidden">
               {CLASS_TITLE.book}
-            </NextLink>
+            </ButtonLink>
           </div>
         </div>
       </div>
+      <MobileNav items={[nav.classes, ...nav.anchors]} className="ez:mt-3 ez:border-t-0" />
     </header>
   );
 }
@@ -256,12 +247,10 @@ export function Hero({ data, context }: SectionProps<"hero">) {
             </span>
           ) : (
             <>
-              <NextLink href={CLASSES_HREF} className={primaryButton}>
-                {CLASS_TITLE.view}
-              </NextLink>
-              <NextLink href={SCHEDULE_HREF} className={glassButton}>
+              <ButtonLink href={CLASSES_HREF}>{CLASS_TITLE.view}</ButtonLink>
+              <ButtonLink href={SCHEDULE_HREF} variant="outline">
                 {CLASS_TITLE.scheduleShort}
-              </NextLink>
+              </ButtonLink>
             </>
           )}
         </div>
@@ -449,14 +438,13 @@ export function Location({ data, context }: SectionProps<"location">) {
           </dl>
           {map && (
             <div className="ez:mt-auto ez:flex ez:flex-wrap ez:gap-2.5 ez:pt-7">
-              <a href={map} target="_blank" rel="noopener noreferrer" className={primaryButton}>
+              <ButtonLink href={map} target="_blank" rel="noopener noreferrer">
                 {CLASS_TITLE.map}
-              </a>
+              </ButtonLink>
               {phone && (
-                <a href={`tel:${phone}`} className={whiteButton}>
-                  <Icon name="phone" size="sm" />
+                <ButtonLink href={`tel:${phone}`} variant="outline">
                   {CLASS_TITLE.phone}
-                </a>
+                </ButtonLink>
               )}
             </div>
           )}
@@ -464,34 +452,6 @@ export function Location({ data, context }: SectionProps<"location">) {
         <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={map} caption={false} className={mapTile} />
       </div>
     </section>
-  );
-}
-
-function SortMenu({ sorts }: { sorts: ClassListProps["sorts"] }) {
-  const current = sorts.find((s) => s.on) ?? sorts[0];
-  if (!current) return null;
-  return (
-    <nav aria-label="정렬" className="ez:shrink-0">
-      <details className="ez:group ez:relative">
-        <summary className={cn("ez:flex ez:min-h-10 ez:cursor-pointer ez:list-none ez:items-center ez:gap-1.5 ez:text-site-body ez:text-fg ez:[&::-webkit-details-marker]:hidden", focusRing)}>
-          {current.label}
-          <Icon name="down" size="sm" className="ez:text-muted ez:transition-transform ez:group-open:rotate-180" />
-        </summary>
-        <ul className="ez:fx-lift ez:absolute ez:right-0 ez:z-10 ez:m-0 ez:mt-1 ez:grid ez:min-w-40 ez:list-none ez:rounded-lg ez:bg-surface-alt ez:p-2">
-          {sorts.map((s) => (
-            <li key={s.href}>
-              <NextLink
-                href={s.href}
-                aria-current={s.on ? "true" : undefined}
-                className={cn("ez:flex ez:min-h-10 ez:items-center ez:rounded-md ez:px-3 ez:text-site-body ez:no-underline ez:hover:bg-surface", s.on ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}
-              >
-                {s.label}
-              </NextLink>
-            </li>
-          ))}
-        </ul>
-      </details>
-    </nav>
   );
 }
 
@@ -526,20 +486,8 @@ export function List({ view, title, count, crumbs, tabs, sorts, classes, session
       </div>
       {search && <div className="ez:mt-6">{search}</div>}
       <div className="ez:mt-8 ez:flex ez:items-center ez:justify-between ez:gap-6 ez:lg:mt-10">
-        <nav aria-label="카테고리" className="ez:-mx-page ez:flex ez:min-w-0 ez:gap-6 ez:overflow-x-auto ez:px-page ez:whitespace-nowrap ez:md:mx-0 ez:md:gap-7 ez:md:px-0">
-          {tabs.map((t) => (
-            <NextLink
-              key={t.href}
-              href={t.href}
-              aria-current={t.on ? "page" : undefined}
-              className={cn("ez:inline-flex ez:shrink-0 ez:items-baseline ez:gap-1.5 ez:py-2 ez:text-site-body ez:no-underline ez:hover:text-fg", t.on ? "ez:fx-tab ez:font-medium ez:text-fg" : "ez:text-site-off", focusRing)}
-            >
-              {t.label}
-              {t.count != null && <span className="ez:text-site-small ez:font-normal ez:text-muted">{t.count}</span>}
-            </NextLink>
-          ))}
-        </nav>
-        {!schedule && <SortMenu sorts={sorts} />}
+        <CatalogTabs items={tabs} />
+        {!schedule && <SortMenu items={sorts} />}
       </div>
       <div className="ez:mt-8 ez:lg:mt-10">
         {empty ? (
@@ -559,10 +507,9 @@ export function List({ view, title, count, crumbs, tabs, sorts, classes, session
         )}
       </div>
       <div className="ez:mt-14 ez:flex ez:justify-center">
-        <NextLink href={schedule ? links.classes : links.schedule} className={glassButton}>
+        <ButtonLink href={schedule ? links.classes : links.schedule} variant="outline">
           {schedule ? CLASS_TITLE.all : CLASS_TITLE.scheduleAll}
-          <Icon name="right" size="sm" />
-        </NextLink>
+        </ButtonLink>
       </div>
     </div>
   );

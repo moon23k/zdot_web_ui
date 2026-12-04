@@ -3,7 +3,7 @@ import NextLink from "next/link";
 import type { ReactNode } from "react";
 import type { FormAction } from "../../types";
 import { cn } from "../../utils/cn";
-import { focusRing } from "../../utils/styles";
+import { focusRing, tabOn } from "../../utils/styles";
 import { reviewWord } from "../../utils/words";
 import { LogoutButton } from "./logout-button";
 import { Won } from "../../components/price";
@@ -78,16 +78,13 @@ export function AccountShell({
               href={t.href}
               aria-current={on ? "page" : undefined}
               className={clsx(
-                "ez:-mb-px ez:flex ez:shrink-0 ez:items-center ez:justify-between ez:gap-2.5 ez:whitespace-nowrap ez:border-0 ez:border-b ez:border-solid ez:border-transparent ez:py-3 ez:text-site-lead ez:text-muted ez:no-underline ez:hover:text-fg",
-                "ez:aria-[current=page]:border-primary ez:aria-[current=page]:font-medium ez:aria-[current=page]:text-fg",
-                "ez:lg:mb-0 ez:lg:border-b-0 ez:lg:border-t ez:lg:border-site-line ez:lg:py-3.5 ez:lg:aria-[current=page]:border-site-line",
+                "ez:flex ez:shrink-0 ez:items-center ez:justify-between ez:gap-2.5 ez:whitespace-nowrap ez:border-0 ez:border-solid ez:py-3 ez:text-site-lead ez:no-underline ez:hover:text-fg",
+                on ? tabOn : "ez:text-muted",
+                "ez:lg:border-t ez:lg:border-site-line ez:lg:py-3.5",
                 focusRing,
               )}
             >
-              <span className="ez:flex ez:items-center ez:gap-2.5">
-                <span aria-hidden="true" className={cn("ez:hidden ez:size-1.25 ez:rounded-full ez:bg-primary ez:lg:inline-block", !on && "ez:opacity-0")} />
-                {t.label}
-              </span>
+              <span>{t.label}</span>
               {count ? <span className="ez:text-site-small ez:font-normal ez:text-primary">{count}</span> : null}
             </NextLink>
           );

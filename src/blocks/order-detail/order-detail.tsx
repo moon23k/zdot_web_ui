@@ -147,7 +147,7 @@ function ShipRow({ label, end, children }: { label: string; end?: ReactNode; chi
 
 const SLOT_LABEL: Record<string, string> = { pickup: "픽업 날짜 · 시간", visit: "수업 일시" };
 
-const smallButton = "ez:inline-flex ez:h-8 ez:shrink-0 ez:items-center ez:rounded-md ez:border ez:border-solid ez:border-primary-border ez:px-3 ez:text-site-small ez:text-fg ez:no-underline ez:hover:bg-primary-tint";
+const smallButton = "ez:inline-flex ez:h-8 ez:shrink-0 ez:items-center ez:rounded-md ez:border ez:border-solid ez:border-primary-border ez:px-3 ez:text-site-small ez:text-fg ez:no-underline ez:hover:bg-surface-alt";
 
 const row = "ez:grid ez:min-h-13 ez:grid-cols-[calc(var(--ez-spacing)*40)_minmax(0,1fr)] ez:items-center ez:gap-x-3 ez:border-0 ez:border-b ez:border-solid ez:border-primary-border";
 
@@ -221,7 +221,6 @@ export function OrderDetail({
                   className={cn(
                     "ez:size-2.5 ez:box-border ez:rounded-full",
                     i <= step ? "ez:bg-primary" : "ez:border-2 ez:border-solid ez:border-muted/50 ez:bg-surface",
-                    i === step && "ez:shadow-[0_0_0_4px_var(--ezd-primary-tint)]",
                   )}
                 />
                 {label}

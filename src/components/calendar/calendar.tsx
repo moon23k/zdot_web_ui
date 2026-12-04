@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { cn } from "../../utils/cn";
-import { focusRing } from "../../utils/styles";
+import { focusRing, cellOn } from "../../utils/styles";
 
 export type CalendarDate = { date: string; label?: string; disabled?: boolean; outside?: boolean };
 export type CalendarValue = { start?: string; end?: string };
@@ -142,8 +142,7 @@ export function Calendar({
                         className={cn(
                           "ez:relative ez:mx-auto ez:grid ez:size-11 ez:content-center ez:gap-0.5 ez:rounded-button ez:border-0 ez:bg-transparent ez:p-0 ez:font-body ez:text-site-note ez:text-fg ez:cursor-pointer",
                           availability && !blocked && "ez:font-medium",
-                          look === "edge" && (mode === "range" ? "ez:bg-point-soft ez:font-medium ez:text-primary" : "ez:font-medium"),
-                          look === "edge" && "ez:shadow-[inset_0_0_0_1px_var(--ezd-primary)]",
+                          look === "edge" && cn(cellOn, "ez:font-medium ez:text-primary"),
                           "ez:disabled:cursor-not-allowed ez:disabled:text-site-off",
                           full && !availability && "ez:line-through",
                           focusRing,

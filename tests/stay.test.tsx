@@ -60,8 +60,9 @@ describe.each(letters)("stay %s", (letter) => {
     expect(form.getAttribute("method")).toBe("get");
     expect(form.querySelector('input[type="date"][aria-label="체크인"]')).not.toBeNull();
     expect(form.querySelector('input[type="date"][aria-label="체크아웃"]')).not.toBeNull();
-    expect(form.querySelector('select[name="adults"][aria-label="성인"]')).not.toBeNull();
-    expect(form.querySelector('select[name="children"][aria-label="아동"]')).not.toBeNull();
+    expect(form.querySelector('[data-slot="quantity"] input[name="adults"][aria-label="성인 수량"]')).toHaveValue("2");
+    expect(form.querySelector('[data-slot="quantity"] input[name="children"][aria-label="아동 수량"]')).toHaveValue("0");
+    expect(form.querySelector("select")).toBeNull();
     const go = form.querySelector('button[type="submit"]') as HTMLButtonElement;
     expect(go).toHaveTextContent("검색");
     expect(go).toHaveAttribute("data-slot", "button");

@@ -70,14 +70,14 @@ describe.each(letters)("shop %s", (letter) => {
     expect(list.querySelector('a[href="/products?cursor=n24"]')).toHaveTextContent("더 보기");
   });
 
-  it("keeps the main colour to the cart dot and the picked check", () => {
+  it("keeps the main colour to the cart count only", () => {
     const head = render(<SiteHeader name="온기상점" variant={template.header} cartCount={2} categories={categories} />).container;
     expect(mainColored(head)).toHaveLength(1);
     const home = render(
       <SiteRenderer page={{ sections: homeSections.shop }} context={{ products, categories, faqs: [], shipping, storeName: "온기상점" }} template={template} />,
     ).container;
     expect(mainColored(home)).toHaveLength(0);
-    expect(mainColored(catalog(letter))).toHaveLength(letter === "b" ? 1 : 0);
+    expect(mainColored(catalog(letter))).toHaveLength(0);
   });
 
   it("turns the kit faces off and keeps blank tiles neutral", () => {

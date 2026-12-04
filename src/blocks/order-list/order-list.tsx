@@ -9,7 +9,7 @@ import { cn } from "../../utils/cn";
 import { won, kstDotDate } from "../../utils/format";
 import { focusRing, numeralStep } from "../../utils/styles";
 import { STATUS_LABEL } from "../order-detail/order-detail";
-import { emptyAction, ReceiptIcon } from "../parts/empty-icons";
+import { ReceiptIcon } from "../parts/empty-icons";
 import { lineList } from "../parts/line-item";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
@@ -88,7 +88,7 @@ export function OrderList({
   if (!orders.length) {
     return (
       <EmptyState icon={<ReceiptIcon />} title="주문 내역이 없어요" align="start">
-        <ButtonLink href="/products" variant="outline" className={emptyAction}>
+        <ButtonLink href="/products" variant="outline">
           쇼핑하기
         </ButtonLink>
       </EmptyState>

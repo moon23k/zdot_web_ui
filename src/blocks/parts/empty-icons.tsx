@@ -59,4 +59,3 @@ export const PlusIcon = () => (
   </svg>
 );
 
-export { emptyAction } from "../../components/empty-state/empty-state";

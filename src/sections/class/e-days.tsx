@@ -1,11 +1,10 @@
 "use client";
 
-import NextLink from "next/link";
 import { useId, type ReactNode } from "react";
-import { buttonVariants } from "../../components/button";
+import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { cn } from "../../utils/cn";
-import { focusRing } from "../../utils/styles";
+import { cellOn, focusRing } from "../../utils/styles";
 import type { Session } from "../template/data";
 import { useScheduleDays } from "./days";
 import { CLASS_TITLE, sessionView } from "./shared";
@@ -18,8 +17,6 @@ const WEEK = "일월화수목금토";
 const insetRing = "ez:outline-none ez:focus-visible:outline-2 ez:focus-visible:-outline-offset-2 ez:focus-visible:outline-primary";
 
 const price = "ez:text-site-body ez:whitespace-nowrap ez:text-fg";
-
-const pick = cn(buttonVariants({ variant: "outline", size: "sm" }), "ez:border-site-line ez:font-normal ez:lg:w-full");
 
 const STATE = { ok: "ez:text-success", warn: "ez:text-warning-text", err: "ez:text-danger" } as const;
 
@@ -76,13 +73,13 @@ function Row({ session }: { session: Session }) {
       </span>
       <span className={cn(price, "ez:pr-6 ez:text-right ez:max-lg:hidden")}><Won value={v.price} /></span>
       {v.full ? (
-        <span aria-hidden="true" className={cn(pick, "ez:cursor-default ez:border-hairline ez:text-site-off")}>
+        <Button variant="outline" size="sm" disabled tabIndex={-1} aria-hidden="true" className="ez:lg:w-full">
           {CLASS_TITLE.full}
-        </span>
+        </Button>
       ) : (
-        <NextLink href={v.href} aria-label={`${v.name} ${v.time} ${CLASS_TITLE.book}`} className={pick}>
+        <ButtonLink href={v.href} aria-label={`${v.name} ${v.time} ${CLASS_TITLE.book}`} variant="outline" size="sm" className="ez:lg:w-full">
           {CLASS_TITLE.book}
-        </NextLink>
+        </ButtonLink>
       )}
     </li>
   );
@@ -145,14 +142,14 @@ export function DayStrip({ sessions, heading, more }: { sessions: Session[]; hea
               className={cn(
                 "ez:flex ez:h-18 ez:min-w-0 ez:flex-col ez:items-center ez:justify-center ez:gap-0.5 ez:border-0 ez:bg-transparent ez:px-0 ez:font-body ez:cursor-pointer ez:disabled:cursor-default ez:lg:h-23 ez:lg:items-start ez:lg:pl-5",
                 i > 0 && "ez:border-l ez:border-solid ez:border-hairline",
-                on && "ez:fx-tab ez:bg-select",
+                on && cellOn,
                 insetRing,
               )}
             >
               <span aria-hidden="true" className={cn("ez:text-site-small", on ? "ez:text-muted" : "ez:text-site-off")}>
                 {d.weekday}
               </span>
-              <span aria-hidden="true" className={cn("ez:text-site-heading", on ? "ez:text-fg" : d.count ? "ez:text-muted" : "ez:text-site-off")}>
+              <span aria-hidden="true" className={cn("ez:text-site-heading", on ? "ez:font-medium ez:text-primary" : d.count ? "ez:text-muted" : "ez:text-site-off")}>
                 {d.date}
               </span>
             </button>

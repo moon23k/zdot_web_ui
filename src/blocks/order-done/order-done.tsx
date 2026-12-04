@@ -1,6 +1,7 @@
 import { Photo } from "../../components/photo";
 import { Won } from "../../components/price";
 import { cn } from "../../utils/cn";
+import { totalWeight } from "../../utils/styles";
 import { scriptOf } from "../../utils/writing";
 
 export type OrderDoneItem = { product_name: string; image_url?: string | null; quantity: number };
@@ -18,7 +19,7 @@ export function OrderDoneItems({ items, total, className }: { items: OrderDoneIt
       <span className="ez:grid ez:min-w-0 ez:gap-1">
         <span data-script={scriptOf(first.product_name)} className="ez:line-clamp-2">{first.product_name}</span>
         <span className="ez:text-site-small ez:text-muted">{more > 0 ? `외 ${more}건` : `${first.quantity}개`}</span>
-        <span className="ez:mt-1 ez:font-medium ez:tabular-nums">
+        <span className={cn("ez:mt-1", totalWeight)}>
           <Won amount={total} />
         </span>
       </span>

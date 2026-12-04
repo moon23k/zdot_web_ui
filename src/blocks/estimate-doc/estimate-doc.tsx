@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { Won } from "../../components/price";
 import { cn } from "../../utils/cn";
-import { infoRows } from "../../utils/styles";
+import { infoRows, totalWeight } from "../../utils/styles";
 import { scriptOf } from "../../utils/writing";
 
 export type EstimateDocItem = { name: string; amount: number };
@@ -64,7 +64,7 @@ export function EstimateDoc({
           {items.map((item, i) => (
             <tr key={`${item.name}-${i}`}>
               <td data-script={scriptOf(item.name)} className={cn(cell, "ez:pr-4 ez:text-left ez:text-fg")}>{item.name}</td>
-              <td className={cn(cell, "ez:text-right ez:whitespace-nowrap ez:tabular-nums ez:text-fg")}>
+              <td className={cn(cell, "ez:text-right ez:whitespace-nowrap ez:text-fg")}>
                 <Won amount={item.amount} />
               </td>
             </tr>
@@ -73,7 +73,7 @@ export function EstimateDoc({
         <tfoot>
           <tr>
             <th scope="row" className="ez:w-auto ez:border-0 ez:pt-4 ez:pr-4 ez:text-left ez:align-baseline ez:font-normal ez:text-fg">합계</th>
-            <td className="ez:border-0 ez:pt-4 ez:text-right ez:align-baseline ez:text-site-figure ez:font-medium ez:whitespace-nowrap ez:tabular-nums ez:text-fg">
+            <td className={cn("ez:border-0 ez:pt-4 ez:text-right ez:align-baseline ez:text-site-figure ez:whitespace-nowrap ez:text-fg", totalWeight)}>
               <Won amount={total} />
             </td>
           </tr>

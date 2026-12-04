@@ -70,7 +70,7 @@ function GalleryRow({ s, i }: { s: Session | null; i: number }) {
         <span className="ez:text-site-small ez:text-muted">{s ? s.length : <Bar size="short" />}</span>
       </span>
       <span className={cn("ez:text-site-small", s?.status === "few" && "ez:font-medium ez:text-primary")}>{s ? (full ? "마감" : `${s.seats_left ?? 0}자리 남음`) : null}</span>
-      <span className="ez:font-medium ez:lg:text-right"><Won value={s?.price} /></span>
+      <span className="ez:lg:text-right"><Won value={s?.price} /></span>
       <span className="ez:flex ez:justify-end">
         {s && !full ? (
           <ButtonLink href={s.href ?? "#"} size="sm">
@@ -107,14 +107,14 @@ function CohortRow({ s }: { s: Session | null }) {
       <span className="ez:max-lg:hidden">{s ? (wd ? `${wd} · ${s.time}` : s.time) : <Bar size="short" />}</span>
       <span className="ez:max-lg:hidden">{s ? span : <Bar size="short" />}</span>
       <span className={cn("ez:text-site-small ez:max-lg:hidden", s && !full && "ez:font-medium ez:text-primary")}>{seats ?? <Bar size="short" />}</span>
-      <span className="ez:text-right ez:font-medium ez:max-lg:hidden">{s ? <Won value={s.price} /> : <BlankPrice />}</span>
+      <span className="ez:text-right ez:max-lg:hidden">{s ? <Won value={s.price} /> : <BlankPrice />}</span>
       <span className="ez:flex ez:justify-end">
         {s && !full ? (
           <ButtonLink href={s.href ?? "#"} size="sm">
             예약하기
           </ButtonLink>
         ) : s ? null : (
-          <BlankButton className="ez:min-h-(--ezd-control-sm) ez:px-4.5 ez:text-site-small">예약하기</BlankButton>
+          <BlankButton size="sm">예약하기</BlankButton>
         )}
       </span>
     </li>
@@ -184,7 +184,7 @@ function ClassBox({ c, i }: { c: ClassCard | null; i: number }) {
           )}
         </span>
         <span className="ez:mt-auto ez:flex ez:items-center ez:justify-between ez:gap-3 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-4">
-          <span className="ez:text-site-item ez:font-medium">{c ? <Won value={c.price} /> : <BlankPrice />}</span>
+          <span className="ez:text-site-item">{c ? <Won value={c.price} /> : <BlankPrice />}</span>
           {c && (
             <span className="ez:inline-flex ez:items-center ez:gap-1.5 ez:text-site-small ez:font-medium ez:text-primary">
               예약하기
@@ -223,7 +223,7 @@ export function ClassList({ data, variant }: SectionProps<"class_list">) {
                   <span data-script={scriptOf(c ? c.name : null)} className="ez:text-site-heading">{c ? c.name : <Bar />}</span>
                   <span className="ez:flex ez:items-baseline ez:justify-between ez:gap-3">
                     <span data-script={scriptOf(c?.next)} className="ez:text-site-small ez:text-muted">{c?.next}</span>
-                    <span className="ez:font-medium">{c ? <Won value={c.price} /> : <BlankPrice />}</span>
+                    <span>{c ? <Won value={c.price} /> : <BlankPrice />}</span>
                   </span>
                 </span>
               </>
@@ -265,7 +265,7 @@ function GateBox({ g, i }: { g: Gate | null; i: number }) {
       </span>
       <span data-script={scriptOf(g ? g.title : null)} className="ez:text-site-section">{g ? g.title : <Bar size="long" />}</span>
       {(g?.price || !g) && (
-        <span className="ez:mt-auto ez:flex ez:justify-end ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-4 ez:font-medium">{g ? <Won value={g.price} /> : <Bar size="short" />}</span>
+        <span className="ez:mt-auto ez:flex ez:justify-end ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-4">{g ? <Won value={g.price} /> : <Bar size="short" />}</span>
       )}
     </>
   );

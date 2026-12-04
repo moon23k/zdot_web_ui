@@ -1,6 +1,8 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { ProductGrid } from "../../blocks/product-grid";
+import { CatalogTabs, LoadMore, MoreLink, SortMenu } from "../../blocks/catalog-nav";
+import { MobileNav } from "../../blocks/site-header/mobile-nav";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Icon } from "../../components/icon";
 import { Photo } from "../../components/photo";
@@ -35,9 +37,7 @@ function Head({ title }: { title: string }) {
 function Foot({ href }: { href: string }) {
   return (
     <div className="ez:mt-12 ez:flex ez:justify-center ez:lg:mt-16">
-      <NextLink href={href} className={cn(link, focusRing)}>
-        {SHOP_TITLE.more}
-      </NextLink>
+      <MoreLink href={href}>{SHOP_TITLE.more}</MoreLink>
     </div>
   );
 }
@@ -45,7 +45,7 @@ function Foot({ href }: { href: string }) {
 function Price({ v }: { v: ProductView }) {
   return (
     <span className="ez:mt-1.5 ez:flex ez:flex-wrap ez:items-baseline ez:justify-center ez:gap-x-2 ez:text-site-body">
-      {v.rate > 0 && <span className="ez:font-medium ez:text-fg">{v.rate}%</span>}
+      {v.rate > 0 && <span className="ez:text-fg">{v.rate}%</span>}
       <span><Won value={v.price} /></span>
       {v.list && (
         <s className="ez:text-site-note ez:text-muted">
@@ -184,6 +184,7 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
           </div>
         </div>
       </div>
+      <MobileNav items={items} />
     </header>
   );
 }
@@ -214,9 +215,7 @@ export function Hero({ data }: SectionProps<"hero">) {
                 {sub}
               </p>
             )}
-            <NextLink href={data.href ?? PRODUCTS_HREF} className={cn(link, focusRing)}>
-              {SHOP_TITLE.more}
-            </NextLink>
+            <MoreLink href={data.href ?? PRODUCTS_HREF}>{SHOP_TITLE.more}</MoreLink>
           </div>
         </div>
       )}
@@ -432,42 +431,17 @@ export function List({ title, count, crumbs, tabs, sorts, products, more, search
         <Crumbs items={crumbs} />
         <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:mt-5 ez:font-display ez:text-site-page-sm ez:lg:mt-7 ez:lg:text-site-display-md">{title}</h1>
         {search && <div className="ez:mt-8 ez:w-full ez:max-w-130 ez:text-left">{search}</div>}
-        {tabs.length > 1 && (
-          <nav aria-label="카테고리" className="ez:mt-8 ez:flex ez:flex-wrap ez:justify-center ez:gap-x-10 ez:gap-y-1 ez:text-site-body ez:lg:mt-11">
-            {tabs.map((t) => (
-              <NextLink
-                key={t.href}
-                href={t.href}
-                aria-current={t.on ? "page" : undefined}
-                className={cn("ez:inline-flex ez:min-h-11 ez:items-center ez:gap-1.5 ez:no-underline ez:hover:text-fg", t.on ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}
-              >
-                {t.label}
-                {t.count != null && <span className="ez:text-site-small ez:font-normal ez:text-muted">{t.count}</span>}
-              </NextLink>
-            ))}
-          </nav>
-        )}
+        {tabs.length > 1 && <CatalogTabs items={tabs} align="center" className="ez:mt-8 ez:w-full ez:lg:mt-11" />}
       </div>
       <div className="ez:mt-10 ez:flex ez:flex-wrap ez:items-center ez:justify-between ez:gap-x-6 ez:gap-y-2 ez:border-0 ez:border-y ez:border-solid ez:border-site-line ez:py-3 ez:text-site-body ez:lg:mt-16">
         {count != null ? (
           <span className="ez:text-muted">
-            상품 <b className="ez:font-medium ez:text-fg">{count}</b>개
+            상품 <b className="ez:font-normal ez:text-fg">{count}</b>개
           </span>
         ) : (
           <span />
         )}
-        <nav aria-label="정렬" className="ez:flex ez:flex-wrap ez:gap-x-7">
-          {sorts.map((s) => (
-            <NextLink
-              key={s.href}
-              href={s.href}
-              aria-current={s.on ? "true" : undefined}
-              className={cn("ez:inline-flex ez:min-h-11 ez:items-center ez:no-underline ez:hover:text-fg", s.on ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}
-            >
-              {s.label}
-            </NextLink>
-          ))}
-        </nav>
+        <SortMenu items={sorts} />
       </div>
       <div className="ez:mt-10 ez:lg:mt-14">
         {products.length ? (
@@ -480,13 +454,7 @@ export function List({ title, count, crumbs, tabs, sorts, products, more, search
           <ProductGrid products={[]} emptyHref={emptyHref} />
         )}
       </div>
-      {more && (
-        <div className="ez:mt-16 ez:mb-8 ez:flex ez:justify-center ez:lg:mt-26 ez:lg:mb-16">
-          <NextLink href={more} className={cn(link, focusRing)}>
-            더 보기
-          </NextLink>
-        </div>
-      )}
+      <LoadMore href={more} shown={products.length} total={count} className="ez:mb-8 ez:lg:mb-16" />
     </div>
   );
 }

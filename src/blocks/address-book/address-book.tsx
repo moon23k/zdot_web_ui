@@ -5,7 +5,7 @@ import type { Schemas } from "../../types";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { AddressText } from "../parts/address-text";
-import { AddressIcon, PlusIcon } from "../parts/empty-icons";
+import { AddressIcon, emptyAction, PlusIcon } from "../parts/empty-icons";
 import { lineList } from "../parts/line-item";
 
 export type AddressRow = Schemas["AddressOut"];
@@ -13,7 +13,7 @@ export type AddressRow = Schemas["AddressOut"];
 type Action = (data: FormData) => void | Promise<void>;
 
 const small = cn(
-  "ez:inline-flex ez:h-8 ez:items-center ez:whitespace-nowrap ez:rounded-md ez:border ez:border-solid ez:border-primary-border ez:bg-transparent ez:px-3 ez:font-body ez:text-site-small ez:text-fg ez:no-underline ez:cursor-pointer ez:hover:bg-surface-alt",
+  "ez:inline-flex ez:h-8 ez:items-center ez:whitespace-nowrap ez:rounded-md ez:border ez:border-solid ez:border-primary-border ez:bg-transparent ez:px-3 ez:font-body ez:text-site-small ez:text-fg ez:no-underline ez:cursor-pointer ez:hover:bg-primary-tint",
   focusRing,
 );
 
@@ -31,7 +31,7 @@ export function AddressBook({
   addHref?: string;
 }) {
   const add = addHref && (
-    <ButtonLink href={addHref} variant="outline">
+    <ButtonLink href={addHref} variant="outline" className={emptyAction}>
       <PlusIcon />
       배송지 추가
     </ButtonLink>

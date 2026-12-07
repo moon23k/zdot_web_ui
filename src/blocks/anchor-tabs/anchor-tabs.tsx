@@ -1,6 +1,6 @@
 import NextLink from "next/link";
 import { cn } from "../../utils/cn";
-import { countSup, tabOn } from "../../utils/styles";
+import { countSup } from "../../utils/styles";
 
 export function AnchorTabs({ items }: { items: { label: string; href: string; count?: number | null }[] }) {
   return (
@@ -10,8 +10,8 @@ export function AnchorTabs({ items }: { items: { label: string; href: string; co
           key={t.href}
           href={t.href}
           className={cn(
-            "ez:shrink-0 ez:py-4.5 ez:text-site-lead ez:no-underline ez:hover:text-fg",
-            i === 0 ? tabOn : "ez:text-muted",
+            "ez:relative ez:shrink-0 ez:py-4.5 ez:text-site-lead ez:no-underline ez:hover:text-fg",
+            i === 0 ? "ez:font-medium ez:text-fg ez:after:absolute ez:after:inset-x-0 ez:after:-bottom-px ez:after:h-px ez:after:bg-primary" : "ez:text-muted",
           )}
         >
           {t.label}

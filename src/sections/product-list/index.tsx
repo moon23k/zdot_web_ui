@@ -1,7 +1,7 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
-import { countSup, focusRing, numeralStep } from "../../utils/styles";
-import { LoadMore, MoreLink, SortMenu } from "../../blocks/catalog-nav";
+import { ButtonLink } from "../../components/button";
+import { countSup, focusRing, numeralStep, textLink, textTab, textTabOn } from "../../utils/styles";
 import { cn } from "../../utils/cn";
 import { discountRate } from "../../utils/format";
 import { ProductGrid } from "../../blocks/product-grid";
@@ -109,7 +109,7 @@ function StoreCard({ product, ratio, index }: { product: ProductSummary; ratio: 
         <span data-script={scriptOf(product.name)} className="ez:line-clamp-2 ez:text-site-lead ez:group-hover:underline ez:underline-offset-4">{product.name}</span>
         <span className="ez:flex ez:items-baseline ez:gap-2 ez:whitespace-nowrap">
           {product.sold_out ? <span className="ez:text-site-small ez:text-muted">품절</span> : sale > 0 && <span className="ez:font-normal ez:text-primary">{`${sale}%`}</span>}
-          <strong className={cn("ez:text-site-lead ez:font-normal", product.sold_out && "ez:text-muted")}><Won amount={product.sale_price} /></strong>
+          <strong className={cn("ez:text-site-lead ez:font-medium", product.sold_out && "ez:text-muted")}><Won amount={product.sale_price} /></strong>
         </span>
       </span>
     </NextLink>
@@ -135,7 +135,9 @@ function BlankGrid({ title, grid }: { title: string; grid?: GridSpec }) {
 
 function AllLink() {
   return (
-    <MoreLink href="/products" className="ez:shrink-0" />
+    <NextLink href="/products" className={cn(textLink, "ez:shrink-0 ez:text-site-small")}>
+      전체 보기
+    </NextLink>
   );
 }
 
@@ -177,7 +179,13 @@ export function ProductList({ context, grid, variant }: SectionProps<"product_gr
           title="전체 상품"
           count={count}
           aside={
-            <SortMenu items={SORTS.map(([label, href], i) => ({ label, href, on: i === 0 }))} />
+            <nav aria-label="정렬" className="ez:flex ez:gap-5 ez:overflow-x-auto">
+              {SORTS.map(([label, href], i) => (
+                <NextLink key={label} href={href} aria-current={i === 0 ? "true" : undefined} className={cn(textTab, "ez:text-site-small", i === 0 && textTabOn, focusRing)}>
+                  {label}
+                </NextLink>
+              ))}
+            </nav>
           }
         />
         <div className={cols(grid, shown.length)}>
@@ -185,7 +193,13 @@ export function ProductList({ context, grid, variant }: SectionProps<"product_gr
             <StoreCard key={p.id} product={p} ratio={ratio} index={i} />
           ))}
         </div>
-        <LoadMore href={more ? "/products" : null} className="ez:mt-4 ez:lg:mt-8" />
+        {more && (
+          <div className="ez:mt-4 ez:flex ez:justify-center ez:lg:mt-8">
+            <ButtonLink href="/products" variant="outline">
+              더 보기
+            </ButtonLink>
+          </div>
+        )}
       </section>
     );
   }

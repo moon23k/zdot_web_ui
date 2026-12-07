@@ -46,7 +46,7 @@ describe("BookingFrame 모바일 시트", () => {
 
   it("막대가 없으면 시트 · 막대 없이 예약 상자만", () => {
     const { container } = render(<BookingFrame action="/checkout" main={null} card={<CardPrice amount="95,000원" unit="1박" />} />);
-    expect(container.querySelector("[data-slot=buy-bar]")).toBeNull();
+    expect(container.querySelector("[data-slot=booking-bar]")).toBeNull();
     expect(container.querySelector("aside[data-slot=booking-card]")).toHaveTextContent("95,000원");
   });
 });

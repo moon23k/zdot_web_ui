@@ -102,7 +102,7 @@ describe.each(letters)("class %s", (letter) => {
     expect(tabs.querySelector('[aria-current="page"]')).toHaveTextContent("전체");
     expect(list.querySelectorAll('[data-slot="class-card"]').length).toBe(classCards.length);
     expect(list.querySelector('a.ez\\:rounded-full')).toBeNull();
-    expect(mainColored(list)).toHaveLength(0);
+    expect(mainColored(list)).toHaveLength(letter === "b" ? 1 : 0);
   });
 
   it("shows full sessions faded without booking and few seats by weight only", () => {

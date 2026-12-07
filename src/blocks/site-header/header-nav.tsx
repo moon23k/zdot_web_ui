@@ -54,10 +54,6 @@ function itemsOf(main: string, categories: NavCategory[]): NavItem[] {
   return FIXED[main] ?? shopItems(categories);
 }
 
-export function navLinks(main: string, categories: NavCategory[] = [], home?: string | null): { label: string; href: string }[] {
-  return itemsOf(main, categories).map((n) => ({ label: n.label, href: homeHref(n.href, home) }));
-}
-
 export function NavLinks({ main, categories = [], current, home }: { main: string; categories?: NavCategory[]; current?: number; home?: string | null }) {
   return itemsOf(main, categories).map((n, i) => {
     const on = i === current;
@@ -67,11 +63,12 @@ export function NavLinks({ main, categories = [], current, home }: { main: strin
         href={homeHref(n.href, home)}
         aria-current={on ? "page" : undefined}
         className={cn(
-          "ez:inline-flex ez:items-center ez:no-underline ez:hover:text-fg",
+          "ez:inline-flex ez:flex-col ez:items-center ez:gap-1.5 ez:pt-2.75 ez:no-underline ez:hover:text-fg",
           on ? "ez:font-medium ez:text-fg" : "ez:text-muted",
         )}
       >
-        {n.label}
+        <span>{n.label}</span>
+        <span aria-hidden="true" className={cn("ez:size-1.25 ez:rounded-full ez:bg-primary", !on && "ez:opacity-0")} />
       </NextLink>
     );
   });

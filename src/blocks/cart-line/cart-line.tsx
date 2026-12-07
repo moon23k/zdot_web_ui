@@ -4,7 +4,7 @@ import { Photo } from "../../components/photo";
 import type { CartLineData as Line } from "../../types";
 import { cn } from "../../utils/cn";
 import { discountRate, won } from "../../utils/format";
-import { focusRing, totalWeight } from "../../utils/styles";
+import { focusRing } from "../../utils/styles";
 import { Status } from "../parts/status";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
@@ -94,7 +94,7 @@ export function CartLine({
             </span>
           )}
         </div>
-        <strong className={cn("ez:mt-1 ez:block ez:text-site-body", totalWeight, available ? "ez:text-fg" : "ez:text-muted")}>
+        <strong className={cn("ez:mt-1 ez:block ez:text-site-body ez:font-medium", available ? "ez:text-fg" : "ez:text-muted")}>
           {discount > 0 && available && <span className="ez:sr-only">할인가 </span>}
           <Won amount={line.line_total} />
         </strong>

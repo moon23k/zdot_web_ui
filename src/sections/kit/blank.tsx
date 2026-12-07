@@ -56,9 +56,9 @@ export function BlankPrice({ before, after = "원", className }: { before?: stri
   );
 }
 
-export function BlankButton({ children, variant, size, className }: { children: string; variant?: "primary" | "outline"; size?: "sm" | "md" | "lg"; className?: string }) {
+export function BlankButton({ children, variant, className }: { children: string; variant?: "primary" | "outline"; className?: string }) {
   return (
-    <span aria-hidden="true" data-slot="blank-button" className={cn(buttonVariants({ variant, size }), "ez:cursor-default", className)}>
+    <span aria-hidden="true" data-slot="blank-button" className={cn(buttonVariants({ variant }), "ez:cursor-default", className)}>
       {children}
     </span>
   );

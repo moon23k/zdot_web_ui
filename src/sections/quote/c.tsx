@@ -1,7 +1,5 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
-import { CatalogTabs } from "../../blocks/catalog-nav";
-import { MobileNav } from "../../blocks/site-header/mobile-nav";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
@@ -9,7 +7,7 @@ import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import type { ProductSummary } from "../../types";
 import { cn } from "../../utils/cn";
-import { focusRing, moreLink } from "../../utils/styles";
+import { focusRing } from "../../utils/styles";
 import { Bar, BlankButton, BlankPrice, BlankStars, Lines, Pic } from "../kit";
 import type { Case, QuoteFigures, QuoteStarter, Review } from "../template/data";
 import { QuoteNavLinks } from "./nav";
@@ -23,7 +21,12 @@ import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 
-const lk = moreLink;
+const soft =
+  "ez:inline-flex ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:border ez:border-solid ez:border-site-edge ez:font-medium ez:text-fg ez:no-underline ez:cursor-pointer";
+
+const wide = "ez:min-h-13.5 ez:w-full ez:px-5 ez:text-site-item ez:font-medium";
+
+const lk = "ez:inline-flex ez:items-center ez:gap-1.5 ez:text-site-body ez:font-normal ez:text-fg ez:no-underline";
 
 const h2 = "ez:m-0 ez:text-site-section ez:text-fg ez:md:text-site-figure-lg";
 
@@ -45,6 +48,10 @@ function mdCols(n: number): string {
   return MD_COLS[Math.max(1, Math.min(6, n))];
 }
 
+function Arrow() {
+  return <Icon name="right" size="sm" className="ez:text-muted" />;
+}
+
 function Head({ title, aside, more }: { title: string; aside?: ReactNode; more?: string }) {
   return (
     <div className="ez:flex ez:flex-wrap ez:items-center ez:justify-between ez:gap-4">
@@ -55,6 +62,7 @@ function Head({ title, aside, more }: { title: string; aside?: ReactNode; more?:
       {more && (
         <NextLink href={more} className={cn(lk, focusRing)}>
           {QUOTE_TITLE.more}
+          <Arrow />
         </NextLink>
       )}
     </div>
@@ -136,7 +144,7 @@ function StarterBody({ data, contact }: { data: QuoteStarter; contact: boolean }
           </div>
         ))}
         <div className={cn(rule, "ez:border-t ez:pt-4.5")}>
-          <BlankButton variant="outline" className="ez:w-full">
+          <BlankButton variant="outline" className={cn(soft, wide, "ez:bg-surface-alt ez:cursor-default")}>
             {QUOTE_TITLE.request}
           </BlankButton>
         </div>
@@ -169,8 +177,9 @@ function StarterBody({ data, contact }: { data: QuoteStarter; contact: boolean }
           ))}
         </p>
       ) : null}
-      <Button type="submit" block size="lg">
+      <Button type="submit" block className={wide}>
         {QUOTE_TITLE.request}
+        <Icon name="right" size="sm" />
       </Button>
       {contact && (data.phone || data.hours) ? (
         <div className={cn(rule, "ez:mt-4.5 ez:border-t ez:pt-4")}>
@@ -247,12 +256,11 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
           <NextLink href={links.lookup.href} className={cn("ez:whitespace-nowrap ez:text-muted ez:no-underline ez:max-md:hidden", focusRing)}>
             {links.lookup.label}
           </NextLink>
-          <ButtonLink href={links.request.href} variant="outline" size="sm">
+          <ButtonLink href={links.request.href} variant="outline" className="ez:min-h-10 ez:px-4.5 ez:text-site-body">
             {links.request.label}
           </ButtonLink>
         </div>
       </div>
-      <MobileNav items={nav} />
     </header>
   );
 }
@@ -296,6 +304,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
             <figcaption className="ez:flex ez:justify-end">
               <NextLink href={CASES_HREF} className={cn(lk, focusRing)}>
                 {QUOTE_TITLE.cases}
+                <Arrow />
               </NextLink>
             </figcaption>
           )}
@@ -342,6 +351,7 @@ function BigReview({ review, product }: { review: Review; product?: ProductSumma
       {product && <span data-script={scriptOf(product.name)} className="ez:text-site-item ez:font-normal ez:text-fg">{product.name}</span>}
       <NextLink href={QUOTE_HREF} className={cn(lk, focusRing)}>
         {QUOTE_TITLE.request}
+        <Arrow />
       </NextLink>
     </div>
   );
@@ -542,6 +552,7 @@ export function Packages({ data }: SectionProps<"package_cards">) {
               <div className="ez:mt-auto ez:pt-5">
                 <NextLink href={QUOTE_HREF} aria-label={`${p.name} ${QUOTE_TITLE.request}`} className={cn(lk, focusRing)}>
                   {QUOTE_TITLE.request}
+                  <Arrow />
                 </NextLink>
               </div>
             )}
@@ -615,14 +626,15 @@ function RequestAction({ data }: { data: QuoteStarter }) {
   const state = starterState(data);
   if (state === "open") {
     return (
-      <ButtonLink href={data.href ?? QUOTE_HREF} variant="outline" block size="lg">
+      <ButtonLink href={data.href ?? QUOTE_HREF} variant="outline" block className={wide}>
         {QUOTE_TITLE.request}
+        <Arrow />
       </ButtonLink>
     );
   }
   if (state === "closed") return <p data-el="body" className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg">{QUOTE_TITLE.closed}</p>;
   return (
-    <BlankButton variant="outline" className="ez:w-full">
+    <BlankButton variant="outline" className={cn(soft, wide, "ez:bg-surface ez:cursor-default")}>
       {QUOTE_TITLE.request}
     </BlankButton>
   );
@@ -739,7 +751,21 @@ export function List({ title, count, tabs, cases, rating, request, storeName }: 
         </h1>
         {rating && rating.count > 0 && <Rating value={rating.average} count={rating.count} className="ez:pb-1.5" />}
       </div>
-      {tabs.length > 1 ? <CatalogTabs items={tabs.map((t) => ({ ...t, count: t.count || null }))} label={QUOTE_TITLE.category} className={cn(rule, "ez:mt-8 ez:border-b")} /> : null}
+      {tabs.length > 1 ? (
+        <nav aria-label={QUOTE_TITLE.category} className={cn(rule, "ez:mt-8 ez:flex ez:flex-wrap ez:gap-x-8 ez:gap-y-2 ez:border-b")}>
+          {tabs.map((t) => (
+            <NextLink
+              key={t.href}
+              href={t.href}
+              aria-current={t.on ? "page" : undefined}
+              className={cn("ez:inline-flex ez:items-baseline ez:gap-1.5 ez:pb-3.5 ez:text-site-body ez:text-muted ez:no-underline", t.on && "ez:font-medium ez:text-fg", focusRing)}
+            >
+              {t.label}
+              {t.count ? <span className="ez:text-site-small ez:font-normal ez:text-muted">{t.count}</span> : null}
+            </NextLink>
+          ))}
+        </nav>
+      ) : null}
       <div className={cn("ez:grid ez:grid-cols-2 ez:gap-x-4 ez:gap-y-10 ez:md:grid-cols-3 ez:md:gap-x-8 ez:md:gap-y-12", tabs.length > 1 ? "ez:mt-10" : "ez:mt-9")}>
         {cases.map((c) => (
           <ListItem key={c.id} c={c} />

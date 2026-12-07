@@ -1,5 +1,5 @@
 export const SYSTEM_COLOR = {
-  "primary": "#525252",
+  "primary": "#171717",
   "on_primary": "#fafafa",
   "primary_hover": "#404040",
   "primary_tint": "#f5f5f5",

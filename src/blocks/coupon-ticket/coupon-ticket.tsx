@@ -52,7 +52,7 @@ export function CouponTicket({ coupon, images, className }: { coupon: CouponTick
           ))}
         </span>
       ) : (
-        <span className="ez:flex ez:min-h-25 ez:w-25 ez:shrink-0 ez:items-center ez:justify-center ez:bg-surface-alt ez:px-2 ez:text-center ez:text-site-heading ez:break-keep">
+        <span className="ez:flex ez:min-h-25 ez:w-25 ez:shrink-0 ez:items-center ez:justify-center ez:bg-surface-alt ez:px-2 ez:text-center ez:text-site-heading ez:break-keep ez:tabular-nums">
           {figureOf(coupon)}
         </span>
       )}
@@ -60,7 +60,7 @@ export function CouponTicket({ coupon, images, className }: { coupon: CouponTick
         <span data-script={scriptOf(coupon.name)} className="ez:truncate">
           {coupon.name}
         </span>
-        {scoped && <span className="ez:text-site-item">{benefitOf(coupon)}</span>}
+        {scoped && <span className="ez:text-site-item ez:tabular-nums">{benefitOf(coupon)}</span>}
         {terms.length > 0 && <span className="ez:text-site-small ez:text-muted">{terms.join(" · ")}</span>}
         {coupon.expires_at && <span className="ez:text-site-small ez:text-muted">{kstDate(coupon.expires_at)}까지</span>}
       </span>

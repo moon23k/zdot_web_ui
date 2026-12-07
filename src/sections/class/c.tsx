@@ -1,16 +1,13 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
-import { CatalogTabs, MoreLink, SortMenu } from "../../blocks/catalog-nav";
-import { MobileNav } from "../../blocks/site-header/mobile-nav";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
-import { ButtonLink } from "../../components/button";
 import { EmptyState } from "../../components/empty-state";
 import { Icon, type IconName } from "../../components/icon";
 import { Photo } from "../../components/photo";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
-import { focusRing, moreLink as moreText } from "../../utils/styles";
+import { focusRing } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
 import { StoreMap } from "../../blocks/store-map";
 import { fillCols, lastOdd, linkTarget, ROW_ITEM } from "../shop/shared";
@@ -27,16 +24,17 @@ const CARD_SIZES = "(max-width: 1024px) 50vw, 420px";
 
 const sectionTitle = "ez:m-0 ez:text-site-section ez:text-fg";
 
-const moreLink = cn(moreText, focusRing);
+const moreLink = cn("ez:inline-flex ez:items-center ez:gap-2 ez:text-site-lead ez:font-normal ez:text-fg ez:no-underline ez:hover:underline ez:underline-offset-4", focusRing);
 
 function Head({ title, href }: { title: string; href?: string }) {
   return (
     <div className="ez:flex ez:items-center ez:justify-between ez:gap-3">
       <h2 data-el="title" data-script={scriptOf(title)} className={sectionTitle}>{title}</h2>
       {href && (
-        <MoreLink href={href} className="ez:shrink-0">
+        <NextLink href={href} className={cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1 ez:text-site-lead ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
           {CLASS_TITLE.more}
-        </MoreLink>
+          <Icon name="next" size="sm" />
+        </NextLink>
       )}
     </div>
   );
@@ -68,7 +66,6 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
           </NextLink>
         </div>
       </div>
-      <MobileNav items={[nav.classes, ...nav.anchors]} />
     </header>
   );
 }
@@ -147,7 +144,10 @@ function NextTile({ session }: { session: Session }) {
         </span>
         <span data-script={scriptOf(v.name)} className="ez:mt-2 ez:line-clamp-2 ez:text-site-item ez:font-normal">{v.name}</span>
         {v.seats && <span className={cn("ez:mt-1 ez:text-site-lead", v.few ? "ez:font-medium ez:text-fg" : "ez:text-muted")}>{v.seats}</span>}
-        <span className={cn(moreText, "ez:mt-auto ez:self-start ez:pt-4")}>{CLASS_TITLE.book}</span>
+        <span className="ez:mt-auto ez:inline-flex ez:items-center ez:gap-2 ez:pt-4 ez:text-site-lead ez:font-normal ez:group-hover:underline ez:underline-offset-4">
+          {CLASS_TITLE.book}
+          <Icon name="right" size="sm" />
+        </span>
       </span>
     </NextLink>
   );
@@ -229,6 +229,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
           ) : (
             <NextLink href={CLASSES_HREF} className={moreLink}>
               {CLASS_TITLE.view}
+              <Icon name="right" size="sm" />
             </NextLink>
           )}
         </div>
@@ -392,6 +393,7 @@ export function Schedule({ data }: SectionProps<"class_schedule">) {
           ) : (
             <NextLink href={SCHEDULE_HREF} className={moreLink}>
               {CLASS_TITLE.scheduleAll}
+              <Icon name="right" size="sm" />
             </NextLink>
           )}
         </div>
@@ -520,6 +522,7 @@ export function Location({ data, context }: SectionProps<"location">) {
             {map && (
               <a href={map} target="_blank" rel="noopener noreferrer" className={moreLink}>
                 {CLASS_TITLE.map}
+                <Icon name="right" size="sm" />
               </a>
             )}
           </div>
@@ -531,6 +534,34 @@ export function Location({ data, context }: SectionProps<"location">) {
         ))}
       </div>
     </section>
+  );
+}
+
+function SortMenu({ sorts }: { sorts: ClassListProps["sorts"] }) {
+  const current = sorts.find((s) => s.on) ?? sorts[0];
+  if (!current) return null;
+  return (
+    <nav aria-label="정렬" className="ez:shrink-0">
+      <details className="ez:group ez:relative">
+        <summary className={cn("ez:flex ez:min-h-10 ez:cursor-pointer ez:list-none ez:items-center ez:gap-1.5 ez:text-site-lead ez:text-fg ez:[&::-webkit-details-marker]:hidden", focusRing)}>
+          {current.label}
+          <Icon name="down" size="sm" className="ez:text-muted ez:transition-transform ez:group-open:rotate-180" />
+        </summary>
+        <ul className="ez:absolute ez:right-0 ez:z-10 ez:m-0 ez:mt-1 ez:grid ez:min-w-40 ez:list-none ez:rounded-md ez:border ez:border-solid ez:border-site-line ez:bg-surface ez:p-2">
+          {sorts.map((s) => (
+            <li key={s.href}>
+              <NextLink
+                href={s.href}
+                aria-current={s.on ? "true" : undefined}
+                className={cn("ez:flex ez:min-h-10 ez:items-center ez:rounded-sm ez:px-3 ez:text-site-lead ez:no-underline ez:hover:bg-surface-alt", s.on ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}
+              >
+                {s.label}
+              </NextLink>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </nav>
   );
 }
 
@@ -565,8 +596,20 @@ export function List({ view, title, count, crumbs, tabs, sorts, classes, session
       </div>
       {search && <div className="ez:mt-6">{search}</div>}
       <div className="ez:mt-8 ez:flex ez:items-center ez:justify-between ez:gap-6">
-        <CatalogTabs items={tabs} size="lead" />
-        <SortMenu items={sorts} />
+        <nav aria-label="카테고리" className="ez:-mx-page ez:flex ez:min-w-0 ez:gap-6 ez:overflow-x-auto ez:px-page ez:whitespace-nowrap ez:md:mx-0 ez:md:gap-8 ez:md:px-0">
+          {tabs.map((t) => (
+            <NextLink
+              key={t.href}
+              href={t.href}
+              aria-current={t.on ? "page" : undefined}
+              className={cn("ez:inline-flex ez:shrink-0 ez:items-baseline ez:gap-1.5 ez:py-2 ez:text-site-lead ez:no-underline ez:hover:text-fg", t.on ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}
+            >
+              {t.label}
+              {t.count != null && <span className="ez:text-site-small ez:font-normal ez:text-muted">{t.count}</span>}
+            </NextLink>
+          ))}
+        </nav>
+        <SortMenu sorts={sorts} />
       </div>
       <div className="ez:mt-8">
         {empty ? (
@@ -574,6 +617,7 @@ export function List({ view, title, count, crumbs, tabs, sorts, classes, session
             {emptyHref && (
               <NextLink href={emptyHref} className={moreLink}>
                 {CLASS_TITLE.all}
+                <Icon name="right" size="sm" />
               </NextLink>
             )}
           </EmptyState>
@@ -592,9 +636,13 @@ export function List({ view, title, count, crumbs, tabs, sorts, classes, session
         )}
       </div>
       <div className="ez:mt-14 ez:flex ez:justify-center">
-        <ButtonLink href={schedule ? links.classes : links.schedule} variant="outline">
+        <NextLink
+          href={schedule ? links.classes : links.schedule}
+          className={cn("ez:inline-flex ez:h-13 ez:items-center ez:gap-2 ez:rounded-sm ez:bg-surface-alt ez:px-8 ez:text-site-lead ez:font-medium ez:text-fg ez:no-underline", focusRing)}
+        >
           {schedule ? CLASS_TITLE.all : CLASS_TITLE.scheduleAll}
-        </ButtonLink>
+          <Icon name="right" size="sm" />
+        </NextLink>
       </div>
     </div>
   );

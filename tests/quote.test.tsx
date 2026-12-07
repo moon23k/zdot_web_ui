@@ -87,7 +87,7 @@ describe.each(letters)("quote %s", (letter) => {
     expect(root.textContent).not.toContain(QUOTE_CONSENT);
   });
 
-  it("marks a chosen option with a main color border and main color text, never a fill, in a five-column grid", () => {
+  it("marks a chosen option only with a main color border in a five-column grid", () => {
     const root = home(letter);
     const colored = mainColored(root);
     expect(colored.length).toBeGreaterThan(0);
@@ -95,8 +95,7 @@ describe.each(letters)("quote %s", (letter) => {
       expect(el.tagName.toLowerCase()).toBe("label");
       expect(el.querySelector(':scope > input[type="radio"]')).not.toBeNull();
       expect(el.className).toContain("ez:has-checked:border-primary");
-      expect(el.className).toContain("ez:has-checked:text-primary");
-      expect(el.className).not.toMatch(/has-checked:bg-/);
+      expect(el.className).not.toMatch(/has-checked:(bg|font|text)-/);
       expect(el.querySelector("svg")).toBeNull();
       expect(el.parentElement?.className).toContain("ez:sm:grid-cols-5");
     }

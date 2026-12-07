@@ -1,20 +1,18 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
-import { CatalogTabs, MoreLink } from "../../blocks/catalog-nav";
-import { MobileNav } from "../../blocks/site-header/mobile-nav";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { Photo } from "../../components/photo";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
-import { focusRing, moreLink } from "../../utils/styles";
+import { focusRing } from "../../utils/styles";
 import { Bar, BlankButton, BlankPrice, BlankStars, Lines } from "../kit";
 import type { FooterLink } from "../shop/types";
 import type { Case, QuoteStarter } from "../template/data";
 import { QuoteNavLinks } from "./nav";
 import { average, CASES_HREF, caseView, includesOf, leadCase, QUOTE_HREF, QUOTE_TITLE, reviewCount } from "./shared";
-import { OptionCell, StarterForm, starterState } from "./starter";
+import { StarterForm, starterState } from "./starter";
 import type { QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
@@ -35,6 +33,7 @@ const figure = "ez:font-figure";
 
 const muteLink = cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
+const moreLink = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1.5 ez:text-site-small ez:text-site-off ez:no-underline ez:hover:text-fg", focusRing);
 
 const glowFloor = "ez:pointer-events-none ez:absolute ez:inset-0 ez:bg-[radial-gradient(70%_90%_at_22%_128%,var(--ezd-glow-soft),transparent_70%)]";
 
@@ -87,12 +86,11 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
           <NextLink href={links.account.href} className={cn("ez:max-lg:hidden", muteLink)}>
             {links.account.label}
           </NextLink>
-          <ButtonLink href={links.request.href} size="sm">
+          <ButtonLink href={links.request.href} className="ez:h-11 ez:min-h-0 ez:px-5 ez:text-site-body">
             {links.request.label}
           </ButtonLink>
         </div>
       </div>
-      <MobileNav items={nav} />
     </header>
   );
 }
@@ -181,6 +179,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
   const lead = leadCase(data.cases);
   const image = lead?.image ?? data.image ?? null;
   const blank = !title && !image;
+  const big = "ez:h-13 ez:min-h-0 ez:px-7 ez:text-site-body";
   return (
     <section data-slot="hero" data-variant="full" data-blank={blank ? "" : undefined} data-bleed="" data-flush="" className={cn(bleed, "ez:relative ez:overflow-clip ez:pt-16 ez:text-fg ez:lg:pt-22")}>
       <div aria-hidden="true" className="ez:fx-sky ez:absolute ez:inset-x-0 ez:top-0 ez:h-219 ez:lg:h-225" />
@@ -189,7 +188,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
         <div aria-hidden="true" className="ez:fx-orb" />
         <div className={cn(wrap, "ez:relative ez:z-2 ez:flex ez:flex-col ez:items-center ez:pt-21 ez:pb-12 ez:text-center")}>
           {context.storeName ? (
-            <p data-el="body" data-script={scriptOf(context.storeName)} className="ez:fx-title-xl ez:m-0 ez:max-w-full ez:break-keep">{context.storeName}</p>
+            <p data-el="body" data-script={scriptOf(context.storeName)} className="ez:fx-fade ez:fx-title-xl ez:m-0 ez:max-w-full ez:break-keep">{context.storeName}</p>
           ) : (
             <span className="ez:flex ez:w-full ez:justify-center ez:text-site-display-sm ez:lg:text-site-hero">
               <Bar size="long" strong />
@@ -203,14 +202,14 @@ export function Hero({ data, context }: SectionProps<"hero">) {
           )}
           <div className="ez:mt-9 ez:flex ez:flex-wrap ez:justify-center ez:gap-3">
             {blank ? (
-              <BlankButton>{QUOTE_TITLE.request}</BlankButton>
+              <BlankButton className={big}>{QUOTE_TITLE.request}</BlankButton>
             ) : (
               <>
-                <ButtonLink href={QUOTE_HREF}>
+                <ButtonLink href={QUOTE_HREF} className={big}>
                   {QUOTE_TITLE.request}
                 </ButtonLink>
                 {(data.cases?.length ?? 0) > 0 && (
-                  <ButtonLink href={CASES_HREF} variant="outline">
+                  <ButtonLink href={CASES_HREF} variant="outline" className={cn(big, "ez:border-site-line")}>
                     {QUOTE_TITLE.view}
                   </ButtonLink>
                 )}
@@ -238,11 +237,12 @@ const caseGrid =
 
 const casePhoto = "ez:aspect-video ez:rounded-md ez:border ez:border-solid ez:border-hairline";
 
+const litRow = "ez:bg-[linear-gradient(90deg,transparent,color-mix(in_oklab,var(--ezd-select)_40%,transparent)_30%,transparent)]";
 
 function CaseRow({ c, index, lit }: { c: Case; index: number; lit: boolean }) {
   const view = caseView(c);
   return (
-    <li data-slot="case-item" className={cn(line, "ez:border-t")}>
+    <li data-slot="case-item" className={cn(line, "ez:border-t", lit && litRow)}>
       <NextLink href={view.href} className={cn("ez:group ez:no-underline", caseGrid, focusRing)}>
         <span className={cn("ez:text-site-small ez:text-site-off", figure)}>{pad(index)}</span>
         <span className="ez:grid ez:min-w-0 ez:gap-1">
@@ -295,11 +295,21 @@ export function Cases({ data }: SectionProps<"case_grid">) {
   const kinds = categoriesOf(all).slice(0, 4);
   const aside =
     kinds.length > 1 ? (
-      <CatalogTabs label={QUOTE_TITLE.category} items={[{ label: QUOTE_TITLE.all, href: CASES_HREF, on: true }, ...kinds.map((k) => ({ label: k, href: `${CASES_HREF}?category=${encodeURIComponent(k)}` }))]} />
+      <nav aria-label={QUOTE_TITLE.category} className="ez:flex ez:flex-wrap ez:gap-x-7 ez:gap-y-2 ez:text-site-body">
+        <NextLink href={CASES_HREF} className={cn("ez:text-fg ez:no-underline", focusRing)}>
+          {QUOTE_TITLE.all}
+        </NextLink>
+        {kinds.map((k) => (
+          <NextLink key={k} href={`${CASES_HREF}?category=${encodeURIComponent(k)}`} className={cn("ez:text-site-off ez:no-underline ez:hover:text-fg", focusRing)}>
+            {k}
+          </NextLink>
+        ))}
+      </nav>
     ) : all.length ? (
-      <MoreLink href={CASES_HREF} className="ez:shrink-0">
+      <NextLink href={CASES_HREF} className={moreLink}>
         {QUOTE_TITLE.more}
-      </MoreLink>
+        <Icon name="next" size="sm" />
+      </NextLink>
     ) : null;
   return (
     <section data-slot="case-grid" id="cases" data-variant="night" data-blank={all.length ? undefined : ""} className="ez:text-fg">
@@ -364,9 +374,10 @@ function PackageCell({ p, index, cols }: { p: PackageItem | null; index: number;
         <NextLink
           href={QUOTE_HREF}
           aria-label={`${p.name} ${QUOTE_TITLE.request}`}
-          className={cn(moreLink, "ez:mt-7 ez:self-start", focusRing)}
+          className={cn("ez:mt-auto ez:inline-flex ez:items-center ez:gap-2 ez:pt-7 ez:text-site-body ez:text-fg ez:no-underline ez:hover:underline ez:underline-offset-4", focusRing)}
         >
           {QUOTE_TITLE.request}
+          <Icon name="right" size="sm" />
         </NextLink>
       )}
     </li>
@@ -478,7 +489,18 @@ const optionGrid = "ez:mt-5 ez:grid ez:gap-2 ez:sm:grid-cols-2";
 const optionCell = "ez:flex ez:h-14 ez:min-w-0 ez:items-center ez:justify-between ez:gap-3 ez:rounded-md ez:border ez:border-solid ez:border-hairline ez:px-5 ez:text-site-body";
 
 function Option({ name, value }: { name: string; value: string }) {
-  return <OptionCell name={name} value={value} className={cn(optionCell, "ez:justify-start ez:text-left ez:text-muted")} labelClassName="ez:min-w-0 ez:break-keep" />;
+  return (
+    <label
+      className={cn(
+        optionCell,
+        "ez:group ez:cursor-pointer ez:text-muted ez:has-checked:border-site-line ez:has-checked:bg-select ez:has-checked:text-fg ez:has-focus-visible:outline-2 ez:has-focus-visible:outline-offset-2 ez:has-focus-visible:outline-primary"
+      )}
+    >
+      <input type="radio" name={name} value={value} className="ez:sr-only" />
+      <span className="ez:min-w-0 ez:break-keep">{value}</span>
+      <Icon name="check" size="sm" className="ez:hidden ez:text-primary ez:group-has-checked:inline-block" />
+    </label>
+  );
 }
 
 function RequestBox({ data }: { data: QuoteStarter }) {
@@ -508,7 +530,7 @@ function RequestBox({ data }: { data: QuoteStarter }) {
           </div>
         ))}
         <div className="ez:grid ez:gap-3.5">
-          <BlankButton variant="outline" className="ez:w-full">
+          <BlankButton variant="outline" className="ez:h-14 ez:w-full ez:text-muted">
             {QUOTE_TITLE.request}
           </BlankButton>
         </div>
@@ -539,7 +561,7 @@ function RequestBox({ data }: { data: QuoteStarter }) {
         </ul>
       )}
       <div className="ez:grid ez:gap-3.5">
-        <Button type="submit" block>
+        <Button type="submit" block className="ez:h-14 ez:text-site-body">
           {QUOTE_TITLE.request}
         </Button>
       </div>
@@ -611,7 +633,7 @@ function ListRequest({ data, storeName }: { data: QuoteStarter; storeName?: stri
             </span>
           )}
           {state === "open" ? (
-            <ButtonLink href={data.href ?? QUOTE_HREF}>
+            <ButtonLink href={data.href ?? QUOTE_HREF} className="ez:h-13 ez:min-h-0 ez:px-7 ez:text-site-body">
               {QUOTE_TITLE.request}
             </ButtonLink>
           ) : state === "closed" ? (
@@ -642,7 +664,21 @@ export function List({ title, count, tabs, cases, rating, request, storeName }: 
           </span>
         )}
       </div>
-      {tabs.length > 1 && <CatalogTabs items={tabs.map((t) => ({ ...t, count: t.count || null }))} label={QUOTE_TITLE.category} className={cn(hair, "ez:mt-10 ez:border-b")} />}
+      {tabs.length > 1 && (
+        <nav aria-label={QUOTE_TITLE.category} className={cn(hair, "ez:mt-10 ez:flex ez:flex-wrap ez:gap-x-8 ez:gap-y-2 ez:border-b")}>
+          {tabs.map((t) => (
+            <NextLink
+              key={t.href}
+              href={t.href}
+              aria-current={t.on ? "page" : undefined}
+              className={cn("ez:pb-3.5 ez:text-site-body ez:no-underline ez:hover:text-fg", t.on ? "ez:fx-tab ez:text-fg" : "ez:text-site-off", focusRing)}
+            >
+              {t.label}
+              {t.count != null && t.count > 0 && <span className={cn("ez:ml-1.5 ez:text-site-small ez:text-site-off", figure)}>{t.count}</span>}
+            </NextLink>
+          ))}
+        </nav>
+      )}
       <ol className={cn(line, "ez:m-0 ez:mt-8 ez:list-none ez:border-b ez:p-0")}>
         {cases.map((c, i) => (
           <CaseRow key={c.id} c={c} index={i} lit={i === 0} />

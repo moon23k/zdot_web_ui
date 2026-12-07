@@ -7,7 +7,6 @@ import { Amenities, HouseRules } from "../sections/template/stay";
 import { Location, PayPlan, Reviews } from "../sections/template/common";
 import type { SiteContext } from "../renderer/registry";
 import { cn } from "../utils/cn";
-import { cellOn } from "../utils/styles";
 
 export type { DetailBlockProps } from "./interactive";
 import type { DetailBlockProps } from "./interactive";
@@ -234,7 +233,7 @@ function Availability({ data }: DetailBlockProps) {
             key={d.day}
             className={cn(
               "ez:grid ez:gap-0.5 ez:rounded-sm ez:py-1.5",
-              d.state === "picked" ? cn(cellOn, "ez:font-medium ez:text-primary") : "ez:bg-transparent",
+              d.state === "picked" ? "ez:bg-point-soft ez:font-medium ez:text-primary ez:shadow-[inset_0_0_0_1px_var(--ezd-primary)]" : "ez:bg-transparent",
               d.state === "closed" && "ez:text-muted ez:line-through",
             )}
           >

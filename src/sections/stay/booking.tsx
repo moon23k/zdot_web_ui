@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useContext, useState, useSyncExternalStore, type ReactNode } from "react";
-import { Quantity } from "../../components/quantity";
 import { cn } from "../../utils/cn";
 import { kstToday } from "../../utils/format";
 import { ROOMS_HREF, STAY_TITLE, stayDate } from "./shared";
@@ -143,19 +142,23 @@ export function GuestText({ className }: { className?: string }) {
   return <span className={className}>{`${STAY_TITLE.adults} ${state.adults} · ${STAY_TITLE.children} ${state.children}`}</span>;
 }
 
-export function GuestStepper({ who, label }: { who: Who; label?: string }) {
+export function GuestSelect({ who, label, className }: { who: Who; label?: string; className?: string }) {
   const { state, set } = useStay();
   const from = who === "adults" ? 1 : 0;
   const to = who === "adults" ? state.max : Math.max(0, state.max - state.adults);
   return (
-    <Quantity
+    <select
       name={who}
-      label={label ?? (who === "adults" ? STAY_TITLE.adults : STAY_TITLE.children)}
       value={state[who]}
-      min={from}
-      max={to}
-      size="sm"
-      onChange={(n) => set({ [who]: n })}
-    />
+      aria-label={label ?? (who === "adults" ? STAY_TITLE.adults : STAY_TITLE.children)}
+      onChange={(e) => set({ [who]: Number(e.target.value) })}
+      className={className}
+    >
+      {Array.from({ length: to - from + 1 }, (_, i) => from + i).map((n) => (
+        <option key={n} value={n}>
+          {n}
+        </option>
+      ))}
+    </select>
   );
 }

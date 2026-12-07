@@ -1,7 +1,5 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
-import { CatalogTabs, MoreLink, SortMenu } from "../../blocks/catalog-nav";
-import { MobileNav } from "../../blocks/site-header/mobile-nav";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { EmptyState } from "../../components/empty-state";
 import { Icon } from "../../components/icon";
@@ -9,7 +7,7 @@ import { Photo } from "../../components/photo";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
-import { focusRing, moreLink } from "../../utils/styles";
+import { focusRing } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
 import { StoreMap } from "../../blocks/store-map";
 import { fillCols, linkTarget } from "../shop/shared";
@@ -34,7 +32,9 @@ const line = "ez:border-0 ez:border-solid ez:border-site-line";
 
 const tlink = "ez:inline-flex ez:self-start ez:border-0 ez:border-b ez:border-solid ez:border-site-edge ez:pb-0.5 ez:text-site-lead ez:text-muted";
 
-const tlinkLive = cn(moreLink, "ez:self-start", focusRing);
+const tlinkLive = cn(tlink, "ez:no-underline ez:hover:border-fg ez:hover:text-fg", focusRing);
+
+const moreLink = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-0.5 ez:text-site-note ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 const navLink = cn("ez:flex ez:h-full ez:items-center ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
@@ -110,7 +110,6 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
           </span>
         </nav>
       </div>
-      <MobileNav items={[{ ...nav.classes, label: CLASS_TITLE.all }, ...nav.kinds, ...nav.anchors]} />
     </header>
   );
 }
@@ -167,9 +166,10 @@ function Head({ title, href, label = CLASS_TITLE.more }: { title: string; href?:
     <div className="ez:mb-6 ez:flex ez:items-end ez:justify-between ez:gap-3">
       <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
       {href && (
-        <MoreLink href={href} className="ez:shrink-0">
+        <NextLink href={href} className={moreLink}>
           {label}
-        </MoreLink>
+          <Icon name="next" size="sm" />
+        </NextLink>
       )}
     </div>
   );
@@ -530,9 +530,10 @@ function Upcoming({ sessions, href }: { sessions: Session[]; href: string }) {
           );
         })}
       </ul>
-      <MoreLink href={href} className="ez:mt-3">
+      <NextLink href={href} className={cn(moreLink, "ez:mt-3")}>
         {CLASS_TITLE.scheduleAll}
-      </MoreLink>
+        <Icon name="next" size="sm" />
+      </NextLink>
     </div>
   );
 }
@@ -563,20 +564,46 @@ export function List({ view, title, count, crumbs, tabs, sorts, classes, session
       {search && <div className="ez:pt-6">{search}</div>}
       <div className="ez:grid ez:grid-cols-1 ez:gap-x-10 ez:lg:grid-cols-[13.75rem_minmax(0,1fr)]">
         <div className="ez:min-w-0 ez:lg:self-start">
-          <CatalogTabs
-            items={tabs}
-            layout="side"
-            title={<h2 data-el="title" className="ez:m-0 ez:mb-3 ez:font-body ez:text-site-body ez:font-normal ez:text-fg ez:max-lg:sr-only">{CLASS_TITLE.kinds}</h2>}
-            className={cn(line, "ez:border-b ez:py-3 ez:lg:pt-7 ez:lg:pb-5")}
-          />
+          <nav aria-label="카테고리" className={cn(line, "ez:border-b ez:py-3 ez:lg:pt-7 ez:lg:pb-5")}>
+            <h2 data-el="title" className="ez:m-0 ez:mb-3 ez:font-body ez:text-site-body ez:font-normal ez:text-fg ez:max-lg:sr-only">{CLASS_TITLE.kinds}</h2>
+            <ul className="ez:m-0 ez:flex ez:list-none ez:gap-6 ez:overflow-x-auto ez:p-0 ez:lg:grid ez:lg:gap-0 ez:lg:overflow-visible">
+              {tabs.map((t) => (
+                <li key={t.href} className="ez:shrink-0">
+                  <NextLink
+                    href={t.href}
+                    aria-current={t.on ? "page" : undefined}
+                    className={cn("ez:flex ez:min-h-11 ez:items-center ez:gap-2 ez:whitespace-nowrap ez:text-site-body ez:no-underline ez:lg:min-h-8", t.on ? "ez:text-fg" : "ez:text-muted ez:hover:text-fg", focusRing)}
+                  >
+                    <Icon name="check" size="sm" className={cn("ez:text-primary", !t.on && "ez:invisible ez:max-lg:hidden")} />
+                    <span className="ez:lg:flex-1">{t.label}</span>
+                    {t.count != null && <span className="ez:text-site-small ez:text-muted">{t.count}</span>}
+                  </NextLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
           {!schedule && sessions.length > 0 && <Upcoming sessions={sessions} href={links.schedule} />}
         </div>
         <div className="ez:min-w-0">
           <div className="ez:mb-2 ez:flex ez:min-h-16 ez:flex-wrap ez:items-center ez:justify-between ez:gap-x-6">
             {schedule ? (
-              <MoreLink href={links.classes}>{CLASS_TITLE.all}</MoreLink>
+              <NextLink href={links.classes} className={cn(moreLink, "ez:min-h-11")}>
+                {CLASS_TITLE.all}
+                <Icon name="next" size="sm" />
+              </NextLink>
             ) : (
-              <SortMenu items={sorts} className="ez:ml-auto" />
+              <nav aria-label="정렬" className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-6">
+                {sorts.map((s) => (
+                  <NextLink
+                    key={s.href}
+                    href={s.href}
+                    aria-current={s.on ? "true" : undefined}
+                    className={cn("ez:inline-flex ez:min-h-11 ez:items-center ez:text-site-body ez:no-underline", s.on ? "ez:font-medium ez:text-fg" : "ez:text-muted ez:hover:text-fg", focusRing)}
+                  >
+                    {s.label}
+                  </NextLink>
+                ))}
+              </nav>
             )}
           </div>
           {empty ? (

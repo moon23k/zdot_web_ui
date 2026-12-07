@@ -11,8 +11,7 @@ import { bySkin } from "../../templates/skin";
 import type { HeaderVariant, ShopSkin } from "../../templates/types";
 import { cn } from "../../utils/cn";
 import { wordmark } from "../../utils/styles";
-import { LiveNavLinks, NavLinks, navLinks, type NavCategory } from "./header-nav";
-import { MobileNav } from "./mobile-nav";
+import { LiveNavLinks, NavLinks, type NavCategory } from "./header-nav";
 import { CheckoutSteps, PathSwitch } from "./path-switch";
 import { SiteLogo } from "./site-logo";
 import { scriptOf } from "../../utils/writing";
@@ -38,7 +37,7 @@ function IconLink({ href, icon, label, count }: { href: string; icon: IconName; 
     >
       <Icon name={icon} />
       {count ? (
-        <span className="ez:absolute ez:top-1.5 ez:right-0.5 ez:flex ez:h-4 ez:min-w-4 ez:items-center ez:justify-center ez:text-site-badge ez:font-medium ez:leading-none ez:text-primary">
+        <span className="ez:absolute ez:top-1.5 ez:right-0.5 ez:flex ez:h-4 ez:min-w-4 ez:items-center ez:justify-center ez:rounded-full ez:bg-point-soft ez:px-1 ez:text-site-badge ez:leading-none ez:text-primary">
           {count}
         </span>
       ) : null}
@@ -92,7 +91,6 @@ export function SiteHeader({
       <LiveNavLinks main={main} categories={categories} home={home} />
     </Suspense>
   );
-  const mobile = <MobileNav items={navLinks(main, categories, home)} />;
   const actions = (
     <div className="ez:flex ez:items-center ez:justify-end ez:gap-1">
       {link && (
@@ -143,10 +141,9 @@ export function SiteHeader({
           </span>
           {actions}
         </div>
-        <nav aria-label="주요 메뉴" className="ez:flex ez:min-h-13 ez:items-center ez:justify-center ez:gap-11 ez:border-0 ez:border-y ez:border-solid ez:border-site-line ez:text-site-lead ez:max-lg:hidden">
+        <nav aria-label="주요 메뉴" className="ez:flex ez:min-h-13 ez:items-end ez:justify-center ez:gap-11 ez:border-0 ez:border-y ez:border-solid ez:border-site-line ez:pb-1 ez:text-site-lead ez:max-lg:hidden">
           {nav}
         </nav>
-        {mobile}
       </header>
     ) : (
       <header data-slot="site-header" data-variant={variant === "transparent" ? "overlay" : split ? "split" : "site"} className="ez:bg-surface">
@@ -171,7 +168,6 @@ export function SiteHeader({
             )}
             {actions}
           </div>
-          {mobile}
         </div>
       </header>
     );

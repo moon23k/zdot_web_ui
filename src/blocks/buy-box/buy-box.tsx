@@ -10,13 +10,19 @@ import type { FormAction, FormState, ProductDetail } from "../../types";
 import { StarRow } from "../../components/star-row";
 import { cn } from "../../utils/cn";
 import { discountRate, won } from "../../utils/format";
-import { pointTag, totalWeight } from "../../utils/styles";
-import { BuyBar } from "../buy-bar";
-import { OptionPicker } from "../option-picker";
+import { chip, pointTag } from "../../utils/styles";
 import { Notice } from "../parts/notice";
 import { Status } from "../parts/status";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
+import { iconStroke } from "../../components/icon/icon";
+
+const bell = (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={iconStroke(16)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+  </svg>
+);
 
 export function BuyBox({
   product,
@@ -106,12 +112,31 @@ export function BuyBox({
             <span className="ez:text-muted">{product.option_name ?? "옵션"}</span>
             <span>{variant?.label}</span>
           </legend>
-          <OptionPicker
-            name="variant_id"
-            value={selling && !soldOut ? variantId : ""}
-            onChange={setVariantId}
-            items={product.variants.map((v) => ({ value: v.id, label: v.label ?? "기본", extra: v.price > base ? `+${won(v.price - base)}` : null, disabled: !v.in_stock }))}
-          />
+          <div className="ez:flex ez:flex-wrap ez:gap-2">
+            {product.variants.map((v) => (
+              <label
+                key={v.id}
+                data-choice=""
+                className={cn(
+                  chip,
+                  "ez:has-checked:border-primary ez:has-checked:text-primary ez:has-checked:font-medium ez:has-focus-visible:outline-2 ez:has-focus-visible:outline-offset-2 ez:has-focus-visible:outline-primary",
+                  "ez:has-disabled:cursor-not-allowed ez:has-disabled:text-site-off ez:has-disabled:line-through",
+                )}
+              >
+                <input
+                  type="radio"
+                  name="variant_id"
+                  value={v.id}
+                  checked={selling && !soldOut && variantId === v.id}
+                  disabled={!v.in_stock}
+                  onChange={() => setVariantId(v.id)}
+                  className="ez:sr-only"
+                />
+                {v.label ?? "기본"}
+                {v.price > base && <span>+{won(v.price - base)}</span>}
+              </label>
+            ))}
+          </div>
         </fieldset>
       ) : (
         <input type="hidden" name="variant_id" value={variantId} />
@@ -121,9 +146,10 @@ export function BuyBox({
           예시 상품은 구매할 수 없어요
         </Button>
       ) : soldOut ? (
-        <BuyBar>
+        <div className="ez:flex ez:gap-2">
           {restockAction ? (
             <Button type="submit" variant="outline" formAction={restockAction} className="ez:flex-1">
+              {bell}
               재입고 알림
             </Button>
           ) : (
@@ -132,7 +158,7 @@ export function BuyBox({
             </Button>
           )}
           {aside}
-        </BuyBar>
+        </div>
       ) : selling ? (
         <>
           <div className="ez:grid ez:gap-2 ez:border-0 ez:border-y ez:border-solid ez:border-site-line ez:py-4.5">
@@ -141,14 +167,14 @@ export function BuyBox({
               {quantity > 1 && (
                 <p className="ez:m-0 ez:flex ez:items-baseline ez:gap-3.5">
                   <span className="ez:text-site-small ez:text-muted">총 상품 금액</span>
-                  <strong className={cn("ez:text-site-heading ez:whitespace-nowrap", totalWeight)}><Won amount={unit * quantity} /></strong>
+                  <strong className="ez:text-site-heading ez:font-medium ez:whitespace-nowrap"><Won amount={unit * quantity} /></strong>
                 </p>
               )}
             </div>
             {product.non_returnable && <Status icon="ban">교환·반품 불가</Status>}
           </div>
           {state.error && <Notice tone="error">{state.error}</Notice>}
-          <BuyBar>
+          <div className="ez:flex ez:gap-2">
             <Button type="submit" variant="outline" disabled={blocked || pending} className="ez:flex-1">
               장바구니
             </Button>
@@ -162,7 +188,7 @@ export function BuyBox({
               </ButtonLink>
             )}
             {aside}
-          </BuyBar>
+          </div>
         </>
       ) : null}
       <Sheet open={sheetOpen} title="장바구니에 담았어요" onOpenChange={setSheetOpen}>
@@ -173,7 +199,7 @@ export function BuyBox({
             <span className="ez:text-site-small ez:text-muted">
               {[options ? variant?.label : null, `${quantity}개`].filter(Boolean).join(" · ")}
             </span>
-            <strong className={cn("", totalWeight)}><Won amount={unit * quantity} /></strong>
+            <strong className="ez:font-medium"><Won amount={unit * quantity} /></strong>
           </div>
         </div>
         <div className="ez:grid ez:grid-cols-2 ez:gap-2">

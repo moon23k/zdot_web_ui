@@ -1,7 +1,5 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
-import { MoreLink } from "../../blocks/catalog-nav";
-import { MobileNav } from "../../blocks/site-header/mobile-nav";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
@@ -12,7 +10,7 @@ import { focusRing } from "../../utils/styles";
 import { Bar, BlankButton, BlankPrice, BlankStars, Lines } from "../kit";
 import type { FooterLink } from "../shop/types";
 import type { Room } from "../template/data";
-import { DateInput, DateText, GuestStepper, NightsText, SelectedDot, StayForm } from "./booking";
+import { DateInput, DateText, GuestSelect, NightsText, SelectedDot, StayForm } from "./booking";
 import { StoreMap } from "../../blocks/store-map";
 import { StayNavLinks } from "./nav";
 import { addOnView, roomNotes, ROOMS_HREF, roomView, sameExtra, STAY_TITLE, stayDates } from "./shared";
@@ -28,6 +26,13 @@ const h2 = "ez:m-0 ez:text-site-section ez:text-fg ez:md:text-site-page";
 
 const hair = "ez:border-0 ez:border-solid ez:border-hairline";
 
+const more = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1.5 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
+
+const glassLink = cn(
+  "ez:fx-glass ez:inline-flex ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:font-body ez:text-site-body ez:font-medium ez:whitespace-nowrap ez:text-fg ez:no-underline",
+  focusRing,
+);
+
 const sky = "ez:fx-aurora ez:absolute ez:-top-40 ez:left-[calc(50%-50vw)] ez:-z-1 ez:h-285 ez:w-screen";
 
 function Head({ title, aside, href }: { title: string; aside?: ReactNode; href?: string }) {
@@ -36,9 +41,10 @@ function Head({ title, aside, href }: { title: string; aside?: ReactNode; href?:
       <h2 data-el="title" data-script={scriptOf(title)} className={h2}>{title}</h2>
       {aside}
       {href && (
-        <MoreLink href={href} className="ez:shrink-0">
+        <NextLink href={href} className={more}>
           {STAY_TITLE.more}
-        </MoreLink>
+          <Icon name="next" size="sm" />
+        </NextLink>
       )}
     </div>
   );
@@ -63,13 +69,12 @@ export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
               <Icon name="user" className="ez:sm:hidden" />
               <span className="ez:max-sm:sr-only">{links.account.label}</span>
             </NextLink>
-            <ButtonLink href={links.book.href} size="sm">
+            <ButtonLink href={links.book.href} className="ez:min-h-10 ez:px-5 ez:text-site-body ez:lg:min-h-11">
               {links.book.label}
             </ButtonLink>
           </div>
         </div>
       </div>
-      <MobileNav items={nav} className="ez:mt-3 ez:border-t-0" />
     </header>
   );
 }
@@ -135,7 +140,9 @@ const barLabel = "ez:text-site-small ez:text-muted";
 
 const barValue = "ez:flex ez:min-w-0 ez:items-baseline ez:gap-2 ez:text-site-item ez:font-normal ez:whitespace-nowrap ez:text-fg";
 
-const barGo = "ez:col-span-2 ez:sm:col-span-1 ez:sm:ml-3";
+const barGo = "ez:fx-press ez:col-span-2 ez:min-h-12 ez:rounded-lg ez:px-6 ez:text-site-body ez:sm:col-span-1 ez:sm:ml-3 ez:sm:min-h-15";
+
+const pick = "ez:cursor-pointer ez:appearance-none ez:border-0 ez:bg-transparent ez:px-0.5 ez:font-body ez:text-site-item ez:font-normal ez:text-fg";
 
 function BarForm({ max, initial, action }: { max: number; initial?: StaySearch | null; action?: string | null }) {
   return (
@@ -158,14 +165,17 @@ function BarForm({ max, initial, action }: { max: number; initial?: StaySearch |
       </div>
       <div className={cn(barCell, "ez:col-span-2 ez:sm:col-span-1")}>
         <span className={barLabel}>{STAY_TITLE.guests}</span>
-        <span className="ez:flex ez:min-w-0 ez:flex-wrap ez:items-center ez:gap-x-4 ez:gap-y-1 ez:text-site-body ez:text-fg">
-          <span className="ez:inline-flex ez:items-center ez:gap-2">
+        <span className={barValue}>
+          <span className="ez:inline-flex ez:items-baseline">
             {STAY_TITLE.adults}
-            <GuestStepper who="adults" />
+            <GuestSelect who="adults" className={cn(pick, "ez:ml-1", focusRing)} />
           </span>
-          <span className="ez:inline-flex ez:items-center ez:gap-2">
+          <span aria-hidden="true" className="ez:text-site-off">
+            ·
+          </span>
+          <span className="ez:inline-flex ez:items-baseline">
             {STAY_TITLE.children}
-            <GuestStepper who="children" />
+            <GuestSelect who="children" className={cn(pick, "ez:ml-1", focusRing)} />
           </span>
         </span>
       </div>
@@ -187,7 +197,7 @@ function BlankBar() {
           </span>
         </div>
       ))}
-      <BlankButton variant="outline" className={barGo}>
+      <BlankButton variant="outline" className={cn(barGo, "ez:border-transparent ez:bg-glass ez:text-muted ez:shadow-none")}>
         {STAY_TITLE.find}
       </BlankButton>
     </div>
@@ -442,14 +452,15 @@ export function Location({ data, context }: SectionProps<"location">) {
           {address && (data.href || phone) && (
             <div className="ez:mt-auto ez:flex ez:flex-wrap ez:gap-2.5 ez:pt-7">
               {data.href && (
-                <ButtonLink href={data.href} target="_blank" rel="noopener">
+                <ButtonLink href={data.href} target="_blank" rel="noopener" className="ez:fx-press ez:min-h-13 ez:px-7 ez:text-site-body">
                   {STAY_TITLE.map}
                 </ButtonLink>
               )}
               {phone && (
-                <ButtonLink href={`tel:${phone}`} variant="outline">
+                <a href={`tel:${phone}`} className={cn(glassLink, "ez:min-h-13 ez:px-7")}>
+                  <Icon name="phone" size="sm" />
                   {STAY_TITLE.phone}
-                </ButtonLink>
+                </a>
               )}
             </div>
           )}
@@ -510,9 +521,10 @@ function RoomRow({ room, search, tone }: { room: Room; search: StaySearch; tone:
             {times}
           </p>
         )}
-        <MoreLink href={v.href} className="ez:mt-4 ez:self-start ez:md:mt-auto">
+        <NextLink href={v.href} className={cn(more, "ez:mt-4 ez:md:mt-auto ez:md:pt-4")}>
           {STAY_TITLE.view}
-        </MoreLink>
+          <Icon name="next" size="sm" />
+        </NextLink>
       </div>
       <div className={cn(hair, "ez:flex ez:min-w-0 ez:flex-col ez:border-t ez:px-2 ez:pt-5 ez:pb-2 ez:md:col-span-2 ez:md:px-0 ez:lg:col-span-1 ez:lg:border-t-0 ez:lg:border-l ez:lg:py-2 ez:lg:pr-2 ez:lg:pl-8")}>
         {v.rates && (
@@ -537,7 +549,7 @@ function RoomRow({ room, search, tone }: { room: Room; search: StaySearch; tone:
           {note && <p data-el="body" data-script={scriptOf(note)} className="ez:m-0 ez:text-site-small ez:text-muted">{note}</p>}
         </div>
         {v.book && (
-          <ButtonLink href={v.book} block className="ez:mt-6 ez:lg:mt-auto">
+          <ButtonLink href={v.book} block className="ez:fx-press ez:mt-6 ez:min-h-12 ez:rounded-lg ez:text-site-body ez:lg:mt-auto">
             {STAY_TITLE.book}
           </ButtonLink>
         )}

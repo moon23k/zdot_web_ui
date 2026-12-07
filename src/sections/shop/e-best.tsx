@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { cn } from "../../utils/cn";
-import { focusRing, tabOn } from "../../utils/styles";
+import { focusRing } from "../../utils/styles";
 import { lastOdd } from "./shared";
 
 export type BestCard = { id: string; category: string | null; node: ReactNode };
@@ -28,7 +28,7 @@ export function BestShelf({ title, all, tabs, cards, grid, pair }: { title: Reac
                 type="button"
                 aria-pressed={current}
                 onClick={() => setOn(t.id)}
-                className={cn(tab, current ? tabOn : "ez:text-muted ez:hover:text-fg")}
+                className={cn(tab, current ? "ez:fx-tab ez:text-fg" : "ez:text-site-off ez:hover:text-fg")}
               >
                 {t.label}
               </button>

@@ -264,6 +264,7 @@ export function StorePopup({ popups, store, shape, preview = false }: { popups: 
             {item.href && (
               <ButtonLink href={item.href} className="ez:mt-5" onClick={close} {...external}>
                 보러 가기
+                <Icon name="right" size="sm" />
               </ButtonLink>
             )}
           </div>

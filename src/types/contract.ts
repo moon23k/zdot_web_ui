@@ -96,13 +96,6 @@ export interface Schemas {
   ClaimReason: "change_of_mind" | "defective" | "wrong_item" | "damaged" | "late" | "other";
   ClaimRequester: "customer" | "partner";
   ClaimStatus: "requested" | "collecting" | "collected" | "held" | "completed" | "rejected" | "withdrawn";
-  CustomerMessageOut: {
-    kind: string;
-    label: string;
-    status: "sent" | "failed" | "skipped" | "queued";
-    reason?: ("no_phone" | "duplicate") | null;
-    at: string;
-  };
   CustomerMessageResultOut: {
     status: "sent" | "failed" | "skipped" | "queued";
     reason?: ("no_phone" | "duplicate") | null;
@@ -295,7 +288,6 @@ export interface Schemas {
     reshipments: Schemas["ShipmentOut"][];
     claims: Schemas["OrderClaimOut"][];
     customer_message?: Schemas["CustomerMessageResultOut"] | null;
-    customer_messages: Schemas["CustomerMessageOut"][];
   };
   OrderStatus: "pending_payment" | "paid" | "preparing" | "shipped" | "delivered" | "completed" | "canceled";
   OrderSummary: {

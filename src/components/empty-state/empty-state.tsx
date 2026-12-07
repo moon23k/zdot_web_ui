@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { cn } from "../../utils/cn";
 import { Button, ButtonLink } from "../button/button";
 
+export const emptyAction = "ez:min-h-11 ez:px-6 ez:text-site-lead";
+
 const ALIGN = {
   center: "ez:justify-items-center ez:px-4 ez:text-center",
   start: "ez:justify-items-start ez:p-0 ez:text-left",
@@ -19,11 +21,11 @@ function Action({ action }: { action: EmptyStateAction }) {
     </>
   );
   return action.href ? (
-    <ButtonLink href={action.href} variant="outline">
+    <ButtonLink href={action.href} variant="outline" className={emptyAction}>
       {body}
     </ButtonLink>
   ) : (
-    <Button variant="outline" onClick={action.onPress}>
+    <Button variant="outline" onClick={action.onPress} className={emptyAction}>
       {body}
     </Button>
   );
@@ -61,8 +63,8 @@ export function EmptyState({
   }
   return (
     <div data-slot="empty-state" data-align={align} className={cn("ez:grid ez:gap-4 ez:py-10", ALIGN[align], className)}>
-      <div className="ez:flex ez:size-28 ez:items-center ez:justify-center ez:rounded-[calc(var(--ezd-radius-lg)*1.4)] ez:bg-surface-alt">
-        <div className="ez:flex ez:size-20 ez:items-center ez:justify-center ez:rounded-lg ez:bg-surface ez:text-muted">{icon}</div>
+      <div className="ez:flex ez:size-28 ez:items-center ez:justify-center ez:rounded-[calc(var(--ezd-radius-lg)*1.4)] ez:bg-[color-mix(in_oklab,var(--ezd-primary)_var(--ezd-halo),transparent)]">
+        <div className="ez:flex ez:size-20 ez:items-center ez:justify-center ez:rounded-lg ez:bg-primary/10 ez:text-primary">{icon}</div>
       </div>
       <div className="ez:grid ez:gap-1">
         <h2 className="ez:m-0 ez:font-body ez:text-site-body ez:font-normal ez:text-fg">{title}</h2>

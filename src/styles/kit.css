@@ -10,9 +10,3 @@
 .ez-root [data-slot="site-footer"] > * {
   --ez-color-site-line: var(--ezd-foot-line);
 }
-
-@media (width < 64rem) {
-  body:has([data-slot="buy-bar"][data-dock]) {
-    padding-bottom: calc(var(--ez-spacing) * 19);
-  }
-}

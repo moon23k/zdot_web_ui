@@ -29,8 +29,7 @@ export const buttonVariants = cva(
       size: {
         md: "ez:min-h-(--ezd-control) ez:px-7 ez:text-site-lead ez:font-medium",
         sm: "ez:min-h-(--ezd-control-sm) ez:px-4.5 ez:text-site-small ez:font-medium",
-        lg: "ez:min-h-(--ezd-control) ez:px-10 ez:text-site-lead ez:font-medium",
-      } satisfies Record<ButtonSize, string>,
+      } satisfies Partial<Record<ButtonSize, string>>,
       block: { true: "ez:w-full" },
       icon: { true: "ez:aspect-square ez:px-0" },
     },

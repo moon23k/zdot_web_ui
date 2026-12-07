@@ -10,18 +10,7 @@ export const chip =
 export const textTab =
   "ez:relative ez:inline-flex ez:h-10 ez:shrink-0 ez:items-center ez:text-site-note ez:text-muted ez:no-underline ez:whitespace-nowrap ez:hover:text-fg";
 
-export const tabOn = "ez:fx-tab ez:font-medium ez:text-fg";
-
-export const textTabOn = tabOn;
-
-export const moreLink =
-  "ez:inline-flex ez:items-center ez:pb-1 ez:border-0 ez:border-b ez:border-solid ez:border-site-faint ez:text-site-body ez:text-fg ez:font-normal ez:no-underline ez:whitespace-nowrap ez:hover:border-fg";
-
-export const totalWeight = "ez:font-medium";
-
-export const cellOn = "ez:bg-surface ez:ring-1 ez:ring-inset ez:ring-primary";
-
-export const pickOn = "ez:has-checked:border-primary ez:has-checked:text-primary ez:has-checked:font-medium";
+export const textTabOn = "ez:font-medium ez:text-fg ez:after:absolute ez:after:inset-x-0 ez:after:bottom-0 ez:after:h-px ez:after:bg-primary";
 
 export const pointTag = "ez:inline-flex ez:items-center ez:gap-1.5 ez:text-site-caption ez:font-normal ez:text-primary";
 

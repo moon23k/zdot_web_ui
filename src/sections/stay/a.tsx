@@ -1,6 +1,5 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
-import { MobileNav } from "../../blocks/site-header/mobile-nav";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Button } from "../../components/button";
 import { Icon } from "../../components/icon";
@@ -8,10 +7,10 @@ import { Photo } from "../../components/photo";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
-import { focusRing, moreLink, textLink, totalWeight } from "../../utils/styles";
+import { focusRing, textLink } from "../../utils/styles";
 import { Bar, BlankButton, BlankPrice, BlankStars, Lines } from "../kit";
 import type { FooterLink } from "../shop/types";
-import { DateInput, DateText, GuestStepper, NightsText, SelectedDot, StayForm } from "./booking";
+import { DateInput, DateText, GuestSelect, NightsText, SelectedDot, StayForm } from "./booking";
 import { AmenityIcon } from "./icons";
 import { StayNavLinks } from "./nav";
 import { roomNotes, ROOMS_HREF, roomView, STAY_TITLE, stayDates } from "./shared";
@@ -26,11 +25,13 @@ const bleed = "ez:mx-[calc(50%-50vw)]";
 
 const line = "ez:border-0 ez:border-solid ez:border-site-line";
 
-const link = moreLink;
+const link = cn(textLink, "ez:font-normal ez:text-site-body");
 
 const strongLink = cn(textLink, "ez:text-site-body");
 
 const subLink = cn(textLink, "ez:border-site-line ez:font-normal ez:text-site-body ez:text-muted");
+
+const select = cn("ez:m-0 ez:cursor-pointer ez:appearance-none ez:border-0 ez:bg-transparent ez:p-0 ez:font-body", focusRing);
 
 function Head({ title }: { title: string }) {
   return (
@@ -80,7 +81,6 @@ export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
           </div>
         </div>
       </div>
-      <MobileNav items={nav} />
     </header>
   );
 }
@@ -136,7 +136,7 @@ const cellLabel = "ez:text-site-small ez:text-muted";
 
 const cellValue = "ez:flex ez:items-center ez:gap-2.5 ez:text-site-item ez:font-normal";
 
-const go = "ez:col-span-2 ez:m-4 ez:md:col-span-1 ez:md:my-0 ez:md:self-center";
+const go = "ez:col-span-2 ez:flex ez:h-auto ez:min-h-14 ez:items-center ez:justify-center ez:gap-3.5 ez:rounded-none ez:px-11 ez:font-body ez:text-site-body ez:md:col-span-1 ez:md:min-h-0";
 
 export function Booking({ data }: SectionProps<"booking_strip">) {
   const labels = [STAY_TITLE.dateIn, STAY_TITLE.dateOut, STAY_TITLE.guests];
@@ -152,7 +152,7 @@ export function Booking({ data }: SectionProps<"booking_strip">) {
               </span>
             </div>
           ))}
-          <BlankButton variant="outline" className={go}>
+          <BlankButton variant="outline" className={cn(go, "ez:border-0 ez:bg-surface-alt")}>
             {STAY_TITLE.find}
           </BlankButton>
         </div>
@@ -179,19 +179,23 @@ export function Booking({ data }: SectionProps<"booking_strip">) {
         </label>
         <div className={cell(2)}>
           <span className={cellLabel}>{labels[2]}</span>
-          <span className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-4 ez:gap-y-2 ez:text-site-body">
-            <span className="ez:inline-flex ez:items-center ez:gap-2">
+          <span className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-2.5">
+            <span className="ez:inline-flex ez:items-baseline ez:gap-1 ez:text-site-item ez:font-normal">
               {STAY_TITLE.adults}
-              <GuestStepper who="adults" />
+              <GuestSelect who="adults" className={cn(select, "ez:text-site-item ez:font-normal ez:text-fg")} />
             </span>
-            <span className="ez:inline-flex ez:items-center ez:gap-2">
+            <span aria-hidden="true" className="ez:text-muted">
+              ·
+            </span>
+            <span className="ez:inline-flex ez:items-baseline ez:gap-1 ez:text-site-body ez:text-muted">
               {STAY_TITLE.children}
-              <GuestStepper who="children" />
+              <GuestSelect who="children" className={cn(select, "ez:text-site-body ez:text-muted")} />
             </span>
           </span>
         </div>
         <Button type="submit" className={go}>
           {STAY_TITLE.find}
+          <Icon name="right" />
         </Button>
       </StayForm>
     </section>
@@ -303,7 +307,7 @@ function RoomRow({ v, index, list, dates }: { v: RoomView; index: number; list?:
             />
             <div className="ez:mt-7 ez:mb-1.5 ez:flex ez:flex-col">
               {q && <span className="ez:text-site-note ez:text-muted">{[dates, q.nights].filter(Boolean).join(" · ")}</span>}
-              <span className={cn("ez:text-site-heading", q ? totalWeight : "ez:font-normal", full ? "ez:text-muted" : "ez:text-fg")}><Won value={q ? q.price : v.from} /></span>
+              <span className={cn("ez:text-site-heading", q ? "ez:font-medium" : "ez:font-normal", full ? "ez:text-muted" : "ez:text-fg")}><Won value={q ? q.price : v.from} /></span>
             </div>
             <div className="ez:mb-8 ez:min-h-5">
               {full ? <p data-el="body" data-script={scriptOf(q?.note)} className="ez:m-0 ez:text-site-note ez:font-normal ez:text-fg">{q?.note}</p> : <Small items={state} />}
@@ -721,14 +725,14 @@ function Condition({ search }: { search: StayListProps["search"] }) {
       <span className={cn(sep, "ez:inline-flex ez:items-center ez:gap-3")}>
         <span className="ez:inline-flex ez:items-center ez:gap-1">
           {STAY_TITLE.adults}
-          <GuestStepper who="adults" />
+          <GuestSelect who="adults" className={cn(select, "ez:text-site-body ez:text-fg")} />
         </span>
         <span aria-hidden="true" className="ez:text-muted">
           ·
         </span>
         <span className="ez:inline-flex ez:items-center ez:gap-1">
           {STAY_TITLE.children}
-          <GuestStepper who="children" />
+          <GuestSelect who="children" className={cn(select, "ez:text-site-body ez:text-fg")} />
         </span>
       </span>
       <button type="submit" className={cn(textLink, "ez:m-0 ez:ml-3 ez:cursor-pointer ez:bg-transparent ez:px-0 ez:pt-0 ez:font-body ez:text-site-body", focusRing)}>

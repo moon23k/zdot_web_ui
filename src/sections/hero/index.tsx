@@ -41,6 +41,7 @@ export function Hero({ data, context, variant }: SectionProps<"hero">) {
   const go = (className?: string, outline?: boolean) => (
     <ButtonLink href={href} variant={outline ? "outline" : undefined} className={className}>
       {button}
+      <Icon name="right" size="sm" />
     </ButtonLink>
   );
 
@@ -56,6 +57,7 @@ export function Hero({ data, context, variant }: SectionProps<"hero">) {
             ) : (
               <ButtonLink href="#schedule">
                 일정 보기
+                <Icon name="right" size="sm" />
               </ButtonLink>
             )}
             {!blank && (

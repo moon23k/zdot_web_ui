@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from "react";
 import type { CatalogLink } from "../../blocks/catalog-view/classic";
-import type { NavCategory } from "../../blocks/site-header/nav-items";
+import type { NavCategory } from "../../blocks/site-header/header-nav";
 import type { SectionKind, SectionProps } from "../../renderer/registry";
 import type { ProductSummary } from "../../types";
 import type { Shelf } from "./shelf";

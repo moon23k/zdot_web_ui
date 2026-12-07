@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { DotLine } from "../../components/dot-line";
-import type { NavCategory } from "../../blocks/site-header/nav-items";
+import type { NavCategory } from "../../blocks/site-header/header-nav";
 import type { Business, ProductSummary } from "../../types";
 import { cn } from "../../utils/cn";
 import { discountRate, registrationText, won } from "../../utils/format";

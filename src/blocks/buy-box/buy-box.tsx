@@ -9,7 +9,7 @@ import { Sheet } from "../../components/sheet";
 import type { FormAction, FormState, ProductDetail } from "../../types";
 import { StarRow } from "../../components/star-row";
 import { cn } from "../../utils/cn";
-import { discountRate, won } from "../../utils/format";
+import { discountRate, kstLongDay, won } from "../../utils/format";
 import { chip, pointTag } from "../../utils/styles";
 import { Notice } from "../parts/notice";
 import { Status } from "../parts/status";
@@ -54,6 +54,7 @@ export function BuyBox({
   }, {});
   const sample = product.sample;
   const soldOut = product.sold_out || (product.variants.length > 0 && !product.variants.some((v) => v.in_stock));
+  const upcoming = !soldOut && product.season === "upcoming";
   const variant = product.variants.find((v) => v.id === variantId);
   const blocked = !selling || soldOut || !variant?.in_stock;
   const unit = variant?.price ?? product.sale_price;
@@ -70,6 +71,12 @@ export function BuyBox({
           <span className={cn(pointTag, "ez:text-muted")}>
             <span aria-hidden="true" className="ez:size-1.25 ez:rounded-full ez:bg-muted" />
             품절
+          </span>
+        )}
+        {upcoming && (
+          <span className={pointTag}>
+            <span aria-hidden="true" className="ez:size-1.25 ez:rounded-full ez:bg-primary" />
+            판매 예정
           </span>
         )}
         <h1 data-script={scriptOf(product.name)} className="ez:m-0 ez:text-site-page-sm ez:lg:text-site-page">{product.name}</h1>
@@ -157,6 +164,13 @@ export function BuyBox({
               품절
             </Button>
           )}
+          {aside}
+        </div>
+      ) : upcoming ? (
+        <div className="ez:flex ez:gap-2">
+          <Button variant="outline" disabled className="ez:flex-1">
+            {product.available_from ? `${kstLongDay(product.available_from)} 판매 시작` : "판매 예정"}
+          </Button>
           {aside}
         </div>
       ) : selling ? (

@@ -148,3 +148,19 @@ it("쇼핑몰 c 는 고시 · 배송 펼침을 구매 열에, 상세 탭과 문�
   expect(detail.find((s) => s.kind === "body")).toMatchObject({ variant: "tabs", full: true });
   expect(detail.find((s) => s.kind === "reviews")).toMatchObject({ full: true });
 });
+
+it("판매 예정 상품은 상태 표시와 시작일 비활성 단추만 두고 장바구니 · 바로 구매를 그리지 않는다", () => {
+  const product = { id: "p", name: "흰 접시", list_price: 15000, sale_price: 15000, season: "upcoming", available_from: "2026-12-21T15:00:00Z", variants: [{ id: "v", label: null, price: 15000, in_stock: true, arrivals: 0 }] } as unknown as ProductDetail;
+  render(<BuyBox product={product} addAction={async () => ({})} />);
+  expect(screen.getByText("판매 예정")).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "12월 22일 판매 시작" })).toBeDisabled();
+  expect(screen.queryByRole("button", { name: "장바구니" })).toBeNull();
+  expect(screen.queryByText("바로 구매")).toBeNull();
+});
+
+it("품절이면 판매 예정보다 품절을 먼저 보인다", () => {
+  const product = { id: "p", name: "흰 접시", list_price: 15000, sale_price: 15000, sold_out: true, season: "upcoming", available_from: "2026-12-21T15:00:00Z", variants: [{ id: "v", label: null, price: 15000, in_stock: false, arrivals: 0 }] } as unknown as ProductDetail;
+  render(<BuyBox product={product} addAction={async () => ({})} />);
+  expect(screen.queryByText("판매 예정")).toBeNull();
+  expect(screen.getByRole("button", { name: "품절" })).toBeDisabled();
+});

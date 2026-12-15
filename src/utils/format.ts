@@ -8,6 +8,7 @@ function kst(options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
 const DATE = kst({ year: "numeric", month: "2-digit", day: "2-digit" });
 const MONTH_DAY = kst({ month: "2-digit", day: "2-digit" });
 const MONTH_DAY_TIME = kst({ month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+const LONG_DAY = kst({ month: "long", day: "numeric" });
 const LONG_DAY_TIME = kst({ month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" });
 const LONG_WEEKDAY = kst({ month: "long", day: "numeric", weekday: "short" });
 const LONG_WEEKDAY_TIME = kst({ month: "long", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit" });
@@ -40,6 +41,10 @@ export function kstDotDate(value: string): string {
 
 export function kstMonthDay(value: string): string {
   return MONTH_DAY.format(new Date(value));
+}
+
+export function kstLongDay(value: string): string {
+  return LONG_DAY.format(new Date(value));
 }
 
 export function kstMonthDayTime(value: string): string {

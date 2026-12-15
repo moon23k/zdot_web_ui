@@ -35,6 +35,16 @@ const gift: StorePopupItem = {
   external: true,
 };
 
+const poster: StorePopupItem = {
+  id: "pop_4",
+  title: "겨울 햇차 기획전",
+  body: null,
+  image_url: "https://picsum.photos/seed/zdot-poster/800/1000",
+  href: "/products",
+  external: false,
+  layout: "image",
+};
+
 export const Photo: StoryObj<typeof meta> = {
   args: { popups: [photo], store: "story-photo" },
 };
@@ -61,4 +71,8 @@ export const Bar: StoryObj<typeof meta> = {
 
 export const CenterSmall: StoryObj<typeof meta> = {
   args: { popups: [photo], store: "story-center-sm", preview: true, shape: { size: "sm", overlay: false } },
+};
+
+export const ImageOnly: StoryObj<typeof meta> = {
+  args: { popups: [poster], store: "story-image-only", preview: true },
 };

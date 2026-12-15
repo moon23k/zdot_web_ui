@@ -2,7 +2,7 @@
 
 import NextLink from "next/link";
 import { Dialog as DialogPrimitive } from "radix-ui";
-import { useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { ButtonLink } from "../../components/button";
 import { overlaySurface } from "../../components/dialog/dialog";
 import { Icon } from "../../components/icon";
@@ -20,6 +20,7 @@ export type StorePopupItem = {
   image_url: string | null;
   href: string | null;
   external: boolean;
+  layout?: "standard" | "image";
 };
 
 const HIDE_TODAY = "ez-popup-today:";
@@ -128,6 +129,7 @@ export function StorePopup({ popups, store, shape, preview = false }: { popups: 
   const item = items[Math.min(at, items.length - 1)];
   const many = items.length > 1;
   const photo = Boolean(item.image_url);
+  const poster = photo && item.layout === "image" && look.position !== "bar";
 
   const close = () => {
     if (preview) return;
@@ -164,13 +166,81 @@ export function StorePopup({ popups, store, shape, preview = false }: { popups: 
   const props = {
     "data-slot": "store-popup",
     "data-photo": photo ? "" : undefined,
+    "data-layout": poster ? "image" : undefined,
     "data-position": look.position === "center" ? undefined : look.position,
-    ...(item.body ? {} : { "aria-describedby": undefined }),
+    ...(item.body && !poster ? {} : { "aria-describedby": undefined }),
     ...free,
   };
 
+  const image = (sizes: string, over?: ReactNode) => (
+    <div className="ez:relative ez:shrink-0">
+      <Photo src={item.image_url} alt={item.title} tone={0} sizes={sizes} className="ez:aspect-[4/5] ez:rounded-none" />
+      {over}
+    </div>
+  );
+  const action = item.href && (
+    <div className="ez:px-5 ez:py-4">
+      <ButtonLink href={item.href} block onClick={close} {...external}>
+        보러 가기
+        <Icon name="right" size="sm" />
+      </ButtonLink>
+    </div>
+  );
+  const hiddenTitle = <DialogPrimitive.Title className="ez:sr-only">{item.title}</DialogPrimitive.Title>;
+
   let content;
-  if (look.position === "bar") {
+  if (poster && look.position === "bottom") {
+    content = (
+      <DialogPrimitive.Content
+        {...props}
+        className={cn(
+          overlaySurface,
+          lift,
+          rise,
+          "ez:fixed ez:inset-x-0 ez:bottom-0 ez:z-50 ez:flex ez:max-h-[calc(100dvh-2rem)] ez:flex-col ez:overflow-y-auto ez:rounded-t-lg ez:border-b-0 ez:focus:outline-none ez:lg:inset-x-auto ez:lg:right-6 ez:lg:bottom-6 ez:lg:rounded-lg ez:lg:border-b ez:lg:shadow-2xl",
+          CARD_WIDTH[look.size],
+        )}
+      >
+        {hiddenTitle}
+        {image("(min-width: 1024px) 448px, 100vw")}
+        {action}
+        <div className="ez:flex ez:min-h-11 ez:items-center ez:justify-between ez:gap-2 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:px-1 ez:py-1 ez:lg:px-2">
+          {today || <span />}
+          {many && <Pager count={items.length} at={at} onStep={step} overlay={false} />}
+          {shut}
+        </div>
+      </DialogPrimitive.Content>
+    );
+  } else if (poster) {
+    content = (
+      <DialogPrimitive.Content
+        {...props}
+        className={cn(
+          overlaySurface,
+          "ez:fixed ez:top-1/2 ez:left-1/2 ez:z-50 ez:flex ez:max-h-[calc(100dvh-2rem)] ez:w-[calc(100%-2rem)] ez:-translate-x-1/2 ez:-translate-y-1/2 ez:flex-col ez:overflow-y-auto ez:rounded-lg ez:focus:outline-none",
+          CENTER_WIDTH[look.size].box,
+          !look.overlay && cn(lift, "ez:shadow-2xl"),
+        )}
+      >
+        {hiddenTitle}
+        {image(
+          "(min-width: 1024px) 512px, 100vw",
+          <>
+            {many && <Pager count={items.length} at={at} onStep={step} overlay />}
+            <DialogPrimitive.Close
+              aria-label="닫기"
+              onClick={(e) => preview && e.preventDefault()}
+              className={cn(plain, "ez:absolute ez:top-3 ez:right-3 ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:rounded-full ez:bg-surface/80 ez:text-fg", focusRing)}
+            >
+              <Icon name="x" size="sm" />
+            </DialogPrimitive.Close>
+          </>,
+        )}
+        {action}
+        {today && <div className="ez:flex ez:min-h-11 ez:items-center ez:px-1 ez:pb-2">{today}</div>}
+      </DialogPrimitive.Content>
+    );
+  } else if (look.position === "bar") {
     content = (
       <DialogPrimitive.Content {...props} className={cn(overlaySurface, rise, "ez:fixed ez:inset-x-0 ez:bottom-0 ez:z-50 ez:border-0 ez:border-t ez:border-solid ez:border-site-edge ez:focus:outline-none")}>
         <div className="ez:mx-auto ez:box-border ez:grid ez:max-w-wrap ez:grid-cols-[auto_minmax(0,1fr)] ez:items-center ez:gap-x-4 ez:gap-y-1 ez:px-page ez:pt-3 ez:pb-1 ez:lg:flex ez:lg:py-3">

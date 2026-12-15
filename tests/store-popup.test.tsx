@@ -179,3 +179,46 @@ describe("StorePopup shape", () => {
     expect(sessionStorage.getItem("ez-popup-closed:a.test")).toBeNull();
   });
 });
+
+describe("StorePopup image layout", () => {
+  const poster: StorePopupItem = { id: "p5", title: "겨울 햇차 기획전", body: "본문", image_url: "https://example.com/poster.jpg", href: "/products", external: false, layout: "image" };
+
+  it("shows the image as the content with alt from the title", async () => {
+    render(<StorePopup popups={[poster]} store="a.test" />);
+    const dialog = await screen.findByRole("dialog", { name: "겨울 햇차 기획전" });
+    expect(dialog).toHaveAttribute("data-layout", "image");
+    expect(screen.getByRole("img", { name: "겨울 햇차 기획전" })).toBeTruthy();
+    expect(screen.getByText("겨울 햇차 기획전")).toHaveClass("ez:sr-only");
+    expect(screen.queryByText("본문")).toBeNull();
+    expect(screen.getByRole("link", { name: "보러 가기" })).toHaveAttribute("href", "/products");
+    expect(screen.getByRole("button", { name: "오늘 하루 보지 않기" })).toBeTruthy();
+    await expectNoA11yViolations(document.body);
+    await userEvent.click(screen.getByRole("button", { name: "닫기" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("keeps the image in a bottom sheet with the standard footer", async () => {
+    render(<StorePopup popups={[poster, one]} store="a.test" shape={{ position: "bottom" }} />);
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog).toHaveAttribute("data-layout", "image");
+    expect(screen.getByRole("img", { name: "겨울 햇차 기획전" })).toBeTruthy();
+    await userEvent.click(screen.getByRole("button", { name: "다음" }));
+    expect(screen.getByRole("dialog", { name: "겨울 햇차 입고" })).not.toHaveAttribute("data-layout");
+  });
+
+  it("falls back to standard without an image", async () => {
+    render(<StorePopup popups={[{ ...poster, image_url: null }]} store="a.test" />);
+    const dialog = await screen.findByRole("dialog", { name: "겨울 햇차 기획전" });
+    expect(dialog).not.toHaveAttribute("data-layout");
+    expect(screen.getByText("겨울 햇차 기획전")).not.toHaveClass("ez:sr-only");
+    expect(screen.getByText("본문")).toBeTruthy();
+  });
+
+  it("falls back to standard in the bar position", async () => {
+    render(<StorePopup popups={[poster]} store="a.test" shape={{ position: "bar" }} />);
+    const dialog = await screen.findByRole("dialog", { name: "겨울 햇차 기획전" });
+    expect(dialog).toHaveAttribute("data-position", "bar");
+    expect(dialog).not.toHaveAttribute("data-layout");
+    expect(screen.getByText("본문")).toBeTruthy();
+  });
+});

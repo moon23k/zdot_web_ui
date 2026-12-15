@@ -126,6 +126,7 @@ export interface Schemas {
     option_name: string | null;
     variants: Schemas["CustomerVariant"][];
     images: string[];
+    share_image?: string | null;
     detail: {
   [key: string]: unknown;
     } | null;

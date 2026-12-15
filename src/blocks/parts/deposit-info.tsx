@@ -65,8 +65,11 @@ export function DepositInfo({ deposit }: { deposit: Schemas["DepositOut"] }) {
             onClick={copy}
             className="ez:cursor-pointer ez:rounded-md ez:border ez:border-solid ez:border-primary-border ez:bg-transparent ez:px-2 ez:py-0.5 ez:text-site-small ez:text-fg"
           >
-            {copied ? "복사됨" : "복사"}
+            복사
           </button>
+          <span role="status" className="ez:sr-only">
+            {copied ? "복사됨" : ""}
+          </span>
         </dd>
         {deposit.holder && (
           <>
@@ -77,7 +80,7 @@ export function DepositInfo({ deposit }: { deposit: Schemas["DepositOut"] }) {
         <dt className="ez:text-muted">입금 금액</dt>
         <dd className="ez:m-0 ez:font-medium"><Won amount={deposit.amount} /></dd>
       </dl>
-      <span className="ez:text-muted">기한이 지나면 주문이 자동으로 취소돼요.</span>
+      <span className="ez:text-muted">기한 초과 시 주문 자동 취소</span>
     </section>
   );
 }

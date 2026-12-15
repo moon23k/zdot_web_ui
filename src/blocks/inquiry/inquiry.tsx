@@ -111,7 +111,7 @@ export function InquiryList({
   inquiries: InquiryRow[];
   href?: (id: string) => string;
 }) {
-  if (!inquiries.length) return <EmptyState title="문의 내역이 없어요" align="start" className="ez:pt-10" />;
+  if (!inquiries.length) return <EmptyState title="문의 내역 없음" align="start" className="ez:pt-10" />;
   return (
     <ul data-slot="inquiry-list" className={cn(lineList, "ez:max-w-180")}>
       {inquiries.map((q) => (

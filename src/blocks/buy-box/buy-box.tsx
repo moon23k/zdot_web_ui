@@ -150,7 +150,7 @@ export function BuyBox({
       )}
       {sample ? (
         <Button variant="outline" disabled block>
-          예시 상품은 구매할 수 없어요
+          구매 불가
         </Button>
       ) : soldOut ? (
         <div className="ez:flex ez:gap-2">
@@ -205,7 +205,7 @@ export function BuyBox({
           </div>
         </>
       ) : null}
-      <Sheet open={sheetOpen} title="장바구니에 담았어요" onOpenChange={setSheetOpen}>
+      <Sheet open={sheetOpen} title="장바구니 담기 완료" onOpenChange={setSheetOpen}>
         <div className="ez:flex ez:items-center ez:gap-3">
           <Photo src={product.cover_url} alt="" sizes="64px" className="ez:w-16 ez:shrink-0 ez:aspect-[4/5]" />
           <div className="ez:grid ez:gap-0.5">

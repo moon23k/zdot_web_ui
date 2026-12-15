@@ -37,7 +37,7 @@ export function ReviewForm({
     if (typed) setBody(typed);
     if (picked) setRating(Number(picked));
   }, []);
-  if (state.ok) return <Notice>{productName} {word}를 남겼어요.</Notice>;
+  if (state.ok) return <Notice>{productName} {word} 작성 완료</Notice>;
   return (
     <form ref={box} data-slot="review-form" action={submit} className={form}>
       <input type="hidden" name="order_item_id" value={orderItemId} />

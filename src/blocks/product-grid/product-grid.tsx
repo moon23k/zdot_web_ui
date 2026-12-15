@@ -22,7 +22,7 @@ export function ProductGrid({
 }) {
   if (!products.length) {
     return (
-      <EmptyState icon={<ProductsIcon />} title="등록된 상품이 없어요">
+      <EmptyState icon={<ProductsIcon />} title="상품 없음">
         {emptyHref && (
           <ButtonLink href={emptyHref} variant="outline" className={emptyAction}>
             전체 상품

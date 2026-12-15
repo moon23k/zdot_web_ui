@@ -96,13 +96,13 @@ describe("BuyBox", () => {
     expect(screen.getByRole("link", { name: "바로 구매" })).toHaveAttribute("href", "/checkout?item=v2&qty=2");
     await expectNoA11yViolations(container);
     await userEvent.click(screen.getByRole("button", { name: "장바구니" }));
-    expect(await screen.findByRole("dialog", { name: "장바구니에 담았어요" })).toBeInTheDocument();
+    expect(await screen.findByRole("dialog", { name: "장바구니 담기 완료" })).toBeInTheDocument();
   });
 
   it("shows a sample product without any way to buy", () => {
     render(<BuyBox product={{ ...product, sample: true }} addAction={async () => ({})} />);
     expect(screen.getByText("예시")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "예시 상품은 구매할 수 없어요" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "구매 불가" })).toBeDisabled();
     expect(screen.queryByRole("button", { name: "장바구니" })).toBeNull();
     expect(screen.queryByText("바로 구매")).toBeNull();
   });

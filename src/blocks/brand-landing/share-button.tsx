@@ -7,7 +7,7 @@ import { focusRing } from "../../utils/styles";
 
 const COPIED_MS = 2000;
 
-export const SHARE_LABEL = { share: "공유", copied: "링크를 복사했어요" } as const;
+export const SHARE_LABEL = { share: "공유", copied: "링크 복사 완료" } as const;
 
 export function ShareButton({ url, title, text, className }: { url: string; title: string; text?: string | null; className?: string }) {
   const [copied, setCopied] = useState(false);

@@ -85,7 +85,7 @@ export function AddressForm({
             value={postal ? `(${postal}) ${address}` : ""}
             readOnly
             required
-            placeholder="주소 검색"
+            placeholder="(04524) 서울특별시 중구 세종대로 110"
             onClick={search}
             className="ez:cursor-pointer ez:border-b-0"
           />
@@ -100,7 +100,7 @@ export function AddressForm({
         )}
       </div>
       <Field label="상세 주소" wide>
-        <Input name="address_detail" defaultValue={initial?.address_detail ?? ""} maxLength={300} placeholder="동·호수 등" />
+        <Input name="address_detail" defaultValue={initial?.address_detail ?? ""} maxLength={300} placeholder="101동 1001호" />
       </Field>
     </fieldset>
   );

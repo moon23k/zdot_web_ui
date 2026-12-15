@@ -84,7 +84,7 @@ export function ConsentForm({
           name="order_agreed"
           checked={agreed}
           onCheckedChange={(v) => setAgreed(v === true)}
-          label={list.length > 0 ? "주문 내용을 확인했으며, 아래 내용에 모두 동의합니다." : "주문 내용을 확인했습니다."}
+          label={list.length > 0 ? "주문 내용을 확인했으며, 아래 내용에 모두 동의합니다." : "[필수] 주문 내용 확인 및 결제 동의"}
         />
         {guest && agreed && <input type="hidden" name="privacy_agreed" value="on" />}
         {list.length > 0 && (

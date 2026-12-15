@@ -26,7 +26,7 @@ export const QUOTE_TITLE = {
   center: "고객센터",
   hours: "영업시간",
   business: "사업자 정보",
-  closed: "지금은 견적 요청을 받지 않아요",
+  closed: "견적 요청 일시 중지",
   login: "로그인",
   terms: "약관",
   guide: "이용 안내",

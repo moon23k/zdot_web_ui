@@ -38,13 +38,13 @@ const exchangePreview = async () => ({
 });
 
 function ReturnExample() {
-  return <ClaimForm kind="return" items={order.items} imageSrc={{}} preview={preview} action={async () => ({ ok: true, message: "반품을 요청했어요" })} />;
+  return <ClaimForm kind="return" items={order.items} imageSrc={{}} preview={preview} action={async () => ({ ok: true, message: "반품 요청 완료" })} />;
 }
 
 export const Return: StoryObj = { render: () => <ReturnExample /> };
 
 function ExchangeExample() {
-  return <ClaimForm kind="exchange" items={order.items} imageSrc={{}} preview={exchangePreview} action={async () => ({ ok: true, message: "교환을 요청했어요" })} />;
+  return <ClaimForm kind="exchange" items={order.items} imageSrc={{}} preview={exchangePreview} action={async () => ({ ok: true, message: "교환 요청 완료" })} />;
 }
 
 export const Exchange: StoryObj = { render: () => <ExchangeExample /> };

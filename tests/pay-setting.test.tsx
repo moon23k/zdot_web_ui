@@ -39,6 +39,6 @@ describe("PayWidget button", () => {
     render(<PayWidget mock request={request} buttonAmount={false} />);
     expect(screen.getByRole("button", { name: "결제하기" })).toBeTruthy();
     expect(screen.queryByText(/136,500원/)).toBeNull();
-    expect(screen.getByRole("button", { name: "가상계좌로 결제(테스트)" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "가상계좌 테스트 결제" })).toBeTruthy();
   });
 });

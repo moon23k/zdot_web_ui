@@ -97,7 +97,7 @@ export function CartView({
     return (
       <div data-slot="cart-view" className="ez:text-fg">
         {head}
-        <EmptyState icon={<BagIcon />} title="장바구니가 비어 있어요">
+        <EmptyState icon={<BagIcon />} title="장바구니 비어 있음">
           <ButtonLink href="/products" className={emptyAction}>
             쇼핑하기
           </ButtonLink>

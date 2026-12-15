@@ -87,7 +87,7 @@ export function OrderList({
 }) {
   if (!orders.length) {
     return (
-      <EmptyState icon={<ReceiptIcon />} title="주문 내역이 없어요" align="start">
+      <EmptyState icon={<ReceiptIcon />} title="주문 내역 없음" align="start">
         <ButtonLink href="/products" variant="outline" className={emptyAction}>
           쇼핑하기
         </ButtonLink>

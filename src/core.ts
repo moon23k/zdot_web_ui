@@ -12,6 +12,7 @@ export { Select } from "./components/select";
 export { Quantity } from "./components/quantity";
 export { Calendar, nightsBetween, type CalendarDate, type CalendarValue } from "./components/calendar";
 export { EmptyState } from "./components/empty-state";
+export { Skeleton, SkeletonDetail, SkeletonList } from "./components/skeleton";
 export { Photo } from "./components/photo";
 export { Sheet } from "./components/sheet";
 export { Dialog } from "./components/dialog";

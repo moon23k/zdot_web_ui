@@ -5,7 +5,7 @@ import { EmptyState } from "./empty-state";
 const meta = {
   title: "Components/EmptyState",
   component: EmptyState,
-  args: { title: "아직 주문이 없어요", action: { label: "상품 보기", href: "/products" } },
+  args: { title: "주문 없음", action: { label: "상품 보기", href: "/products" } },
 } satisfies Meta<typeof EmptyState>;
 export default meta;
 
@@ -20,7 +20,7 @@ export const AllVariants: StoryObj<typeof meta> = {
   render: () => (
     <>
       <Section title="icon · action(href)">
-        <EmptyState icon={<Bag />} title="장바구니가 비어 있어요" action={{ label: "상품 보기", href: "/products" }} />
+        <EmptyState icon={<Bag />} title="장바구니 비어 있음" action={{ label: "상품 보기", href: "/products" }} />
       </Section>
       <Section title="no icon · action(onPress)">
         <EmptyState title="페이지를 불러오지 못했어요" description="잠시 뒤 다시 시도해 주세요." action={{ label: "다시 시도", onPress: () => {} }} />

@@ -607,7 +607,7 @@ export function List({ view, title, count, crumbs, tabs, sorts, classes, session
             )}
           </div>
           {empty ? (
-            <EmptyState title={schedule ? "예정된 일정이 없어요" : "등록된 클래스가 없어요"} action={emptyHref ? { label: CLASS_TITLE.all, href: emptyHref } : undefined} />
+            <EmptyState title={schedule ? "예정된 일정 없음" : "클래스 없음"} action={emptyHref ? { label: CLASS_TITLE.all, href: emptyHref } : undefined} />
           ) : schedule ? (
             <SessionGroups sessions={sessions} />
           ) : (

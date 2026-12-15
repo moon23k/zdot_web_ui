@@ -136,3 +136,4 @@ export {
 export type * from "./sections/template/data";
 export { infoRows, numeral, numeralStep } from "./utils/styles";
 export type { EmptyStateAlign } from "./components/empty-state/empty-state";
+export type { SkeletonShape, SkeletonSpan, SkeletonText } from "./components/skeleton";

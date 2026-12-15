@@ -106,7 +106,7 @@ describe.each(letters)("quote %s", (letter) => {
     const closed = { ...quoteStarter, open: false, questions: [] };
     const root = home(letter, [{ kind: "hero", v: 1, data: {} }, { kind: "quote_starter", v: 1, data: closed }], true);
     const block = root.querySelector('[data-slot="quote-starter"]') as HTMLElement;
-    expect(block).toHaveTextContent("지금은 견적 요청을 받지 않아요");
+    expect(block).toHaveTextContent("견적 요청 일시 중지");
     expect(block.querySelector("form")).toBeNull();
     expect(block).not.toHaveAttribute("data-blank");
   });

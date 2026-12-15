@@ -613,7 +613,7 @@ export function List({ view, title, count, crumbs, tabs, sorts, classes, session
       </div>
       <div className="ez:mt-8">
         {empty ? (
-          <EmptyState title={schedule ? "예정된 일정이 없어요" : "등록된 클래스가 없어요"}>
+          <EmptyState title={schedule ? "예정된 일정 없음" : "클래스 없음"}>
             {emptyHref && (
               <NextLink href={emptyHref} className={moreLink}>
                 {CLASS_TITLE.all}

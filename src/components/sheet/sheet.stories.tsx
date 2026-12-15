@@ -6,7 +6,7 @@ import { Sheet } from "./sheet";
 const meta = {
   title: "Components/Sheet",
   component: Sheet,
-  args: { open: true, title: "장바구니에 담았어요", onOpenChange: () => {} },
+  args: { open: true, title: "장바구니 담기 완료", onOpenChange: () => {} },
 } satisfies Meta<typeof Sheet>;
 export default meta;
 
@@ -15,7 +15,7 @@ function Opener() {
   return (
     <>
       <Button onClick={() => setOpen(true)}>장바구니 담기</Button>
-      <Sheet open={open} onOpenChange={setOpen} title="장바구니에 담았어요">
+      <Sheet open={open} onOpenChange={setOpen} title="장바구니 담기 완료">
         <Button block onClick={() => setOpen(false)}>
           계속 쇼핑하기
         </Button>

@@ -97,7 +97,7 @@ export function PayWidget({
       </Button>
       {mock && (
         <Button block variant="secondary" onClick={() => pay("vbank")}>
-          가상계좌로 결제(테스트)
+          가상계좌 테스트 결제
         </Button>
       )}
       {caption && (

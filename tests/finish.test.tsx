@@ -208,6 +208,12 @@ describe("숙박 갤러리 모바일 배치", () => {
     expect(hidden(4)).toEqual(["", "", "", "md:max-lg:hidden"]);
     expect(hidden(5)).toEqual(["", "", "", "md:max-lg:hidden", "max-lg:hidden"]);
   });
+
+  it.each(["a", "b", "c"] as const)("%s: 사진 alt 는 넘겨받은 이름", (letter) => {
+    const root = home("stay", letter, [{ kind: "gallery", data: { images: pics(3), alts: ["바다 앞 독채", "", "숲속 별채"] } }]);
+    const alts = [...root.querySelectorAll('[data-slot="gallery"] img')].map((img) => img.getAttribute("alt"));
+    expect(alts).toEqual(["바다 앞 독채", "", "숲속 별채"]);
+  });
 });
 
 describe("상세 펼침 줄", () => {

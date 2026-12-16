@@ -434,7 +434,7 @@ export function Gallery({ data }: SectionProps<"gallery">) {
       <div className={galleryRow}>
         {cells.map((src, i) => (
           <div key={src ?? i} className={cn(ROW_ITEM[5], "ez:px-2 ez:md:px-2.5", GALLERY_HIDE[cells.length]?.[i])}>
-            <Photo src={src} alt="" tone={i} sizes="(max-width: 768px) 50vw, 240px" className="ez:aspect-square ez:rounded-sm" />
+            <Photo src={src} alt={(src && data.alts?.[i]) || ""} tone={i} sizes="(max-width: 768px) 50vw, 240px" className="ez:aspect-square ez:rounded-sm" />
           </div>
         ))}
       </div>

@@ -497,7 +497,7 @@ export function Gallery({ data }: SectionProps<"gallery">) {
           <div key={src ?? i} className={cn("ez:relative ez:min-h-0", layout.cells[i])}>
             <Photo
               src={src}
-              alt=""
+              alt={(src && data.alts?.[i]) || ""}
               sizes={i === 0 ? "(max-width: 1024px) 100vw, 640px" : "(max-width: 1024px) 50vw, 320px"}
               tone={i}
               className="ez:absolute ez:inset-0 ez:aspect-auto ez:h-full ez:rounded-lg"

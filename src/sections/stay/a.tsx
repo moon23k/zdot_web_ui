@@ -398,7 +398,7 @@ export function Gallery({ data }: SectionProps<"gallery">) {
             <Photo
               key={src ?? i}
               src={src}
-              alt=""
+              alt={(src && data.alts?.[i]) || ""}
               tone={i}
               sizes={i === 0 ? "(max-width: 768px) 100vw, 660px" : "(max-width: 768px) 50vw, 330px"}
               className={cn("ez:aspect-square ez:md:aspect-auto ez:md:h-full", MOSAIC[i])}
@@ -408,7 +408,7 @@ export function Gallery({ data }: SectionProps<"gallery">) {
       ) : (
         <div className={cn(body, "ez:grid ez:gap-2", EVEN[images.length])}>
           {images.map((src, i) => (
-            <Photo key={src} src={src} alt="" tone={i} sizes="(max-width: 768px) 50vw, 440px" className={cn("ez:aspect-[4/3]", images.length === 3 && i === 0 && "ez:col-span-2 ez:md:col-span-1")} />
+            <Photo key={src} src={src} alt={(src && data.alts?.[i]) || ""} tone={i} sizes="(max-width: 768px) 50vw, 440px" className={cn("ez:aspect-[4/3]", images.length === 3 && i === 0 && "ez:col-span-2 ez:md:col-span-1")} />
           ))}
         </div>
       )}

@@ -89,7 +89,7 @@ export type TemplateSectionData = {
   class_list: { classes?: ClassCard[] };
   gates: { items?: Tile[] };
   booking_strip: { price?: string | null; href?: string | null; check_in?: string | null; check_out?: string | null; guests?: string | null; max?: number | null };
-  gallery: { images?: string[] };
+  gallery: { images?: string[]; alts?: string[] };
   amenities: { items?: { name: string; group?: string }[] };
   house_rules: { check_in?: string | null; check_out?: string | null; rules?: string[]; cancel?: CancelData };
   pay_plan: CancelData;

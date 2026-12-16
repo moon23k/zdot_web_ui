@@ -40,7 +40,7 @@ const navLink = cn("ez:flex ez:h-full ez:items-center ez:text-site-body ez:text-
 
 const navOn = "ez:font-medium ez:text-fg";
 
-const textLink = cn("ez:inline-flex ez:h-10 ez:items-center ez:px-2.5 ez:text-site-note ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
+const iconLink = cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 const price = "ez:text-site-figure ez:font-normal ez:text-fg";
 
@@ -87,23 +87,24 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
           <NextLink
             href={links.search}
             aria-label={CLASS_TITLE.search}
-            className={cn("ez:inline-flex ez:size-10 ez:items-center ez:justify-center ez:text-muted ez:no-underline ez:hover:text-fg ez:lg:hidden", focusRing)}
+            className={cn(iconLink, "ez:lg:hidden")}
           >
             <Icon name="search" size="lg" />
           </NextLink>
-          <NextLink href={links.orders.href} className={textLink}>
-            {links.orders.label}
+          <NextLink href={links.orders.href} aria-label={links.orders.label} className={iconLink}>
+            <Icon name="calendar" size="lg" />
           </NextLink>
-          <NextLink href={links.account.href} className={textLink}>
-            {links.account.label}
+          <NextLink href={links.account.href} aria-label={links.account.label} className={iconLink}>
+            <Icon name="user" size="lg" />
           </NextLink>
         </div>
       </div>
       <div className={cn(line, "ez:border-y ez:max-lg:hidden")}>
         <nav aria-label="주요 메뉴" className={cn(wrap, "ez:flex ez:h-13 ez:items-center ez:gap-9 ez:overflow-hidden ez:whitespace-nowrap")}>
-          <span className={cn(line, "ez:flex ez:h-5 ez:shrink-0 ez:items-center ez:gap-2 ez:border-r ez:pr-9 ez:text-muted")}>
-            <MenuIcon />
-            <ClassNavLinks items={[{ ...nav.classes, label: CLASS_TITLE.all }]} className={navLink} currentClassName={navOn} />
+          <span className={cn(line, "ez:flex ez:h-5 ez:shrink-0 ez:items-center ez:border-r ez:pr-6")}>
+            <NextLink href={nav.classes.href} aria-label={CLASS_TITLE.all} className={cn("ez:-ml-3 ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
+              <MenuIcon />
+            </NextLink>
           </span>
           <span className="ez:flex ez:h-full ez:min-w-0 ez:items-center ez:gap-8">
             <ClassNavLinks items={[...nav.kinds, ...nav.anchors]} className={navLink} currentClassName={navOn} />
@@ -478,7 +479,7 @@ export function Location({ data, context }: SectionProps<"location">) {
   return (
     <section data-slot="location" id="location" data-variant="catalog" data-blank={address ? undefined : ""} className="ez:text-fg">
       <div className="ez:grid ez:overflow-hidden ez:rounded-md ez:border ez:border-solid ez:border-site-line ez:lg:h-42 ez:lg:grid-cols-[26.25rem_minmax(0,1fr)]">
-        <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={href} caption={false} className="ez:lg:aspect-auto ez:lg:h-full" />
+        <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={href} className="ez:lg:aspect-auto ez:lg:h-full" />
         <div className="ez:grid ez:items-center ez:gap-x-8 ez:gap-y-5 ez:p-6 ez:lg:grid-cols-[9.375rem_minmax(0,1fr)_auto] ez:lg:px-10 ez:lg:py-0">
           <h2 data-el="title" className={heading}>{CLASS_TITLE.location}</h2>
           <dl className="ez:m-0 ez:grid ez:gap-4 ez:md:flex ez:md:flex-wrap ez:md:gap-x-12">

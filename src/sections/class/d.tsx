@@ -39,9 +39,8 @@ const headerButton = cn("ez:fx-press ez:h-11 ez:bg-primary ez:px-5 ez:text-on-pr
 
 const moreLink = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1.5 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
-const textLink = cn("ez:inline-flex ez:h-10 ez:items-center ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
-const iconLink = cn("ez:relative ez:inline-flex ez:size-10 ez:items-center ez:justify-center ez:text-fg ez:no-underline ez:lg:hidden", focusRing);
+const iconLink = cn("ez:relative ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-fg ez:no-underline", focusRing);
 
 const hair = "ez:border-0 ez:border-solid ez:border-hairline";
 
@@ -84,15 +83,7 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
               currentClassName="ez:font-medium ez:text-fg"
             />
           </nav>
-          <div className="ez:flex ez:items-center ez:justify-self-end ez:gap-0.5 ez:lg:gap-6">
-            <span className="ez:flex ez:items-center ez:gap-6 ez:whitespace-nowrap ez:max-lg:hidden">
-              <NextLink href={links.orders.href} className={textLink}>
-                {links.orders.label}
-              </NextLink>
-              <NextLink href={links.account.href} className={textLink}>
-                {links.account.label}
-              </NextLink>
-            </span>
+          <div className="ez:flex ez:items-center ez:justify-self-end ez:gap-0.5 ez:lg:gap-1">
             <NextLink href={links.search} aria-label={CLASS_TITLE.search} className={iconLink}>
               <Icon name="search" />
             </NextLink>
@@ -102,7 +93,7 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
             <NextLink href={links.account.href} aria-label={links.account.label} className={iconLink}>
               <Icon name="user" />
             </NextLink>
-            <NextLink href={SCHEDULE_HREF} className={headerButton}>
+            <NextLink href={SCHEDULE_HREF} className={cn(headerButton, "ez:lg:ml-4")}>
               {CLASS_TITLE.book}
             </NextLink>
           </div>
@@ -453,15 +444,14 @@ export function Location({ data, context }: SectionProps<"location">) {
                 {CLASS_TITLE.map}
               </a>
               {phone && (
-                <a href={`tel:${phone}`} className={whiteButton}>
-                  <Icon name="phone" size="sm" />
-                  {CLASS_TITLE.phone}
+                <a href={`tel:${phone}`} aria-label={CLASS_TITLE.phone} className={cn(whiteButton, "ez:w-12 ez:px-0 ez:lg:w-13")}>
+                  <Icon name="phone" />
                 </a>
               )}
             </div>
           )}
         </div>
-        <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={map} caption={false} className={mapTile} />
+        <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={map} className={mapTile} />
       </div>
     </section>
   );

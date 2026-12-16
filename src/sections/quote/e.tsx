@@ -83,8 +83,8 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
           <NextLink href={links.lookup.href} className={cn("ez:max-md:hidden", muteLink)}>
             {links.lookup.label}
           </NextLink>
-          <NextLink href={links.account.href} className={cn("ez:max-lg:hidden", muteLink)}>
-            {links.account.label}
+          <NextLink href={links.account.href} aria-label={links.account.label} className={cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:max-lg:hidden", muteLink)}>
+            <Icon name="user" />
           </NextLink>
           <ButtonLink href={links.request.href} className="ez:h-11 ez:min-h-0 ez:px-5 ez:text-site-body">
             {links.request.label}

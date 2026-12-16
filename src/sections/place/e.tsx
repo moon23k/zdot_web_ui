@@ -82,10 +82,10 @@ export function NightActions({
           key={a.key}
           href={a.href}
           {...(a.external ? nightOut : {})}
-          className={i === 0 ? nightSolid : nightGhost}
+          aria-label={a.icon ? a.label : undefined}
+          className={cn(i === 0 ? nightSolid : nightGhost, a.icon && "ez:w-12 ez:px-0")}
         >
-          {a.icon && <Icon name={a.icon} size="sm" />}
-          {a.label}
+          {a.icon ? <Icon name={a.icon} /> : a.label}
         </a>
       ))}
     </div>

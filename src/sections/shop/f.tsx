@@ -54,7 +54,7 @@ function wordUnits(name: string): number {
 
 const moreLink = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1.5 ez:text-site-lead ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
-const topLink = cn("ez:inline-flex ez:h-10 ez:min-w-10 ez:items-center ez:justify-center ez:gap-1.5 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg ez:lg:min-w-0", focusRing);
+const topLink = cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 function Head({ title, aside }: { title: string; aside?: ReactNode }) {
   return (
@@ -183,18 +183,15 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
         >
           <SiteLogo name={name} src={logoUrl} />
         </NextLink>
-        <div className="ez:flex ez:items-center ez:justify-end ez:gap-1 ez:lg:gap-6">
+        <div className="ez:flex ez:items-center ez:justify-end ez:gap-1">
           <NextLink href={links.search} aria-label="검색" className={topLink}>
-            <Icon name="search" size="lg" className="ez:lg:hidden" />
-            <span className="ez:max-lg:hidden">검색</span>
+            <Icon name="search" size="lg" />
           </NextLink>
           <NextLink href={links.account.href} aria-label={links.account.label} className={topLink}>
-            <Icon name="user" size="lg" className="ez:lg:hidden" />
-            <span className="ez:max-lg:hidden">{links.account.label}</span>
+            <Icon name="user" size="lg" />
           </NextLink>
           <NextLink href={links.cart} aria-label={cartCount ? `장바구니 ${cartCount}` : "장바구니"} className={cn(topLink, "ez:text-fg")}>
-            <Icon name="bag" size="lg" className="ez:lg:hidden" />
-            <span className="ez:max-lg:hidden">장바구니</span>
+            <Icon name="bag" size="lg" />
             {cartCount ? (
               <span aria-hidden="true" className="ez:text-site-small ez:text-muted">
                 {cartCount}

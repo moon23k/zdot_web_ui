@@ -44,12 +44,10 @@ export function StoreMap({
   name,
   logo,
   href,
-  caption = true,
   className,
 }: StoreMapPlace & {
   logo?: string | null;
   href?: string | null;
-  caption?: boolean;
   className?: string;
 }) {
   const place = { address, lat, lng, name };
@@ -59,16 +57,7 @@ export function StoreMap({
     "ez:relative ez:flex ez:aspect-[4/3] ez:w-full ez:items-center ez:justify-center ez:overflow-hidden ez:bg-surface-alt ez:text-fg ez:no-underline ez:lg:aspect-[2/1]",
     className,
   );
-  const body = (
-    <>
-      <StorePin logo={logo} />
-      {link && caption && (
-        <span data-el="map-link" className="ez:absolute ez:bottom-3 ez:left-3 ez:inline-flex ez:h-8 ez:items-center ez:rounded-md ez:border ez:border-solid ez:border-site-line ez:bg-surface ez:px-3 ez:text-site-small ez:text-fg">
-          {STORE_MAP_LABEL}
-        </span>
-      )}
-    </>
-  );
+  const body = <StorePin logo={logo} />;
   const attrs = { "data-slot": "store-map", "data-lat": coords ? place.lat : undefined, "data-lng": coords ? place.lng : undefined };
   if (!link) {
     return (

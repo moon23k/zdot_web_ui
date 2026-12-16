@@ -235,7 +235,7 @@ export function LocationBlock({ data, context, title, id }: SectionProps<"locati
   return (
     <section data-slot="location" id={id} data-blank={data.address ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg">
       <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
-      {data.address && hasCoords(data) && <StoreMap address={data.address} lat={data.lat} lng={data.lng} name={context.storeName} logo={context.logo} href={data.href} caption={false} className="ez:rounded-md" />}
+      {data.address && hasCoords(data) && <StoreMap address={data.address} lat={data.lat} lng={data.lng} name={context.storeName} logo={context.logo} href={data.href} className="ez:rounded-md" />}
       <InfoList rows={visitRows(data)} />
       <VisitActions data={data} />
     </section>

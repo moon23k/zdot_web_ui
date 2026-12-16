@@ -61,13 +61,13 @@ export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
           <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:justify-center ez:gap-9 ez:overflow-hidden ez:whitespace-nowrap ez:max-lg:hidden">
             <StayNavLinks items={nav} className={cn("ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)} currentClassName="ez:font-medium ez:text-fg" />
           </nav>
-          <div className="ez:flex ez:items-center ez:justify-self-end ez:gap-2 ez:lg:gap-6">
+          <div className="ez:flex ez:items-center ez:justify-self-end ez:gap-2 ez:lg:gap-3">
             <NextLink
               href={links.account.href}
-              className={cn("ez:inline-flex ez:h-10 ez:min-w-10 ez:items-center ez:justify-center ez:gap-1.5 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}
+              aria-label={links.account.label}
+              className={cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}
             >
-              <Icon name="user" className="ez:sm:hidden" />
-              <span className="ez:max-sm:sr-only">{links.account.label}</span>
+              <Icon name="user" />
             </NextLink>
             <ButtonLink href={links.book.href} className="ez:min-h-10 ez:px-5 ez:text-site-body ez:lg:min-h-11">
               {links.book.label}
@@ -457,15 +457,14 @@ export function Location({ data, context }: SectionProps<"location">) {
                 </ButtonLink>
               )}
               {phone && (
-                <a href={`tel:${phone}`} className={cn(glassLink, "ez:min-h-13 ez:px-7")}>
-                  <Icon name="phone" size="sm" />
-                  {STAY_TITLE.phone}
+                <a href={`tel:${phone}`} aria-label={STAY_TITLE.phone} className={cn(glassLink, "ez:size-13 ez:justify-center ez:px-0")}>
+                  <Icon name="phone" />
                 </a>
               )}
             </div>
           )}
         </div>
-        <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={address ? data.href : null} caption={false} className={mapTile} />
+        <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={address ? data.href : null} className={mapTile} />
       </div>
     </section>
   );

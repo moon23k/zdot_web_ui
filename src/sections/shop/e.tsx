@@ -38,7 +38,7 @@ const more = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1.5 ez:text-s
 
 const lineButton = "ez:border-site-line ez:font-normal";
 
-const topLink = cn("ez:relative ez:inline-flex ez:h-10 ez:min-w-10 ez:items-center ez:justify-center ez:gap-1.5 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg ez:lg:min-w-0", focusRing);
+const topLink = cn("ez:relative ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 const rowGrid = "ez:grid ez:gap-x-4 ez:gap-y-10 ez:lg:gap-x-6 ez:lg:gap-y-11";
 
@@ -153,27 +153,23 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
             currentClassName="ez:text-fg"
           />
         </nav>
-        <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-1 ez:lg:gap-6 ez:lg:pl-6">
+        <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-1 ez:lg:pl-6">
           <NextLink href={links.search} aria-label="검색" className={topLink}>
-            <Icon name="search" className="ez:lg:hidden" />
-            <span className="ez:max-lg:hidden">검색</span>
+            <Icon name="search" />
           </NextLink>
           <NextLink href={links.account.href} aria-label={links.account.label} className={topLink}>
-            <Icon name="user" className="ez:lg:hidden" />
-            <span className="ez:max-lg:hidden">{links.account.label}</span>
+            <Icon name="user" />
           </NextLink>
           <NextLink href={links.likes} aria-label="찜" className={topLink}>
-            <Icon name="heart" className="ez:lg:hidden" />
-            <span className="ez:max-lg:hidden">찜</span>
+            <Icon name="heart" />
           </NextLink>
           <NextLink href={links.cart} aria-label={cartCount ? `장바구니 ${cartCount}` : "장바구니"} className={topLink}>
-            <span className="ez:relative ez:inline-flex ez:lg:hidden">
+            <span className="ez:relative ez:inline-flex">
               <Icon name="bag" />
               {cartCount ? <span aria-hidden="true" className="ez:absolute ez:-top-0.5 ez:-right-1 ez:size-1.75 ez:rounded-full ez:bg-primary" /> : null}
             </span>
-            <span className="ez:max-lg:hidden">{cartCount ? `장바구니 ${cartCount}` : "장바구니"}</span>
           </NextLink>
-          <ButtonLink href={nav.all.href} size="sm" className="ez:max-lg:hidden">
+          <ButtonLink href={nav.all.href} size="sm" className="ez:ml-3 ez:max-lg:hidden">
             {nav.all.label}
           </ButtonLink>
         </div>

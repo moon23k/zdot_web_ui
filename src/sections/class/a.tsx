@@ -185,9 +185,9 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
           >
             <SiteLogo name={name} src={logoUrl} />
           </NextLink>
-          <div className="ez:flex ez:items-center ez:justify-end ez:gap-3 ez:whitespace-nowrap ez:lg:gap-4">
-            <NextLink href={links.orders.href} className={cn("ez:py-1.5 ez:text-site-body ez:text-fg ez:no-underline", focusRing)}>
-              {links.orders.label}
+          <div className="ez:flex ez:items-center ez:justify-end ez:gap-1 ez:whitespace-nowrap">
+            <NextLink href={links.orders.href} aria-label={links.orders.label} className={cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-fg ez:no-underline", focusRing)}>
+              <Icon name="calendar" size="lg" />
             </NextLink>
             <NextLink href={links.account.href} aria-label={links.account.label} className={cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-fg ez:no-underline", focusRing)}>
               <Icon name="user" size="lg" />
@@ -363,7 +363,7 @@ export function Location({ data, context }: SectionProps<"location">) {
       ];
   return (
     <section data-slot="location" id="location" data-blank={address ? undefined : ""} className="ez:grid ez:items-start ez:gap-x-gutter ez:gap-y-10 ez:text-fg ez:lg:grid-cols-2">
-      <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={address ? data.href : null} caption={false} className="ez:lg:aspect-auto ez:lg:h-130" />
+      <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={address ? data.href : null} className="ez:lg:aspect-auto ez:lg:h-130" />
       <div className="ez:grid ez:content-start ez:gap-10 ez:lg:gap-12 ez:lg:pt-6 ez:lg:pl-18">
         <Head title={CLASS_TITLE.location} align="start" />
         <dl className="ez:m-0 ez:grid ez:grid-cols-[auto_minmax(0,1fr)] ez:gap-x-10 ez:gap-y-5.5">

@@ -45,7 +45,7 @@ function when(v: SessionView): string {
 }
 
 export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
-  const account = cn("ez:inline-flex ez:min-h-10 ez:items-center ez:gap-1.5 ez:text-site-lead ez:text-fg ez:no-underline ez:hover:underline ez:underline-offset-4", focusRing);
+  const account = cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-fg ez:no-underline", focusRing);
   return (
     <header data-slot="site-header" data-variant="showroom" className="ez:bg-transparent">
       <div className="ez:mx-auto ez:grid ez:min-h-16 ez:max-w-wrap ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-6 ez:px-page ez:lg:min-h-19 ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
@@ -55,14 +55,12 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
         <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:justify-center ez:gap-6.5 ez:overflow-hidden ez:whitespace-nowrap ez:max-lg:hidden">
           <ClassNavLinks items={[nav.classes, ...nav.anchors]} className={cn("ez:text-site-lead ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)} currentClassName="ez:font-medium ez:text-fg" />
         </nav>
-        <div className="ez:flex ez:items-center ez:justify-self-end ez:gap-4 ez:md:gap-6">
+        <div className="ez:flex ez:items-center ez:justify-self-end ez:gap-1">
           <NextLink href={links.orders.href} aria-label={links.orders.label} className={account}>
             <Icon name="calendar" className="ez:text-muted" />
-            <span className="ez:max-sm:hidden">{links.orders.label}</span>
           </NextLink>
           <NextLink href={links.account.href} aria-label={links.account.label} className={account}>
             <Icon name="user" className="ez:text-muted" />
-            <span className="ez:max-sm:hidden">{links.account.label}</span>
           </NextLink>
         </div>
       </div>
@@ -504,7 +502,7 @@ export function Location({ data, context }: SectionProps<"location">) {
   return (
     <section data-slot="location" id="location" data-blank={blank ? "" : undefined} className="ez:grid ez:gap-3 ez:text-fg ez:md:gap-4">
       <div className="ez:grid ez:grid-cols-1 ez:gap-3 ez:md:grid-cols-2 ez:md:gap-4 ez:lg:grid-cols-[13fr_8fr]">
-        <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={map} caption={false} className="ez:rounded-lg ez:md:aspect-auto ez:md:min-h-54 ez:lg:min-h-85" />
+        <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={map} className="ez:rounded-lg ez:md:aspect-auto ez:md:min-h-54 ez:lg:min-h-85" />
         <div data-el="box" className="ez:flex ez:min-w-0 ez:flex-col ez:gap-7 ez:rounded-lg ez:bg-surface-alt ez:p-7 ez:md:px-10 ez:md:py-9">
           <div className="ez:grid ez:gap-5">
             <h2 data-el="title" className={sectionTitle}>{CLASS_TITLE.location}</h2>

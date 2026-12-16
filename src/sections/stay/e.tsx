@@ -55,10 +55,9 @@ export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
         <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-9 ez:overflow-hidden ez:text-site-body ez:whitespace-nowrap ez:max-lg:hidden">
           <StayNavLinks items={nav} className={muteLink} currentClassName="ez:text-fg" />
         </nav>
-        <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-6 ez:text-site-body">
-          <NextLink href={links.account.href} className={cn("ez:inline-flex ez:items-center", muteLink)}>
-            <Icon name="user" className="ez:sm:hidden" />
-            <span className="ez:max-sm:sr-only">{links.account.label}</span>
+        <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-3 ez:text-site-body">
+          <NextLink href={links.account.href} aria-label={links.account.label} className={cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center", muteLink)}>
+            <Icon name="user" />
           </NextLink>
           <ButtonLink href={links.book.href} className="ez:h-11 ez:min-h-0 ez:px-5 ez:text-site-body">
             {links.book.label}
@@ -447,15 +446,14 @@ export function Location({ data, context }: SectionProps<"location">) {
                 </ButtonLink>
               )}
               {phone && (
-                <ButtonLink href={`tel:${phone}`} variant="outline" className="ez:h-12 ez:min-h-0 ez:border-site-line ez:px-6 ez:text-site-body">
-                  <Icon name="phone" size="sm" />
-                  {STAY_TITLE.phone}
+                <ButtonLink href={`tel:${phone}`} aria-label={STAY_TITLE.phone} variant="outline" className="ez:size-12 ez:min-h-0 ez:border-site-line ez:px-0">
+                  <Icon name="phone" />
                 </ButtonLink>
               )}
             </div>
           )}
         </div>
-        <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={href} caption={false} className="ez:fx-round-md ez:border ez:border-solid ez:border-site-line ez:bg-deep ez:lg:aspect-auto ez:lg:min-h-100" />
+        <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={href} className="ez:fx-round-md ez:border ez:border-solid ez:border-site-line ez:bg-deep ez:lg:aspect-auto ez:lg:min-h-100" />
       </div>
     </section>
   );

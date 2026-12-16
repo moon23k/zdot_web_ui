@@ -17,9 +17,9 @@ import { SiteLogo } from "./site-logo";
 import { scriptOf } from "../../utils/writing";
 import { homeAnchors, homeHref } from "../../utils/home";
 
-const LINKS: Record<string, { label: string; signed: string; guest: string }> = {
-  stay: { label: "예약 조회", signed: "/orders", guest: "/orders/lookup" },
-  class: { label: "예약 조회", signed: "/orders", guest: "/orders/lookup" },
+const LINKS: Record<string, { label: string; signed: string; guest: string; icon?: IconName }> = {
+  stay: { label: "예약 조회", signed: "/orders", guest: "/orders/lookup", icon: "calendar" },
+  class: { label: "예약 조회", signed: "/orders", guest: "/orders/lookup", icon: "calendar" },
   quote: { label: "견적 조회", signed: "/quote/lookup", guest: "/quote/lookup" },
 };
 
@@ -93,12 +93,13 @@ export function SiteHeader({
   );
   const actions = (
     <div className="ez:flex ez:items-center ez:justify-end ez:gap-1">
-      {link && (
+      {link?.icon && <IconLink href={signedIn ? link.signed : link.guest} icon={link.icon} label={link.label} />}
+      {link && !link.icon && (
         <NextLink href={signedIn ? link.signed : link.guest} className="ez:mr-4 ez:text-site-small ez:text-fg ez:no-underline ez:hover:text-primary ez:max-md:hidden">
           {link.label}
         </NextLink>
       )}
-      {shop && variant !== "center" && <IconLink href="/products?search=1" icon="search" label="검색" />}
+      {shop && <IconLink href="/products?search=1" icon="search" label="검색" />}
       <IconLink href={signedIn ? "/me" : "/login"} icon="user" label={signedIn ? "마이페이지" : "로그인"} />
       {shop && <IconLink href={signedIn ? "/me/likes" : "/login"} icon="heart" label="찜" />}
       {shop && <IconLink href="/cart" icon="bag" label="장바구니" count={cartCount} />}
@@ -129,13 +130,7 @@ export function SiteHeader({
   ) : variant === "center" ? (
       <header data-slot="site-header" data-variant="center" className="ez:bg-surface">
         <div className={cn(row, "ez:lg:min-h-21 ez:lg:grid-cols-[minmax(max-content,1fr)_max-content_minmax(max-content,1fr)]")}>
-          <NextLink
-            href="/products?search=1"
-            className="ez:flex ez:h-11 ez:w-full ez:max-w-75 ez:items-center ez:gap-2.5 ez:border-0 ez:border-b ez:border-solid ez:border-site-field ez:text-site-small ez:text-muted ez:no-underline ez:max-lg:hidden"
-          >
-            <Icon name="search" size="sm" />
-            상품 검색
-          </NextLink>
+          <span aria-hidden="true" className="ez:max-lg:hidden" />
           <span className="ez:min-w-0 ez:lg:justify-self-center">
             <Logo name={name} logoUrl={logoUrl} />
           </span>
@@ -175,10 +170,7 @@ export function SiteHeader({
     <header data-slot="site-header" data-variant="login" className="ez:bg-surface">
       <div className="ez:mx-auto ez:flex ez:max-w-wrap ez:items-center ez:justify-between ez:gap-3 ez:px-page ez:py-2 ez:min-h-16 ez:lg:min-h-20">
         <Logo name={name} logoUrl={logoUrl} />
-        <NextLink href="/" className="ez:inline-flex ez:items-center ez:gap-2 ez:text-site-small ez:text-fg ez:no-underline ez:hover:text-primary">
-          닫기
-          <Icon name="x" size="sm" />
-        </NextLink>
+        <IconLink href="/" icon="x" label="닫기" />
       </div>
     </header>
   );

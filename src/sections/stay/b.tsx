@@ -63,10 +63,10 @@ export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
         <div className="ez:flex ez:items-center ez:justify-end ez:gap-2 ez:lg:gap-3">
           <NextLink
             href={links.account.href}
-            className={cn("ez:inline-flex ez:h-10 ez:min-w-10 ez:items-center ez:justify-center ez:gap-1.5 ez:px-2 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}
+            aria-label={links.account.label}
+            className={cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}
           >
             <Icon name="user" size="lg" />
-            <span className="ez:max-sm:sr-only">{links.account.label}</span>
           </NextLink>
           <NextLink href={links.book.href} className={cn(soft, "ez:h-10 ez:px-5")}>
             {links.book.label}

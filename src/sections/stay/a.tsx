@@ -71,9 +71,9 @@ export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
           >
             <SiteLogo name={name} src={logoUrl} />
           </NextLink>
-          <div className="ez:flex ez:items-center ez:justify-end ez:gap-5 ez:whitespace-nowrap ez:lg:gap-9">
-            <NextLink href={links.account.href} className={cn("ez:py-1.5 ez:text-site-body ez:text-fg ez:no-underline", focusRing)}>
-              {links.account.label}
+          <div className="ez:flex ez:items-center ez:justify-end ez:gap-3 ez:whitespace-nowrap ez:lg:gap-5">
+            <NextLink href={links.account.href} aria-label={links.account.label} className={cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-fg ez:no-underline", focusRing)}>
+              <Icon name="user" size="lg" />
             </NextLink>
             <NextLink href={links.book.href} className={cn(strongLink, focusRing)}>
               {links.book.label}

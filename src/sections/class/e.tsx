@@ -36,7 +36,7 @@ const more = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1.5 ez:text-s
 
 const lineButton = "ez:border-site-line ez:font-normal";
 
-const topLink = cn("ez:relative ez:inline-flex ez:h-10 ez:min-w-10 ez:items-center ez:justify-center ez:gap-1.5 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg ez:lg:min-w-0", focusRing);
+const topLink = cn("ez:relative ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 const price = "ez:text-site-body ez:whitespace-nowrap ez:text-fg";
 
@@ -72,18 +72,17 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
             currentClassName="ez:text-fg"
           />
         </nav>
-        <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-1 ez:lg:gap-6 ez:lg:pl-6">
+        <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-1 ez:lg:pl-6">
           <NextLink href={links.search} aria-label={CLASS_TITLE.search} className={topLink}>
             <Icon name="search" />
           </NextLink>
-          <NextLink href={links.orders.href} className={cn(topLink, "ez:px-1 ez:lg:px-0")}>
-            {links.orders.label}
+          <NextLink href={links.orders.href} aria-label={links.orders.label} className={topLink}>
+            <Icon name="calendar" />
           </NextLink>
           <NextLink href={links.account.href} aria-label={links.account.label} className={topLink}>
-            <Icon name="user" className="ez:lg:hidden" />
-            <span className="ez:max-lg:hidden">{links.account.label}</span>
+            <Icon name="user" />
           </NextLink>
-          <ButtonLink href={SCHEDULE_HREF} size="sm" className="ez:max-lg:hidden">
+          <ButtonLink href={SCHEDULE_HREF} size="sm" className="ez:ml-3 ez:max-lg:hidden">
             {CLASS_TITLE.book}
           </ButtonLink>
         </div>
@@ -450,16 +449,15 @@ export function Location({ data, context }: SectionProps<"location">) {
                 {CLASS_TITLE.map}
               </a>
               {phone && (
-                <a href={`tel:${phone}`} className={cn(buttonVariants({ variant: "outline" }), lineButton)}>
-                  <Icon name="phone" size="sm" />
-                  {CLASS_TITLE.phone}
+                <a href={`tel:${phone}`} aria-label={CLASS_TITLE.phone} className={cn(buttonVariants({ variant: "outline", icon: true }), lineButton)}>
+                  <Icon name="phone" />
                 </a>
               )}
             </div>
           )}
         </div>
         <div className={cn(panel, "ez:border-site-line")}>
-          <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={href} caption={false} className="ez:h-full ez:bg-deep ez:lg:aspect-auto ez:lg:min-h-100" />
+          <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={href} className="ez:h-full ez:bg-deep ez:lg:aspect-auto ez:lg:min-h-100" />
         </div>
       </div>
     </section>

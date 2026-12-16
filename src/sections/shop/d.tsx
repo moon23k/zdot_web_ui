@@ -37,9 +37,8 @@ const moreLink = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1.5 ez:te
 
 const goLink = cn("ez:inline-flex ez:items-center ez:gap-2 ez:text-site-body ez:text-fg ez:no-underline ez:hover:underline ez:underline-offset-4", focusRing);
 
-const textLink = cn("ez:inline-flex ez:h-10 ez:items-center ez:gap-1 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
-const iconLink = cn("ez:relative ez:inline-flex ez:size-10 ez:items-center ez:justify-center ez:text-fg ez:no-underline ez:lg:hidden", focusRing);
+const iconLink = cn("ez:relative ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-fg ez:no-underline", focusRing);
 
 const hair = "ez:border-0 ez:border-solid ez:border-hairline";
 
@@ -77,26 +76,7 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
               currentClassName="ez:font-medium ez:text-fg"
             />
           </nav>
-          <div className="ez:flex ez:items-center ez:justify-self-end ez:gap-0.5 ez:lg:gap-6">
-            <span className="ez:flex ez:items-center ez:gap-6 ez:whitespace-nowrap ez:max-lg:hidden">
-              <NextLink href={links.search} className={textLink}>
-                검색
-              </NextLink>
-              <NextLink href={links.account.href} className={textLink}>
-                {links.account.label}
-              </NextLink>
-              <NextLink href={links.likes} className={textLink}>
-                찜
-              </NextLink>
-              <NextLink href={links.cart} aria-label={cart} className={textLink}>
-                장바구니
-                {cartCount ? (
-                  <span aria-hidden="true">
-                    {cartCount}
-                  </span>
-                ) : null}
-              </NextLink>
-            </span>
+          <div className="ez:flex ez:items-center ez:justify-self-end ez:gap-0.5 ez:lg:gap-1">
             <NextLink href={links.search} aria-label="검색" className={iconLink}>
               <Icon name="search" />
             </NextLink>
@@ -110,7 +90,7 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
               <Icon name="bag" />
               {cartCount ? <span aria-hidden="true" className="ez:absolute ez:top-2 ez:right-1.5 ez:size-1.75 ez:rounded-full ez:bg-primary" /> : null}
             </NextLink>
-            <NextLink href={nav.all.href} className={headerButton}>
+            <NextLink href={nav.all.href} className={cn(headerButton, "ez:lg:ml-4")}>
               {nav.all.label}
             </NextLink>
           </div>

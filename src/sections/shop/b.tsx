@@ -29,7 +29,7 @@ const tlink = cn(
   focusRing,
 );
 
-const iconLink = cn("ez:relative ez:inline-flex ez:h-10 ez:min-w-10 ez:items-center ez:justify-center ez:gap-1 ez:px-2 ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
+const iconLink = cn("ez:relative ez:inline-flex ez:h-11 ez:min-w-11 ez:items-center ez:justify-center ez:gap-1 ez:px-2 ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 const navLink = cn("ez:flex ez:h-full ez:items-center ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
@@ -95,9 +95,10 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
       </div>
       <div className="ez:border-0 ez:border-y ez:border-solid ez:border-site-line ez:max-lg:hidden">
         <nav aria-label="주요 메뉴" className={cn(wrap, "ez:flex ez:h-13 ez:items-center ez:gap-9 ez:overflow-hidden ez:whitespace-nowrap")}>
-          <span className="ez:flex ez:h-5 ez:shrink-0 ez:items-center ez:gap-2 ez:border-0 ez:border-r ez:border-solid ez:border-site-line ez:pr-9 ez:text-muted">
-            <MenuIcon />
-            <ShopNavLinks items={[nav.all]} className={navLink} currentClassName={navOn} />
+          <span className="ez:flex ez:h-5 ez:shrink-0 ez:items-center ez:border-0 ez:border-r ez:border-solid ez:border-site-line ez:pr-6">
+            <NextLink href={nav.all.href} aria-label={nav.all.label} className={cn("ez:-ml-3 ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
+              <MenuIcon />
+            </NextLink>
           </span>
           <span className="ez:flex ez:h-full ez:min-w-0 ez:items-center ez:gap-8">
             <ShopNavLinks items={[nav.fresh, nav.best, ...nav.categories]} className={navLink} currentClassName={navOn} />

@@ -23,7 +23,8 @@ describe("store map", () => {
     expect(frame.dataset.lat).toBe("37.55");
     expect(frame.querySelector('[data-el="pin"] img')).not.toBeNull();
     expect(frame.style.backgroundImage).toBe("");
-    expect(frame).toHaveTextContent("지도 보기");
+    expect(frame).toHaveAttribute("aria-label", "지도 보기");
+    expect(frame).toHaveTextContent("");
   });
 
   it.each(["a", "b", "c", "d", "e"])("stay %s location uses the store logo pin", (variant) => {

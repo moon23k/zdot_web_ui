@@ -4,11 +4,9 @@ import type { ReactNode } from "react";
 import { Icon, type IconName } from "../../components/icon";
 import { Photo } from "../../components/photo";
 import { Won } from "../../components/price";
-import { NeighborCards } from "../neighbor-card";
 import { hasCoords, StoreMap } from "../store-map";
 import { mapHref } from "../../sections/class/shared";
 import { paragraphs, telHref } from "../../sections/landing/shared";
-import { NEIGHBOR_STORES_TITLE } from "../../sections/neighbor-stores";
 import { ScopedRoot, scopedVars } from "../../theme/theme-root";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
@@ -23,8 +21,6 @@ export const BRAND_LABEL = {
   signature: "SIGNATURE",
   scenes: "EVERYDAY",
   visit: "VISIT",
-  neighbors: NEIGHBOR_STORES_TITLE,
-  courses: "우리 동네 요일 코스",
   shop: "스토어 둘러보기",
   address: "주소",
   hours: "영업시간",
@@ -235,36 +231,6 @@ function Visit({ visit, contacts, name, logo }: { visit: BrandVisit; contacts: C
   );
 }
 
-function Courses({ items }: { items: NonNullable<BrandPage["courses"]> }) {
-  return (
-    <ol className="ez:m-0 ez:mt-1 ez:flex ez:list-none ez:p-0">
-      {items.map((c, i) => {
-        const body = (
-          <>
-            <span className="ez:relative ez:mx-auto ez:block ez:size-15 ez:overflow-hidden ez:rounded-full ez:border ez:border-solid ez:border-fg/10 ez:bg-surface-alt">
-              {c.image_url && <Image src={c.image_url} alt="" fill unoptimized sizes="60px" className="ez:object-cover" />}
-            </span>
-            <span className="ez:mt-2.5 ez:block ez:font-display ez:text-site-item ez:font-normal">{c.day}</span>
-            <span data-script={scriptOf(c.name)} className="ez:mt-0.5 ez:block ez:truncate ez:text-site-badge ez:font-normal ez:text-fg/65">{c.name}</span>
-          </>
-        );
-        return (
-          <li key={`${c.day}-${i}`} className="ez:relative ez:min-w-0 ez:flex-1 ez:text-center">
-            {i < items.length - 1 && <span aria-hidden="true" className="ez:absolute ez:top-7.5 ez:left-3/5 ez:-right-2/5 ez:h-px ez:bg-fg/25" />}
-            {c.url ? (
-              <a href={c.url} className={cn("ez:relative ez:block ez:px-1 ez:text-fg ez:no-underline", focusRing)}>
-                {body}
-              </a>
-            ) : (
-              <span className="ez:relative ez:block ez:px-1">{body}</span>
-            )}
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
 function legalOf({ storeName, business, hosting, policies }: BrandLegal) {
   const f = legalFacts(storeName, business, hosting);
   const facts = [
@@ -287,8 +253,6 @@ export function BrandLanding({ brand, shopHref = "/shop", legal }: { brand: Bran
   const story = paragraphs(brand.intro);
   const contacts = contactsOf(brand.links, brand.visit);
   const visit = brand.visit && (brand.visit.address?.trim() || brand.visit.hours?.trim() || brand.visit.closed?.trim() || brand.visit.open_now) ? brand.visit : null;
-  const neighbors = brand.neighbors?.items?.length ? brand.neighbors.items : null;
-  const courses = brand.courses?.length ? brand.courses : null;
   const photos = [brand.cover?.url, ...brand.scenes.map((s) => s.url), ...brand.signature.map((p) => p.image_url)]
     .filter((url, i, all): url is string => Boolean(url) && all.indexOf(url) === i)
     .slice(0, HERO_PHOTOS);
@@ -367,16 +331,6 @@ export function BrandLanding({ brand, shopHref = "/shop", legal }: { brand: Bran
       {visit && (
         <Section id={BRAND_ID.visit} slot="brand-visit" label={BRAND_LABEL.visit}>
           <Visit visit={visit} contacts={contacts} name={brand.name} logo={brand.logo_url} />
-        </Section>
-      )}
-      {neighbors && (
-        <Section slot="brand-neighbors" label={BRAND_LABEL.neighbors}>
-          <NeighborCards items={neighbors} from={brand.name} className="ez:md:grid-cols-2 ez:lg:grid-cols-3" />
-        </Section>
-      )}
-      {courses && (
-        <Section slot="brand-courses" label={BRAND_LABEL.courses}>
-          <Courses items={courses} />
         </Section>
       )}
       {legal ? <BrandFooter {...legalOf(legal)} className={cn(wrap, "ez:pt-14 ez:pb-8 ez:lg:pt-24 ez:lg:pb-14")} /> : <div className="ez:h-14 ez:lg:h-24" />}

@@ -18,7 +18,6 @@
     "intro",
     "location",
     "menu",
-    "neighbor_stores",
     "numbers",
     "package_cards",
     "pay_plan",
@@ -42,8 +41,7 @@
         "testimonial",
         "category_tiles",
         "best_grid",
-        "photo_band",
-        "neighbor_stores"
+        "photo_band"
       ],
       "b": [
         "hero",
@@ -51,8 +49,7 @@
         "product_grid",
         "photo_band",
         "best_grid",
-        "reviews",
-        "neighbor_stores"
+        "reviews"
       ],
       "c": [
         "hero",
@@ -60,7 +57,6 @@
         "product_grid",
         "curation",
         "best_grid",
-        "neighbor_stores",
         "shop_guide"
       ],
       "d": [
@@ -69,7 +65,6 @@
         "photo_band",
         "product_grid",
         "reviews",
-        "neighbor_stores",
         "shop_guide"
       ],
       "e": [
@@ -78,7 +73,6 @@
         "photo_band",
         "product_grid",
         "reviews",
-        "neighbor_stores",
         "shop_guide"
       ],
       "f": [
@@ -87,7 +81,6 @@
         "photo_band",
         "product_grid",
         "reviews",
-        "neighbor_stores",
         "shop_guide"
       ]
     },
@@ -98,7 +91,6 @@
         "photo_band",
         "class_schedule",
         "testimonial",
-        "neighbor_stores",
         "location"
       ],
       "b": [
@@ -107,7 +99,6 @@
         "class_list",
         "reviews",
         "faq",
-        "neighbor_stores",
         "location"
       ],
       "c": [
@@ -115,7 +106,6 @@
         "class_list",
         "class_schedule",
         "reviews",
-        "neighbor_stores",
         "location"
       ],
       "d": [
@@ -123,7 +113,6 @@
         "class_schedule",
         "class_list",
         "reviews",
-        "neighbor_stores",
         "location"
       ],
       "e": [
@@ -131,7 +120,6 @@
         "class_schedule",
         "class_list",
         "reviews",
-        "neighbor_stores",
         "location"
       ]
     },
@@ -145,7 +133,6 @@
         "amenities",
         "house_rules",
         "photo_band",
-        "neighbor_stores",
         "location",
         "reviews"
       ],
@@ -158,7 +145,6 @@
         "add_ons",
         "house_rules",
         "reviews",
-        "neighbor_stores",
         "location"
       ],
       "c": [
@@ -168,7 +154,6 @@
         "add_ons",
         "gallery",
         "house_rules",
-        "neighbor_stores",
         "location",
         "reviews"
       ],
@@ -178,7 +163,6 @@
         "room_list",
         "amenities",
         "reviews",
-        "neighbor_stores",
         "location"
       ],
       "e": [
@@ -187,7 +171,6 @@
         "room_list",
         "amenities",
         "reviews",
-        "neighbor_stores",
         "location"
       ]
     },
@@ -200,7 +183,6 @@
         "process_steps",
         "reviews",
         "faq",
-        "neighbor_stores",
         "quote_starter"
       ],
       "b": [
@@ -211,7 +193,6 @@
         "case_grid",
         "reviews",
         "faq",
-        "neighbor_stores",
         "quote_starter"
       ],
       "c": [
@@ -222,7 +203,6 @@
         "package_cards",
         "process_steps",
         "faq",
-        "neighbor_stores",
         "quote_starter"
       ],
       "d": [
@@ -231,7 +211,6 @@
         "package_cards",
         "process_steps",
         "reviews",
-        "neighbor_stores",
         "quote_starter"
       ],
       "e": [
@@ -240,7 +219,6 @@
         "package_cards",
         "process_steps",
         "reviews",
-        "neighbor_stores",
         "quote_starter"
       ]
     },

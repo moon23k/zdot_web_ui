@@ -21,24 +21,9 @@ const legal = { storeName: full.name, business, hosting: "자사닷", policies }
 
 export const Default: StoryObj = { render: () => <BrandLanding brand={full} legal={legal} /> };
 
-export const Neighbors: StoryObj = {
-  name: "동네 가게 · 코스 없음",
-  render: () => (
-    <BrandLanding
-      brand={{
-        ...full,
-        courses: null,
-        visit: { ...full.visit, lat: 37.5445, lng: 127.0557 },
-        neighbors: {
-          items: [
-            { name: "온기베이커리", dong: "성수동", perk: "1,000원 할인", url: "https://ongi.example.com", trade: "베이커리", distance_m: 166, logo_url: full.logo_url, cover_url: full.signature[0]?.image_url ?? null },
-            { name: "모노 플라워", dong: "성수동", perk: "엽서 증정", url: "https://mono.example.com" },
-          ],
-        },
-      }}
-      legal={legal}
-    />
-  ),
+export const Located: StoryObj = {
+  name: "방문 지도",
+  render: () => <BrandLanding brand={{ ...full, visit: { ...full.visit, lat: 37.5445, lng: 127.0557 } }} legal={legal} />,
 };
 
 export const Bare: StoryObj = {

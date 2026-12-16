@@ -2,7 +2,6 @@ import type { ComponentType } from "react";
 import { CategoryMenu } from "../sections/category-menu";
 import { FaqSection } from "../sections/faq";
 import { Hero } from "../sections/hero";
-import { NeighborStores } from "../sections/neighbor-stores";
 import { ProductList } from "../sections/product-list";
 import { BestGrid, ShopGuide } from "../sections/shop/defaults";
 import { AddOns } from "../sections/stay/defaults";
@@ -25,19 +24,6 @@ export type SiteContext = {
   shelf?: ShelfSetting | null;
   home?: string | null;
 };
-
-export type NeighborStore = {
-  name: string;
-  dong: string | null;
-  perk: string;
-  url: string;
-  trade?: string | null;
-  logo_url?: string | null;
-  cover_url?: string | null;
-  distance_m?: number | null;
-};
-
-export type NeighborStoresData = { items: NeighborStore[] | null };
 
 export type SectionData = {
   hero: {
@@ -66,7 +52,6 @@ export type SectionData = {
   product_grid: { count?: number };
   faq: Record<string, never>;
   category_menu: Record<string, never>;
-  neighbor_stores: NeighborStoresData;
 } & TemplateSectionData;
 
 export type SectionKind = keyof SectionData;
@@ -83,6 +68,5 @@ export const sections: { [K in SectionKind]: ComponentType<SectionProps<K>> } = 
   add_ons: AddOns,
   menu: Menu,
   intro: Intro,
-  neighbor_stores: NeighborStores,
   ...templateSections,
 };

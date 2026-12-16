@@ -48,16 +48,14 @@ describe("BrandLanding", () => {
   it("renders every section that has data, in order", () => {
     const { container } = render(<BrandLanding brand={brand} />);
     expect(slots(container)).toEqual(
-      expect.arrayContaining(["brand-hero", "brand-story", "brand-signature", "brand-scenes", "brand-visit", "brand-courses", "brand-bar"]),
+      expect.arrayContaining(["brand-hero", "brand-story", "brand-signature", "brand-scenes", "brand-visit", "brand-bar"]),
     );
-    expect(slots(container)).not.toContain("brand-neighbors");
     const signature = container.querySelector('[data-slot="brand-signature"]') as HTMLElement;
     expect(within(signature).getByRole("link", { name: /로마 라테/ })).toHaveAttribute("href", "/products/prd_1");
     expect(signature).toHaveTextContent("5,500원");
     const visit = container.querySelector('[data-slot="brand-visit"]') as HTMLElement;
     expect(visit).toHaveTextContent("서울 성동구 연무장길 12, 2층");
     expect(visit.querySelector('[data-slot="brand-open"]')).toHaveTextContent(BRAND_LABEL.open);
-    expect(container.querySelector('[data-slot="brand-courses"]')?.querySelectorAll("li")).toHaveLength(4);
     expect(container.querySelector('[data-slot="brand-scenes"]')).toHaveTextContent("LOMA IN EVERYDAY");
   });
 
@@ -70,19 +68,10 @@ describe("BrandLanding", () => {
     for (const link of screen.getAllByRole("link", { name: BRAND_LABEL.shop })) expect(link).toHaveAttribute("href", "/shop");
   });
 
-  it("lists linked neighbour stores and hides the hour dot when closed", () => {
-    const neighbors = { items: [{ name: "온기베이커리", dong: "성수동", perk: "1,000원 할인", url: "https://ongi.example.com" }] };
-    const { container } = render(<BrandLanding brand={{ ...brand, neighbors, visit: { ...brand.visit!, open_now: false } }} shopHref="/products" />);
-    const section = container.querySelector('[data-slot="brand-neighbors"]') as HTMLElement;
-    expect(within(section).getByRole("link", { name: /온기베이커리/ })).toHaveAttribute("href", "https://ongi.example.com");
-    expect(section).toHaveTextContent("1,000원 할인");
+  it("hides the hour dot when closed and follows shopHref", () => {
+    const { container } = render(<BrandLanding brand={{ ...brand, visit: { ...brand.visit!, open_now: false } }} shopHref="/products" />);
     expect(container.querySelector('[data-slot="brand-open"]')).toBeNull();
     expect(screen.getAllByRole("link", { name: BRAND_LABEL.shop })[0]).toHaveAttribute("href", "/products");
-  });
-
-  it("hides neighbours that have no linked stores", () => {
-    const { container } = render(<BrandLanding brand={{ ...brand, neighbors: { items: [] } }} />);
-    expect(container.querySelector('[data-slot="brand-neighbors"]')).toBeNull();
   });
 
   it("shares with the Web Share API", async () => {

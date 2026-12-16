@@ -309,7 +309,7 @@ describe("SiteRenderer", () => {
   it("follows the template order unless the partner arranged the page", () => {
     const template = resolveTemplate("quote", "a");
     const { unmount } = render(<SiteRenderer page={{ sections }} context={context} template={template} />);
-    expect(headings()).toEqual(["포트폴리오", "가격 안내", "진행 과정", "후기", "자주 묻는 질문", "우리 동네 가게", "견적 요청"]);
+    expect(headings()).toEqual(["포트폴리오", "가격 안내", "진행 과정", "후기", "자주 묻는 질문", "견적 요청"]);
     unmount();
     render(<SiteRenderer page={{ sections, arranged: true }} context={context} template={template} />);
     expect(headings()).toEqual(["진행 과정", "가격 안내"]);

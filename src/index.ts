@@ -5,7 +5,7 @@ export { ThemeRoot } from "./theme/theme-root";
 export { NIGHT_THEMES, nightTheme, type NightTheme } from "./theme/night";
 export { SiteHeader } from "./blocks/site-header";
 export { SiteFooter } from "./blocks/site-footer";
-export { BRAND_CARD_SIZE, BRAND_LABEL, BrandCard, BrandLanding, SHARE_LABEL, type BrandCourseStop, type BrandCover, type BrandLegal, type BrandLinks, type BrandPage, type BrandScene, type BrandSignature, type BrandVisit } from "./blocks/brand-landing";
+export { BRAND_CARD_SIZE, BRAND_LABEL, BrandCard, BrandLanding, SHARE_LABEL, type BrandCover, type BrandLegal, type BrandLinks, type BrandPage, type BrandScene, type BrandSignature, type BrandVisit } from "./blocks/brand-landing";
 export { homeAnchors, homeHref } from "./utils/home";
 export { ProductCard } from "./blocks/product-card";
 export { ProductGrid } from "./blocks/product-grid";
@@ -74,7 +74,6 @@ export { ReviewForm } from "./blocks/review-form";
 export { ReviewList, type ReviewItem } from "./blocks/review-list";
 export { REVIEW_PHOTO_MAX, ReviewCard, ReviewMeta, ReviewPhotos, type ReviewProduct } from "./blocks/review-card";
 export { hasCoords, STORE_MAP_LABEL, StoreMap, storeMapHref, StorePin, type StoreMapPlace } from "./blocks/store-map";
-export { BlankNeighborCard, distanceText, NeighborCard, NeighborCards } from "./blocks/neighbor-card";
 export {
   DetailDoc,
   DETAIL_FONTS,
@@ -117,10 +116,7 @@ export {
   type SectionProps,
   type SectionData,
   type SectionKind,
-  type NeighborStore,
-  type NeighborStoresData,
 } from "./renderer/registry";
-export { NEIGHBOR_STORES_TITLE } from "./sections/neighbor-stores";
 export { templates, templateHome, resolveTemplate } from "./templates";
 export type * from "./templates/types";
 export { DetailLayout, detailBlocks, type DetailBlockProps } from "./details";

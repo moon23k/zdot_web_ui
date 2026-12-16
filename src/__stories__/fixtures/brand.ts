@@ -20,7 +20,7 @@ const LOGO = `data:image/svg+xml;utf8,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 513"><text x="360" y="300" text-anchor="middle" font-family="Georgia, serif" font-size="230" font-weight="700" fill="#3a1d10">Loma</text><text x="360" y="390" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="40" letter-spacing="14" fill="#3a1d10">CAFE &amp; BAKERY</text></svg>',
 )}`;
 
-export type BrandPhotos = Record<"logo" | "latte" | "bread" | "drip" | "pancake" | "bag" | "carry" | "box" | "c1" | "c2" | "c3" | "c4", string>;
+export type BrandPhotos = Record<"logo" | "latte" | "bread" | "drip" | "pancake" | "bag" | "carry" | "box", string>;
 
 export const storyPhotos: BrandPhotos = {
   logo: LOGO,
@@ -31,10 +31,6 @@ export const storyPhotos: BrandPhotos = {
   bag: "https://picsum.photos/seed/zdot-bag/1000/1200",
   carry: "https://picsum.photos/seed/zdot-carry/1000/1200",
   box: "https://picsum.photos/seed/zdot-box/1000/1200",
-  c1: "https://picsum.photos/seed/zdot-c1/200/200",
-  c2: "https://picsum.photos/seed/zdot-c2/200/200",
-  c3: "https://picsum.photos/seed/zdot-c3/200/200",
-  c4: "https://picsum.photos/seed/zdot-c4/200/200",
 };
 
 export function brandPage(photos: BrandPhotos = storyPhotos): BrandPage {
@@ -59,13 +55,6 @@ export function brandPage(photos: BrandPhotos = storyPhotos): BrandPage {
     ],
     visit: { address: "서울 성동구 연무장길 12, 2층", hours: "08:00 – 20:00", closed: "매주 월요일", open_now: true },
     links: { phone: "02-123-4567", kakao: null, naver_booking: null, instagram: "loma.cafe" },
-    neighbors: null,
-    courses: [
-      { day: "월", name: "바치리 베이커리", image_url: photos.c1, url: "https://batchly.example.com" },
-      { day: "화", name: "문라이트 스위츠", image_url: photos.c2, url: null },
-      { day: "수", name: "미엘로라", image_url: photos.c3, url: null },
-      { day: "목", name: "욜크 베이커리", image_url: photos.c4, url: null },
-    ],
     share: { url: "https://loma.zdot.kr/brand", qr_url: "https://api.zdot.kr/v1/customer/site/brand/qr.png" },
   };
 }
@@ -82,7 +71,5 @@ export const bareBrand: BrandPage = {
   scenes: [],
   visit: null,
   links: { phone: null, kakao: null, naver_booking: null, instagram: null },
-  neighbors: null,
-  courses: null,
   share: { url: "https://ongi.zdot.kr/brand", qr_url: "https://api.zdot.kr/v1/customer/site/brand/qr.png" },
 };

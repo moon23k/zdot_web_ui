@@ -16,7 +16,6 @@ export const shop: TemplateDesign[] = [
       { kind: "category_tiles", variant: "editorial" },
       { kind: "best_grid", variant: "editorial", grid: { m: 2, pc: 3, ratio: 0.8 } },
       { kind: "photo_band", variant: "editorial" },
-      { kind: "neighbor_stores" },
     ],
     detail: [
       { kind: "gallery", variant: "rail" },
@@ -43,7 +42,6 @@ export const shop: TemplateDesign[] = [
       { kind: "photo_band", variant: "catalog" },
       { kind: "best_grid", variant: "catalog", grid: { m: 2, pc: 5, ratio: 1 } },
       { kind: "reviews", variant: "catalog" },
-      { kind: "neighbor_stores" },
     ],
     detail: [
       { kind: "gallery", variant: "tall" },
@@ -68,7 +66,6 @@ export const shop: TemplateDesign[] = [
       { kind: "product_grid", variant: "showroom", grid: { m: 2, pc: 4, ratio: 1 } },
       { kind: "curation", variant: "showroom" },
       { kind: "best_grid", variant: "showroom", grid: { m: 2, pc: 4, ratio: 1 } },
-      { kind: "neighbor_stores" },
       { kind: "shop_guide", variant: "showroom" },
     ],
     detail: [
@@ -94,7 +91,6 @@ export const shop: TemplateDesign[] = [
       { kind: "photo_band", variant: "aurora" },
       { kind: "product_grid", variant: "aurora", grid: { m: 2, pc: 4, ratio: 0.8 } },
       { kind: "reviews", variant: "aurora" },
-      { kind: "neighbor_stores" },
       { kind: "shop_guide", variant: "aurora" },
     ],
     detail: [
@@ -120,7 +116,6 @@ export const shop: TemplateDesign[] = [
       { kind: "photo_band", variant: "night" },
       { kind: "product_grid", variant: "night", grid: { m: 2, pc: 4, ratio: 0.8 } },
       { kind: "reviews", variant: "night" },
-      { kind: "neighbor_stores" },
       { kind: "shop_guide", variant: "night" },
     ],
     detail: [
@@ -146,7 +141,6 @@ export const shop: TemplateDesign[] = [
       { kind: "photo_band", variant: "stage" },
       { kind: "product_grid", variant: "stage", grid: { m: 2, pc: 4, ratio: 1 } },
       { kind: "reviews", variant: "stage" },
-      { kind: "neighbor_stores" },
       { kind: "shop_guide", variant: "stage" },
     ],
     detail: [

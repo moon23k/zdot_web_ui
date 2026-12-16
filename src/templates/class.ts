@@ -15,7 +15,6 @@ export const klass: TemplateDesign[] = [
       { kind: "photo_band", variant: "editorial" },
       { kind: "class_schedule", variant: "editorial" },
       { kind: "testimonial", variant: "editorial" },
-      { kind: "neighbor_stores" },
       { kind: "location", variant: "editorial" },
     ],
     detail: [
@@ -44,7 +43,6 @@ export const klass: TemplateDesign[] = [
       { kind: "class_list", variant: "catalog" },
       { kind: "reviews", variant: "catalog" },
       { kind: "faq", variant: "catalog" },
-      { kind: "neighbor_stores" },
       { kind: "location", variant: "catalog" },
     ],
     detail: [
@@ -69,7 +67,6 @@ export const klass: TemplateDesign[] = [
       { kind: "class_list", variant: "showroom" },
       { kind: "class_schedule", variant: "showroom" },
       { kind: "reviews", variant: "showroom" },
-      { kind: "neighbor_stores" },
       { kind: "location", variant: "showroom" },
     ],
     detail: [
@@ -95,7 +92,6 @@ export const klass: TemplateDesign[] = [
       { kind: "class_schedule", variant: "aurora" },
       { kind: "class_list", variant: "aurora" },
       { kind: "reviews", variant: "aurora" },
-      { kind: "neighbor_stores" },
       { kind: "location", variant: "aurora" },
     ],
     detail: [
@@ -120,7 +116,6 @@ export const klass: TemplateDesign[] = [
       { kind: "class_schedule", variant: "night" },
       { kind: "class_list", variant: "night" },
       { kind: "reviews", variant: "night" },
-      { kind: "neighbor_stores" },
       { kind: "location", variant: "night" },
     ],
     detail: [

@@ -1,4 +1,3 @@
-import type { NeighborStore } from "../../renderer/registry";
 import type { Business, Design } from "../../types";
 
 export type BrandSignature = { id: string; name: string; price: number; sale_price: number | null; image_url: string | null; url: string };
@@ -10,8 +9,6 @@ export type BrandScene = { scene: string; label: string; url: string };
 export type BrandVisit = { address?: string | null; hours?: string | null; closed?: string | null; open_now?: boolean | null; lat?: number | null; lng?: number | null };
 
 export type BrandLinks = { phone?: string | null; kakao?: string | null; naver_booking?: string | null; instagram?: string | null };
-
-export type BrandCourseStop = { day: string; name: string; image_url: string | null; url: string | null };
 
 export type BrandPage = {
   enabled: boolean;
@@ -26,8 +23,6 @@ export type BrandPage = {
   scenes: BrandScene[];
   visit: BrandVisit | null;
   links: BrandLinks;
-  neighbors: { items: NeighborStore[] | null } | null;
-  courses?: BrandCourseStop[] | null;
   share: { url: string; qr_url: string };
 };
 

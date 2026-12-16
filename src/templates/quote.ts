@@ -18,7 +18,6 @@ export const quote: TemplateDesign[] = [
       { kind: "process_steps", variant: "editorial" },
       { kind: "reviews", variant: "editorial" },
       { kind: "faq", variant: "editorial" },
-      { kind: "neighbor_stores" },
       { kind: "quote_starter", variant: "editorial" },
     ],
     detail: [
@@ -45,7 +44,6 @@ export const quote: TemplateDesign[] = [
       { kind: "case_grid", variant: "catalog" },
       { kind: "reviews", variant: "catalog" },
       { kind: "faq", variant: "catalog" },
-      { kind: "neighbor_stores" },
       { kind: "quote_starter", variant: "catalog" },
     ],
     detail: [{ kind: "quote_form", variant: "package" }],
@@ -67,7 +65,6 @@ export const quote: TemplateDesign[] = [
       { kind: "package_cards", variant: "showroom" },
       { kind: "process_steps", variant: "showroom" },
       { kind: "faq", variant: "showroom" },
-      { kind: "neighbor_stores" },
       { kind: "quote_starter", variant: "showroom" },
     ],
     detail: [{ kind: "quote_form", variant: "steps" }],
@@ -87,7 +84,6 @@ export const quote: TemplateDesign[] = [
       { kind: "package_cards", variant: "aurora" },
       { kind: "process_steps", variant: "aurora" },
       { kind: "reviews", variant: "aurora" },
-      { kind: "neighbor_stores" },
       { kind: "quote_starter", variant: "aurora" },
     ],
     detail: [
@@ -109,7 +105,6 @@ export const quote: TemplateDesign[] = [
       { kind: "package_cards", variant: "night" },
       { kind: "process_steps", variant: "night" },
       { kind: "reviews", variant: "night" },
-      { kind: "neighbor_stores" },
       { kind: "quote_starter", variant: "night" },
     ],
     detail: [

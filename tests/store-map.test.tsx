@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { distanceText, NeighborCard, resolveTemplate, ReviewPhotos, SiteRenderer, StoreMap, storeMapHref } from "../src/index";
+import { resolveTemplate, ReviewPhotos, SiteRenderer, StoreMap, storeMapHref } from "../src/index";
 
 const context = { products: [], categories: [], faqs: [], shipping: null, storeName: "서교 베이커리", logo: "https://example.com/logo.png" };
 
@@ -35,33 +35,6 @@ describe("store map", () => {
   it.each(["a", "b", "c", "d", "e"])("class %s location uses the store logo pin", (variant) => {
     const el = section("location", { address: "서울 마포구 와우산로 21" }, "class", variant);
     expect(el.querySelector('[data-slot="store-map"] [data-el="pin"]')).not.toBeNull();
-  });
-});
-
-describe("neighbor card", () => {
-  it("shows cover, logo tile, trade · dong · distance and who gets the perk", () => {
-    const { container } = render(
-      <NeighborCard store={{ name: "와우 커피", dong: "서교동", perk: "아메리카노 증정", url: "https://wawoo.example.com", trade: "카페", distance_m: 90, logo_url: "https://example.com/l.png", cover_url: "https://example.com/c.jpg" }} from="서교 베이커리" />,
-    );
-    const card = container.querySelector('[data-slot="neighbor-card"]') as HTMLElement;
-    expect(card.getAttribute("href")).toBe("https://wawoo.example.com");
-    expect(card).toHaveTextContent("카페 · 서교동 · 90m");
-    expect(card).toHaveTextContent("서교 베이커리 손님");
-    expect(card.querySelectorAll("img")).toHaveLength(2);
-  });
-
-  it("falls back from cover to logo to an empty frame without inventing text", () => {
-    const logoOnly = render(<NeighborCard store={{ name: "A", dong: null, perk: "10% 할인", url: "https://a.example.com", logo_url: "https://example.com/l.png" }} />).container;
-    expect(logoOnly.querySelectorAll("img")).toHaveLength(1);
-    const bare = render(<NeighborCard store={{ name: "B", dong: null, perk: "10% 할인", url: "https://b.example.com" }} />).container;
-    expect(bare.querySelector('[data-el="cover"][data-empty]')).not.toBeNull();
-    expect(bare.querySelectorAll("img")).toHaveLength(0);
-  });
-
-  it("formats distance", () => {
-    expect(distanceText(166)).toBe("166m");
-    expect(distanceText(1380)).toBe("1.4km");
-    expect(distanceText(null)).toBeNull();
   });
 });
 

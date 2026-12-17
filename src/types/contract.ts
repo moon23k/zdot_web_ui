@@ -13,6 +13,10 @@ export interface Schemas {
     refund: number;
     fee: number;
   };
+  CancelStepOut: {
+    until: string;
+    refund_rate: number;
+  };
   CancelTermsOut: {
     name: string;
     unit: "day" | "hour";
@@ -79,6 +83,7 @@ export interface Schemas {
     exchange_fee: number;
     exchange_payment: "none" | "open" | "paid" | "canceled" | "expired";
     exchange_pay_url?: string | null;
+    return_tracking?: Schemas["ReturnTrackingOut"] | null;
   };
   ClaimPreviewOut: {
     item_amount: number;
@@ -100,12 +105,12 @@ export interface Schemas {
     kind: string;
     label: string;
     status: "sent" | "failed" | "skipped" | "queued";
-    reason?: ("no_phone" | "duplicate") | null;
+    reason?: ("no_phone" | "duplicate" | "unreachable" | "sms") | null;
     at: string;
   };
   CustomerMessageResultOut: {
     status: "sent" | "failed" | "skipped" | "queued";
-    reason?: ("no_phone" | "duplicate") | null;
+    reason?: ("no_phone" | "duplicate" | "unreachable" | "sms") | null;
   };
   CustomerProduct: {
     id: string;
@@ -222,6 +227,7 @@ export interface Schemas {
     status: Schemas["ClaimStatus"];
     created_at: string;
     resolved_at: string | null;
+    exchange_payment: "none" | "open" | "paid" | "canceled" | "expired";
   };
   OrderItemOut: {
     id: string;
@@ -281,13 +287,17 @@ export interface Schemas {
     ship_due_at?: string | null;
     ready_at?: string | null;
     pickup?: Schemas["PickupOut"] | null;
+    visit?: Schemas["VisitOut"] | null;
     cancel_closed: boolean;
+    can_change_date: boolean;
     items: Schemas["OrderItemOut"][];
     shipments: Schemas["ShipmentOut"][];
     deposit?: Schemas["DepositOut"] | null;
     needs_refund_account: boolean;
+    refund_waiting: boolean;
     receipt_url?: string | null;
     cancel_terms: Schemas["CancelTermsOut"][];
+    cancel_schedule: Schemas["CancelStepOut"][];
     cancel_quote?: Schemas["CancelQuoteOut"] | null;
     cancel_fee: number;
     request_note?: string | null;
@@ -314,11 +324,14 @@ export interface Schemas {
     image_url?: string | null;
     ship_due_at?: string | null;
     payment_method?: string | null;
+    use_at?: string | null;
   };
   PickupOut: {
     name: string;
     address: string;
     hours?: string | null;
+    lat?: number | null;
+    lng?: number | null;
   };
   ProductReviewsOut: {
     notice: Schemas["NoticeRow"][];
@@ -347,6 +360,11 @@ export interface Schemas {
     gross: number;
     delivery_fee: number;
     point_shortfall: number;
+  };
+  ReturnTrackingOut: {
+    carrier: string;
+    carrier_name?: string | null;
+    tracking_no: string;
   };
   ReviewOut: {
     id: string;
@@ -394,6 +412,14 @@ export interface Schemas {
     refund_rate: number;
     season: "any" | "peak" | "off";
     daytype: "any" | "weekday" | "weekend";
+  };
+  VisitOut: {
+    name: string;
+    address: string;
+    lat?: number | null;
+    lng?: number | null;
+    check_in?: string | null;
+    check_out?: string | null;
   };
   app__commerce__order__models__CancelReason: "customer" | "seller" | "expired" | "out_of_stock" | "coupon_unavailable" | "amount_mismatch" | "sale_stopped" | "slot_canceled" | "operator" | "no_show";
   app__commerce__review__models__ReviewStatus: "visible" | "hidden";

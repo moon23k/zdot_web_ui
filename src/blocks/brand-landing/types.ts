@@ -41,3 +41,6 @@ export type BrandPage = {
 };
 
 export type BrandLegal = { storeName: string; business: Business | null; hosting: string; policies: { key: string; title: string }[] };
+
+export type HeroMark = { x: number; y: number };
+export type HeroEdit = { at: number; line: boolean; mark: HeroMark | null };

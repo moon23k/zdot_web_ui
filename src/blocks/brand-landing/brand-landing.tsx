@@ -15,7 +15,7 @@ import { legalFacts, termLinks } from "../../sections/shop/shared";
 import { BrandFooter } from "./brand-footer";
 import { BrandHero } from "./brand-hero";
 import { ShareButton } from "./share-button";
-import type { BrandLegal, BrandLinks, BrandPage, BrandVisit } from "./types";
+import type { BrandLegal, BrandLinks, BrandPage, BrandVisit, HeroEdit } from "./types";
 
 export const BRAND_LABEL = {
   story: "STORY",
@@ -247,7 +247,7 @@ function legalOf({ storeName, business, hosting, policies }: BrandLegal) {
   return { title: `${f.name} ${BRAND_LABEL.business}`, links, facts };
 }
 
-export function BrandLanding({ brand, shopHref = "/shop", legal }: { brand: BrandPage; shopHref?: string; legal?: BrandLegal | null }) {
+export function BrandLanding({ brand, shopHref = "/shop", legal, heroEdit = null }: { brand: BrandPage; shopHref?: string; legal?: BrandLegal | null; heroEdit?: HeroEdit | null }) {
   const vars = scopedVars(brand.design);
   const meta = metaLine(brand.meta);
   const tagline = brand.tagline?.trim() || null;
@@ -283,7 +283,7 @@ export function BrandLanding({ brand, shopHref = "/shop", legal }: { brand: Bran
       </header>
       {brand.hero && onHero ? (
         <>
-          <BrandHero hero={brand.hero} name={brand.name} tagline={tagline} />
+          <BrandHero hero={brand.hero} name={brand.name} tagline={tagline} edit={heroEdit} />
           {contacts.length > 0 && (
             <div className="ez:pt-10 ez:lg:hidden">
               <Contacts items={contacts} />

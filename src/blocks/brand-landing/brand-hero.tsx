@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { cn } from "../../utils/cn";
 import { scriptOf } from "../../utils/writing";
-import type { BrandHero as Hero, HeroBackground, HeroEffect } from "./types";
+import type { BrandHero as Hero, HeroBackground, HeroEffect, HeroEdit, HeroMark } from "./types";
 
 export const HERO_TAP = { background: "background", line: "line", photo: "photo" } as const;
 
@@ -85,13 +85,15 @@ function useCycle(count: number, seconds: number, still: boolean): { at: number;
   return { at: state.at % count, from: state.from === null ? null : state.from % count };
 }
 
-function Caption({ index, count, line }: { index: number; count: number; line: string | null }) {
+const EDIT_BOX = "ez:-mx-2 ez:min-w-1/2 ez:border ez:border-white ez:px-2";
+
+function Caption({ index, count, line, editing }: { index: number; count: number; line: string | null; editing: boolean }) {
   return (
-    <div className="ez:absolute ez:inset-x-0 ez:bottom-0 ez:bg-linear-to-t ez:from-black/60 ez:to-transparent ez:px-5 ez:pt-16 ez:pb-5 ez:text-white ez:lg:px-7 ez:lg:pb-7">
+    <div className="ez:absolute ez:inset-x-0 ez:bottom-0 ez:bg-linear-to-t ez:from-overlay ez:to-transparent ez:px-5 ez:pt-16 ez:pb-5 ez:text-white ez:lg:px-7 ez:lg:pb-7">
       {count > 1 && <p className="ez:m-0 ez:brand-label ez:text-white/70">{`${String(index + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`}</p>}
-      {line && (
-        <p data-hero-tap={HERO_TAP.line} data-index={index} data-script={scriptOf(line)} className="ez:m-0 ez:mt-1.5 ez:font-display ez:text-site-heading ez:font-normal ez:lg:text-site-title">
-          {line}
+      {(line || editing) && (
+        <p data-hero-tap={HERO_TAP.line} data-index={index} data-script={line ? scriptOf(line) : undefined} className={cn("ez:m-0 ez:mt-1.5 ez:font-display ez:text-site-heading ez:font-normal ez:lg:text-site-title", editing && EDIT_BOX)}>
+          {line || "\u00a0"}
         </p>
       )}
     </div>
@@ -106,14 +108,14 @@ function Card({ url, alt, index, className }: { url: string; alt: string; index:
   );
 }
 
-function Wide({ hero, name, tagline, effect, at, from }: { hero: Hero; name: string; tagline: string | null; effect: HeroEffect; at: number; from: number | null }) {
+function Wide({ hero, name, tagline, effect, at, from, editing }: { hero: Hero; name: string; tagline: string | null; effect: HeroEffect; at: number; from: number | null; editing: boolean }) {
   const n = hero.photos.length;
   const side = (i: number) => hero.photos[(i + n) % n];
   const line = (i: number) => hero.photos[i].line?.trim() || (i === 0 ? tagline : null);
   const moving = effect !== "none" && from !== null && from !== at;
   return (
     <div className="ez:absolute ez:inset-x-0 ez:top-18 ez:bottom-24 ez:flex ez:items-center ez:justify-center ez:lg:bottom-28">
-      <div className="ez:relative ez:aspect-3/4 ez:h-full ez:max-h-full ez:max-w-[62vw] ez:lg:max-w-[32vw]">
+      <div className="ez:relative ez:aspect-3/4 ez:h-[min(100%,82vw)] ez:lg:aspect-3/2 ez:lg:h-[min(100%,37vw)]">
         {[-1, 1].map((d) => (
           <div key={`${d}-${at}`} aria-hidden className={cn("ez:absolute ez:inset-0 ez:opacity-45 zh-in-fade", d < 0 ? "ez:-translate-x-[82%] ez:scale-82" : "ez:translate-x-[82%] ez:scale-82")}>
             <Card url={side(at + d).url} alt="" index={(at + d + n) % n} />
@@ -123,7 +125,7 @@ function Wide({ hero, name, tagline, effect, at, from }: { hero: Hero; name: str
           {moving && from !== null && <Card key={`out-${from}`} url={hero.photos[from].url} alt="" index={from} className={`zh-out-${effect}`} />}
           <div key={`in-${at}`} className={cn("ez:absolute ez:inset-0", moving && `zh-in-${effect}`)}>
             <Card url={hero.photos[at].url} alt={at === 0 ? name : ""} index={at} />
-            <Caption index={at} count={n} line={line(at)} />
+            <Caption index={at} count={n} line={line(at)} editing={editing} />
           </div>
         </div>
       </div>
@@ -131,7 +133,7 @@ function Wide({ hero, name, tagline, effect, at, from }: { hero: Hero; name: str
   );
 }
 
-function Side({ hero, name, tagline, effect }: { hero: Hero; name: string; tagline: string | null; effect: HeroEffect }) {
+function Side({ hero, name, tagline, effect, editing }: { hero: Hero; name: string; tagline: string | null; effect: HeroEffect; editing: boolean }) {
   const photo = hero.photos[0];
   const line = photo.line?.trim() || tagline;
   return (
@@ -144,28 +146,42 @@ function Side({ hero, name, tagline, effect }: { hero: Hero; name: string; tagli
       >
         <Image src={photo.url} alt={name} fill unoptimized preload sizes="(max-width: 1024px) 78vw, 62vw" className="ez:object-cover" />
       </div>
-      {line && (
-        <p data-hero-tap={HERO_TAP.line} data-index={0} data-script={scriptOf(line)} className="ez:absolute ez:bottom-28 ez:left-7 ez:m-0 ez:max-w-[70%] ez:font-display ez:text-site-heading ez:font-normal ez:text-white ez:lg:bottom-32 ez:lg:left-12 ez:lg:max-w-[40%] ez:lg:text-site-display-sm">
-          {line}
+      {(line || editing) && (
+        <p data-hero-tap={HERO_TAP.line} data-index={0} data-script={line ? scriptOf(line) : undefined} className={cn("ez:absolute ez:bottom-28 ez:left-7 ez:m-0 ez:max-w-[70%] ez:font-display ez:text-site-heading ez:font-normal ez:text-white ez:lg:bottom-32 ez:lg:left-12 ez:lg:max-w-[40%] ez:lg:text-site-display-sm", editing && EDIT_BOX)}>
+          {line || "\u00a0"}
         </p>
       )}
     </>
   );
 }
 
-export function BrandHero({ hero, name, tagline }: { hero: Hero; name: string; tagline: string | null }) {
+function Loupe({ mark, color }: { mark: HeroMark; color: string | null }) {
+  return (
+    <span aria-hidden className="ez:pointer-events-none ez:absolute ez:z-20 ez:flex ez:size-16 ez:-translate-x-1/2 ez:-translate-y-1/2 ez:items-center ez:justify-center ez:rounded-full ez:border-2 ez:border-white" style={{ left: `${mark.x * 100}%`, top: `${mark.y * 100}%` }}>
+      <span className="ez:size-8 ez:rounded-full ez:border-2 ez:border-white" style={color ? { background: color } : undefined} />
+    </span>
+  );
+}
+
+export function BrandHero({ hero, name, tagline, edit = null }: { hero: Hero; name: string; tagline: string | null; edit?: HeroEdit | null }) {
   const reduced = useReducedMotion();
-  const effect = reduced ? "none" : hero.motion.effect;
-  const { at, from } = useCycle(hero.photos.length, hero.motion.seconds, reduced || hero.motion.effect === "none");
+  const still = reduced || edit !== null;
+  const mark = edit?.mark ?? null;
+  const effect = still ? "none" : hero.motion.effect;
+  const cycle = useCycle(hero.photos.length, hero.motion.seconds, still || hero.motion.effect === "none");
+  const at = edit ? Math.min(Math.max(edit.at, 0), Math.max(hero.photos.length - 1, 0)) : cycle.at;
+  const from = edit ? null : cycle.from;
+  const editing = edit?.line === true;
   if (!hero.photos.length) return null;
   return (
-    <section data-slot="brand-hero" data-hero-tap={HERO_TAP.background} className="ez:relative ez:h-svh ez:min-h-160 ez:overflow-hidden" style={heroBackgroundStyle(hero.background)}>
+    <section data-slot="brand-hero" data-hero-tap={HERO_TAP.background} className="ez:relative ez:h-svh ez:min-h-160 ez:overflow-hidden ez:lg:h-[min(100svh,56.25vw)]" style={heroBackgroundStyle(hero.background)}>
       <style>{MOTION_CSS}</style>
       <BackgroundImage back={hero.background} />
       <p data-script={scriptOf(name)} className="ez:absolute ez:top-0 ez:left-7 ez:z-10 ez:m-0 ez:flex ez:h-18 ez:items-center ez:brand-label ez:text-white ez:lg:left-12">
         {name.toUpperCase()}
       </p>
-      {hero.photos.length === 1 ? <Side hero={hero} name={name} tagline={tagline} effect={effect} /> : <Wide hero={hero} name={name} tagline={tagline} effect={effect} at={at} from={from} />}
+      {hero.photos.length === 1 ? <Side hero={hero} name={name} tagline={tagline} effect={effect} editing={editing} /> : <Wide hero={hero} name={name} tagline={tagline} effect={effect} at={at} from={from} editing={editing} />}
+      {mark && <Loupe mark={mark} color={hero.background?.kind === "solid" ? hero.background.color : null} />}
     </section>
   );
 }

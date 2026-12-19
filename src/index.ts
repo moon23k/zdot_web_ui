@@ -5,7 +5,7 @@ export { ThemeRoot } from "./theme/theme-root";
 export { NIGHT_THEMES, nightTheme, type NightTheme } from "./theme/night";
 export { SiteHeader } from "./blocks/site-header";
 export { SiteFooter } from "./blocks/site-footer";
-export { BRAND_CARD_SIZE, BRAND_LABEL, BrandCard, BrandLanding, SHARE_LABEL, type BrandCover, type BrandLegal, type BrandLinks, type BrandPage, type BrandScene, type BrandSignature, type BrandVisit } from "./blocks/brand-landing";
+export { BRAND_CARD_SIZE, BRAND_LABEL, BrandCard, BrandHero, BrandLanding, HERO_TAP, heroBackgroundStyle, SHARE_LABEL, type BrandCover, type BrandHeroData, type HeroBackground, type HeroEffect, type BrandLegal, type BrandLinks, type BrandPage, type BrandScene, type BrandSignature, type BrandVisit } from "./blocks/brand-landing";
 export { homeAnchors, homeHref } from "./utils/home";
 export { ProductCard } from "./blocks/product-card";
 export { ProductGrid } from "./blocks/product-grid";

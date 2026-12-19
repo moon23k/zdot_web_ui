@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { bareBrand, brandPage } from "../../__stories__/fixtures/brand";
+import { bareBrand, brandHero, brandPage } from "../../__stories__/fixtures/brand";
 import { business } from "../../__stories__/fixtures/commerce";
 import { BrandCard, BrandLanding } from "../../index";
 
@@ -10,7 +10,7 @@ const meta: Meta<typeof BrandLanding> = {
 };
 export default meta;
 
-const full = brandPage();
+const full = { ...brandPage(), hero: brandHero() };
 
 const policies = [
   { key: "terms", title: "이용약관" },

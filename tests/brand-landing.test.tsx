@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { bareBrand, brandPage } from "../src/__stories__/fixtures/brand";
+import { bareBrand, brandHero, brandPage } from "../src/__stories__/fixtures/brand";
 import { BRAND_LABEL, BrandLanding, homeAnchors, homeHref, resolveTemplate, SHARE_LABEL, SiteFooter, SiteHeader, SiteRenderer } from "../src/index";
 import { expectNoA11yViolations } from "./a11y";
 
@@ -89,6 +89,36 @@ describe("BrandLanding", () => {
     await userEvent.click(screen.getAllByRole("button", { name: SHARE_LABEL.share })[1]);
     expect(writeText).toHaveBeenCalledWith(brand.share.url);
     expect((await screen.findAllByRole("status")).some((s) => s.textContent === SHARE_LABEL.copied)).toBe(true);
+  });
+});
+
+describe("BrandHero", () => {
+  it("draws the big card with the photo line, counter and tap targets", async () => {
+    const { container } = render(<BrandLanding brand={{ ...brand, hero: brandHero() }} />);
+    const hero = container.querySelector('[data-slot="brand-hero"]') as HTMLElement;
+    expect(hero).toHaveAttribute("data-hero-tap", "background");
+    expect(hero.style.background).toContain("linear-gradient");
+    expect(hero).toHaveTextContent("01 / 03");
+    expect(hero).toHaveTextContent("매일 새벽 4시 첫 굽기");
+    expect(hero.querySelector('[data-hero-tap="line"]')).toHaveAttribute("data-index", "0");
+    expect(hero.querySelectorAll('[data-hero-tap="photo"]').length).toBeGreaterThanOrEqual(3);
+    expect(container.querySelector('[data-slot="brand-contacts"]')).not.toBeNull();
+    await expectNoA11yViolations(document.body);
+  });
+
+  it("uses the side fade for one photo and the tagline when the line is empty", () => {
+    const one = { ...brandHero(), photos: [{ asset_id: "ast_9", url: "https://picsum.photos/seed/one/800/1000" }], background: { kind: "solid" as const, color: "#1d120c" } };
+    const { container } = render(<BrandLanding brand={{ ...brand, hero: one }} />);
+    const hero = container.querySelector('[data-slot="brand-hero"]') as HTMLElement;
+    expect(hero.style.background).toBe("rgb(29, 18, 12)");
+    expect(hero).not.toHaveTextContent("01 /");
+    expect(hero).toHaveTextContent("매일 아침 굽는 빵,");
+  });
+
+  it("keeps the old cover when the hero has no photos", () => {
+    const { container } = render(<BrandLanding brand={{ ...brand, hero: { ...brandHero(), photos: [] } }} />);
+    expect(container.querySelector('[data-slot="brand-cover"]')).not.toBeNull();
+    expect(container.querySelector("[data-hero-tap]")).toBeNull();
   });
 });
 

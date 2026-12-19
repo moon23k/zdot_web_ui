@@ -59,6 +59,18 @@ export function brandPage(photos: BrandPhotos = storyPhotos): BrandPage {
   };
 }
 
+export function brandHero(photos: BrandPhotos = storyPhotos): NonNullable<BrandPage["hero"]> {
+  return {
+    photos: [
+      { asset_id: "ast_1", line: "매일 새벽 4시 첫 굽기", url: photos.bread },
+      { asset_id: "ast_2", url: photos.latte },
+      { asset_id: "ast_3", url: photos.pancake },
+    ],
+    background: { kind: "gradient", start: "#6a4630", end: "#1d120c", direction: "diagonal" },
+    motion: { effect: "push", seconds: 3 },
+  };
+}
+
 export const bareBrand: BrandPage = {
   enabled: false,
   name: "온기상점",

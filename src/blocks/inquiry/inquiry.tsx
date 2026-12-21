@@ -86,12 +86,13 @@ export function InquiryGreeting({
         </span>
       )}
       {topics.length > 0 && (
-        <span className="ez:-mx-4.5 ez:flex ez:flex-wrap">
+        <span className="ez:flex ez:flex-wrap ez:gap-2">
           {topics.map((topic) => (
             <Button
               key={topic}
-              variant={picked === topic ? "secondary" : "ghost"}
+              variant="secondary"
               size="sm"
+              className={cn(picked === topic && "ez:border-fg ez:bg-surface-alt")}
               aria-pressed={picked === topic}
               onClick={onTopic && (() => onTopic(topic))}
             >

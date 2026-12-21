@@ -157,7 +157,7 @@ function SideTile({ room, index }: { room: HeroRoom; index: number }) {
         <Photo src={room.cover_url} alt={room.name} tone={index + 1} sizes="(max-width: 1024px) 50vw, 210px" className="ez:absolute ez:inset-0 ez:aspect-auto ez:h-full ez:rounded-none" />
       </span>
       <span className="ez:grid ez:content-end ez:gap-site-text ez:p-4 ez:md:p-6">
-        <span data-script={scriptOf(room.name)} className="ez:line-clamp-2 ez:text-site-body ez:underline-offset-4 ez:group-hover:underline ez:md:text-site-item">{room.name}</span>
+        <span data-script={scriptOf(room.name)} className="ez:name-2 ez:text-site-body ez:underline-offset-4 ez:group-hover:underline ez:md:text-site-item">{room.name}</span>
         <span className={tlink}>{STAY_TITLE.view}</span>
       </span>
     </NextLink>

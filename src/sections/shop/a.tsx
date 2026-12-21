@@ -75,7 +75,7 @@ function Card({ product, sizes, preload, shelf, tags }: { product: ProductSummar
       <Photo src={v.cover} alt={v.name} sizes={sizes} preload={preload} className={SHELF_RATIO[shelf.ratio]} />
       <span className="ez:grid ez:justify-items-center ez:pt-5 ez:text-center ez:lg:pt-6">
         {tags && <span className="ez:mb-3 ez:block ez:h-4 ez:text-site-small ez:leading-none ez:text-muted">{labels}</span>}
-        <span data-script={scriptOf(v.name)} className="ez:line-clamp-2 ez:text-site-item ez:font-normal ez:underline-offset-4 ez:group-hover:underline">{v.name}</span>
+        <span data-script={scriptOf(v.name)} className="ez:name-2 ez:text-site-item ez:font-normal ez:underline-offset-4 ez:group-hover:underline">{v.name}</span>
         <Price v={v} />
       </span>
     </NextLink>

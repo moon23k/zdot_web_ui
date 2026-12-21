@@ -140,7 +140,7 @@ function NextTile({ session }: { session: Session }) {
         <span className="ez:mt-site-text ez:text-site-heading">
           {when(v)} {v.time}
         </span>
-        <span data-script={scriptOf(v.name)} className="ez:mt-2 ez:line-clamp-2 ez:text-site-item ez:font-normal">{v.name}</span>
+        <span data-script={scriptOf(v.name)} className="ez:mt-2 ez:name-2 ez:text-site-item ez:font-normal">{v.name}</span>
         {v.seats && <span className="ez:mt-1 ez:text-site-lead ez:text-muted">{v.seats}</span>}
         <span className="ez:mt-auto ez:inline-flex ez:items-center ez:gap-2 ez:pt-4 ez:text-site-lead ez:font-normal ez:group-hover:underline ez:underline-offset-4">
           {CLASS_TITLE.book}

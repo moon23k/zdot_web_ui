@@ -231,7 +231,7 @@ function HeroRoom({ room }: { room: Room }) {
     <NextLink href={r.href} data-slot="hero-room" data-sample={r.sample ? "" : undefined} className={cn(heroRoomTile, "ez:group ez:items-stretch ez:text-fg ez:no-underline", focusRing)}>
       <Photo src={r.image} alt={r.name} sizes="(max-width: 1024px) 50vw, 220px" className={cn("ez:aspect-square ez:rounded-sm ez:bg-surface", out && "ez:opacity-45")} />
       <span className="ez:flex ez:min-w-0 ez:flex-col ez:pt-2 ez:pb-1">
-        <span data-script={scriptOf(r.name)} className="ez:line-clamp-2 ez:text-site-item ez:font-normal ez:group-hover:underline ez:underline-offset-4">{r.name}</span>
+        <span data-script={scriptOf(r.name)} className="ez:name-2 ez:text-site-item ez:font-normal ez:group-hover:underline ez:underline-offset-4">{r.name}</span>
         {r.guests && <span className="ez:mt-1 ez:text-site-small ez:text-muted">{r.guests}</span>}
         <span className={cn("ez:mt-3 ez:text-site-item", out && "ez:text-muted")}><Won value={r.from} /></span>
         {roomNotes(r).length > 0 && <span data-script={scriptOf(roomNotes(r).join("\u00a0· "))} className="ez:mt-1 ez:text-site-small ez:text-muted">{roomNotes(r).join("\u00a0· ")}</span>}

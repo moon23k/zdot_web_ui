@@ -46,7 +46,7 @@ export function ProductCard({
         {product.sample && <span className="ez:text-site-small ez:text-muted">예시</span>}
         <span className="ez:flex ez:items-baseline ez:gap-x-2.5">
           {rank != null && <span className="ez:font-body ez:text-site-rank ez:font-normal">{rank}</span>}
-          <span data-script={scriptOf(product.name)} className="ez:line-clamp-2 ez:text-site-lead ez:group-hover:underline ez:underline-offset-4">{product.name}</span>
+          <span data-script={scriptOf(product.name)} className="ez:name-2 ez:text-site-lead ez:group-hover:underline ez:underline-offset-4">{product.name}</span>
         </span>
         <span className="ez:flex ez:items-baseline ez:whitespace-nowrap">
           <strong className="ez:text-site-lead ez:font-medium ez:text-fg"><Won amount={product.sale_price} /></strong>

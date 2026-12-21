@@ -106,7 +106,7 @@ function StoreCard({ product, ratio, index }: { product: ProductSummary; ratio: 
       <Shot product={product} ratio={ratio} index={index} />
       <span className="ez:flex ez:flex-col ez:gap-site-text">
         {product.sample && <span className="ez:text-site-small ez:text-muted">예시</span>}
-        <span data-script={scriptOf(product.name)} className="ez:line-clamp-2 ez:text-site-lead ez:group-hover:underline ez:underline-offset-4">{product.name}</span>
+        <span data-script={scriptOf(product.name)} className="ez:name-2 ez:text-site-lead ez:group-hover:underline ez:underline-offset-4">{product.name}</span>
         <span className="ez:flex ez:items-baseline ez:gap-2 ez:whitespace-nowrap">
           {product.sold_out ? <span className="ez:text-site-small ez:text-muted">품절</span> : sale > 0 && <span className="ez:font-normal ez:text-primary">{`${sale}%`}</span>}
           <strong className="ez:text-site-lead ez:font-medium"><Won amount={product.sale_price} /></strong>

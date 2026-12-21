@@ -400,7 +400,7 @@ function SideTile({ product, index }: { product: HeroProduct; index: number }) {
         <Photo src={product.cover_url} alt={product.name} tone={index + 1} sizes="(max-width: 1024px) 50vw, 210px" className="ez:absolute ez:inset-0 ez:aspect-auto ez:h-full ez:rounded-none" />
       </span>
       <span className="ez:grid ez:content-end ez:gap-1 ez:p-4 ez:md:p-6">
-        <span data-script={scriptOf(product.name)} className="ez:line-clamp-2 ez:text-site-body ez:underline-offset-4 ez:group-hover:underline ez:md:text-site-item">{product.name}</span>
+        <span data-script={scriptOf(product.name)} className="ez:name-2 ez:text-site-body ez:underline-offset-4 ez:group-hover:underline ez:md:text-site-item">{product.name}</span>
         {product.sale_price != null && (
           <Price rate={rate} price={won(product.sale_price)} list={rate > 0 && product.list_price != null ? won(product.list_price) : null} soldOut={!!product.sold_out} />
         )}

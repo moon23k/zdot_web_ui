@@ -65,7 +65,7 @@ function Card({ c, preload, tags }: { c: ClassCard; preload?: boolean; tags: boo
       <Photo src={c.image} alt={c.name} preload={preload} sizes="(max-width: 768px) 50vw, 440px" className="ez:aspect-[4/5]" />
       <span className="ez:grid ez:justify-items-center ez:pt-5 ez:text-center ez:lg:pt-6">
         {tags && <span className="ez:mb-3 ez:block ez:h-4 ez:text-site-small ez:leading-none ez:text-muted">{labels}</span>}
-        <span data-script={scriptOf(c.name)} className="ez:line-clamp-2 ez:text-site-item ez:font-normal ez:underline-offset-4 ez:group-hover:underline">{c.name}</span>
+        <span data-script={scriptOf(c.name)} className="ez:name-2 ez:text-site-item ez:font-normal ez:underline-offset-4 ez:group-hover:underline">{c.name}</span>
         {detail && <span data-script={scriptOf(detail)} className="ez:mt-site-text ez:text-site-body ez:text-muted">{detail}</span>}
         {c.price && <span className="ez:mt-site-text ez:text-site-body"><Won value={c.price} /></span>}
         {c.next && <span data-script={scriptOf(c.next)} className="ez:mt-site-text ez:text-site-body ez:text-muted">{c.next}</span>}

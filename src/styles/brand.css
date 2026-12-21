@@ -1,3 +1,11 @@
+@utility name-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 2lh;
+}
+
 @utility num {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;

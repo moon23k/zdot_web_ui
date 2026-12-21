@@ -226,7 +226,7 @@ function HeroProductTile({ product }: { product: HeroProduct }) {
     >
       <Photo src={product.cover_url} alt={product.name} sizes="(max-width: 1024px) 60vw, 280px" className={cn("ez:aspect-square ez:rounded-sm ez:bg-surface", product.sold_out && "ez:opacity-45")} />
       <span className="ez:grid ez:min-w-0 ez:content-start ez:gap-1 ez:pt-1">
-        <span data-script={scriptOf(product.name)} className="ez:line-clamp-2 ez:text-site-item ez:font-normal ez:group-hover:underline ez:underline-offset-4">{product.name}</span>
+        <span data-script={scriptOf(product.name)} className="ez:name-2 ez:text-site-item ez:font-normal ez:group-hover:underline ez:underline-offset-4">{product.name}</span>
         {sale != null && (
           <span className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-2 ez:text-site-item ez:font-normal">
             {rate > 0 && <span className="ez:font-medium">{rate}%</span>}

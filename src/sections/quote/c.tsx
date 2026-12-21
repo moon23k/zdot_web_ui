@@ -545,7 +545,7 @@ export function Packages({ data }: SectionProps<"package_cards">) {
               i % cols !== 0 && "ez:md:border-l",
             )}
           >
-            <span data-script={scriptOf(p ? p.name : null)} className="ez:text-site-item ez:font-normal ez:text-fg">{p ? p.name : <Bar />}</span>
+            <span data-script={scriptOf(p ? p.name : null)} className="ez:name-2 ez:text-site-item ez:font-normal ez:text-fg">{p ? p.name : <Bar />}</span>
             <span className="ez:mt-site-text ez:text-site-section ez:text-fg">{p ? <Won value={p.price} /> : <BlankPrice className="ez:font-normal" />}</span>
             <Includes lines={includesOf(p)} />
             {p && (

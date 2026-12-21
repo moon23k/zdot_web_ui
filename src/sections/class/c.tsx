@@ -243,9 +243,7 @@ function ClassTile({ item, eager }: { item: ClassCard; eager?: boolean }) {
   const label = [item.kind, item.sample && "예시"].filter(Boolean).join(" · ");
   return (
     <NextLink href={item.href ?? `/products/${item.id}`} data-slot="class-card" data-sample={item.sample ? "" : undefined} className={cn("ez:group ez:flex ez:min-w-0 ez:flex-col ez:text-fg ez:no-underline", focusRing)}>
-      <div className="ez:rounded-md ez:bg-surface-alt ez:p-3 ez:md:p-4.5">
-        <Photo src={item.image} alt={item.name} preload={eager} sizes={CARD_SIZES} className="ez:aspect-[4/3] ez:rounded-sm ez:bg-surface" />
-      </div>
+      <Photo src={item.image} alt={item.name} preload={eager} sizes={CARD_SIZES} className="ez:aspect-[4/3] ez:rounded-md ez:bg-surface-alt" />
       <div className="ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-baseline ez:gap-x-3 ez:gap-y-site-text ez:px-1 ez:pt-site-box">
         <span data-script={scriptOf(item.name)} className="ez:truncate ez:text-site-lead ez:font-normal ez:group-hover:underline ez:underline-offset-4">{item.name}</span>
         {label ? <span className="ez:justify-self-end ez:text-site-small ez:text-muted">{label}</span> : <span />}
@@ -260,9 +258,7 @@ function ClassTile({ item, eager }: { item: ClassCard; eager?: boolean }) {
 function BlankClassTile({ className }: { className?: string }) {
   return (
     <div className={cn("ez:flex ez:min-w-0 ez:flex-col", className)}>
-      <div className="ez:rounded-md ez:bg-surface-alt ez:p-3 ez:md:p-4.5">
-        <Photo src={null} alt="" className="ez:aspect-[4/3] ez:rounded-sm ez:bg-surface" />
-      </div>
+      <Photo src={null} alt="" className="ez:aspect-[4/3] ez:rounded-md ez:bg-surface-alt" />
       <div className="ez:grid ez:gap-2 ez:px-1 ez:pt-site-box ez:text-site-lead">
         <Bar />
         <Bar size="short" />

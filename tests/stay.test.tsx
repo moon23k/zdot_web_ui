@@ -118,7 +118,7 @@ describe("stay shared wording", () => {
   it("writes dates, prices and states the same way for every design", () => {
     expect(stayDate("2026-12-12")).toBe("12.12 (토)");
     const views = staySearched.map(roomView);
-    expect(views.map(roomNotes)).toEqual([["1실 남음"], ["2실 남음"], ["예약 마감"], ["2박부터"]]);
+    expect(views.map(roomNotes)).toEqual([["잔여 1실"], ["잔여 2실"], ["예약 마감"], ["2박부터"]]);
     expect(stayRooms.map(roomView).map((v) => v.from)[1]).toBe("1박 180,000원부터");
     expect(stayRooms.map(roomView).map(roomNotes)[2]).toEqual([`${dayLabel(kstToday(), "date")} 잔여 0실`]);
     expect(stayNav(["hero", "reviews"]).map((n) => n.label)).toEqual(["객실", "후기"]);

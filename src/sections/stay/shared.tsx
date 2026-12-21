@@ -158,7 +158,7 @@ export function roomView(room: Room): RoomView {
       ? {
           price: won(stay.total),
           nights: `${stay.nights}박`,
-          left: stay.state === "open" ? `${stay.left}실 남음` : null,
+          left: stay.state === "open" ? `잔여 ${stay.left}실` : null,
           state: stay.state,
           note: quoteNote(room),
         }

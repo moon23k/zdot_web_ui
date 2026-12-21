@@ -50,7 +50,6 @@ export interface Schemas {
   ClaimItemOut: {
     order_item_id: string;
     quantity: number;
-    target_variant_id?: string | null;
   };
   ClaimKind: "cancel" | "exchange" | "return";
   ClaimOut: {
@@ -81,8 +80,6 @@ export interface Schemas {
     created_at: string;
     preview?: Schemas["RefundPreview"] | null;
     exchange_fee: number;
-    exchange_payment: "none" | "open" | "paid" | "canceled" | "expired";
-    exchange_pay_url?: string | null;
     return_tracking?: Schemas["ReturnTrackingOut"] | null;
   };
   ClaimPreviewOut: {
@@ -227,7 +224,6 @@ export interface Schemas {
     status: Schemas["ClaimStatus"];
     created_at: string;
     resolved_at: string | null;
-    exchange_payment: "none" | "open" | "paid" | "canceled" | "expired";
   };
   OrderItemOut: {
     id: string;

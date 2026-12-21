@@ -10,7 +10,7 @@ export function BestGrid({ data, grid }: SectionProps<"best_grid">) {
   const items = data.items ?? [];
   if (!items.length) {
     return (
-      <section data-slot="best-grid" data-blank="" className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-9">
+      <section data-slot="best-grid" data-blank="" className="ez:grid ez:gap-site-title ez:text-fg">
         <h2 data-el="title" className="ez:m-0 ez:text-site-section">{SHOP_TITLE.best}</h2>
         <div className="ez:grid ez:grid-cols-2 ez:gap-gutter ez:md:grid-cols-4">
           {[0, 1, 2, 3].map((i) => (
@@ -25,7 +25,7 @@ export function BestGrid({ data, grid }: SectionProps<"best_grid">) {
     );
   }
   return (
-    <section data-slot="best-grid" className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-9">
+    <section data-slot="best-grid" className="ez:grid ez:gap-site-title ez:text-fg">
       <div className="ez:flex ez:items-end ez:justify-between ez:gap-3">
         <h2 data-el="title" className="ez:m-0 ez:text-site-section">{SHOP_TITLE.best}</h2>
         <NextLink href={BEST_HREF} className="ez:shrink-0 ez:text-site-small ez:text-fg">
@@ -41,7 +41,7 @@ export function guideRows(data: SectionProps<"shop_guide">["data"], shipping: Se
   const fee = shipping ? (shipping.base_fee ? won(shipping.base_fee) : "무료") : null;
   const free = shipping?.free_threshold ? `${won(shipping.free_threshold)} 이상 무료` : null;
   return {
-    delivery: shipping ? { label: "배송비", value: [fee, free].filter(Boolean).join(" · ") } : null,
+    delivery: shipping ? { label: "배송비", value: [fee, free].filter(Boolean).join("\u00a0· ") } : null,
     exchange: shipping ? { label: "교환 배송비", value: won(shipping.exchange_fee) } : null,
     returns: shipping ? { label: "반품 배송비", value: won(shipping.return_fee), days: shipping.return_days, href: data.returns ?? null } : null,
     center: data.phone ? { label: "고객센터", value: data.phone, href: `tel:${data.phone}`, hours: data.hours ?? null } : null,

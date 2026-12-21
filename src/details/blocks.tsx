@@ -31,7 +31,7 @@ function ShipLine({ data, variant }: DetailBlockProps) {
   const text = variant === "status" ? [data.status, data.ship].filter(Boolean).join(" · ") : data.ship;
   if (!text) return null;
   return (
-    <p className="ez:m-0 ez:inline-flex ez:items-center ez:gap-1.5 ez:text-site-small ez:font-normal ez:text-primary">
+    <p className="ez:m-0 ez:inline-flex ez:items-center ez:gap-x-1.5 ez:text-site-small ez:font-normal ez:text-primary">
       <span aria-hidden="true" className="ez:size-1.25 ez:rounded-full ez:bg-primary" />
       {text}
     </p>
@@ -91,7 +91,7 @@ function ClassSummary({ data, variant }: DetailBlockProps) {
       <h1 data-script={scriptOf(data.title)} className="ez:m-0 ez:font-display ez:font-title ez:text-site-section">{data.title}</h1>
       <ul className={cn("ez:m-0 ez:grid ez:list-none ez:gap-2 ez:p-0", variant === "cells" ? "ez:grid-cols-2 ez:md:grid-cols-5" : "ez:grid-cols-2 ez:md:grid-cols-4")}>
         {(data.rows ?? []).map((r, i) => (
-          <li key={i} className="ez:grid ez:gap-0.5 ez:rounded-md ez:bg-surface ez:p-3">
+          <li key={i} className="ez:grid ez:gap-site-text ez:rounded-md ez:bg-surface ez:p-3">
             <span className="ez:text-site-small ez:text-muted">{r.label}</span>
             <strong>{r.value}</strong>
           </li>
@@ -157,7 +157,7 @@ function Cohorts({ data }: DetailBlockProps) {
       <Title>모집 중인 반</Title>
       <Cols m={1} pc={3}>
         {cohorts.map((c) => (
-          <div key={c.title} className="ez:grid ez:content-start ez:gap-1.5 ez:rounded-md ez:border ez:border-solid ez:border-primary-border ez:p-4">
+          <div key={c.title} className="ez:grid ez:content-start ez:gap-site-text ez:rounded-md ez:border ez:border-solid ez:border-primary-border ez:p-4">
             <strong className="ez:font-normal">{c.title}</strong>
             <span className="ez:text-site-small ez:text-muted">{`${c.period} · ${c.count}`}</span>
             <SessionStatus session={{ id: c.title, date: "", time: "", name: "", status: c.status, seats_left: c.seats_left }} />
@@ -232,7 +232,7 @@ function Availability({ data }: DetailBlockProps) {
           <li
             key={d.day}
             className={cn(
-              "ez:grid ez:gap-0.5 ez:rounded-sm ez:py-1.5",
+              "ez:grid ez:gap-1 ez:rounded-sm ez:py-2",
               d.state === "picked" ? "ez:bg-point-soft ez:font-medium ez:text-primary ez:shadow-[inset_0_0_0_1px_var(--ezd-primary)]" : "ez:bg-transparent",
               d.state === "closed" && "ez:text-muted ez:line-through",
             )}
@@ -270,7 +270,7 @@ function RoomInfo({ data }: DetailBlockProps) {
 function CaseInfo({ data }: DetailBlockProps) {
   if (!data.title) return null;
   return (
-    <div data-slot="case-info" className="ez:grid ez:gap-7 ez:text-fg">
+    <div data-slot="case-info" className="ez:grid ez:gap-6 ez:text-fg">
       <h1 data-script={scriptOf(data.title)} className="ez:m-0 ez:font-display ez:font-title ez:text-site-section">{data.title}</h1>
       {data.status && <span data-script={scriptOf(data.status)} className="ez:text-site-small ez:text-muted">{data.status}</span>}
       <Rows rows={data.rows ?? []} />

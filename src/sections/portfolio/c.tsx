@@ -41,7 +41,7 @@ const quiet = cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 const out = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 function caseLine(c: Case): string {
-  return [c.category, c.meta].filter((v): v is string => Boolean(v?.trim())).join(" · ");
+  return [c.category, c.meta].filter((v): v is string => Boolean(v?.trim())).join("\u00a0· ");
 }
 
 export function Header({ name, logoUrl, nav }: PortfolioHeaderProps) {

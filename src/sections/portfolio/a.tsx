@@ -45,7 +45,7 @@ const outline = cn(
 const out = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 function caseMeta(c: Case): string {
-  return [c.category, c.meta].filter((v): v is string => Boolean(v?.trim())).join(" · ");
+  return [c.category, c.meta].filter((v): v is string => Boolean(v?.trim())).join("\u00a0· ");
 }
 
 export function Header({ name: storeName, logoUrl, nav, links }: PortfolioHeaderProps) {
@@ -57,9 +57,9 @@ export function Header({ name: storeName, logoUrl, nav, links }: PortfolioHeader
         </NextLink>
         {(nav.length > 0 || links.length > 0) && (
           <nav aria-label="주요 메뉴" className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-5 ez:whitespace-nowrap ez:text-site-small ez:font-normal ez:md:gap-8">
-            <PortfolioNavLinks items={nav} className={cn(plain, "ez:py-1.5")} />
+            <PortfolioNavLinks items={nav} className={cn(plain, "ez:py-2")} />
             {links.map((l) => (
-              <a key={l.key} href={l.href} {...out} className={cn(quiet, "ez:py-1.5 ez:max-md:hidden")}>
+              <a key={l.key} href={l.href} {...out} className={cn(quiet, "ez:py-2 ez:max-md:hidden")}>
                 {l.label}
               </a>
             ))}

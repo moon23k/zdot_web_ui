@@ -52,7 +52,7 @@ export function DepositInfo({ deposit }: { deposit: Schemas["DepositOut"] }) {
       data-slot="deposit-info"
       className="ez:grid ez:gap-2 ez:rounded-md ez:border ez:border-solid ez:border-primary-border ez:p-4 ez:text-site-small"
     >
-      <dl className="ez:m-0 ez:grid ez:grid-cols-[auto_1fr] ez:gap-x-4 ez:gap-y-1.5">
+      <dl className="ez:m-0 ez:grid ez:grid-cols-[auto_1fr] ez:gap-x-4 ez:gap-y-site-text">
         <dt className="ez:text-muted">입금 기한</dt>
         <dd className="ez:m-0">{kstDueTime(deposit.due_at)}</dd>
         <dt className="ez:text-muted">은행</dt>
@@ -63,7 +63,7 @@ export function DepositInfo({ deposit }: { deposit: Schemas["DepositOut"] }) {
           <button
             type="button"
             onClick={copy}
-            className="ez:cursor-pointer ez:rounded-md ez:border ez:border-solid ez:border-primary-border ez:bg-transparent ez:px-2 ez:py-0.5 ez:text-site-small ez:text-fg"
+            className="ez:cursor-pointer ez:rounded-md ez:border ez:border-solid ez:border-primary-border ez:bg-transparent ez:px-2 ez:py-1 ez:text-site-small ez:text-fg"
           >
             복사
           </button>

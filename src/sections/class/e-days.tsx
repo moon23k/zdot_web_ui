@@ -45,7 +45,7 @@ function group(sessions: Session[]): { key: string; label: string; sessions: Ses
 export function Seats({ v }: { v: SessionView }) {
   if (!v.seats) return null;
   return (
-    <span className={cn("ez:inline-flex ez:items-center ez:gap-1.5 ez:text-site-small ez:whitespace-nowrap", tone(v))}>
+    <span className={cn("ez:inline-flex ez:items-center ez:gap-x-1.5 ez:text-site-small ez:whitespace-nowrap", tone(v))}>
       <span aria-hidden="true" className="ez:size-1.5 ez:shrink-0 ez:rounded-full ez:bg-current" />
       {v.seats}
     </span>
@@ -59,10 +59,10 @@ function Row({ session }: { session: Session }) {
     <li
       data-slot="session-row"
       data-full={v.full || undefined}
-      className="ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-x-4 ez:gap-y-1.5 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-4 ez:lg:min-h-24 ez:lg:grid-cols-[6.875rem_minmax(0,1fr)_11.25rem_11.25rem_8.75rem_6.25rem] ez:lg:gap-x-0 ez:lg:py-0"
+      className="ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-x-4 ez:gap-y-site-text ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-4 ez:lg:min-h-24 ez:lg:grid-cols-[6.875rem_minmax(0,1fr)_11.25rem_11.25rem_8.75rem_6.25rem] ez:lg:gap-x-0 ez:lg:py-0"
     >
       <span className="ez:col-span-2 ez:text-site-item ez:text-muted ez:lg:col-span-1">{v.time}</span>
-      <span className="ez:grid ez:min-w-0 ez:gap-1.5 ez:lg:pr-6">
+      <span className="ez:grid ez:min-w-0 ez:gap-site-text ez:lg:pr-6">
         <span data-script={scriptOf(v.name)} className={cn("ez:truncate ez:text-site-heading", v.full ? "ez:text-muted" : "ez:text-fg")}>{v.name}</span>
         <span className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-3 ez:gap-y-1 ez:lg:hidden">
           {spec && <span data-script={scriptOf(spec)} className="ez:text-site-small ez:text-site-off">{spec}</span>}
@@ -93,7 +93,7 @@ export function SessionGroups({ sessions, id, labels = true }: { sessions: Sessi
     <div id={id} className="ez:grid">
       {group(sessions).map((g) => (
         <div key={g.key} className="ez:grid">
-          {labels && <h3 className="ez:m-0 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:pt-6 ez:pb-2.5 ez:font-body ez:text-site-small ez:font-normal ez:text-site-off">{g.label}</h3>}
+          {labels && <h3 className="ez:m-0 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:pt-6 ez:pb-3 ez:font-body ez:text-site-small ez:font-normal ez:text-site-off">{g.label}</h3>}
           <ul className="ez:m-0 ez:list-none ez:p-0">
             {g.sessions.map((s) => (
               <Row key={s.id} session={s} />
@@ -116,7 +116,7 @@ export function DayStrip({ sessions, heading, more }: { sessions: Session[]; hea
   const shown = groups.flatMap((g) => g.sessions);
   return (
     <>
-      <div className="ez:mb-7 ez:flex ez:flex-wrap ez:items-baseline ez:justify-between ez:gap-x-8 ez:gap-y-3">
+      <div className="ez:mb-site-title ez:flex ez:flex-wrap ez:items-baseline ez:justify-between ez:gap-x-8 ez:gap-y-3">
         {heading}
         <div className="ez:flex ez:items-center ez:gap-4">
           <span className="ez:flex ez:items-center">
@@ -143,7 +143,7 @@ export function DayStrip({ sessions, heading, more }: { sessions: Session[]; hea
               aria-controls={id}
               aria-label={`${d.month}월 ${d.date}일 ${d.weekday}요일${d.count ? `, 수업 ${d.count}개` : ""}`}
               className={cn(
-                "ez:flex ez:h-18 ez:min-w-0 ez:flex-col ez:items-center ez:justify-center ez:gap-0.5 ez:border-0 ez:bg-transparent ez:px-0 ez:font-body ez:cursor-pointer ez:disabled:cursor-default ez:lg:h-23 ez:lg:items-start ez:lg:pl-5",
+                "ez:flex ez:h-18 ez:min-w-0 ez:flex-col ez:items-center ez:justify-center ez:gap-site-text ez:border-0 ez:bg-transparent ez:px-0 ez:font-body ez:cursor-pointer ez:disabled:cursor-default ez:lg:h-23 ez:lg:items-start ez:lg:pl-5",
                 i > 0 && "ez:border-l ez:border-solid ez:border-hairline",
                 on && "ez:fx-tab ez:bg-select",
                 insetRing,

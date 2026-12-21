@@ -63,7 +63,7 @@ export function ClaimStatus({ claims, action }: { claims: ClaimView[]; action?: 
           const closed = CLOSED.includes(c.status);
           const note = c.status === "rejected" ? c.reject_reason : c.approve_note;
           return (
-            <li key={c.id} className="ez:grid ez:gap-1 ez:border-0 ez:border-b ez:border-solid ez:border-primary-border ez:py-3.5">
+            <li key={c.id} className="ez:grid ez:gap-1 ez:border-0 ez:border-b ez:border-solid ez:border-primary-border ez:py-4">
               <span className="ez:flex ez:items-baseline ez:justify-between ez:gap-3">
                 <strong className={cn("ez:font-medium", closed ? "ez:text-fg" : "ez:text-primary")}>{STATUS[c.kind][c.status]}</strong>
                 <span className="ez:text-site-small ez:text-muted">

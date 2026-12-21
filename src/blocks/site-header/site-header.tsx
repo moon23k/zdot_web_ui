@@ -136,7 +136,7 @@ export function SiteHeader({
           </span>
           {actions}
         </div>
-        <nav aria-label="주요 메뉴" className="ez:flex ez:min-h-13 ez:items-end ez:justify-center ez:gap-11 ez:border-0 ez:border-y ez:border-solid ez:border-site-line ez:pb-1 ez:text-site-lead ez:max-lg:hidden">
+        <nav aria-label="주요 메뉴" className="ez:flex ez:min-h-13 ez:items-end ez:justify-center ez:gap-x-11 ez:border-0 ez:border-y ez:border-solid ez:border-site-line ez:pb-1 ez:text-site-lead ez:max-lg:hidden">
           {nav}
         </nav>
       </header>
@@ -146,7 +146,7 @@ export function SiteHeader({
           <div className={cn(row, split ? "ez:lg:grid-cols-[minmax(0,1fr)_max-content_minmax(max-content,1fr)]" : "ez:lg:grid-cols-[minmax(max-content,1fr)_minmax(0,max-content)_minmax(max-content,1fr)]")}>
             {split ? (
               <>
-                <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-9 ez:overflow-hidden ez:whitespace-nowrap ez:text-site-lead ez:max-lg:hidden">
+                <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-x-9 ez:overflow-hidden ez:whitespace-nowrap ez:text-site-lead ez:max-lg:hidden">
                   {nav}
                 </nav>
                 <span className="ez:min-w-0 ez:max-lg:order-first ez:lg:justify-self-center">

@@ -57,7 +57,7 @@ export function BuyBox({
   const base = Math.min(...(prices.length ? prices : [unit]));
   const sale = from === null ? discountRate(product.list_price, unit) : 0;
   return (
-    <form data-slot="buy-box" action={add} className="ez:grid ez:gap-7 ez:text-fg">
+    <form data-slot="buy-box" action={add} className="ez:grid ez:gap-6 ez:text-fg">
       <div className="ez:grid ez:gap-3">
         {sample && <span className="ez:text-site-small ez:text-muted">예시</span>}
         {upcoming && (
@@ -152,11 +152,11 @@ export function BuyBox({
         </div>
       ) : selling ? (
         <>
-          <div className="ez:grid ez:gap-2 ez:border-0 ez:border-y ez:border-solid ez:border-site-line ez:py-4.5">
+          <div className="ez:grid ez:gap-2 ez:border-0 ez:border-y ez:border-solid ez:border-site-line ez:py-4">
             <div className="ez:flex ez:flex-wrap ez:items-center ez:justify-between ez:gap-3">
               <Quantity value={quantity} onChange={setQuantity} />
               {quantity > 1 && (
-                <p className="ez:m-0 ez:flex ez:items-baseline ez:gap-3.5">
+                <p className="ez:m-0 ez:flex ez:items-baseline ez:gap-x-3.5">
                   <span className="ez:text-site-small ez:text-muted">총 상품 금액</span>
                   <strong className="ez:text-site-heading ez:font-medium ez:whitespace-nowrap"><Won amount={unit * quantity} /></strong>
                 </p>

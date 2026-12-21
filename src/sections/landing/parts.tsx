@@ -40,7 +40,7 @@ export function InfoList({ rows }: { rows: { label: string; value: ReactNode }[]
   return (
     <dl className={cn(rule, "ez:m-0 ez:grid ez:border-t")}>
       {rows.map((r) => (
-        <div key={r.label} className={cn(rule, "ez:grid ez:grid-cols-[minmax(0,8rem)_minmax(0,1fr)] ez:gap-4 ez:border-b ez:py-3.5")}>
+        <div key={r.label} className={cn(rule, "ez:grid ez:grid-cols-[minmax(0,8rem)_minmax(0,1fr)] ez:gap-4 ez:border-b ez:py-4")}>
           <dt className="ez:font-normal ez:text-fg">{r.label}</dt>
           <dd className="ez:m-0 ez:min-w-0 ez:text-fg">{r.value}</dd>
         </div>
@@ -186,7 +186,7 @@ export function MenuBlock({ data, title, id }: SectionProps<"menu"> & { title: s
       {empty ? (
         <dl className={cn(rule, "ez:m-0 ez:border-t")}>
           {[0, 1, 2].map((i) => (
-            <div key={i} className={cn(rule, "ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:border-b ez:py-3.5")}>
+            <div key={i} className={cn(rule, "ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:border-b ez:py-4")}>
               <dt>
                 <Bar size="long" />
               </dt>

@@ -32,7 +32,7 @@ function discount(p: ProductSummary): number {
 }
 
 function cols(grid: GridSpec | undefined, count: number): string {
-  return cn("ez:grid ez:gap-x-gutter ez:gap-y-10 ez:lg:gap-y-14", { 1: "ez:grid-cols-1", 2: "ez:grid-cols-2", 3: "ez:grid-cols-3" }[grid?.m ?? 2], pcCols(grid?.pc ?? 4, count));
+  return cn("ez:grid ez:gap-x-gutter ez:gap-y-10 ez:lg:gap-y-12", { 1: "ez:grid-cols-1", 2: "ez:grid-cols-2", 3: "ez:grid-cols-3" }[grid?.m ?? 2], pcCols(grid?.pc ?? 4, count));
 }
 
 function Head({ title, count, aside }: { title: string; count?: number; aside?: ReactNode }) {
@@ -70,14 +70,14 @@ function ShowcaseCard({ product, ratio, index }: { product: ProductSummary; rati
           )}
         </Shot>
       </NextLink>
-      <div className="ez:grid ez:gap-3.5">
+      <div className="ez:grid ez:gap-3">
         <div className="ez:flex ez:items-baseline ez:justify-between ez:gap-4">
           <NextLink data-script={scriptOf(product.name)} href={href} className="ez:line-clamp-2 ez:text-site-item ez:text-fg ez:no-underline ez:hover:underline ez:underline-offset-4">
             {product.name}
           </NextLink>
           <span className="ez:shrink-0 ez:text-site-lead ez:font-normal"><Won amount={product.sale_price} /></span>
         </div>
-        <div className="ez:flex ez:min-h-6 ez:items-center ez:justify-between ez:gap-3 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-3.5 ez:text-site-small">
+        <div className="ez:flex ez:min-h-6 ez:items-center ez:justify-between ez:gap-3 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-3 ez:text-site-small">
           {product.sold_out ? (
             <span className="ez:text-muted">품절</span>
           ) : sale > 0 ? (
@@ -104,7 +104,7 @@ function StoreCard({ product, ratio, index }: { product: ProductSummary; ratio: 
       className={cn("ez:group ez:flex ez:flex-col ez:gap-3 ez:text-fg ez:no-underline", focusRing)}
     >
       <Shot product={product} ratio={ratio} index={index} />
-      <span className="ez:flex ez:flex-col ez:gap-0.5">
+      <span className="ez:flex ez:flex-col ez:gap-site-text">
         {product.sample && <span className="ez:text-site-small ez:text-muted">예시</span>}
         <span data-script={scriptOf(product.name)} className="ez:line-clamp-2 ez:text-site-lead ez:group-hover:underline ez:underline-offset-4">{product.name}</span>
         <span className="ez:flex ez:items-baseline ez:gap-2 ez:whitespace-nowrap">
@@ -118,7 +118,7 @@ function StoreCard({ product, ratio, index }: { product: ProductSummary; ratio: 
 
 function BlankGrid({ title, grid }: { title: string; grid?: GridSpec }) {
   return (
-    <section data-slot="product-grid" data-blank="" className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-9">
+    <section data-slot="product-grid" data-blank="" className="ez:grid ez:gap-site-title ez:text-fg">
       <Title>{title}</Title>
       <Cols m={grid?.m ?? 2} pc={grid?.pc ?? 4}>
         {Array.from({ length: grid?.pc ?? 4 }, (_, i) => (
@@ -151,7 +151,7 @@ export function ProductList({ context, grid, variant }: SectionProps<"product_gr
   const ratio = grid?.ratio ?? 0.8;
   if (variant === "gallery") {
     return (
-      <section data-slot="product-grid" data-variant="gallery" className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-9">
+      <section data-slot="product-grid" data-variant="gallery" className="ez:grid ez:gap-site-title ez:text-fg">
         <div className="ez:flex ez:items-end ez:justify-between ez:gap-3">
           <h2 data-el="title" className="ez:m-0 ez:text-site-section">신상품</h2>
           <AllLink />
@@ -162,7 +162,7 @@ export function ProductList({ context, grid, variant }: SectionProps<"product_gr
   }
   if (variant === "showcase") {
     return (
-      <section data-slot="product-grid" data-variant="showcase" className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-9">
+      <section data-slot="product-grid" data-variant="showcase" className="ez:grid ez:gap-site-title ez:text-fg">
         <Head title="신상품" count={count} aside={more ? <AllLink /> : undefined} />
         <div className={cols(grid, shown.length)}>
           {shown.map((p, i) => (
@@ -174,7 +174,7 @@ export function ProductList({ context, grid, variant }: SectionProps<"product_gr
   }
   if (variant === "store") {
     return (
-      <section data-slot="product-grid" data-variant="store" className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-7">
+      <section data-slot="product-grid" data-variant="store" className="ez:grid ez:gap-site-title ez:text-fg">
         <Head
           title="전체 상품"
           count={count}
@@ -204,7 +204,7 @@ export function ProductList({ context, grid, variant }: SectionProps<"product_gr
     );
   }
   return (
-    <section data-slot="product-grid" data-variant="line" className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-9">
+    <section data-slot="product-grid" data-variant="line" className="ez:grid ez:gap-site-title ez:text-fg">
       <Head title="신상품" count={count} aside={<AllLink />} />
       <ProductGrid products={shown} eager={2} grid={grid} fit />
     </section>

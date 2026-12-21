@@ -15,7 +15,7 @@ import { scriptOf } from "../../utils/writing";
 
 export { AuroraFooter as Footer, AuroraHeader as Header } from "../place/d-parts";
 
-const card = cn(glass, "ez:grid ez:min-w-0 ez:content-start ez:gap-3 ez:fx-round-md ez:px-7 ez:pt-7 ez:pb-8");
+const card = cn(glass, "ez:grid ez:min-w-0 ez:content-start ez:gap-3 ez:fx-round-md ez:px-7 ez:pt-8 ez:pb-8");
 
 const price = "ez:m-0 ez:text-site-page-sm";
 
@@ -30,7 +30,7 @@ export function Menu({ data }: SectionProps<"menu">) {
   const rest = menuItems(listed);
   const shown: (MenuItem | null)[] = items.length ? rest : [null, null, null, null];
   return (
-    <section data-slot="menu" id={OFFICE_ID.services} data-blank={items.length ? undefined : ""} className="ez:grid ez:gap-9 ez:text-fg">
+    <section data-slot="menu" id={OFFICE_ID.services} data-blank={items.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       <Head title={OFFICE_TITLE.services} />
       <MenuPhotos items={pictured} look={auroraMenuLook} />
       {shown.length > 0 && (
@@ -61,14 +61,14 @@ export function Menu({ data }: SectionProps<"menu">) {
 }
 
 function caseLine(c: Case): string {
-  return [c.category, c.scope ?? c.meta].filter((v): v is string => Boolean(v?.trim())).join(" · ");
+  return [c.category, c.scope ?? c.meta].filter((v): v is string => Boolean(v?.trim())).join("\u00a0· ");
 }
 
 export function Cases({ data }: SectionProps<"case_grid">) {
   const cases = data.cases ?? [];
   const shown: (Case | null)[] = cases.length ? cases : [null, null, null];
   return (
-    <section data-slot="case-grid" id={OFFICE_ID.cases} data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-9 ez:text-fg">
+    <section data-slot="case-grid" id={OFFICE_ID.cases} data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       <Head title={OFFICE_TITLE.cases} />
       <ul className="ez:m-0 ez:grid ez:list-none ez:gap-x-6 ez:gap-y-10 ez:p-0 ez:md:grid-cols-2 ez:lg:grid-cols-3">
         {shown.map((c, i) => {

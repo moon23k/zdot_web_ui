@@ -76,7 +76,7 @@ export function CartView({
     return [ok, lines.filter((l) => !ok.includes(l))];
   }, [lines]);
   const head = (
-    <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-6 ez:pb-10 ez:lg:pb-14">
+    <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-6 ez:pb-10 ez:lg:pb-12">
       <h1 className="ez:m-0 ez:text-site-page">
         장바구니
       </h1>

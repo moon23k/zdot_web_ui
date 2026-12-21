@@ -9,7 +9,7 @@ export function Amenities({ data, variant }: SectionProps<"amenities">) {
       <Split slot="amenities" id="amenities" title="편의시설" blank={!items.length}>
         <ul className="ez:m-0 ez:grid ez:list-none ez:gap-x-6 ez:p-0 ez:md:grid-cols-3">
           {(items.length ? items : [null, null, null]).map((it, i) => (
-            <li key={it?.name ?? i} className="ez:flex ez:items-baseline ez:justify-between ez:gap-3 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:py-4.5">
+            <li key={it?.name ?? i} className="ez:flex ez:items-baseline ez:justify-between ez:gap-3 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:py-4">
               <span>{it ? it.name : <Bar />}</span>
               {it?.group && <span data-script={scriptOf(it.group)} className="ez:text-site-small ez:text-muted">{it.group}</span>}
             </li>
@@ -20,11 +20,11 @@ export function Amenities({ data, variant }: SectionProps<"amenities">) {
   }
   const empty = !items.length;
   return (
-    <section data-slot="amenities" id="amenities" data-blank={empty ? "" : undefined} className="ez:grid ez:gap-6 ez:text-fg ez:lg:grid-cols-[4fr_8fr]">
+    <section data-slot="amenities" id="amenities" data-blank={empty ? "" : undefined} className="ez:grid ez:gap-x-6 ez:gap-y-site-title ez:text-fg ez:lg:grid-cols-[4fr_8fr]">
       <h2 data-el="title" className="ez:m-0 ez:text-site-section">편의시설</h2>
       <ul className="ez:m-0 ez:grid ez:min-w-0 ez:list-none ez:grid-cols-2 ez:gap-x-6 ez:p-0 ez:md:grid-cols-4">
         {(empty ? [null, null, null, null] : items).map((it, i) => (
-          <li key={it?.name ?? i} className="ez:flex ez:flex-col ez:gap-1.5 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:py-5">
+          <li key={it?.name ?? i} className="ez:flex ez:flex-col ez:gap-site-text ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:py-5">
             <span>{it ? it.name : <Bar />}</span>
             {it?.group && <span data-script={scriptOf(it.group)} className="ez:text-site-small ez:text-muted">{it.group}</span>}
           </li>

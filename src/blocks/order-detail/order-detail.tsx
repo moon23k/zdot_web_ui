@@ -137,7 +137,7 @@ function ShipRow({ label, end, children }: { label: string; end?: ReactNode; chi
   return (
     <div className={row}>
       <dt className="ez:text-site-small ez:text-muted">{label}</dt>
-      <dd className="ez:m-0 ez:flex ez:min-w-0 ez:items-center ez:justify-between ez:gap-3 ez:py-3 ez:text-site-body ez:text-fg">
+      <dd className="ez:m-0 ez:flex ez:min-w-0 ez:flex-wrap ez:items-center ez:justify-between ez:gap-3 ez:py-3 ez:text-site-body ez:text-fg">
         <span className="ez:min-w-0">{children}</span>
         {end}
       </dd>
@@ -182,7 +182,7 @@ export function OrderDetail({
       className="ez:grid ez:gap-5 ez:text-fg ez:lg:grid-cols-[minmax(0,1fr)_320px] ez:lg:items-start ez:lg:gap-x-10"
     >
       <div className="ez:contents ez:lg:grid ez:lg:min-w-0 ez:lg:gap-5">
-        <header className="ez:grid ez:gap-0.5">
+        <header className="ez:grid ez:gap-site-text">
           <div className="ez:flex ez:items-baseline ez:justify-between ez:gap-3">
             <h1 className="ez:m-0 ez:font-body ez:text-site-body ez:font-normal">{kstDate(order.created_at)} 주문</h1>
             <span className={cn("ez:text-site-small", partial ? "ez:text-primary" : statusTone(order.status))}>
@@ -213,7 +213,7 @@ export function OrderDetail({
                 key={status}
                 aria-current={i === step ? "step" : undefined}
                 className={cn(
-                  "ez:relative ez:grid ez:justify-items-center ez:gap-1.5 ez:text-site-small",
+                  "ez:relative ez:grid ez:justify-items-center ez:gap-2 ez:text-site-small",
                   i === step ? "ez:text-primary" : "ez:text-muted",
                 )}
               >
@@ -263,12 +263,12 @@ export function OrderDetail({
             </p>
           )}
           {order.pickup && (
-            <div data-slot="pickup-place" className="ez:grid ez:gap-0.5">
+            <div data-slot="pickup-place" className="ez:grid ez:gap-site-text">
               <span className="ez:text-site-small ez:text-muted">픽업 장소</span>
               <span>{order.pickup.name}</span>
               <span data-script={scriptOf(order.pickup.address)} className="ez:text-site-small">{order.pickup.address}</span>
               {order.pickup.hours && <span data-script={scriptOf(order.pickup.hours)} className="ez:text-site-small ez:text-muted">{order.pickup.hours}</span>}
-              {hasCoords(order.pickup) && <StoreMap address={order.pickup.address} lat={order.pickup.lat} lng={order.pickup.lng} name={order.pickup.name} logo={order.logo} className="ez:mt-2.5 ez:rounded-md" />}
+              {hasCoords(order.pickup) && <StoreMap address={order.pickup.address} lat={order.pickup.lat} lng={order.pickup.lng} name={order.pickup.name} logo={order.logo} className="ez:mt-3 ez:rounded-md" />}
             </div>
           )}
           {(order.ship_address || order.shipments.length > 0) && (
@@ -297,7 +297,7 @@ export function OrderDetail({
                       )
                     }
                   >
-                    {s.carrier_name ?? s.carrier} {s.tracking_no}
+                    {s.carrier_name ?? s.carrier} <span className="ez:num">{s.tracking_no}</span>
                   </ShipRow>
                 );
               })}

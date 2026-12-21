@@ -24,9 +24,9 @@ export function SessionRow({ session, tone }: { session: Session; tone?: number 
   return (
     <NextLink href={session.href ?? "#"} className={cn(rowGrid, "ez:text-fg ez:no-underline", focusRing)}>
       <Pic src={session.image} ratio={4 / 3} tone={tone} />
-      <span className="ez:grid ez:gap-0.5">
-        <span className="ez:text-site-item">{`${session.date} · ${session.time}`}</span>
-        <span className="ez:text-site-small ez:text-muted">{[session.name, session.length].filter(Boolean).join(" · ")}</span>
+      <span className="ez:grid ez:gap-site-text">
+        <span className="ez:text-site-item">{`${session.date}\u00a0· ${session.time}`}</span>
+        <span className="ez:text-site-small ez:text-muted">{[session.name, session.length].filter(Boolean).join("\u00a0· ")}</span>
       </span>
       <span className="ez:col-span-2 ez:md:col-span-1">
         <SessionStatus session={session} />
@@ -96,13 +96,13 @@ function CohortRow({ s }: { s: Session | null }) {
         <span className={cn(numeral, "ez:text-site-section")}>{s ? (md || s.date) : <Bar size="short" />}</span>
         {wd && <span className="ez:text-site-small ez:text-muted">{`${wd}요일 개강`}</span>}
       </span>
-      <span className="ez:flex ez:min-w-0 ez:flex-col ez:gap-0.5">
+      <span className="ez:flex ez:min-w-0 ez:flex-col ez:gap-site-text">
         <span data-script={scriptOf(s ? s.name : null)} className="ez:text-site-item">{s ? s.name : <Bar />}</span>
         {s && (
-          <span className="ez:text-site-small ez:text-muted ez:lg:hidden">{[wd ? `${wd} · ${s.time}` : s.time, span, seats, s.price].filter(Boolean).join(" · ")}</span>
+          <span className="ez:text-site-small ez:text-muted ez:lg:hidden">{[wd ? `${wd}\u00a0· ${s.time}` : s.time, span, seats, s.price].filter(Boolean).join("\u00a0· ")}</span>
         )}
       </span>
-      <span className="ez:max-lg:hidden">{s ? (wd ? `${wd} · ${s.time}` : s.time) : <Bar size="short" />}</span>
+      <span className="ez:max-lg:hidden">{s ? (wd ? `${wd}\u00a0· ${s.time}` : s.time) : <Bar size="short" />}</span>
       <span className="ez:max-lg:hidden">{s ? span : <Bar size="short" />}</span>
       <span className={cn("ez:text-site-small ez:max-lg:hidden", s && !full && "ez:font-medium ez:text-primary")}>{seats ?? <Bar size="short" />}</span>
       <span className="ez:text-right ez:font-medium ez:max-lg:hidden">{s ? <Won value={s.price} /> : <BlankPrice />}</span>
@@ -121,10 +121,10 @@ function CohortRow({ s }: { s: Session | null }) {
 
 function Cohorts({ title, sessions }: { title: string; sessions: Session[] }) {
   return (
-    <section data-slot="class-schedule" data-variant="upcoming" id="schedule" data-blank={sessions.length ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg">
+    <section data-slot="class-schedule" data-variant="upcoming" id="schedule" data-blank={sessions.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       <Heading count={sessions.length}>{title}</Heading>
       <div>
-        <div aria-hidden="true" className={cn(cohortGrid, "ez:border-0 ez:border-y ez:border-solid ez:border-site-line ez:py-3.5 ez:text-site-small ez:text-muted ez:max-lg:hidden")}>
+        <div aria-hidden="true" className={cn(cohortGrid, "ez:border-0 ez:border-y ez:border-solid ez:border-site-line ez:py-3 ez:text-site-small ez:text-muted ez:max-lg:hidden")}>
           <span>개강</span>
           <span>과정</span>
           <span>요일 · 시간</span>
@@ -147,7 +147,7 @@ export function ClassSchedule({ data, variant }: SectionProps<"class_schedule">)
   const sessions = data.sessions ?? [];
   if (variant === "gallery") {
     return (
-      <section data-slot="class-schedule" data-variant="gallery" id="schedule" data-blank={sessions.length ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-8">
+      <section data-slot="class-schedule" data-variant="gallery" id="schedule" data-blank={sessions.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
         <h2 data-el="title" className="ez:m-0 ez:text-site-section">수업 일정</h2>
         <ul className="ez:m-0 ez:list-none ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:p-0">
           {(sessions.length ? sessions : [null, null, null]).map((s, i) => (
@@ -162,12 +162,12 @@ export function ClassSchedule({ data, variant }: SectionProps<"class_schedule">)
 
 function ClassBox({ c, i }: { c: ClassCard | null; i: number }) {
   const chips = c?.sample ? ["예시", ...(c.chips ?? [])] : c?.chips;
-  const meta = c ? [chips?.join(" · "), c.next].filter(Boolean) : [];
+  const meta = c ? [chips?.join("\u00a0· "), c.next].filter(Boolean) : [];
   const body = (
     <>
       <Pic src={c?.image} ratio={4 / 3} tone={i} className="ez:[&>[data-slot=photo]]:rounded-none" />
       <span className="ez:flex ez:flex-1 ez:flex-col ez:gap-4 ez:p-6">
-        <span className="ez:flex ez:flex-col ez:gap-1.5">
+        <span className="ez:flex ez:flex-col ez:gap-site-text">
           <span data-script={scriptOf(c ? c.name : null)} className="ez:text-site-heading">{c ? c.name : <Bar />}</span>
           {c ? (
             meta.map((m) => (
@@ -184,7 +184,7 @@ function ClassBox({ c, i }: { c: ClassCard | null; i: number }) {
         <span className="ez:mt-auto ez:flex ez:items-center ez:justify-between ez:gap-3 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-4">
           <span className="ez:text-site-item ez:font-medium">{c ? <Won value={c.price} /> : <BlankPrice />}</span>
           {c && (
-            <span className="ez:inline-flex ez:items-center ez:gap-1.5 ez:text-site-small ez:font-medium ez:text-primary">
+            <span className="ez:inline-flex ez:items-center ez:gap-x-1.5 ez:text-site-small ez:font-medium ez:text-primary">
               예약하기
               <Icon name="right" size="sm" />
             </span>
@@ -207,17 +207,17 @@ export function ClassList({ data, variant }: SectionProps<"class_list">) {
   const classes = data.classes ?? [];
   if (variant === "gallery") {
     return (
-      <section data-slot="class-list" data-variant="gallery" id="classes" data-blank={classes.length ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-9">
+      <section data-slot="class-list" data-variant="gallery" id="classes" data-blank={classes.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
         <h2 data-el="title" className="ez:m-0 ez:text-site-section">
           클래스
           {classes.length > 0 && <span className={countSup}>{classes.length}</span>}
         </h2>
-        <div className="ez:grid ez:gap-x-gutter ez:gap-y-10 ez:md:grid-cols-3 ez:lg:gap-y-14">
+        <div className="ez:grid ez:gap-x-gutter ez:gap-y-10 ez:md:grid-cols-3 ez:lg:gap-y-12">
           {(classes.length ? classes : [null, null, null]).map((c, i) => {
             const body = (
               <>
                 <Pic src={c?.image} ratio={4 / 3} tone={i} />
-                <span className="ez:flex ez:flex-col ez:gap-1.5">
+                <span className="ez:flex ez:flex-col ez:gap-site-text">
                   <span data-script={scriptOf(c ? c.name : null)} className="ez:text-site-heading">{c ? c.name : <Bar />}</span>
                   <span className="ez:flex ez:items-baseline ez:justify-between ez:gap-3">
                     <span data-script={scriptOf(c?.next)} className="ez:text-site-small ez:text-muted">{c?.next}</span>
@@ -227,11 +227,11 @@ export function ClassList({ data, variant }: SectionProps<"class_list">) {
               </>
             );
             return c ? (
-              <NextLink key={c.id} href={c.href ?? "#"} className={cn("ez:grid ez:content-start ez:gap-3.5 ez:text-fg ez:no-underline", focusRing)}>
+              <NextLink key={c.id} href={c.href ?? "#"} className={cn("ez:grid ez:content-start ez:gap-3 ez:text-fg ez:no-underline", focusRing)}>
                 {body}
               </NextLink>
             ) : (
-              <div key={i} className="ez:grid ez:content-start ez:gap-3.5">
+              <div key={i} className="ez:grid ez:content-start ez:gap-3">
                 {body}
               </div>
             );
@@ -241,7 +241,7 @@ export function ClassList({ data, variant }: SectionProps<"class_list">) {
     );
   }
   return (
-    <section data-slot="class-list" data-variant="cards" id="classes" data-blank={classes.length ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-8">
+    <section data-slot="class-list" data-variant="cards" id="classes" data-blank={classes.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       <Heading count={classes.length}>클래스</Heading>
       <div className="ez:grid ez:gap-gutter ez:md:grid-cols-2 ez:lg:grid-cols-3">
         {(classes.length ? classes : [null, null, null]).map((c, i) => (
@@ -267,7 +267,7 @@ function GateBox({ g, i }: { g: Gate | null; i: number }) {
       )}
     </>
   );
-  const box = "ez:flex ez:min-h-60 ez:flex-col ez:gap-7 ez:rounded-lg ez:bg-surface ez:p-9 ez:text-fg ez:no-underline";
+  const box = "ez:flex ez:min-h-60 ez:flex-col ez:gap-6 ez:rounded-lg ez:bg-surface ez:p-9 ez:text-fg ez:no-underline";
   return g ? (
     <NextLink href={g.href ?? "#"} className={cn(box, focusRing)}>
       {body}
@@ -281,7 +281,7 @@ export function Gates({ data }: SectionProps<"gates">) {
   const items: Gate[] = data.items ?? [];
   return (
     <section data-slot="gates" id="courses" data-blank={items.length ? undefined : ""} className="ez:mx-[calc(50%-50vw)] ez:bg-surface-alt ez:text-fg">
-      <div className="ez:mx-auto ez:grid ez:max-w-wrap ez:gap-8 ez:px-page ez:py-16 ez:lg:gap-10 ez:lg:py-24">
+      <div className="ez:mx-auto ez:grid ez:max-w-wrap ez:gap-site-title ez:px-page ez:py-16 ez:lg:py-24">
         <Heading>과정</Heading>
         <div className="ez:grid ez:gap-gutter ez:md:grid-cols-3">
           {(items.length ? items.slice(0, 3) : [null, null, null]).map((g, i) => (

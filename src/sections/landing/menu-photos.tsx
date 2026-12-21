@@ -35,7 +35,7 @@ export const auroraMenuLook: MenuPhotoLook = {
 };
 
 export const nightMenuLook: MenuPhotoLook = {
-  list: "ez:grid-cols-2 ez:gap-x-gutter ez:gap-y-11 ez:lg:grid-cols-4",
+  list: "ez:grid-cols-2 ez:gap-x-gutter ez:gap-y-12 ez:lg:grid-cols-4",
   ratio: 1,
   frame: cn(nightHair, "ez:overflow-hidden ez:rounded-lg ez:border ez:bg-surface-alt"),
   row: "ez:gap-3 ez:px-0.5 ez:pt-4",

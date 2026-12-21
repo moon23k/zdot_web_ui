@@ -49,7 +49,7 @@ function Counts({ orders }: { orders: OrderRow[] }) {
           <div
             key={c.label}
             className={cn(
-              "ez:flex ez:min-w-0 ez:flex-col-reverse ez:justify-end ez:gap-1.5 ez:py-5 ez:pl-3 ez:lg:py-6 ez:lg:pl-6",
+              "ez:flex ez:min-w-0 ez:flex-col-reverse ez:justify-end ez:gap-site-text ez:py-5 ez:pl-3 ez:lg:py-6 ez:lg:pl-6",
               i > 0 && "ez:border-0 ez:border-l ez:border-solid ez:border-site-line",
             )}
           >
@@ -95,7 +95,7 @@ export function OrderList({
     );
   }
   return (
-    <div data-slot="order-list" className="ez:grid ez:gap-10 ez:text-fg ez:lg:gap-14">
+    <div data-slot="order-list" className="ez:grid ez:gap-10 ez:text-fg ez:lg:gap-12">
       {counts && orders.some(tracked) && <Counts orders={orders} />}
       <ul className={cn(lineList, "ez:grid ez:gap-5")}>
         {orders.map((o) => {
@@ -104,7 +104,7 @@ export function OrderList({
           const href = orderHref(o.number);
           return (
             <li key={o.number}>
-              <article className="ez:grid ez:gap-6 ez:p-5 ez:md:px-8 ez:md:py-7">
+              <article className="ez:grid ez:gap-6 ez:p-5 ez:md:px-8 ez:md:py-6">
                 <header className="ez:flex ez:items-center ez:justify-between ez:gap-4">
                   <span className="ez:flex ez:min-w-0 ez:flex-wrap ez:items-baseline ez:gap-x-4 ez:gap-y-1">
                     <span className="ez:text-site-item ez:font-normal">{kstDotDate(o.created_at)}</span>
@@ -119,7 +119,7 @@ export function OrderList({
                   </span>
                   <NextLink
                     href={href}
-                    className={clsx("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1.5 ez:text-site-small ez:text-fg ez:no-underline ez:hover:text-muted", focusRing)}
+                    className={clsx("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-x-1.5 ez:text-site-small ez:text-fg ez:no-underline ez:hover:text-muted", focusRing)}
                   >
                     주문 상세
                     <Icon name="next" size="sm" />
@@ -141,9 +141,9 @@ export function OrderList({
                       <span className="ez:text-site-small ez:text-muted">{more > 0 ? `외 ${more}건` : `${o.quantity}개`}</span>
                     )}
                     {canceled ? (
-                      <s className="ez:mt-1.5 ez:text-muted">{won(o.total)}</s>
+                      <s className="ez:mt-site-text ez:text-muted">{won(o.total)}</s>
                     ) : (
-                      <span className="ez:mt-1.5 ez:font-normal"><Won amount={o.total} /></span>
+                      <span className="ez:mt-site-text ez:font-normal"><Won amount={o.total} /></span>
                     )}
                   </span>
                   {o.status === "completed" && (

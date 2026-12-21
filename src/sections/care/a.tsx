@@ -81,7 +81,7 @@ export function Header({ name, logoUrl, phone, nav, links }: CareHeaderProps) {
           <SiteLogo name={name} src={logoUrl} />
         </NextLink>
         <nav aria-label="주요 메뉴" className="ez:ml-auto ez:flex ez:min-w-0 ez:gap-8 ez:whitespace-nowrap ez:font-display ez:text-site-item ez:max-lg:hidden">
-          <CareNavLinks items={nav} className={cn("ez:py-1.5 ez:text-fg ez:no-underline ez:hover:text-muted", focusRing)} />
+          <CareNavLinks items={nav} className={cn("ez:py-2 ez:text-fg ez:no-underline ez:hover:text-muted", focusRing)} />
         </nav>
         {book ? (
           <div className="ez:ml-auto ez:shrink-0 ez:lg:ml-4">
@@ -93,7 +93,7 @@ export function Header({ name, logoUrl, phone, nav, links }: CareHeaderProps) {
           phone && (
             <a
               href={telHref(phone)}
-              className={cn("ez:ml-auto ez:shrink-0 ez:py-1.5 ez:text-site-small ez:text-fg ez:no-underline ez:hover:text-muted ez:lg:ml-4", focusRing)}
+              className={cn("ez:ml-auto ez:shrink-0 ez:py-2 ez:text-site-small ez:text-fg ez:no-underline ez:hover:text-muted ez:lg:ml-4", focusRing)}
             >
               {phone}
             </a>
@@ -356,7 +356,7 @@ export function Footer({ storeName, phone, hours, address, legal, nav, links, te
   const contact = [address, hours && `${CARE_TITLE.hours} ${hours}`].filter((c): c is string => Boolean(c));
   return (
     <footer data-slot="site-footer" className={cn(rule, "ez:border-t ez:text-fg")}>
-      <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-18 ez:pb-12 ez:lg:pt-24 ez:lg:pb-16">
+      <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-16 ez:pb-12 ez:lg:pt-24 ez:lg:pb-16">
         <div className="ez:grid ez:gap-10 ez:text-site-small ez:md:grid-cols-12 ez:md:gap-x-gutter">
           <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-fg ez:md:col-span-5 ez:lg:text-site-title">{storeName}</p>
           {(nav.length > 0 || links.length > 0) && (
@@ -398,7 +398,7 @@ export function Footer({ storeName, phone, hours, address, legal, nav, links, te
             </div>
           )}
         </div>
-        <div className={cn(rule, "ez:mt-18 ez:grid ez:gap-4 ez:border-t ez:pt-6 ez:text-site-small ez:text-muted ez:lg:mt-24")}>
+        <div className={cn(rule, "ez:mt-16 ez:grid ez:gap-4 ez:border-t ez:pt-6 ez:text-site-small ez:text-muted ez:lg:mt-24")}>
           <p data-el="body" className="ez:m-0 ez:max-w-225 ez:leading-relaxed">{legal}</p>
           <nav aria-label={CARE_TITLE.terms} className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2">
             {terms.map((t) => (

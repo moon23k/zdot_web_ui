@@ -29,7 +29,7 @@ export function RequestNote({
       </Field>
     ) : null;
   }
-  const row = "ez:py-2.5";
+  const row = "ez:py-3";
   const options = [...notes.map((note) => ({ value: note, label: CHECKOUT_NOTES[note] })), ...(custom ? [{ value: CUSTOM, label: "직접 입력" }] : [])];
   const chosen = notes.find((note) => note === pick);
   return (

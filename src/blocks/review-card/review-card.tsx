@@ -38,9 +38,8 @@ export function ReviewMeta({
   subClassName?: string;
   className?: string;
 }) {
-  const by = [name, date].filter(Boolean).join(" · ");
   return (
-    <span data-slot="review-meta" className={cn("ez:flex ez:min-w-0 ez:items-center ez:gap-3.5", className)}>
+    <span data-slot="review-meta" className={cn("ez:flex ez:min-w-0 ez:items-center ez:gap-x-3.5", className)}>
       {product && <Photo src={product.cover_url ?? null} alt="" sizes="52px" tone={tone} iconClassName="ez:hidden" className="ez:size-13 ez:shrink-0 ez:rounded-sm" />}
       <span className="ez:flex ez:min-w-0 ez:flex-col ez:text-site-small">
         {product && (
@@ -48,9 +47,10 @@ export function ReviewMeta({
             {product.name}
           </span>
         )}
-        {by && (
-          <span data-script={scriptOf(by)} className={cn("ez:truncate", subClassName)}>
-            {by}
+        {(name || date) && (
+          <span className={cn("ez:flex ez:min-w-0", subClassName)}>
+            {name && <span data-script={scriptOf(name)} className="ez:min-w-0 ez:truncate">{name}</span>}
+            {date && <span className="ez:num ez:shrink-0">{name ? "\u00a0· " : ""}{date}</span>}
           </span>
         )}
       </span>

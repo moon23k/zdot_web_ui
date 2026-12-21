@@ -25,7 +25,7 @@ export function CaseTabs({ title, all, items, className }: { title: ReactNode; a
                 aria-pressed={on === c}
                 onClick={() => setOn(c)}
                 className={cn(
-                  "ez:cursor-pointer ez:appearance-none ez:border-0 ez:bg-transparent ez:p-0 ez:pb-1.5 ez:font-body ez:text-site-body",
+                  "ez:cursor-pointer ez:appearance-none ez:border-0 ez:bg-transparent ez:p-0 ez:pb-2 ez:font-body ez:text-site-body",
                   on === c ? "ez:fx-tab ez:font-medium ez:text-fg" : "ez:font-normal ez:text-muted ez:hover:text-fg",
                   focusRing,
                 )}

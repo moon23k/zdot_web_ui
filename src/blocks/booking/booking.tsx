@@ -104,7 +104,7 @@ export function CardCells({ cells, children }: { cells: { label: string; value: 
     <div className="ez:grid ez:overflow-hidden ez:rounded-sm ez:border ez:border-solid ez:border-site-line">
       <div className="ez:grid ez:grid-cols-2">
         {cells.map((c, i) => (
-          <div key={c.label} className={cn("ez:grid ez:gap-0.5 ez:px-4 ez:py-3", i > 0 && "ez:border-0 ez:border-l ez:border-solid ez:border-site-line")}>
+          <div key={c.label} className={cn("ez:grid ez:gap-site-text ez:px-4 ez:py-3", i > 0 && "ez:border-0 ez:border-l ez:border-solid ez:border-site-line")}>
             <span className="ez:text-site-caption ez:text-muted">{c.label}</span>
             <span className="ez:font-normal">{c.value}</span>
           </div>
@@ -166,7 +166,7 @@ export function TimeTiles({ items, value, onChange, name }: { items: { id: strin
           key={t.id}
           data-choice=""
           className={cn(
-            "ez:grid ez:cursor-pointer ez:gap-0.5 ez:rounded-chip ez:border ez:border-solid ez:border-site-line ez:px-3.5 ez:py-3 ez:text-site-small",
+            "ez:grid ez:cursor-pointer ez:gap-site-text ez:rounded-chip ez:border ez:border-solid ez:border-site-line ez:px-3.5 ez:py-3 ez:text-site-small",
             "ez:has-checked:border-primary ez:has-focus-visible:outline-2 ez:has-focus-visible:outline-primary",
             t.off && "ez:cursor-not-allowed ez:text-site-off",
           )}

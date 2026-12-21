@@ -63,7 +63,7 @@ export function Header({ name, logoUrl, phone, nav, links }: OfficeHeaderProps) 
           <SiteLogo name={name} src={logoUrl} />
         </NextLink>
         <nav aria-label="주요 메뉴" className="ez:flex ez:gap-12 ez:whitespace-nowrap ez:text-site-body ez:max-lg:hidden">
-          <OfficeNavLinks items={nav} className={cn("ez:py-1.5 ez:text-fg ez:no-underline ez:hover:text-muted", focusRing)} />
+          <OfficeNavLinks items={nav} className={cn("ez:py-2 ez:text-fg ez:no-underline ez:hover:text-muted", focusRing)} />
         </nav>
         <div className="ez:ml-auto ez:flex ez:justify-self-end ez:lg:ml-0">
           <Consult phone={phone} links={links} />
@@ -80,7 +80,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
   const name = context.storeName?.trim() || null;
   const first = data.cases?.find((c) => c.title.trim()) ?? null;
   return (
-    <section data-slot="hero" data-blank={heading || image ? undefined : ""} data-flush="" className="ez:grid ez:gap-24 ez:text-fg ez:lg:gap-32">
+    <section data-slot="hero" data-blank={heading || image ? undefined : ""} data-flush="" className="ez:grid ez:gap-24 ez:text-fg ez:lg:gap-section">
       <div className={cn("ez:relative ez:h-130 ez:overflow-hidden ez:lg:h-184", bleed)}>
         <Photo src={image} alt="" preload sizes="100vw" tone={0} className="ez:absolute ez:inset-0 ez:aspect-auto ez:h-full ez:rounded-none" />
         {first && (
@@ -127,7 +127,7 @@ export function Cases({ data }: SectionProps<"case_grid">) {
       <ul className="ez:m-0 ez:grid ez:list-none ez:gap-x-gutter ez:gap-y-12 ez:p-0 ez:sm:grid-cols-2 ez:lg:grid-cols-3">
         {cases.length
           ? cases.map((c, i) => {
-              const meta = [c.category, c.meta].filter(Boolean).join(" · ");
+              const meta = [c.category, c.meta].filter(Boolean).join("\u00a0· ");
               return (
                 <li key={c.id} className="ez:min-w-0">
                   <NextLink href={caseHref(c.id)} className={cn("ez:group ez:grid ez:text-fg ez:no-underline", focusRing)}>

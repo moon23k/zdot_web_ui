@@ -61,7 +61,7 @@ export function CatalogView({
 export function ProductShelf({ title, count, products, href }: { title: string; count?: number | null; products: ProductSummary[]; href?: string }) {
   if (!products.length) return null;
   return (
-    <section data-slot="product-shelf" className="ez:mt-section ez:grid ez:gap-6 ez:text-fg ez:lg:gap-9">
+    <section data-slot="product-shelf" className="ez:mt-section ez:grid ez:gap-6 ez:text-fg ez:lg:gap-8">
       <div className="ez:flex ez:items-end ez:justify-between ez:gap-3">
         <h2 className="ez:m-0 ez:text-site-section">
           {title}

@@ -71,7 +71,7 @@ export function Header({ name, logoUrl, nav }: PortfolioHeaderProps) {
 }
 
 function WorkItem({ item, index }: { item: Case | null; index: number }) {
-  const line = cn(rule, caption, "ez:mt-2 ez:border-y ez:py-1.5 ez:text-site-body ez:leading-normal");
+  const line = cn(rule, caption, "ez:mt-2 ez:border-y ez:py-2 ez:text-site-body ez:leading-normal");
   if (!item) {
     return (
       <li className="ez:grid ez:min-w-0 ez:content-start">

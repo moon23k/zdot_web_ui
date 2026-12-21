@@ -25,7 +25,7 @@ export function ProductCard({
       data-slot="product-card"
       data-sold-out={product.sold_out || undefined}
       data-sample={product.sample || undefined}
-      className={cn("ez:group ez:flex ez:flex-col ez:gap-3.5 ez:text-fg ez:no-underline", focusRing)}
+      className={cn("ez:group ez:flex ez:flex-col ez:gap-3 ez:text-fg ez:no-underline", focusRing)}
     >
       <span className="ez:relative ez:block ez:aspect-[4/5]">
         <Photo
@@ -44,7 +44,7 @@ export function ProductCard({
           </span>
         )}
         {product.sample && <span className="ez:text-site-small ez:text-muted">예시</span>}
-        <span className="ez:flex ez:items-baseline ez:gap-2.5">
+        <span className="ez:flex ez:items-baseline ez:gap-x-2.5">
           {rank != null && <span className="ez:font-body ez:text-site-rank ez:font-normal">{rank}</span>}
           <span data-script={scriptOf(product.name)} className="ez:line-clamp-2 ez:text-site-lead ez:group-hover:underline ez:underline-offset-4">{product.name}</span>
         </span>

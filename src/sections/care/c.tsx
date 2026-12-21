@@ -73,7 +73,7 @@ export function Header({ name, logoUrl, phone, nav, links }: CareHeaderProps) {
         <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:text-site-counter ez:font-normal ez:text-fg ez:no-underline", focusRing)}>
           <SiteLogo name={name} src={logoUrl} />
         </NextLink>
-        <nav aria-label="주요 메뉴" className="ez:ml-auto ez:flex ez:min-w-0 ez:gap-7 ez:overflow-hidden ez:whitespace-nowrap ez:text-site-body ez:max-lg:hidden">
+        <nav aria-label="주요 메뉴" className="ez:ml-auto ez:flex ez:min-w-0 ez:gap-x-7 ez:overflow-hidden ez:whitespace-nowrap ez:text-site-body ez:max-lg:hidden">
           <CareNavLinks items={nav} className={quiet} />
         </nav>
         <Actions phone={phone} links={links} className="ez:ml-auto ez:shrink-0 ez:flex-nowrap ez:lg:ml-4" />
@@ -239,7 +239,7 @@ const price = "ez:m-0 ez:text-right ez:text-site-item ez:text-fg ez:md:col-span-
 const menuLook: MenuPhotoLook = {
   list: "ez:grid-cols-2 ez:gap-x-gutter ez:gap-y-8 ez:md:grid-cols-4",
   ratio: 3 / 4,
-  row: "ez:gap-4 ez:pt-3.5",
+  row: "ez:gap-4 ez:pt-4",
   name: "ez:text-site-body ez:text-fg",
   price: "ez:text-site-body ez:text-fg",
 };

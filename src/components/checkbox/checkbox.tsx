@@ -16,11 +16,11 @@ export function Checkbox({
   const auto = useId();
   const inputId = id ?? auto;
   return (
-    <div data-slot="checkbox" className={cn("ez:flex ez:items-start ez:gap-2.5 ez:text-fg", className)}>
+    <div data-slot="checkbox" className={cn("ez:flex ez:items-start ez:gap-x-2.5 ez:text-fg", className)}>
       <CheckboxPrimitive.Root
         id={inputId}
         className={cn(
-          "ez:mt-0.5 ez:size-5 ez:shrink-0 ez:box-border ez:p-0 ez:rounded-[min(var(--ezd-button-radius),6px)] ez:border ez:border-solid ez:border-site-faint ez:bg-surface ez:cursor-pointer",
+          "ez:mt-1 ez:size-5 ez:shrink-0 ez:box-border ez:p-0 ez:rounded-[min(var(--ezd-button-radius),6px)] ez:border ez:border-solid ez:border-site-faint ez:bg-surface ez:cursor-pointer",
           "ez:data-[state=checked]:bg-point-soft ez:data-[state=checked]:border-primary ez:text-primary",
           "ez:disabled:cursor-not-allowed ez:disabled:opacity-45",
           focusRing,

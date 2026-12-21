@@ -56,7 +56,7 @@ export function CouponTicket({ coupon, images, className }: { coupon: CouponTick
           {figureOf(coupon)}
         </span>
       )}
-      <span className="ez:grid ez:min-w-0 ez:flex-1 ez:content-center ez:gap-1 ez:px-4 ez:py-3.5 ez:md:px-5">
+      <span className="ez:grid ez:min-w-0 ez:flex-1 ez:content-center ez:gap-1 ez:px-4 ez:py-site-box ez:md:px-5">
         <span data-script={scriptOf(coupon.name)} className="ez:truncate">
           {coupon.name}
         </span>

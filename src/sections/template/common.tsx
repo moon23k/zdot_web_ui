@@ -96,7 +96,7 @@ export function TrustLine({ data }: SectionProps<"trust_line">) {
 export function ProcessSteps({ data }: SectionProps<"process_steps">) {
   const steps = data.steps ?? [];
   return (
-    <section data-slot="process-steps" data-variant="gallery" id="process" data-blank={steps.length ? undefined : ""} className="ez:grid ez:gap-10 ez:text-fg ez:lg:gap-14">
+    <section data-slot="process-steps" data-variant="gallery" id="process" data-blank={steps.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       <h2 data-el="title" className="ez:m-0 ez:text-site-section">진행 과정</h2>
       <ol className="ez:m-0 ez:grid ez:list-none ez:gap-8 ez:p-0 ez:md:auto-cols-fr ez:md:grid-flow-col ez:md:gap-6">
         {(steps.length ? steps : ["", "", "", ""]).map((s, i) => (
@@ -118,7 +118,7 @@ export function Numbers({ data }: SectionProps<"numbers">) {
   const items = data.items ?? [];
   const shown = items.length ? items : ["평점", "후기"].map((label) => ({ label, value: "" }));
   return (
-    <dl data-slot="numbers" data-blank={items.length ? undefined : ""} className="ez:m-0 ez:grid ez:grid-cols-2 ez:gap-y-6 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-7 ez:text-fg ez:md:grid-cols-4">
+    <dl data-slot="numbers" data-blank={items.length ? undefined : ""} className="ez:m-0 ez:grid ez:grid-cols-2 ez:gap-y-6 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-6 ez:text-fg ez:md:grid-cols-4">
       {shown.map((n) => (
         <div key={n.label} className="ez:flex ez:items-baseline ez:gap-3">
           <dd className={cn(numeral, "ez:order-1 ez:m-0 ez:text-site-figure-lg")}>{n.value || <Bar size="short" />}</dd>
@@ -136,7 +136,7 @@ export function Gallery({ data, variant }: SectionProps<"gallery">) {
     const tall = ["ez:lg:h-130", "ez:lg:h-100", "ez:lg:h-75"];
     return (
       <section data-slot="gallery" data-variant="gallery" id="gallery" data-blank={images.length ? undefined : ""} className="ez:mx-[calc(50%-50vw)] ez:-mt-section ez:bg-surface-alt">
-        <div className="ez:mx-auto ez:grid ez:max-w-wrap ez:grid-cols-2 ez:gap-gutter ez:px-page ez:pb-16 ez:lg:grid-cols-[5fr_4fr_3fr] ez:lg:items-end ez:lg:pb-30">
+        <div className="ez:mx-auto ez:grid ez:max-w-wrap ez:grid-cols-2 ez:gap-gutter ez:px-page ez:pb-16 ez:lg:grid-cols-[5fr_4fr_3fr] ez:lg:items-end ez:lg:pb-section">
           {shown.map((src, i) => (
             <Pic key={i} src={src} tone={i} className={cn("ez:aspect-[4/3] ez:lg:aspect-auto", tall[i], i === 0 && "ez:col-span-2 ez:lg:col-span-1", "ez:[&>[data-slot=photo]]:h-full ez:[&>[data-slot=photo]]:aspect-auto")} />
           ))}

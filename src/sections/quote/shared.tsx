@@ -161,7 +161,7 @@ export function caseView(c: Case): CaseView {
     area,
     scope,
     facts,
-    line: [category, area].filter(Boolean).join(" · "),
+    line: [category, area].filter(Boolean).join("\u00a0· "),
   };
 }
 

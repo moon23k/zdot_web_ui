@@ -12,8 +12,8 @@ export function Choice({
   ...input
 }: { label: ReactNode; description?: ReactNode } & InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <label data-slot="choice" className={cn("ez:flex ez:cursor-pointer ez:items-start ez:gap-2.5 ez:text-fg", className)}>
-      <input className={cn("ez:m-0 ez:mt-[0.175rem] ez:size-5 ez:shrink-0 ez:accent-primary", focusRing)} {...input} />
+    <label data-slot="choice" className={cn("ez:flex ez:cursor-pointer ez:items-start ez:gap-x-2.5 ez:text-fg", className)}>
+      <input className={cn("ez:m-0 ez:mt-1 ez:size-5 ez:shrink-0 ez:accent-primary", focusRing)} {...input} />
       <span className="ez:grid ez:gap-1">
         <span>{label}</span>
         {description && <span className="ez:text-site-small ez:text-muted">{description}</span>}

@@ -144,7 +144,7 @@ export function Intro({ data }: SectionProps<"intro">) {
       <div className="ez:lg:col-span-6 ez:lg:row-span-2">
         <Pic src={image} ratio={1.5} tone={1} />
       </div>
-      <span aria-hidden="true" className={cn(edge, "ez:mt-2.5 ez:self-start ez:border-t ez:max-lg:hidden ez:lg:col-start-7 ez:lg:row-start-1 ez:lg:-ml-gutter")} />
+      <span aria-hidden="true" className={cn(edge, "ez:mt-3 ez:self-start ez:border-t ez:max-lg:hidden ez:lg:col-start-7 ez:lg:row-start-1 ez:lg:-ml-gutter")} />
       <h2 data-el="title" className={cn(h2, "ez:lg:col-span-5 ez:lg:col-start-8 ez:lg:row-start-1")}>{PLACE_TITLE.intro}</h2>
       <div className="ez:grid ez:max-w-prose ez:content-start ez:gap-8 ez:lg:col-span-5 ez:lg:col-start-8 ez:lg:row-start-2 ez:lg:pt-2">
         {body.length ? (
@@ -251,7 +251,7 @@ export function Menu({ data }: SectionProps<"menu">) {
               <dt className="ez:text-site-note">
                 <Bar size="short" />
               </dt>
-              <dd className="ez:m-0 ez:grid ez:gap-2.5 ez:text-site-note">
+              <dd className="ez:m-0 ez:grid ez:gap-2 ez:text-site-note">
                 <Bar size="long" />
                 <Bar />
               </dd>
@@ -266,7 +266,7 @@ export function Menu({ data }: SectionProps<"menu">) {
               {listed.map((g) => (
                 <div key={g.id ?? "rest"} className="ez:grid ez:min-w-0 ez:content-start ez:gap-3">
                   {g.name && <h3 data-script={scriptOf(g.name)} className={cn(label, "ez:m-0")}>{g.name}</h3>}
-                  <dl className="ez:m-0 ez:grid ez:gap-1.5">
+                  <dl className="ez:m-0 ez:grid ez:gap-site-text">
                     {g.items.map((item) => (
                       <div key={item.id} className="ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:text-site-note ez:leading-relaxed">
                         <dt className="ez:min-w-0 ez:text-fg">{item.name}</dt>

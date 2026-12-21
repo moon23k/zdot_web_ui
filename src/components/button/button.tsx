@@ -9,7 +9,7 @@ const quiet = "ez:bg-transparent ez:border-site-edge ez:text-fg ez:font-medium e
 
 export const buttonVariants = cva(
   [
-    "ez:inline-flex ez:items-center ez:justify-center ez:gap-2.5 ez:box-border ez:m-0 ez:whitespace-nowrap",
+    "ez:inline-flex ez:items-center ez:justify-center ez:gap-x-2.5 ez:box-border ez:m-0 ez:whitespace-nowrap",
     "ez:rounded-button ez:border ez:border-solid ez:border-transparent",
     "ez:font-body ez:no-underline ez:cursor-pointer ez:select-none",
     "ez:transition-colors ez:disabled:cursor-not-allowed",

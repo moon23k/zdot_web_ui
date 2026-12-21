@@ -93,9 +93,9 @@ export function SiteFooter({
     <LandingSkin {...homeAnchors(landingFooter({ storeName, business, hosting, policies, hours, address, links: landingLinks(links), policyHref, nav: LANDINGS[main].nav(sections, skin) }), home)} />
   ) : (
     <footer data-slot="site-footer" data-variant="full" className="ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:text-site-lead">
-      <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-14 ez:pb-10 ez:lg:pt-18">
+      <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-12 ez:pb-10 ez:lg:pt-16">
         <div className="ez:grid ez:gap-10 ez:md:grid-cols-[5fr_2fr_2fr_2fr] ez:md:gap-6">
-          <div className="ez:flex ez:flex-col ez:gap-3.5">
+          <div className="ez:flex ez:flex-col ez:gap-3">
             {business?.cs_phone && (
               <>
                 <span className="ez:text-site-small ez:text-muted">고객센터</span>
@@ -105,7 +105,7 @@ export function SiteFooter({
               </>
             )}
             {hours && <span data-script={scriptOf(hours)} className="ez:text-site-small ez:text-muted">{hours}</span>}
-            <div className="ez:mt-2.5 ez:flex ez:flex-wrap ez:gap-2">
+            <div className="ez:mt-3 ez:flex ez:flex-wrap ez:gap-2">
               <ButtonLink href="/inquiries/new" variant="outline" size="sm">
                 1:1 문의
               </ButtonLink>
@@ -125,7 +125,7 @@ export function SiteFooter({
             </nav>
           ))}
         </div>
-        <div className="ez:mt-14 ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-10 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-7 ez:lg:mt-18">
+        <div className="ez:mt-12 ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-10 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-6 ez:lg:mt-16">
           <div className="ez:grid ez:max-w-180 ez:gap-2 ez:text-site-small ez:text-muted">
             <p className="ez:m-0">{legal}</p>
           </div>

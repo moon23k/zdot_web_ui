@@ -57,6 +57,15 @@ export function stayDates(checkIn?: string | null, checkOut?: string | null): st
   return checkIn && checkOut ? `${stayDate(checkIn)} – ${stayDate(checkOut)}` : null;
 }
 
+export function cancelLabel<T>(label: T): T | string {
+  if (typeof label !== "string") return label;
+  return label
+    .replace(/ ([·~]) /g, "\u00a0$1\u00a0")
+    .replace(/ (체크인|입실)/g, "\u00a0$1")
+    .replace(/(이용일|시작) (\d+(?:일|시간)|당일)/g, "$1\u00a0$2")
+    .replace(/(\d+(?:일|시간)) 전/g, "$1\u00a0전");
+}
+
 export const ROOMS_HREF = "/products";
 
 export const RATES_HREF = "/products#rates";

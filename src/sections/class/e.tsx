@@ -32,7 +32,7 @@ const panel = "ez:fx-round-md ez:overflow-hidden ez:border ez:border-solid";
 
 const title = "ez:m-0 ez:text-site-section ez:text-fg ez:lg:text-site-page";
 
-const more = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1.5 ez:text-site-small ez:text-site-off ez:no-underline ez:hover:text-fg", focusRing);
+const more = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-x-1.5 ez:text-site-small ez:text-site-off ez:no-underline ez:hover:text-fg", focusRing);
 
 const lineButton = "ez:border-site-line ez:font-normal";
 
@@ -42,7 +42,7 @@ const price = "ez:text-site-body ez:whitespace-nowrap ez:text-fg";
 
 function Head({ text, aside }: { text: string; aside?: ReactNode }) {
   return (
-    <div className="ez:mb-7 ez:flex ez:flex-wrap ez:items-baseline ez:justify-between ez:gap-x-8 ez:gap-y-3">
+    <div className="ez:mb-site-title ez:flex ez:flex-wrap ez:items-baseline ez:justify-between ez:gap-x-8 ez:gap-y-3">
       <h2 data-el="title" data-script={scriptOf(text)} className={title}>{text}</h2>
       {aside}
     </div>
@@ -65,7 +65,7 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
         <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:text-site-heading ez:text-fg ez:no-underline ez:lg:w-51 ez:lg:shrink-0", focusRing)}>
           <SiteLogo name={name} src={logoUrl} />
         </NextLink>
-        <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-9 ez:overflow-hidden ez:whitespace-nowrap ez:max-lg:hidden">
+        <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-x-9 ez:overflow-hidden ez:whitespace-nowrap ez:max-lg:hidden">
           <ClassNavLinks
             items={[nav.classes, ...nav.kinds, ...nav.anchors]}
             className={cn("ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}
@@ -110,9 +110,9 @@ function FooterColumn({ heading, items }: { heading: string; items: FooterLink[]
 
 export function Footer({ storeName, phone, hours, legal, classes, guide, account, terms }: ClassFooterProps) {
   return (
-    <footer data-slot="site-footer" data-variant="night" className="ez:pt-10 ez:text-fg ez:lg:pt-14">
+    <footer data-slot="site-footer" data-variant="night" className="ez:pt-10 ez:text-fg ez:lg:pt-12">
       <div className={wrap}>
-        <div className="ez:grid ez:grid-cols-2 ez:gap-x-6 ez:gap-y-10 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-12 ez:pb-10 ez:md:grid-cols-4 ez:lg:grid-cols-12 ez:lg:pt-15">
+        <div className="ez:grid ez:grid-cols-2 ez:gap-x-6 ez:gap-y-10 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-12 ez:pb-10 ez:md:grid-cols-4 ez:lg:grid-cols-12 ez:lg:pt-16">
           <div className="ez:col-span-2 ez:grid ez:content-start ez:gap-5 ez:md:col-span-4 ez:lg:col-span-4">
             <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg">{storeName}</p>
             {(phone || hours) && (
@@ -141,9 +141,9 @@ export function Footer({ storeName, phone, hours, legal, classes, guide, account
   );
 }
 
-const floatBox = "ez:fx-glass ez:mt-3 ez:block ez:rounded-lg ez:px-5.5 ez:pt-5 ez:pb-2.5 ez:text-fg ez:no-underline ez:md:absolute ez:md:bottom-7 ez:md:left-7 ez:md:mt-0 ez:md:w-75";
+const floatBox = "ez:fx-glass ez:mt-3 ez:block ez:rounded-lg ez:px-5.5 ez:pt-5 ez:pb-3 ez:text-fg ez:no-underline ez:md:absolute ez:md:bottom-7 ez:md:left-7 ez:md:mt-0 ez:md:w-75";
 
-const floatRow = "ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:border-0 ez:border-t ez:border-solid ez:border-hairline ez:py-2.5 ez:text-site-body";
+const floatRow = "ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:border-0 ez:border-t ez:border-solid ez:border-hairline ez:py-2 ez:text-site-body";
 
 function HeroFloat({ session }: { session: Session }) {
   const v = sessionView(session);
@@ -201,13 +201,13 @@ export function Hero({ data, context }: SectionProps<"hero">) {
       data-blank={blank ? "" : undefined}
       data-bleed=""
       data-flush=""
-      className={cn("ez:relative ez:overflow-clip ez:pt-16 ez:text-fg ez:lg:pt-22", bleed)}
+      className={cn("ez:relative ez:overflow-clip ez:pt-16 ez:text-fg ez:lg:pt-20", bleed)}
     >
       <div aria-hidden="true" className="ez:fx-sky ez:absolute ez:inset-x-0 ez:top-0 ez:h-168 ez:lg:h-225" />
       <div className="ez:relative">
         <div aria-hidden="true" className="ez:fx-halo ez:z-1" />
         <div aria-hidden="true" className="ez:fx-orb ez:z-1" />
-        <div className={cn(wrap, "ez:relative ez:z-2 ez:flex ez:h-152 ez:flex-col ez:items-center ez:pt-12 ez:text-center ez:lg:h-203 ez:lg:pt-21")}>
+        <div className={cn(wrap, "ez:relative ez:z-2 ez:flex ez:h-152 ez:flex-col ez:items-center ez:pt-12 ez:text-center ez:lg:h-203 ez:lg:pt-20")}>
           {name ? (
             <p data-el="body" data-script={scriptOf(name)} className="ez:fx-fade ez:fx-title-xl ez:m-0 ez:max-w-full ez:break-keep">{name}</p>
           ) : (
@@ -228,7 +228,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
             </p>
           )}
           {!blank && (
-            <div className="ez:mt-9 ez:flex ez:flex-wrap ez:justify-center ez:gap-3">
+            <div className="ez:mt-8 ez:flex ez:flex-wrap ez:justify-center ez:gap-3">
               <ButtonLink href={data.href ?? CLASSES_HREF}>
                 {CLASS_TITLE.all}
               </ButtonLink>
@@ -273,7 +273,7 @@ export function Schedule({ data }: SectionProps<"class_schedule">) {
         <Head text={CLASS_TITLE.schedule} />
         <div className="ez:grid ez:grid-cols-7 ez:border-0 ez:border-y ez:border-solid ez:border-site-line">
           {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className={cn("ez:flex ez:h-18 ez:flex-col ez:items-center ez:justify-center ez:gap-1.5 ez:lg:h-23 ez:lg:items-start ez:lg:pl-5", i > 0 && "ez:border-0 ez:border-l ez:border-solid ez:border-hairline")}>
+            <div key={i} className={cn("ez:flex ez:h-18 ez:flex-col ez:items-center ez:justify-center ez:gap-site-text ez:lg:h-23 ez:lg:items-start ez:lg:pl-5", i > 0 && "ez:border-0 ez:border-l ez:border-solid ez:border-hairline")}>
               <Bar size="short" className="ez:max-w-6" />
               <span className="ez:text-site-heading">
                 <Bar size="short" className="ez:max-w-8" />
@@ -323,7 +323,7 @@ function ClassItem({ item, tone, preload }: { item: ClassCard; tone: number; pre
           </span>
         )}
         {next && (
-          <span className="ez:col-span-2 ez:mt-2 ez:flex ez:min-w-0 ez:gap-2 ez:border-0 ez:border-t ez:border-solid ez:border-hairline ez:pt-2.5 ez:text-site-small">
+          <span className="ez:col-span-2 ez:mt-2 ez:flex ez:min-w-0 ez:gap-2 ez:border-0 ez:border-t ez:border-solid ez:border-hairline ez:pt-2 ez:text-site-small">
             <span className="ez:shrink-0 ez:text-site-off">{CLASS_TITLE.next}</span>
             <span className="ez:whitespace-nowrap ez:text-muted">{next}</span>
           </span>
@@ -352,7 +352,7 @@ function BlankClass({ tone }: { tone: number }) {
   );
 }
 
-const classGrid = "ez:grid ez:grid-cols-1 ez:gap-x-6 ez:gap-y-11 ez:sm:grid-cols-2";
+const classGrid = "ez:grid ez:grid-cols-1 ez:gap-x-6 ez:gap-y-12 ez:sm:grid-cols-2";
 
 export function Classes({ data }: SectionProps<"class_list">) {
   const items = (data.classes ?? []).slice(0, 3);
@@ -373,7 +373,7 @@ const reviewCol = "ez:grid ez:min-w-0 ez:content-start ez:border-0 ez:border-t e
 function Review({ item, cls }: { item: ReviewItem; cls?: SectionProps<"reviews">["context"]["products"][number] }) {
   return (
     <article className={reviewCol}>
-      <span className="ez:inline-flex ez:items-center ez:gap-1.5 ez:text-site-small ez:text-muted">
+      <span className="ez:inline-flex ez:items-center ez:gap-x-1.5 ez:text-site-small ez:text-muted">
         <svg viewBox="0 0 24 24" aria-hidden="true" className="ez:size-3.5 ez:fill-star">
           <path d={STAR_PATH} />
         </svg>
@@ -418,7 +418,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
 
 function InfoRow({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-4.5">
+    <div className="ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-4">
       <dt className="ez:shrink-0 ez:text-site-body ez:text-site-off">{label}</dt>
       <dd data-script={scriptOf(children)} className="ez:m-0 ez:min-w-0 ez:text-right ez:text-site-item ez:text-fg">{children}</dd>
     </div>
@@ -444,7 +444,7 @@ export function Location({ data, context }: SectionProps<"location">) {
             )}
           </dl>
           {href && (
-            <div className="ez:mt-7 ez:flex ez:flex-wrap ez:gap-2.5 ez:lg:mt-auto ez:lg:pt-7">
+            <div className="ez:mt-8 ez:flex ez:flex-wrap ez:gap-x-2.5 ez:gap-y-3 ez:lg:mt-auto ez:lg:pt-8">
               <a href={href} target="_blank" rel="noopener" className={buttonVariants()}>
                 {CLASS_TITLE.map}
               </a>
@@ -478,16 +478,16 @@ function Upcoming({ sessions, href }: { sessions: Session[]; href: string }) {
   );
 }
 
-const listTab = cn("ez:inline-flex ez:shrink-0 ez:items-baseline ez:gap-1.5 ez:py-3 ez:text-site-lead ez:no-underline ez:hover:text-fg", focusRing);
+const listTab = cn("ez:inline-flex ez:shrink-0 ez:items-baseline ez:gap-x-1.5 ez:py-3 ez:text-site-lead ez:no-underline ez:hover:text-fg", focusRing);
 
 export function List({ view, title: heading, count, crumbs, tabs, sorts, classes, sessions, links, search, emptyHref }: ClassListProps) {
   const schedule = view === "schedule";
   const empty = schedule ? !sessions.length : !classes.length;
   return (
     <div data-slot="class-catalog" data-variant="night" className="ez:grid ez:grid-cols-1 ez:text-fg">
-      <nav aria-label="현재 위치" className="ez:flex ez:flex-wrap ez:items-center ez:gap-1.5 ez:text-site-small ez:text-site-off">
+      <nav aria-label="현재 위치" className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-1.5 ez:gap-y-1 ez:text-site-small ez:text-site-off">
         {crumbs.map((c, i) => (
-          <span key={c.href} className="ez:inline-flex ez:items-center ez:gap-1.5">
+          <span key={c.href} className="ez:inline-flex ez:items-center ez:gap-x-1.5">
             {i > 0 && <Icon name="next" size="sm" />}
             {i === crumbs.length - 1 ? (
               <span aria-current="page" className="ez:text-muted">
@@ -507,7 +507,7 @@ export function List({ view, title: heading, count, crumbs, tabs, sorts, classes
       </div>
       {search && <div className="ez:mt-6">{search}</div>}
       <div className="ez:mt-8 ez:flex ez:flex-wrap ez:items-center ez:justify-between ez:gap-x-6 ez:border-0 ez:border-b ez:border-solid ez:border-site-line">
-        <nav aria-label="카테고리" className="ez:-mx-page ez:flex ez:min-w-0 ez:gap-7 ez:overflow-x-auto ez:px-page ez:whitespace-nowrap ez:md:mx-0 ez:md:px-0">
+        <nav aria-label="카테고리" className="ez:-mx-page ez:flex ez:min-w-0 ez:gap-x-7 ez:overflow-x-auto ez:px-page ez:whitespace-nowrap ez:md:mx-0 ez:md:px-0">
           {tabs.map((t) => (
             <NextLink key={t.href} href={t.href} aria-current={t.on ? "page" : undefined} className={cn(listTab, t.on ? "ez:fx-tab ez:text-fg" : "ez:text-site-off")}>
               {t.label}
@@ -532,7 +532,7 @@ export function List({ view, title: heading, count, crumbs, tabs, sorts, classes
           </nav>
         )}
       </div>
-      <div className="ez:mt-9">
+      <div className="ez:mt-10">
         {empty ? (
           <EmptyState title={schedule ? "예정된 일정 없음" : "클래스 없음"} action={emptyHref ? { label: CLASS_TITLE.all, href: emptyHref } : undefined} />
         ) : schedule ? (

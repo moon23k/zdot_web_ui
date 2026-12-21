@@ -27,7 +27,7 @@ export function Info({ data, variant }: DetailBlockProps) {
   if (variant === "tabs") {
     return (
       <section data-slot="detail-info" className="ez:grid ez:gap-4">
-        <div role="tablist" onKeyDown={move} className="ez:flex ez:gap-9 ez:overflow-x-auto ez:border-0 ez:border-b ez:border-solid ez:border-site-line">
+        <div role="tablist" onKeyDown={move} className="ez:flex ez:gap-x-9 ez:overflow-x-auto ez:border-0 ez:border-b ez:border-solid ez:border-site-line">
           {items.map((it, i) => (
             <button
               data-script={scriptOf(it.title)}
@@ -105,7 +105,7 @@ export function QuoteForm({ data, variant }: DetailBlockProps) {
       <div className="ez:grid ez:gap-5">
         <ol className="ez:m-0 ez:grid ez:list-none ez:auto-cols-fr ez:grid-flow-col ez:gap-1 ez:p-0 ez:text-site-small">
           {f.steps.map((s, i) => (
-            <li data-script={scriptOf(s)} key={s} className={cn("ez:border-0 ez:border-t-4 ez:border-solid ez:pt-1.5", i <= step ? "ez:border-primary ez:text-fg" : "ez:border-primary-border ez:text-muted")}>
+            <li data-script={scriptOf(s)} key={s} className={cn("ez:border-0 ez:border-t-4 ez:border-solid ez:pt-2", i <= step ? "ez:border-primary ez:text-fg" : "ez:border-primary-border ez:text-muted")}>
               {s}
             </li>
           ))}

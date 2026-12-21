@@ -15,7 +15,7 @@ export function FormLayout({ title, aside, children }: { title: string; aside?: 
         <h1 data-script={scriptOf(title)} className="ez:m-0 ez:text-site-page">{title}</h1>
         {aside}
       </div>
-      <div className="ez:grid ez:min-w-0 ez:gap-10 ez:lg:gap-14">{children}</div>
+      <div className="ez:grid ez:min-w-0 ez:gap-10 ez:lg:gap-12">{children}</div>
     </div>
   );
 }
@@ -24,7 +24,7 @@ export function StepList({ items }: { items: { label: string; value?: string | n
   return (
     <ol className="ez:m-0 ez:list-none ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:p-0 ez:max-lg:hidden">
       {items.map((it, i) => (
-        <li key={`${it.label}-${i}`} className="ez:flex ez:items-baseline ez:justify-between ez:gap-4 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-4.5">
+        <li key={`${it.label}-${i}`} className="ez:flex ez:items-baseline ez:justify-between ez:gap-4 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-4">
           <span className="ez:flex ez:shrink-0 ez:items-baseline ez:gap-2 ez:text-site-small ez:font-normal ez:text-muted">
             <span className={numeralStep}>{i + 1}</span>
             <span>{it.label}</span>
@@ -66,7 +66,7 @@ export function ChoiceList({
           checked={value === undefined ? undefined : value === o}
           defaultChecked={value === undefined && defaultValue !== undefined ? defaultValue === o : undefined}
           onChange={() => onChange?.(o)}
-          className="ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-3.5"
+          className="ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-3"
         />
       ))}
     </div>
@@ -91,7 +91,7 @@ export function DropZone({
       ))}
       <label
         className={cn(
-          "ez:flex ez:min-h-24 ez:min-w-60 ez:flex-1 ez:cursor-pointer ez:items-center ez:justify-center ez:gap-2.5 ez:rounded-md ez:border ez:border-dashed ez:border-site-faint ez:p-7 ez:text-site-note ez:text-muted ez:has-focus-visible:outline-2 ez:has-focus-visible:outline-primary",
+          "ez:flex ez:min-h-24 ez:min-w-60 ez:flex-1 ez:cursor-pointer ez:items-center ez:justify-center ez:gap-x-2.5 ez:rounded-md ez:border ez:border-dashed ez:border-site-faint ez:p-7 ez:text-site-note ez:text-muted ez:has-focus-visible:outline-2 ez:has-focus-visible:outline-primary",
           disabled && "ez:cursor-not-allowed ez:opacity-45",
         )}
       >

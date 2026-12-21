@@ -54,12 +54,12 @@ function Bundle({ items }: { items: (Tile | null)[] }) {
     <div className="ez:grid ez:grid-cols-3 ez:gap-3 ez:rounded-lg ez:border ez:border-solid ez:border-site-line ez:p-5 ez:lg:gap-gutter ez:lg:p-8">
       {items.map((t, i) =>
         t ? (
-          <NextLink key={`${t.title}-${i}`} href={t.href ?? "/products"} className={cn("ez:group ez:grid ez:content-start ez:gap-2.5 ez:text-fg ez:no-underline", focusRing)}>
+          <NextLink key={`${t.title}-${i}`} href={t.href ?? "/products"} className={cn("ez:group ez:grid ez:content-start ez:gap-3 ez:text-fg ez:no-underline", focusRing)}>
             <Pic src={t.image} alt={t.title} ratio={1} tone={i} />
             <span data-script={scriptOf(t.title)} className="ez:line-clamp-2 ez:text-site-small ez:group-hover:underline ez:underline-offset-4">{t.title}</span>
           </NextLink>
         ) : (
-          <span key={i} className="ez:grid ez:content-start ez:gap-2.5">
+          <span key={i} className="ez:grid ez:content-start ez:gap-3">
             <Pic ratio={1} tone={i} />
             <span className="ez:text-site-small">
               <Bar size="short" />
@@ -74,7 +74,7 @@ function Bundle({ items }: { items: (Tile | null)[] }) {
 export function Curation({ data }: SectionProps<"curation">) {
   const items = data.items ?? [];
   return (
-    <section data-slot="curation" data-blank={items.length ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-7">
+    <section data-slot="curation" data-blank={items.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       <div className="ez:flex ez:items-end ez:justify-between ez:gap-3">
         <h2 data-el="title" className="ez:m-0 ez:font-display ez:text-site-section">기획전</h2>
         {items.length > 0 && (
@@ -135,7 +135,7 @@ export function StoreInfo({ data, context }: SectionProps<"store_info">) {
           <div className="ez:relative">
             <Pic src={data.image} ratio={1.6} tone={3} />
             {data.title && !empty && (
-              <span className="ez:absolute ez:bottom-6 ez:left-6 ez:inline-flex ez:items-center ez:gap-2.5 ez:rounded-chip ez:bg-surface ez:py-2.5 ez:pr-4.5 ez:pl-3 ez:text-site-small ez:font-normal">
+              <span className="ez:absolute ez:bottom-6 ez:left-6 ez:inline-flex ez:items-center ez:gap-x-2.5 ez:rounded-chip ez:bg-surface ez:py-2 ez:pr-4.5 ez:pl-3 ez:text-site-small ez:font-normal">
                 <Icon name="pin" size="sm" className="ez:text-primary" />
                 {data.title}
               </span>
@@ -144,7 +144,7 @@ export function StoreInfo({ data, context }: SectionProps<"store_info">) {
         ) : (
           <StoreTitle>매장 안내</StoreTitle>
         )}
-        <div className={cn("ez:grid ez:gap-7", photo && "ez:lg:pl-14")}>
+        <div className={cn("ez:grid ez:gap-site-title", photo && "ez:lg:pl-14")}>
           {photo && <StoreTitle>매장 안내</StoreTitle>}
           <Pairs rows={storeRows(data)} />
           {!map && <Directions address={data.address} className="ez:bg-surface" />}

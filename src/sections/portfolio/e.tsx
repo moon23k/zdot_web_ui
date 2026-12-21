@@ -18,7 +18,7 @@ const row = "ez:grid ez:grid-cols-[2rem_minmax(0,1fr)_6rem] ez:items-center ez:g
 const thumb = "ez:overflow-hidden ez:rounded-md ez:border ez:border-solid ez:border-hairline ez:bg-surface-alt";
 
 function meta(c: Case): string {
-  return [c.category, c.meta].filter((v): v is string => Boolean(v?.trim())).join(" · ");
+  return [c.category, c.meta].filter((v): v is string => Boolean(v?.trim())).join("\u00a0· ");
 }
 
 export function Hero(props: SectionProps<"hero">) {
@@ -98,7 +98,7 @@ function Blank({ index }: { index: number }) {
 export function Cases({ data }: SectionProps<"case_grid">) {
   const cases = data.cases ?? [];
   return (
-    <section data-slot="case-grid" id={PORTFOLIO_ID.work} data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-7 ez:text-fg">
+    <section data-slot="case-grid" id={PORTFOLIO_ID.work} data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       <NightHead title={PORTFOLIO_TITLE.work} aside={<Tabs cases={cases} />} />
       <ul className={cn(nightRule, "ez:m-0 ez:list-none ez:border-b ez:p-0")}>
         {cases.length ? cases.map((c, i) => <Item key={c.id} item={c} index={i} />) : [0, 1, 2, 3].map((i) => <Blank key={i} index={i} />)}

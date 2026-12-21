@@ -86,7 +86,7 @@ export function InquiryList({
           <NextLink
             href={href(q.id)}
             className={cn(
-              "ez:grid ez:gap-0.5 ez:border-0 ez:border-b ez:border-solid ez:border-primary-border ez:py-3.5 ez:text-fg ez:no-underline ez:hover:bg-surface-alt",
+              "ez:grid ez:gap-site-text ez:border-0 ez:border-b ez:border-solid ez:border-primary-border ez:py-4 ez:text-fg ez:no-underline ez:hover:bg-surface-alt",
               q.image_url && "ez:grid-cols-[auto_minmax(0,1fr)] ez:items-center ez:gap-x-4"
             )}
           >

@@ -45,7 +45,7 @@ export function DetailLayout({
     >
       {groups.map((g, i) =>
         g.side ? (
-          <aside key={`side-${i}`} className="ez:grid ez:content-start ez:gap-7 ez:md:sticky ez:md:top-20 ez:md:col-start-2 ez:md:row-span-[12] ez:md:row-start-1 ez:md:self-start">
+          <aside key={`side-${i}`} className="ez:grid ez:content-start ez:gap-8 ez:md:sticky ez:md:top-20 ez:md:col-start-2 ez:md:row-span-[12] ez:md:row-start-1 ez:md:self-start">
             {g.slots.map(render)}
           </aside>
         ) : (
@@ -59,7 +59,7 @@ export function DetailLayout({
     </div>
   );
   const top = head ? (
-    <div className="ez:grid ez:gap-7">
+    <div className="ez:grid ez:gap-8">
       {head}
       {grid}
     </div>

@@ -48,8 +48,8 @@ export function AddressBook({
       {add && <div className="ez:grid">{add}</div>}
       <ul className={lineList}>
         {addresses.map((a) => (
-          <li key={a.id} className="ez:grid ez:gap-2.5 ez:border-0 ez:border-b ez:border-solid ez:border-primary-border ez:py-4">
-            <div className="ez:grid ez:gap-0.5">
+          <li key={a.id} className="ez:grid ez:gap-3 ez:border-0 ez:border-b ez:border-solid ez:border-primary-border ez:py-4">
+            <div className="ez:grid ez:gap-site-text">
               <span>
                 <span>{a.recipient}</span>
                 {a.is_default && <span className="ez:ml-1.5 ez:text-site-small ez:font-normal ez:text-muted">기본 배송지</span>}

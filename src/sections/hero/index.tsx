@@ -51,7 +51,7 @@ export function Hero({ data, context, variant }: SectionProps<"hero">) {
         <Photo src={image} alt="" preload sizes={title ? "(max-width: 1024px) 100vw, 740px" : "100vw"} tone={0} className="ez:aspect-[4/3] ez:lg:aspect-auto ez:lg:h-160" />
         <div className={cn("ez:flex ez:flex-col ez:items-start ez:gap-8", title && "ez:lg:gap-10 ez:lg:pb-2 ez:lg:pl-14")}>
           {title && heading("ez:text-site-page-sm ez:lg:text-site-display")}
-          <div className="ez:flex ez:flex-wrap ez:items-center ez:gap-7">
+          <div className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-7 ez:gap-y-6">
             {blank ? (
               <BlankButton>일정 보기</BlankButton>
             ) : (
@@ -67,7 +67,7 @@ export function Hero({ data, context, variant }: SectionProps<"hero">) {
             )}
           </div>
           {facts.length > 0 && (
-            <dl className="ez:m-0 ez:mt-4 ez:flex ez:gap-10 ez:self-stretch ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-7">
+            <dl className="ez:m-0 ez:mt-4 ez:flex ez:gap-10 ez:self-stretch ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-6">
               {facts.map((f) => (
                 <div key={f.label} className="ez:flex ez:flex-col">
                   <dd className="ez:order-1 ez:m-0 ez:font-body ez:text-site-figure-lg"><Won value={f.value} /></dd>
@@ -83,7 +83,7 @@ export function Hero({ data, context, variant }: SectionProps<"hero">) {
 
   if (variant === "stay") {
     return (
-      <section {...mark("stay")} className="ez:grid ez:gap-10 ez:pt-4 ez:text-fg ez:lg:gap-14 ez:lg:pt-10">
+      <section {...mark("stay")} className="ez:grid ez:gap-10 ez:pt-4 ez:text-fg ez:lg:gap-12 ez:lg:pt-10">
         {(title || facts.length > 0) && (
           <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-8">
             {title && heading("ez:max-w-3xl ez:text-site-page-sm ez:lg:text-site-display")}
@@ -111,11 +111,11 @@ export function Hero({ data, context, variant }: SectionProps<"hero">) {
         {pick && (
           <NextLink
             href={productHref(pick)}
-            className="ez:absolute ez:bottom-6 ez:left-6 ez:flex ez:items-center ez:gap-3.5 ez:rounded-md ez:bg-surface/92 ez:py-2.5 ez:pr-5 ez:pl-2.5 ez:text-fg ez:no-underline ez:max-md:hidden"
+            className="ez:absolute ez:bottom-6 ez:left-6 ez:flex ez:items-center ez:gap-x-3.5 ez:max-w-[calc(100%-3rem)] ez:rounded-md ez:bg-surface/92 ez:py-2 ez:pr-5 ez:pl-2.5 ez:text-fg ez:no-underline ez:max-md:hidden"
           >
             <Photo src={pick.cover_url} alt="" sizes="56px" tone={1} className="ez:size-14 ez:rounded-sm" />
-            <span className="ez:flex ez:flex-col ez:text-site-small">
-              <span>{pick.name}</span>
+            <span className="ez:flex ez:min-w-0 ez:flex-col ez:text-site-small">
+              <span className="ez:truncate">{pick.name}</span>
               {pick.sale_price != null && <span className="ez:font-normal"><Won amount={pick.sale_price} /></span>}
             </span>
           </NextLink>
@@ -133,7 +133,7 @@ export function Hero({ data, context, variant }: SectionProps<"hero">) {
       <section {...mark("gallery")} className="ez:grid ez:gap-8 ez:text-fg ez:lg:grid-cols-[5fr_7fr] ez:lg:items-end ez:lg:gap-6">
         <div className="ez:flex ez:flex-col ez:items-start ez:gap-6 ez:lg:gap-10 ez:lg:pb-2">
           {heading("ez:text-site-page-sm ez:lg:text-site-display")}
-          <div className="ez:flex ez:flex-wrap ez:items-center ez:gap-7">
+          <div className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-7 ez:gap-y-6">
             {go()}
             {href !== "/products" && (
               <NextLink href="/products" className={textLink}>
@@ -209,8 +209,8 @@ export function Hero({ data, context, variant }: SectionProps<"hero">) {
           className={cn("ez:aspect-[4/3] ez:rounded-none ez:lg:aspect-auto", title ? "ez:lg:h-full" : "ez:lg:h-150")}
         />
         {variant === "card" && pick && (
-          <NextLink href={productHref(pick)} className="ez:absolute ez:inset-x-5 ez:bottom-5 ez:flex ez:items-center ez:justify-between ez:gap-4 ez:rounded-sm ez:bg-surface ez:px-5 ez:py-3.5 ez:text-fg ez:no-underline ez:max-md:hidden">
-            <span data-script={scriptOf(pick.name)} className="ez:text-site-small">{pick.name}</span>
+          <NextLink href={productHref(pick)} className="ez:absolute ez:inset-x-5 ez:bottom-5 ez:flex ez:items-center ez:justify-between ez:gap-4 ez:rounded-sm ez:bg-surface ez:px-5 ez:py-4 ez:text-fg ez:no-underline ez:max-md:hidden">
+            <span data-script={scriptOf(pick.name)} className="ez:min-w-0 ez:truncate ez:text-site-small">{pick.name}</span>
             <Icon name="right" size="sm" />
           </NextLink>
         )}
@@ -219,7 +219,7 @@ export function Hero({ data, context, variant }: SectionProps<"hero">) {
     return (
       <section {...mark(variant)} className={cn("ez:grid ez:overflow-hidden ez:rounded-md ez:bg-surface-alt ez:text-fg", title && "ez:lg:min-h-150 ez:lg:grid-cols-[5fr_7fr]")}>
         {title && (
-          <div className="ez:flex ez:flex-col ez:justify-end ez:gap-9 ez:p-8 ez:lg:p-16">
+          <div className="ez:flex ez:flex-col ez:justify-end ez:gap-10 ez:p-8 ez:lg:p-16">
             {heading("ez:text-site-page ez:lg:text-site-display")}
             {go("ez:self-start ez:bg-surface")}
           </div>
@@ -231,7 +231,7 @@ export function Hero({ data, context, variant }: SectionProps<"hero">) {
 
   if (variant === "split") {
     return (
-      <section {...mark("split")} className={cn("ez:grid ez:gap-8 ez:pt-4 ez:text-fg", title && "ez:lg:grid-cols-[7fr_5fr] ez:lg:items-end ez:lg:gap-6 ez:lg:pt-14")}>
+      <section {...mark("split")} className={cn("ez:grid ez:gap-8 ez:pt-4 ez:text-fg", title && "ez:lg:grid-cols-[7fr_5fr] ez:lg:items-end ez:lg:gap-6 ez:lg:pt-16")}>
         {title && (
           <div className="ez:flex ez:flex-col ez:items-start ez:gap-10">
             {heading("ez:text-site-page ez:lg:text-site-display-lg")}

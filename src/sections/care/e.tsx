@@ -19,7 +19,7 @@ export function Menu({ data }: SectionProps<"menu">) {
   const empty = !menuItems(groups).length;
   const { pictured, listed } = menuSplit(groups);
   return (
-    <section data-slot="menu" id={CARE_ID.menu} data-blank={empty ? "" : undefined} className="ez:grid ez:gap-7 ez:text-fg">
+    <section data-slot="menu" id={CARE_ID.menu} data-blank={empty ? "" : undefined} className="ez:grid ez:gap-site-title ez:text-fg">
       <NightHead title={careMenuTitle("night")} />
       <MenuPhotos items={pictured} look={nightMenuLook} />
       {(empty || listed.length > 0) && <NightTable groups={listed} />}

@@ -172,7 +172,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
       data-blank={blank ? "" : undefined}
       className="ez:grid ez:gap-y-10 ez:text-fg ez:lg:grid-cols-12 ez:lg:grid-rows-[auto_minmax(0,1fr)] ez:lg:gap-x-gutter ez:lg:gap-y-0"
     >
-      <div className="ez:min-w-0 ez:text-center ez:lg:col-span-3 ez:lg:row-start-1 ez:lg:pt-14">
+      <div className="ez:min-w-0 ez:text-center ez:lg:col-span-3 ez:lg:row-start-1 ez:lg:pt-12">
         {title ? <h1 data-el="title" data-script={scriptOf(title)} className={cn(logo, mark)}>{title}</h1> : store ? <p data-el="body" data-script={scriptOf(store)} className={cn(logo, mark)}>{store}</p> : <Bar className={mark} />}
       </div>
       <div style={{ aspectRatio: RATIO.hero }} className="ez:relative ez:min-w-0 ez:lg:col-span-9 ez:lg:col-start-4 ez:lg:row-span-2 ez:lg:row-start-1">

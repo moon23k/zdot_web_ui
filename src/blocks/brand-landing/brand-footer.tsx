@@ -46,7 +46,7 @@ export function BrandFooter({ title, links, facts, className }: { title: string;
           </button>
           <span className="ez:hidden ez:lg:inline">{title}</span>
         </div>
-        <div id={id} data-fold hidden={!open} className="ez:mt-1.5 ez:lg:block ez:lg:max-w-180">
+        <div id={id} data-fold hidden={!open} className="ez:mt-site-text ez:lg:block ez:lg:max-w-180">
           <DotLine items={facts} className="ez:text-site-small ez:text-fg/60" />
         </div>
       </div>

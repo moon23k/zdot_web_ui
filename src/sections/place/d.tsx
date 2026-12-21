@@ -19,7 +19,7 @@ export function Menu({ data }: SectionProps<"menu">) {
   const cards = items.filter((i) => i.image);
   const rest: (MenuGroup | null)[] = empty ? [null, null, null] : groups.map((g) => ({ ...g, items: g.items.filter((i) => !i.image) })).filter((g) => g.items.length);
   return (
-    <section data-slot="menu" id={PLACE_ID.menu} data-blank={empty ? "" : undefined} className="ez:grid ez:gap-9 ez:text-fg">
+    <section data-slot="menu" id={PLACE_ID.menu} data-blank={empty ? "" : undefined} className="ez:grid ez:gap-site-title ez:text-fg">
       <Head title={PLACE_TITLE.menu} />
       <div className="ez:grid ez:gap-16">
         {cards.length > 0 && (

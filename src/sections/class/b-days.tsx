@@ -51,10 +51,10 @@ function Row({ session }: { session: Session }) {
     <li
       data-slot="session-row"
       data-full={v.full || undefined}
-      className="ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-x-4 ez:gap-y-2 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-3.5 ez:lg:grid-cols-[5.5rem_minmax(0,1fr)_8.75rem_7.5rem_7.5rem] ez:lg:gap-x-5"
+      className="ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-x-4 ez:gap-y-2 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-4 ez:lg:grid-cols-[5.5rem_minmax(0,1fr)_8.75rem_7.5rem_7.5rem] ez:lg:gap-x-5"
     >
       <span className={cn("ez:col-span-2 ez:text-site-item ez:font-normal ez:text-fg ez:lg:col-span-1", dim)}>{v.time}</span>
-      <span className="ez:grid ez:min-w-0 ez:gap-0.5">
+      <span className="ez:grid ez:min-w-0 ez:gap-site-text">
         <span data-script={scriptOf(v.name)} className={cn("ez:truncate ez:text-site-item ez:text-fg", dim)}>{v.name}</span>
         {spec && <span data-script={scriptOf(spec)} className={cn("ez:truncate ez:text-site-small ez:text-muted", dim)}>{spec}</span>}
         <span className="ez:mt-1 ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-3 ez:lg:hidden">
@@ -122,7 +122,7 @@ export function DayStrip({ sessions }: { sessions: Session[] }) {
                 aria-controls={id}
                 aria-label={`${d.month}월 ${d.date}일 ${d.weekday}요일${d.count ? `, 수업 ${d.count}개` : ""}`}
                 className={cn(
-                  "ez:flex ez:min-w-0 ez:flex-col ez:items-center ez:gap-0.5 ez:border-0 ez:bg-transparent ez:px-0 ez:pt-2.5 ez:pb-3 ez:font-body ez:cursor-pointer ez:disabled:cursor-default ez:md:pt-3.5 ez:md:pb-4",
+                  "ez:flex ez:min-w-0 ez:flex-col ez:items-center ez:gap-site-text ez:border-0 ez:bg-transparent ez:px-0 ez:pt-3 ez:pb-3 ez:font-body ez:cursor-pointer ez:disabled:cursor-default ez:md:pt-4 ez:md:pb-4",
                   i > 0 && "ez:border-l ez:border-solid ez:border-site-line",
                   on && "ez:bg-surface-alt",
                   insetRing,

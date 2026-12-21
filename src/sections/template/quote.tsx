@@ -15,11 +15,11 @@ export function PriceTiers({ data }: SectionProps<"price_tiers">) {
   const items = data.items ?? [];
   return (
     <section data-slot="price-tiers" data-variant="gallery" id="services" data-blank={items.length ? undefined : ""} className="ez:mx-[calc(50%-50vw)] ez:bg-surface-alt ez:text-fg">
-      <div className="ez:mx-auto ez:grid ez:max-w-wrap ez:gap-8 ez:px-page ez:py-16 ez:lg:grid-cols-[4fr_8fr] ez:lg:gap-6 ez:lg:py-30">
+      <div className="ez:mx-auto ez:grid ez:max-w-wrap ez:gap-x-6 ez:gap-y-site-title ez:px-page ez:py-16 ez:lg:grid-cols-[4fr_8fr] ez:lg:py-section">
         <h2 data-el="title" className="ez:m-0 ez:text-site-section">서비스</h2>
         <ol className="ez:m-0 ez:list-none ez:p-0">
           {(items.length ? items : [null, null, null]).map((it, i) => (
-            <li key={i} className="ez:grid ez:grid-cols-[40px_1fr_auto] ez:items-baseline ez:gap-6 ez:border-0 ez:border-t ez:border-solid ez:border-site-field ez:py-7 ez:lg:grid-cols-[56px_1fr_200px]">
+            <li key={i} className="ez:grid ez:grid-cols-[40px_1fr_auto] ez:items-baseline ez:gap-6 ez:border-0 ez:border-t ez:border-solid ez:border-site-field ez:py-6 ez:lg:grid-cols-[56px_1fr_200px]">
               <span className={cn(numeralStep, "ez:text-site-heading ez:text-primary")}>{it ? String(i + 1).padStart(2, "0") : null}</span>
               <span className="ez:text-site-heading ez:lg:text-site-logo">{it ? it.label : <Bar />}</span>
               <span className="ez:text-right ez:font-normal">{it ? it.value : <BlankPrice />}</span>
@@ -51,7 +51,7 @@ export function PackageCards({ data }: SectionProps<"package_cards">) {
   const items: Pack[] = data.items ?? [];
   const shown: (Pack | null)[] = items.length ? items : [null, null, null];
   return (
-    <section data-slot="package-cards" id="services" data-blank={items.length ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg">
+    <section data-slot="package-cards" id="services" data-blank={items.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       <Head title="가격 안내">{items.length > 0 && data.tabs?.length ? <TextTabs items={data.tabs} /> : null}</Head>
       <div className={cn("ez:grid ez:gap-gutter ez:md:items-stretch", pcCols(3, shown.length))}>
         {shown.map((p, i) => (
@@ -96,7 +96,7 @@ export function CaseGrid({ data, variant }: SectionProps<"case_grid">) {
   if (variant === "gallery") {
     const tall = ["ez:lg:h-130", "ez:lg:h-105", "ez:lg:h-80"];
     return (
-      <section data-slot="case-grid" data-variant="gallery" id="work" data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg ez:lg:gap-9">
+      <section data-slot="case-grid" data-variant="gallery" id="work" data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
         <div className="ez:flex ez:items-end ez:justify-between ez:gap-3">
           <h2 data-el="title" className="ez:m-0 ez:text-site-section">
             작업
@@ -120,11 +120,11 @@ export function CaseGrid({ data, variant }: SectionProps<"case_grid">) {
               </>
             );
             return c ? (
-              <NextLink key={c.id} href={c.href ?? "#"} className="ez:grid ez:gap-3.5 ez:text-fg ez:no-underline">
+              <NextLink key={c.id} href={c.href ?? "#"} className="ez:grid ez:gap-3 ez:text-fg ez:no-underline">
                 {body}
               </NextLink>
             ) : (
-              <div key={i} className="ez:grid ez:gap-3.5">
+              <div key={i} className="ez:grid ez:gap-3">
                 {body}
               </div>
             );
@@ -151,7 +151,7 @@ export function CaseGrid({ data, variant }: SectionProps<"case_grid">) {
                 <Pic src={c?.image} ratio={4 / 3} tone={i} />
                 <span className="ez:grid ez:min-w-0 ez:gap-2">
                   <span data-script={scriptOf(c ? c.title : null)} className="ez:text-site-heading">{c ? c.title : <Bar />}</span>
-                  <span className="ez:flex ez:items-baseline ez:justify-between ez:gap-4 ez:border-0 ez:border-t ez:border-solid ez:border-site-field ez:pt-2.5 ez:text-site-small">
+                  <span className="ez:flex ez:items-baseline ez:justify-between ez:gap-4 ez:border-0 ez:border-t ez:border-solid ez:border-site-field ez:pt-2 ez:text-site-small">
                     <span className="ez:truncate ez:text-muted">{c ? c.meta : <Bar size="long" />}</span>
                     {c?.scope && <span className="ez:shrink-0">{c.scope}</span>}
                   </span>

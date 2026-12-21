@@ -52,13 +52,13 @@ function wordUnits(name: string): number {
   return Math.max(2, Math.round(sum * 100) / 100);
 }
 
-const moreLink = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-1.5 ez:text-site-lead ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
+const moreLink = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-x-1.5 ez:text-site-lead ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 const topLink = cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 function Head({ title, aside }: { title: string; aside?: ReactNode }) {
   return (
-    <div className="ez:mb-7 ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-x-6 ez:gap-y-3 ez:lg:mb-9">
+    <div className="ez:mb-site-title ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-x-6 ez:gap-y-3">
       <h2 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:text-site-section ez:text-fg ez:lg:text-site-display-md">{title}</h2>
       {aside}
     </div>
@@ -172,7 +172,7 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
         <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-8 ez:overflow-hidden ez:whitespace-nowrap ez:max-lg:hidden">
           <ShopNavLinks
             items={[nav.fresh, nav.best, ...nav.categories]}
-            className={cn("ez:py-1.5 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}
+            className={cn("ez:py-2 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}
             currentClassName="ez:font-medium ez:text-fg"
           />
         </nav>
@@ -206,7 +206,7 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
 
 function FooterColumn({ title, items }: { title: string; items: FooterLink[] }) {
   return (
-    <nav aria-label={title} className="ez:grid ez:content-start ez:gap-2.5">
+    <nav aria-label={title} className="ez:grid ez:content-start ez:gap-3">
       <span data-script={scriptOf(title)} className="ez:text-site-note ez:text-muted">{title}</span>
       <ul className="ez:m-0 ez:grid ez:list-none ez:gap-1 ez:p-0 ez:text-site-note ez:leading-relaxed">
         {items.map((l) => (
@@ -224,7 +224,7 @@ function FooterColumn({ title, items }: { title: string; items: FooterLink[] }) 
 export function Footer({ storeName, phone, hours, legal, shop, guide, account, terms }: ShopFooterProps) {
   return (
     <footer data-slot="site-footer" data-variant="stage" className="ez:text-fg">
-      <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-14 ez:pb-14 ez:lg:pt-18 ez:lg:pb-16">
+      <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-12 ez:pb-12 ez:lg:pt-16 ez:lg:pb-16">
         <div className="ez:grid ez:grid-cols-2 ez:gap-x-6 ez:gap-y-10 ez:md:grid-cols-4 ez:lg:grid-cols-12">
           <div className="ez:col-span-2 ez:grid ez:content-start ez:gap-4 ez:md:col-span-4 ez:lg:col-span-4">
             <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg">{storeName}</p>
@@ -255,8 +255,8 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
             </div>
           )}
         </div>
-        <div className="ez:mt-12 ez:grid ez:gap-2.5 ez:md:grid-cols-[minmax(0,1fr)_auto] ez:md:gap-10 ez:lg:mt-14">
-          <div className="ez:grid ez:gap-2.5">
+        <div className="ez:mt-12 ez:grid ez:gap-3 ez:md:grid-cols-[minmax(0,1fr)_auto] ez:md:gap-10 ez:lg:mt-16">
+          <div className="ez:grid ez:gap-site-text">
             <span className="ez:text-site-note ez:text-muted">사업자 정보</span>
             <p data-el="body" data-script={scriptOf(legal)} className="ez:m-0 ez:text-site-note ez:leading-relaxed ez:text-site-off">{legal}</p>
           </div>
@@ -309,7 +309,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
       data-slot="hero"
       data-variant="stage"
       data-blank={blank ? "" : undefined}
-      className="ez:fx-stage ez:fx-wordmark-box ez:fx-round-xl ez:relative ez:isolate ez:flex ez:flex-col ez:overflow-hidden ez:bg-linear-to-b ez:from-surface ez:via-stage ez:via-45% ez:to-stage-2 ez:px-6 ez:pt-12 ez:pb-8 ez:text-fg ez:md:px-12 ez:lg:pt-14 ez:lg:pb-21"
+      className="ez:fx-stage ez:fx-wordmark-box ez:fx-round-xl ez:relative ez:isolate ez:flex ez:flex-col ez:overflow-hidden ez:bg-linear-to-b ez:from-surface ez:via-stage ez:via-45% ez:to-stage-2 ez:px-6 ez:pt-12 ez:pb-8 ez:text-fg ez:md:px-12 ez:lg:pt-16 ez:lg:pb-20"
     >
       <div style={{ "--ez-wm-units": String(name ? wordUnits(name) : 4) } as CSSProperties} className="ez:fx-wordmark ez:flex ez:flex-col ez:items-center">
         {name ? (
@@ -327,7 +327,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
           </div>
         )}
       </div>
-      <div className="ez:mt-8 ez:grid ez:justify-items-start ez:gap-2.5 ez:lg:absolute ez:lg:bottom-12 ez:lg:left-12 ez:lg:mt-0 ez:lg:w-64 ez:xl:w-80">
+      <div className="ez:mt-8 ez:grid ez:justify-items-start ez:gap-3 ez:lg:absolute ez:lg:bottom-12 ez:lg:left-12 ez:lg:mt-0 ez:lg:w-64 ez:xl:w-80">
         {blank ? (
           <>
             <span className="ez:w-full ez:text-site-page-sm ez:lg:text-site-page">
@@ -368,7 +368,7 @@ function BestTabs({ categories }: { categories: SectionProps["context"]["categor
   if (!items.length) return <More href={BEST_HREF} />;
   const tab = cn("ez:inline-flex ez:min-h-10 ez:shrink-0 ez:items-center ez:text-site-lead ez:no-underline ez:hover:text-fg", focusRing);
   return (
-    <nav aria-label={SHOP_TITLE.categories} className="ez:-mx-page ez:flex ez:max-w-full ez:gap-7 ez:overflow-x-auto ez:px-page ez:whitespace-nowrap ez:md:mx-0 ez:md:px-0">
+    <nav aria-label={SHOP_TITLE.categories} className="ez:-mx-page ez:flex ez:max-w-full ez:gap-x-7 ez:overflow-x-auto ez:px-page ez:whitespace-nowrap ez:md:mx-0 ez:md:px-0">
       <NextLink href={BEST_HREF} className={cn(tab, "ez:font-medium ez:text-fg")}>
         {ALL}
       </NextLink>
@@ -469,7 +469,7 @@ function BlankReview() {
 
 export function Reviews({ data, context }: SectionProps<"reviews">) {
   const items = (data.items ?? []).filter((r, i, all) => !r.product || all.findIndex((x) => x.product === r.product) === i).slice(0, 3);
-  const summary = items.length && data.average != null && data.count ? `${data.average.toFixed(1)} · ${SHOP_TITLE.reviews} ${data.count}` : null;
+  const summary = items.length && data.average != null && data.count ? `${data.average.toFixed(1)}\u00a0· ${SHOP_TITLE.reviews} ${data.count}` : null;
   return (
     <section data-slot="reviews" data-variant="stage" data-blank={items.length ? undefined : ""} className="ez:text-fg">
       <Head title={SHOP_TITLE.reviews} aside={summary ? <span data-script={scriptOf(summary)} className="ez:text-site-lead ez:text-muted">{summary}</span> : undefined} />
@@ -536,9 +536,9 @@ export function Guide({ data, context }: SectionProps<"shop_guide">) {
 
 function Crumbs({ items }: { items: ShopListProps["crumbs"] }) {
   return (
-    <nav aria-label="현재 위치" className="ez:flex ez:flex-wrap ez:items-center ez:gap-1.5 ez:text-site-small ez:text-muted">
+    <nav aria-label="현재 위치" className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-1.5 ez:gap-y-site-text ez:text-site-small ez:text-muted">
       {items.map((c, i) => (
-        <span key={c.href} className="ez:flex ez:items-center ez:gap-1.5">
+        <span key={c.href} className="ez:flex ez:items-center ez:gap-x-1.5">
           {i > 0 && <Icon name="next" size="sm" />}
           {i === items.length - 1 ? (
             <span aria-current="page">{c.label}</span>
@@ -564,13 +564,13 @@ export function List({ title, count, crumbs, tabs, sorts, products, more, search
       </div>
       {search && <div className="ez:mt-6">{search}</div>}
       <div className="ez:mt-8 ez:flex ez:flex-col ez:gap-x-6 ez:gap-y-2 ez:md:flex-row ez:md:items-center ez:md:justify-between ez:lg:mt-10">
-        <nav aria-label="카테고리" className="ez:-mx-page ez:flex ez:min-w-0 ez:gap-7 ez:overflow-x-auto ez:px-page ez:whitespace-nowrap ez:md:mx-0 ez:md:px-0">
+        <nav aria-label="카테고리" className="ez:-mx-page ez:flex ez:min-w-0 ez:gap-x-7 ez:overflow-x-auto ez:px-page ez:whitespace-nowrap ez:md:mx-0 ez:md:px-0">
           {tabs.map((t) => (
             <NextLink
               key={t.href}
               href={t.href}
               aria-current={t.on ? "page" : undefined}
-              className={cn("ez:inline-flex ez:min-h-11 ez:shrink-0 ez:items-baseline ez:gap-1.5 ez:py-2.5 ez:text-site-lead ez:no-underline ez:hover:text-fg", t.on ? "ez:font-medium ez:text-fg" : "ez:text-site-off", focusRing)}
+              className={cn("ez:inline-flex ez:min-h-11 ez:shrink-0 ez:items-baseline ez:gap-x-1.5 ez:py-3 ez:text-site-lead ez:no-underline ez:hover:text-fg", t.on ? "ez:font-medium ez:text-fg" : "ez:text-site-off", focusRing)}
             >
               {t.label}
               {t.count != null && <span className="ez:text-site-small ez:font-normal ez:text-site-off">{t.count}</span>}

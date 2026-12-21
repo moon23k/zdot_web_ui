@@ -64,12 +64,12 @@ export function OAuthButtons({
 }) {
   const query = next ? `?next=${encodeURIComponent(next)}` : "";
   const buttons = (
-    <div data-slot="oauth-buttons" className="ez:grid ez:w-full ez:max-w-95 ez:gap-2.5">
+    <div data-slot="oauth-buttons" className="ez:grid ez:w-full ez:max-w-95 ez:gap-3">
       {providers.map((p) => (
         <a
           key={p}
           href={`${startHref(p)}${query}`}
-          className={cn(buttonVariants({ variant: "outline", block: true }), "ez:justify-start ez:gap-3.5 ez:px-5.5 ez:hover:border-muted")}
+          className={cn(buttonVariants({ variant: "outline", block: true }), "ez:justify-start ez:gap-x-3.5 ez:px-5.5 ez:hover:border-muted")}
         >
           {BRAND[p].symbol}
           {BRAND[p].label}
@@ -79,7 +79,7 @@ export function OAuthButtons({
   );
   if (!title && !guestHref && !children) return buttons;
   const panel = (
-    <section data-slot="login-panel" className="ez:mx-auto ez:grid ez:w-full ez:max-w-95 ez:gap-10 ez:pt-6 ez:text-fg ez:lg:pt-18">
+    <section data-slot="login-panel" className="ez:mx-auto ez:grid ez:w-full ez:max-w-95 ez:gap-10 ez:pt-6 ez:text-fg ez:lg:pt-16">
       {title && <h1 className="ez:m-0 ez:text-site-page">{title}</h1>}
       {buttons}
       {children}

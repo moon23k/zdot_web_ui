@@ -48,7 +48,7 @@ export function AccountShell({
       )}
     >
       {head && (
-        <div className="ez:grid ez:gap-1.5 ez:lg:col-start-1 ez:lg:row-start-1">
+        <div className="ez:grid ez:gap-site-text ez:lg:col-start-1 ez:lg:row-start-1">
           {name && <span className="ez:text-site-section">{name} 님</span>}
           {summary.length > 0 && (
             <span className="ez:flex ez:flex-wrap ez:gap-x-3.5 ez:text-site-small">
@@ -78,13 +78,13 @@ export function AccountShell({
               href={t.href}
               aria-current={on ? "page" : undefined}
               className={clsx(
-                "ez:-mb-px ez:flex ez:shrink-0 ez:items-center ez:justify-between ez:gap-2.5 ez:whitespace-nowrap ez:border-0 ez:border-b ez:border-solid ez:border-transparent ez:py-3 ez:text-site-lead ez:text-muted ez:no-underline ez:hover:text-fg",
+                "ez:-mb-px ez:flex ez:shrink-0 ez:items-center ez:justify-between ez:gap-x-2.5 ez:whitespace-nowrap ez:border-0 ez:border-b ez:border-solid ez:border-transparent ez:py-3 ez:text-site-lead ez:text-muted ez:no-underline ez:hover:text-fg",
                 "ez:aria-[current=page]:border-primary ez:aria-[current=page]:font-medium ez:aria-[current=page]:text-fg",
-                "ez:lg:mb-0 ez:lg:border-b-0 ez:lg:border-t ez:lg:border-site-line ez:lg:py-3.5 ez:lg:aria-[current=page]:border-site-line",
+                "ez:lg:mb-0 ez:lg:border-b-0 ez:lg:border-t ez:lg:border-site-line ez:lg:py-4 ez:lg:aria-[current=page]:border-site-line",
                 focusRing,
               )}
             >
-              <span className="ez:flex ez:items-center ez:gap-2.5">
+              <span className="ez:flex ez:items-center ez:gap-x-2.5">
                 <span aria-hidden="true" className={cn("ez:hidden ez:size-1.25 ez:rounded-full ez:bg-primary ez:lg:inline-block", !on && "ez:opacity-0")} />
                 {t.label}
               </span>

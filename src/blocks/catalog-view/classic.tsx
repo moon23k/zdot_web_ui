@@ -76,7 +76,7 @@ export function ClassicCatalog({
 }) {
   return (
     <div data-slot="catalog-view" className="ez:grid ez:grid-cols-1 ez:text-fg">
-      <div className="ez:grid ez:gap-8 ez:pb-10 ez:lg:gap-14 ez:lg:pb-14">
+      <div className="ez:grid ez:gap-8 ez:pb-10 ez:lg:gap-12 ez:lg:pb-12">
         <Crumbs items={crumbs} />
         <h1 className="ez:m-0 ez:text-site-page ez:lg:text-site-display">
           {title}

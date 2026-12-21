@@ -61,7 +61,7 @@ function Pager({ count, at, onStep, overlay }: { count: number; at: number; onSt
     focusRing,
   );
   const dots = (
-    <span aria-hidden="true" className={cn("ez:flex ez:justify-center ez:gap-1.5", overlay && "ez:absolute ez:inset-x-0 ez:bottom-4")}>
+    <span aria-hidden="true" className={cn("ez:flex ez:justify-center ez:gap-x-1.5", overlay && "ez:absolute ez:inset-x-0 ez:bottom-4")}>
       {Array.from({ length: count }, (_, i) => (
         <i
           key={i}
@@ -153,7 +153,7 @@ export function StorePopup({ popups, store, shape, preview = false }: { popups: 
   const body = (className: string) => item.body && <DialogPrimitive.Description data-script={scriptOf(item.body)} className={cn("ez:m-0 ez:text-muted", className)}>{item.body}</DialogPrimitive.Description>;
   const go = (className?: string) =>
     item.href && (
-      <NextLink href={item.href} onClick={close} className={cn(textLink, "ez:pb-0.5 ez:text-site-small", focusRing, className)} {...external}>
+      <NextLink href={item.href} onClick={close} className={cn(textLink, "ez:pb-1 ez:text-site-small", focusRing, className)} {...external}>
         보러 가기
         <Icon name="right" size="sm" />
       </NextLink>
@@ -245,7 +245,7 @@ export function StorePopup({ popups, store, shape, preview = false }: { popups: 
       <DialogPrimitive.Content {...props} className={cn(overlaySurface, rise, "ez:fixed ez:inset-x-0 ez:bottom-0 ez:z-50 ez:border-0 ez:border-t ez:border-solid ez:border-site-edge ez:focus:outline-none")}>
         <div className="ez:mx-auto ez:box-border ez:grid ez:max-w-wrap ez:grid-cols-[auto_minmax(0,1fr)] ez:items-center ez:gap-x-4 ez:gap-y-1 ez:px-page ez:pt-3 ez:pb-1 ez:lg:flex ez:lg:py-3">
           {photo && <Photo src={item.image_url} alt="" tone={0} sizes="56px" className="ez:size-14 ez:shrink-0 ez:aspect-square ez:rounded-sm ez:lg:size-12" />}
-          <div className={cn("ez:grid ez:min-w-0 ez:gap-0.5 ez:lg:flex ez:lg:flex-1 ez:lg:items-baseline ez:lg:gap-3", !photo && "ez:col-span-2")}>
+          <div className={cn("ez:grid ez:min-w-0 ez:gap-site-text ez:lg:flex ez:lg:flex-1 ez:lg:items-baseline ez:lg:gap-3", !photo && "ez:col-span-2")}>
             {title("ez:truncate ez:text-site-lead ez:font-normal")}
             {body("ez:line-clamp-2 ez:text-site-small ez:lg:truncate")}
           </div>
@@ -282,7 +282,7 @@ export function StorePopup({ popups, store, shape, preview = false }: { popups: 
               className="ez:size-24 ez:shrink-0 ez:aspect-square ez:rounded-md ez:lg:size-auto ez:lg:w-full ez:lg:aspect-[3/2] ez:lg:rounded-none"
             />
           )}
-          <div className="ez:flex ez:min-w-0 ez:flex-col ez:items-start ez:gap-1.5 ez:lg:px-6 ez:lg:pt-5 ez:lg:pb-4">
+          <div className="ez:flex ez:min-w-0 ez:flex-col ez:items-start ez:gap-site-text ez:lg:px-6 ez:lg:pt-5 ez:lg:pb-4">
             {title("ez:text-site-item ez:font-normal ez:text-balance")}
             {body("ez:whitespace-pre-line ez:text-site-body")}
             {go("ez:mt-2")}
@@ -328,7 +328,7 @@ export function StorePopup({ popups, store, shape, preview = false }: { popups: 
           >
             <Icon name="x" size="sm" />
           </DialogPrimitive.Close>
-          <div className="ez:flex ez:flex-1 ez:flex-col ez:items-start ez:justify-center ez:gap-2.5 ez:px-6 ez:pt-14 ez:pb-4 ez:lg:px-10 ez:lg:pt-12 ez:lg:pb-6">
+          <div className="ez:flex ez:flex-1 ez:flex-col ez:items-start ez:justify-center ez:gap-3 ez:px-6 ez:pt-12 ez:pb-4 ez:lg:px-10 ez:lg:pt-12 ez:lg:pb-6">
             {title("ez:text-site-title ez:text-balance")}
             {body("ez:whitespace-pre-line ez:text-site-body")}
             {item.href && (

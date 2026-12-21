@@ -1,5 +1,5 @@
 import NextLink from "next/link";
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
@@ -23,7 +23,7 @@ const ruled = cn(rule, "ez:border-t ez:pt-section");
 
 const heading = "ez:m-0 ez:font-display ez:text-site-section ez:text-fg ez:lg:text-site-figure-lg";
 
-const split = "ez:grid ez:gap-8 ez:text-fg ez:lg:grid-cols-[minmax(0,5fr)_minmax(0,10.5fr)] ez:lg:gap-10";
+const split = "ez:grid ez:gap-x-8 ez:gap-y-site-title ez:text-fg ez:lg:grid-cols-[minmax(0,5fr)_minmax(0,10.5fr)] ez:lg:gap-x-10";
 
 const FACT_LABELS = [QUOTE_TITLE.category, QUOTE_TITLE.area, QUOTE_TITLE.scope];
 
@@ -59,7 +59,7 @@ function FactTable({ facts, blank, className }: { facts: CaseFact[]; blank?: boo
   return (
     <dl className={cn(rule, "ez:m-0 ez:border-t ez:self-stretch", className)}>
       {rows.map((r) => (
-        <div key={r.label} className={cn(rule, "ez:flex ez:items-baseline ez:gap-4 ez:border-b ez:py-3.5")}>
+        <div key={r.label} className={cn(rule, "ez:flex ez:items-baseline ez:gap-4 ez:border-b ez:py-3")}>
           <dt className="ez:w-28 ez:shrink-0 ez:text-site-note ez:text-muted">{r.label}</dt>
           <dd className="ez:m-0 ez:min-w-0 ez:text-site-note ez:text-fg">{r.value}</dd>
         </div>
@@ -93,7 +93,7 @@ function FigureRow({ figures, trust, blank }: { figures?: QuoteFigures; trust?: 
     const cell = cn(rule, "ez:w-full ez:min-w-0 ez:sm:w-auto ez:sm:flex-1 ez:sm:border-l ez:sm:px-6 ez:first:border-l-0 ez:first:pl-0");
     cells.push(
       items.length ? (
-        <ul key="trust" data-slot="trust-line" className={cn("ez:m-0 ez:grid ez:list-none ez:content-start ez:gap-1.5 ez:p-0 ez:text-fg", cell)}>
+        <ul key="trust" data-slot="trust-line" className={cn("ez:m-0 ez:grid ez:list-none ez:content-start ez:gap-site-text ez:p-0 ez:text-fg", cell)}>
           {items.map((t) => (
             <li key={t}>{t}</li>
           ))}
@@ -108,7 +108,7 @@ function FigureRow({ figures, trust, blank }: { figures?: QuoteFigures; trust?: 
     );
   }
   if (!cells.length) return null;
-  return <div className={cn(rule, "ez:flex ez:flex-wrap ez:gap-y-8 ez:border-t ez:pt-7")}>{cells}</div>;
+  return <div className={cn(rule, "ez:flex ez:flex-wrap ez:gap-y-8 ez:border-t ez:pt-8")}>{cells}</div>;
 }
 
 function SectionHead({ title, count, more }: { title: string; count?: number; more?: boolean }) {
@@ -140,7 +140,7 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
         </nav>
         <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-6 ez:text-site-body">
           {phone && (
-            <a href={`tel:${phone}`} className={cn("ez:inline-flex ez:items-center ez:gap-1.5 ez:text-fg ez:no-underline", focusRing)}>
+            <a href={`tel:${phone}`} className={cn("ez:inline-flex ez:items-center ez:gap-x-1.5 ez:text-fg ez:no-underline", focusRing)}>
               <Icon name="phone" size="sm" className="ez:sm:hidden" />
               <span className="ez:max-sm:sr-only">{phone}</span>
             </a>
@@ -163,14 +163,14 @@ export function Hero({ data, context }: SectionProps<"hero">) {
   const image = lead?.image ?? data.image ?? null;
   const title = data.title?.trim() || null;
   const blank = !title && !image;
-  const eyebrow = blank ? "" : [title ? context.storeName : null, data.address?.trim()].filter(Boolean).join(" · ");
+  const eyebrow = blank ? "" : [title ? context.storeName : null, data.address?.trim()].filter(Boolean).join("\u00a0· ");
   const showFigures = blank || hasFigures(data.figures) || Boolean(data.trust_line);
   const photo = <Pic src={image} ratio={13 / 14} />;
   return (
     <section data-slot="hero" data-blank={blank ? "" : undefined} className="ez:grid ez:gap-12 ez:text-fg ez:lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] ez:lg:gap-20">
-      <div className="ez:flex ez:min-w-0 ez:flex-col ez:justify-center ez:gap-14 ez:lg:gap-16 ez:lg:pb-18">
-        <div className="ez:grid ez:gap-10 ez:lg:gap-11">
-          <div className="ez:grid ez:gap-7">
+      <div className="ez:flex ez:min-w-0 ez:flex-col ez:justify-center ez:gap-12 ez:lg:gap-16 ez:lg:pb-16">
+        <div className="ez:grid ez:gap-10 ez:lg:gap-12">
+          <div className="ez:grid ez:gap-6">
             {eyebrow && <p data-el="body" className="ez:m-0 ez:text-site-small ez:text-muted">{eyebrow}</p>}
             {title ? (
               <div className="ez:grid">
@@ -192,7 +192,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
               {QUOTE_TITLE.request}
             </BlankButton>
           ) : (
-            <div className="ez:flex ez:flex-wrap ez:items-center ez:gap-7">
+            <div className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-7 ez:gap-y-6">
               <ButtonLink href={QUOTE_HREF} variant="outline" className="ez:h-14 ez:px-7 ez:text-site-item">
                 {QUOTE_TITLE.request}
                 <Icon name="right" size="sm" />
@@ -233,7 +233,7 @@ export function Trust({ data }: SectionProps<"trust_line">) {
 }
 
 function factLine(view: CaseView): string {
-  return view.facts.map((f) => f.value).join(" · ");
+  return view.facts.map((f) => f.value).join("\u00a0· ");
 }
 
 function Record({ c }: { c: Case | null }) {
@@ -247,7 +247,7 @@ function Record({ c }: { c: Case | null }) {
       ) : (
         <Pic ratio={3 / 2} />
       )}
-      <div className="ez:flex ez:min-w-0 ez:flex-col ez:items-start ez:gap-7">
+      <div className="ez:flex ez:min-w-0 ez:flex-col ez:items-start ez:gap-6">
         {view ? <h3 data-script={scriptOf(view.title)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-fg ez:md:text-site-title">{view.title}</h3> : <Bar size="long" className="ez:text-site-heading ez:md:text-site-title" />}
         <FactTable facts={view?.facts ?? []} blank={!view} />
         {view && (
@@ -289,14 +289,14 @@ export function Cases({ data }: SectionProps<"case_grid">) {
   const record = list[0] ?? null;
   const works: (Case | null)[] = all.length ? list.slice(1, 5) : [null, null];
   return (
-    <section data-slot="case-grid" id="cases" data-blank={all.length ? undefined : ""} className="ez:grid ez:gap-12 ez:text-fg ez:lg:gap-14">
+    <section data-slot="case-grid" id="cases" data-blank={all.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       <SectionHead title={QUOTE_TITLE.cases} count={all.length} more={all.length > 0} />
       <div className="ez:grid">
-        <div className={cn(rule, works.length && "ez:border-b ez:pb-14 ez:lg:pb-20")}>
+        <div className={cn(rule, works.length && "ez:border-b ez:pb-16 ez:lg:pb-20")}>
           <Record c={record} />
         </div>
         {works.length > 0 && (
-          <div className="ez:grid ez:grid-cols-2 ez:gap-x-4 ez:gap-y-12 ez:pt-14 ez:md:gap-x-10 ez:md:gap-y-16 ez:lg:pt-20">
+          <div className="ez:grid ez:grid-cols-2 ez:gap-x-4 ez:gap-y-12 ez:pt-16 ez:md:gap-x-10 ez:md:gap-y-16 ez:lg:pt-20">
             {works.map((c, i) => (
               <Work key={c?.id ?? i} c={c} />
             ))}
@@ -361,13 +361,13 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
   const count = data.count ?? 0;
   const shown = items.length ? items : [null, null, null];
   return (
-    <section data-slot="reviews" id="reviews" data-blank={items.length ? undefined : ""} className={cn("ez:grid ez:gap-12 ez:text-fg ez:lg:gap-14", ruled)}>
+    <section data-slot="reviews" id="reviews" data-blank={items.length ? undefined : ""} className={cn("ez:grid ez:gap-site-title ez:text-fg", ruled)}>
       <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-6">
         <h2 data-el="title" className={heading}>{QUOTE_TITLE.reviews}</h2>
         {items.length > 0 && data.average != null && (
           <div className="ez:flex ez:items-end ez:gap-5">
             <span className="ez:text-site-display-md ez:text-fg">{average(data.average)}</span>
-            <span className="ez:grid ez:gap-1.5 ez:pb-1">
+            <span className="ez:grid ez:gap-site-text ez:pb-1">
               <StarRow rating={data.average} className="ez:text-fg" />
               <span className="ez:text-site-small ez:text-muted">{reviewCount(count)}</span>
             </span>
@@ -382,7 +382,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
               key={i}
               className={cn(
                 rule,
-                "ez:grid ez:content-start ez:gap-4 ez:border-b ez:py-7 ez:md:border-b-0 ez:md:border-l ez:md:px-8 ez:md:pt-8 ez:md:pb-2 ez:md:first:border-l-0 ez:md:first:pl-0",
+                "ez:grid ez:content-start ez:gap-4 ez:border-b ez:py-8 ez:md:border-b-0 ez:md:border-l ez:md:px-8 ez:md:pt-8 ez:md:pb-2 ez:md:first:border-l-0 ez:md:first:pl-0",
               )}
             >
               {r ? <StarRow rating={r.rating} className="ez:text-fg" /> : <BlankStars />}
@@ -430,16 +430,16 @@ const cell = "ez:min-h-11 ez:border-site-edge ez:bg-surface ez:text-site-body ez
 function Rest({ names }: { names?: string[] }) {
   if (!names?.length) return null;
   return (
-    <p data-el="body" className="ez:m-0 ez:flex ez:flex-wrap ez:gap-y-1.5 ez:border-0 ez:border-t ez:border-solid ez:border-site-edge ez:pt-5 ez:text-site-body ez:text-muted">
+    <p data-el="body" className="ez:m-0 ez:flex ez:flex-wrap ez:gap-y-site-text ez:border-0 ez:border-t ez:border-solid ez:border-site-edge ez:pt-5 ez:text-site-body ez:text-muted">
       {names.map((n, i) => (
-        <Fragment key={n}>
-          {i > 0 && (
+        <span key={n}>
+          {n}
+          {i < names.length - 1 && (
             <span aria-hidden="true" className="ez:mx-2.5">
               ·
             </span>
           )}
-          <span>{n}</span>
-        </Fragment>
+        </span>
       ))}
     </p>
   );
@@ -450,9 +450,9 @@ function Starter({ data }: { data: QuoteStarter }) {
   if (state === "closed") return <p data-el="body" className="ez:m-0 ez:self-center ez:text-site-item ez:font-normal ez:text-fg">{QUOTE_TITLE.closed}</p>;
   if (state === "blank") {
     return (
-      <div className="ez:grid ez:content-start ez:gap-7">
+      <div className="ez:grid ez:content-start ez:gap-site-field">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="ez:grid ez:gap-2.5">
+          <div key={i} className="ez:grid ez:gap-site-label">
             <Bar size="short" />
             <div className={cn(OPTION_GRID, "ez:gap-2")}>
               {[0, 1, 2, 3].map((j) => (
@@ -470,10 +470,10 @@ function Starter({ data }: { data: QuoteStarter }) {
     );
   }
   return (
-    <StarterForm data={data} className="ez:grid ez:min-w-0 ez:content-start ez:gap-7">
+    <StarterForm data={data} className="ez:grid ez:min-w-0 ez:content-start ez:gap-site-field">
       {(data.questions ?? []).map((q) => (
         <fieldset key={q.id} className="ez:m-0 ez:min-w-0 ez:border-0 ez:p-0">
-          <legend className="ez:mb-2.5 ez:p-0 ez:text-site-note ez:text-muted">{q.label}</legend>
+          <legend className="ez:mb-site-label ez:p-0 ez:text-site-note ez:text-muted">{q.label}</legend>
           <div className={cn(OPTION_GRID, "ez:gap-2")}>
             {q.options.map((o) => (
               <OptionCell key={o} name={q.id} value={o} className={cell} />
@@ -499,10 +499,10 @@ function RequestBox({ data, storeName, compact }: { data: QuoteStarter; storeNam
     <div
       className={cn(
         "ez:grid ez:gap-12 ez:bg-surface-alt ez:p-8 ez:md:p-12 ez:lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] ez:lg:gap-20",
-        compact ? "ez:lg:px-18 ez:lg:py-14" : "ez:lg:p-18",
+        compact ? "ez:lg:px-18 ez:lg:py-16" : "ez:lg:p-18",
       )}
     >
-      <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-12 ez:lg:gap-14">
+      <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-12 ez:lg:gap-16">
         <div className="ez:grid">
           <h2 data-el="title" className={cn("ez:m-0 ez:font-display ez:font-normal ez:text-fg", big)}>{QUOTE_TITLE.request}</h2>
           {storeName && <p data-el="body" data-script={scriptOf(storeName)} className={cn("ez:m-0 ez:font-display ez:font-normal ez:text-muted", big)}>{storeName}</p>}
@@ -530,7 +530,7 @@ export function Footer({ storeName, phone, hours, business, nav, guide, account,
   const link = cn("ez:text-fg ez:no-underline ez:hover:text-muted", focusRing);
   return (
     <footer data-slot="site-footer" className={cn(rule, "ez:border-t ez:text-fg")}>
-      <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-18 ez:pb-12">
+      <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-16 ez:pb-12">
         <div className={cn(rule, "ez:grid ez:gap-10 ez:border-b ez:pb-12 ez:md:grid-cols-3")}>
           <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-counter ez:font-normal ez:text-fg">{storeName}</p>
           <div className="ez:grid ez:content-start ez:gap-1">
@@ -625,7 +625,7 @@ export function List({ title, count, tabs, cases, request, storeName }: QuoteLis
               key={t.href}
               href={t.href}
               aria-current={t.on ? "page" : undefined}
-              className={cn("ez:inline-flex ez:items-baseline ez:gap-1.5 ez:text-site-item ez:font-normal ez:text-muted ez:no-underline ez:hover:text-fg", t.on && "ez:font-medium ez:text-fg", focusRing)}
+              className={cn("ez:inline-flex ez:items-baseline ez:gap-x-1.5 ez:text-site-item ez:font-normal ez:text-muted ez:no-underline ez:hover:text-fg", t.on && "ez:font-medium ez:text-fg", focusRing)}
             >
               {t.label}
               {t.count != null && t.count > 0 && <span className="ez:text-site-small ez:font-normal ez:text-muted">{t.count}</span>}

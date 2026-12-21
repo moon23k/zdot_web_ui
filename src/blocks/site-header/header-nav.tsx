@@ -63,7 +63,7 @@ export function NavLinks({ main, categories = [], current, home }: { main: strin
         href={homeHref(n.href, home)}
         aria-current={on ? "page" : undefined}
         className={cn(
-          "ez:inline-flex ez:flex-col ez:items-center ez:gap-1.5 ez:pt-2.75 ez:no-underline ez:hover:text-fg",
+          "ez:inline-flex ez:flex-col ez:items-center ez:gap-2 ez:pt-3 ez:no-underline ez:hover:text-fg",
           on ? "ez:font-medium ez:text-fg" : "ez:text-muted",
         )}
       >

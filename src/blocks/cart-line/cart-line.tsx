@@ -34,7 +34,7 @@ export function CartLine({
     <li
       data-slot="cart-line"
       data-available={available || undefined}
-      className="ez:flex ez:gap-4 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-7 ez:lg:gap-6"
+      className="ez:flex ez:gap-4 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-6 ez:lg:gap-6"
     >
       {selector}
       <NextLink
@@ -63,7 +63,7 @@ export function CartLine({
               <button
                 type="submit"
                 aria-label={`${line.name} 삭제`}
-                className={cn("ez:-my-[11px] ez:-mr-3.5 ez:flex ez:size-11 ez:items-center ez:justify-center ez:border-0 ez:bg-transparent ez:p-0 ez:text-muted ez:cursor-pointer", focusRing)}
+                className={cn("ez:-my-3 ez:-mr-3.5 ez:flex ez:size-11 ez:items-center ez:justify-center ez:border-0 ez:bg-transparent ez:p-0 ez:text-muted ez:cursor-pointer", focusRing)}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={iconStroke(16)} strokeLinecap="round" aria-hidden="true">
                   <path d="M6 6l12 12M18 6L6 18" />
@@ -72,7 +72,7 @@ export function CartLine({
             </form>
           )}
         </div>
-        <div className="ez:mt-1.5 ez:flex ez:items-baseline ez:justify-between ez:gap-2 ez:text-site-small ez:whitespace-nowrap">
+        <div className="ez:mt-site-text ez:flex ez:items-baseline ez:justify-between ez:gap-2 ez:text-site-small ez:whitespace-nowrap">
           {!line.sellable ? (
             <Status icon="alert" tone="danger">판매 중지</Status>
           ) : !line.enough_stock ? (
@@ -81,7 +81,7 @@ export function CartLine({
             <span className="ez:truncate ez:text-muted">{line.option_label}</span>
           )}
           {discount > 0 && available && (
-            <span className="ez:flex ez:items-baseline ez:gap-1.5">
+            <span className="ez:flex ez:items-baseline ez:gap-x-1.5">
               <span className="ez:font-normal ez:text-primary">{discount}%</span>
               <s className="ez:text-muted">
                 <span className="ez:sr-only">정가 </span>

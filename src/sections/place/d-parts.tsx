@@ -79,7 +79,7 @@ export function AuroraHeader({ name, logoUrl, phone, nav, links }: LandingHeader
           <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:justify-self-start ez:text-site-item ez:font-normal ez:text-fg ez:no-underline", focusRing)}>
             <SiteLogo name={name} src={logoUrl} />
           </NextLink>
-          <nav aria-label="주요 메뉴" className="ez:flex ez:gap-9 ez:whitespace-nowrap ez:max-lg:hidden">
+          <nav aria-label="주요 메뉴" className="ez:flex ez:gap-x-9 ez:whitespace-nowrap ez:max-lg:hidden">
             <LandingNavLinks items={nav} className={quiet} currentClassName="ez:text-fg" />
           </nav>
           <div className="ez:ml-auto ez:flex ez:min-w-0 ez:items-center ez:justify-end ez:gap-6 ez:whitespace-nowrap ez:lg:ml-0">
@@ -161,11 +161,11 @@ export function MenuPanel({ groups }: { groups: (MenuGroup | null)[] }) {
     <div className={wash}>
       <div className={cn("ez:grid ez:gap-4", pcCols(3, groups.length))}>
         {groups.map((g, i) => (
-          <div key={g ? g.id ?? "rest" : i} className={cn(glass, box, "ez:min-w-0 ez:px-7 ez:pt-7 ez:pb-4")}>
+          <div key={g ? g.id ?? "rest" : i} className={cn(glass, box, "ez:min-w-0 ez:px-7 ez:pt-6 ez:pb-4")}>
             {g ? (
-              g.name && <h3 data-script={scriptOf(g.name)} className="ez:m-0 ez:pb-2.5 ez:text-site-small ez:font-normal ez:text-muted">{g.name}</h3>
+              g.name && <h3 data-script={scriptOf(g.name)} className="ez:m-0 ez:pb-3 ez:text-site-small ez:font-normal ez:text-muted">{g.name}</h3>
             ) : (
-              <span className="ez:block ez:pb-2.5 ez:text-site-small">
+              <span className="ez:block ez:pb-3 ez:text-site-small">
                 <Bar size="short" />
               </span>
             )}
@@ -195,7 +195,7 @@ export function AuroraIntro({ data, title, id }: SectionProps<"intro"> & { title
   const [first, ...rest] = paragraphs(data.body);
   const image = data.image ?? data.images?.[0] ?? null;
   return (
-    <section data-slot="intro" id={id} data-blank={first ? undefined : ""} className="ez:grid ez:gap-9 ez:text-fg">
+    <section data-slot="intro" id={id} data-blank={first ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       <Head title={title} />
       <div className="ez:grid ez:items-center ez:gap-10 ez:lg:grid-cols-12 ez:lg:gap-x-6">
         <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-6 ez:lg:col-span-5 ez:lg:pr-18">
@@ -235,7 +235,7 @@ export function AuroraStore({
     ...(data.links ?? []).map((l) => ({ key: l.key, href: l.href, label: l.label, external: true })),
   ];
   return (
-    <section data-slot="store-info" id={id} data-blank={data.address ? undefined : ""} className="ez:grid ez:gap-9 ez:text-fg">
+    <section data-slot="store-info" id={id} data-blank={data.address ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       <Head title={title} />
       <div className={cn(wash, "ez:grid ez:gap-4 ez:lg:grid-cols-12")}>
         <div className={cn(glass, box, "ez:flex ez:min-w-0 ez:flex-col ez:px-6 ez:pt-3 ez:pb-6 ez:lg:px-8 ez:lg:pt-4 ez:lg:pb-8", photo ? "ez:lg:col-span-5" : "ez:lg:col-span-12")}>
@@ -248,7 +248,7 @@ export function AuroraStore({
             ))}
           </dl>
           {acts.length > 0 && (
-            <div className="ez:mt-auto ez:flex ez:flex-wrap ez:gap-2.5 ez:pt-7">
+            <div className="ez:mt-auto ez:flex ez:flex-wrap ez:gap-x-2.5 ez:gap-y-3 ez:pt-8">
               {acts.map((a, i) => (
                 <Go key={a.key} act={a} primary={i === 0} />
               ))}
@@ -267,7 +267,7 @@ export function AuroraStore({
 
 function Column({ head, span, children }: { head: string; span: string; children: ReactNode }) {
   return (
-    <div className={cn("ez:grid ez:min-w-0 ez:content-start ez:gap-2.5", span)}>
+    <div className={cn("ez:grid ez:min-w-0 ez:content-start ez:gap-3", span)}>
       <p data-el="body" className="ez:m-0 ez:text-fg">{head}</p>
       <div className="ez:grid ez:content-start ez:text-muted">{children}</div>
     </div>
@@ -279,7 +279,7 @@ export function AuroraFooter({ storeName, phone, hours, address, legal, business
     <footer data-slot="site-footer" data-variant="aurora" className="ez:text-fg">
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-4 ez:pb-16">
         <div className="ez:grid ez:gap-10 ez:text-site-small ez:leading-loose ez:md:grid-cols-12 ez:md:gap-x-6">
-          <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-2.5 ez:md:col-span-4">
+          <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-3 ez:md:col-span-4">
             <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-item ez:font-normal">{storeName}</p>
             {(address || phone || hours) && (
               <div className="ez:grid ez:content-start ez:text-muted">

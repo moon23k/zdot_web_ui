@@ -102,7 +102,7 @@ export function Header({ name, logoUrl, phone, nav, links }: PlaceHeaderProps) {
             <PlaceNavLinks
               items={nav}
               className={cn(
-                "ez:py-1.5 ez:text-fg ez:no-underline ez:hover:text-muted",
+                "ez:py-2 ez:text-fg ez:no-underline ez:hover:text-muted",
                 focusRing
               )}
             />
@@ -115,7 +115,7 @@ export function Header({ name, logoUrl, phone, nav, links }: PlaceHeaderProps) {
                   href={l.href}
                   {...out}
                   className={cn(
-                    "ez:py-1.5 ez:text-fg ez:no-underline ez:hover:text-muted ez:max-md:hidden",
+                    "ez:py-2 ez:text-fg ez:no-underline ez:hover:text-muted ez:max-md:hidden",
                     focusRing
                   )}
                 >
@@ -126,7 +126,7 @@ export function Header({ name, logoUrl, phone, nav, links }: PlaceHeaderProps) {
                 <a
                   href={telHref(phone)}
                   className={cn(
-                    "ez:py-1.5 ez:text-fg ez:no-underline ez:hover:text-muted",
+                    "ez:py-2 ez:text-fg ez:no-underline ez:hover:text-muted",
                     focusRing
                   )}
                 >
@@ -456,7 +456,7 @@ export function Footer({
       data-slot="site-footer"
       className={cn(rule, "ez:border-t ez:text-fg")}
     >
-      <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-18 ez:pb-12 ez:lg:pt-24 ez:lg:pb-16">
+      <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-16 ez:pb-12 ez:lg:pt-24 ez:lg:pb-16">
         <div className="ez:grid ez:gap-10 ez:text-site-small ez:md:grid-cols-12 ez:md:gap-x-gutter">
           <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-fg ez:md:col-span-5 ez:lg:text-site-title">
             {storeName}
@@ -499,7 +499,7 @@ export function Footer({
         <div
           className={cn(
             rule,
-            "ez:mt-18 ez:grid ez:gap-4 ez:border-t ez:pt-6 ez:text-site-small ez:text-muted ez:lg:mt-24"
+            "ez:mt-16 ez:grid ez:gap-4 ez:border-t ez:pt-6 ez:text-site-small ez:text-muted ez:lg:mt-24"
           )}
         >
           <p data-el="body" className="ez:m-0 ez:max-w-225 ez:leading-relaxed">{legal}</p>

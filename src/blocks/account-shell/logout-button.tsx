@@ -17,7 +17,7 @@ export function LogoutButton({ action }: { action: FormAction }) {
         type="submit"
         disabled={pending}
         className={clsx(
-          "ez:m-0 ez:cursor-pointer ez:border-0 ez:border-b ez:border-solid ez:border-site-faint ez:bg-transparent ez:p-0 ez:pb-0.5 ez:font-body ez:text-site-small ez:text-muted ez:hover:text-fg ez:disabled:cursor-not-allowed",
+          "ez:m-0 ez:cursor-pointer ez:border-0 ez:border-b ez:border-solid ez:border-site-faint ez:bg-transparent ez:p-0 ez:pb-1 ez:font-body ez:text-site-small ez:text-muted ez:hover:text-fg ez:disabled:cursor-not-allowed",
           focusRing,
         )}
       >

@@ -73,7 +73,7 @@ function contactsOf(links: BrandLinks, visit: BrandVisit | null): Contact[] {
 function Contacts({ items, className }: { items: Contact[]; className?: string }) {
   if (!items.length) return null;
   return (
-    <ul data-slot="brand-contacts" className={cn("ez:m-0 ez:flex ez:list-none ez:flex-wrap ez:justify-center ez:gap-3.5 ez:p-0", className)}>
+    <ul data-slot="brand-contacts" className={cn("ez:m-0 ez:flex ez:list-none ez:flex-wrap ez:justify-center ez:gap-x-3.5 ez:gap-y-3 ez:p-0", className)}>
       {items.map((c) => (
         <li key={c.key}>
           <a
@@ -100,14 +100,14 @@ function scenesLabel(name: string): string {
 }
 
 function Label({ children }: { children: ReactNode }) {
-  return <h2 className="ez:m-0 ez:mb-4.5 ez:font-body ez:brand-label ez:font-normal ez:text-fg/60 ez:lg:pt-1.5">{children}</h2>;
+  return <h2 className="ez:m-0 ez:mb-site-title ez:font-body ez:brand-label ez:font-normal ez:text-fg/60 ez:lg:pt-2">{children}</h2>;
 }
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-2xl ez:px-7 ez:lg:max-w-5xl ez:lg:px-10";
 
 function Section({ id, label, slot, children, bleed }: { id?: string; label: ReactNode; slot: string; children: ReactNode; bleed?: ReactNode }) {
   return (
-    <section id={id} data-slot={slot} className="ez:pt-14 ez:pb-2 ez:lg:pt-24">
+    <section id={id} data-slot={slot} className="ez:pt-16 ez:pb-2 ez:lg:pt-24">
       <div className={cn(wrap, "ez:lg:grid ez:lg:grid-cols-4 ez:lg:gap-10")}>
         <Label>{label}</Label>
         <div className="ez:min-w-0 ez:lg:col-span-3">{children}</div>
@@ -149,7 +149,7 @@ function HeroPhotos({ urls, name }: { urls: string[]; name: string }) {
   if (!urls.length) return null;
   const cell = "ez:relative ez:min-h-0 ez:overflow-hidden ez:rounded-sm";
   return (
-    <div data-slot="brand-cover" className={cn("ez:hidden ez:gap-2.5 ez:p-2.5 ez:lg:grid", urls.length > 1 && "ez:grid-rows-2", urls.length > 2 && "ez:grid-cols-2")}>
+    <div data-slot="brand-cover" className={cn("ez:hidden ez:gap-2 ez:p-2.5 ez:lg:grid", urls.length > 1 && "ez:grid-rows-2", urls.length > 2 && "ez:grid-cols-2")}>
       {urls.map((url, i) => (
         <div key={url} className={cn(cell, urls.length > 2 && i === 0 && "ez:col-span-2")}>
           <Image src={url} alt={i === 0 ? name : ""} fill unoptimized sizes="50vw" className="ez:object-cover" />
@@ -161,7 +161,7 @@ function HeroPhotos({ urls, name }: { urls: string[]; name: string }) {
 
 function Signature({ items }: { items: BrandPage["signature"] }) {
   return (
-    <ul className={cn("ez:m-0 ez:grid ez:list-none ez:grid-cols-2 ez:gap-x-3 ez:gap-y-3.5 ez:p-0 ez:lg:gap-x-6 ez:lg:gap-y-10", items.length === 4 ? "ez:lg:grid-cols-4" : "ez:lg:grid-cols-3")}>
+    <ul className={cn("ez:m-0 ez:grid ez:list-none ez:grid-cols-2 ez:gap-x-3 ez:gap-y-3 ez:p-0 ez:lg:gap-x-6 ez:lg:gap-y-10", items.length === 4 ? "ez:lg:grid-cols-4" : "ez:lg:grid-cols-3")}>
       {items.map((p, i) => {
         const sale = p.sale_price !== null && p.sale_price < p.price;
         return (
@@ -174,10 +174,10 @@ function Signature({ items }: { items: BrandPage["signature"] }) {
               ) : (
                 <Photo src={null} alt={p.name} tone={i} className="ez:aspect-4/5 ez:rounded-sm" />
               )}
-              <span data-script={scriptOf(p.name)} className="ez:mt-2.5 ez:block ez:text-site-note ez:font-normal ez:group-hover:underline ez:underline-offset-4">
+              <span data-script={scriptOf(p.name)} className="ez:mt-3 ez:block ez:text-site-note ez:font-normal ez:group-hover:underline ez:underline-offset-4">
                 {p.name}
               </span>
-              <span className="ez:mt-0.5 ez:flex ez:items-baseline ez:gap-1.5 ez:text-site-note">
+              <span className="ez:mt-site-text ez:flex ez:items-baseline ez:gap-x-1.5 ez:text-site-note">
                 <span className="ez:text-fg/65">
                   <Won amount={sale ? p.sale_price : p.price} />
                 </span>
@@ -202,7 +202,7 @@ function Visit({ visit, contacts, name, logo }: { visit: BrandVisit; contacts: C
       BRAND_LABEL.hours,
       <>
         {visit.open_now && (
-          <span data-slot="brand-open" className="ez:inline-flex ez:items-center ez:gap-1.5">
+          <span data-slot="brand-open" className="ez:inline-flex ez:items-center ez:gap-x-1.5">
             <i aria-hidden="true" className="ez:size-1.5 ez:rounded-full ez:bg-success" />
             {BRAND_LABEL.open}
           </span>
@@ -272,7 +272,7 @@ export function BrandLanding({ brand, shopHref = "/shop", legal, heroEdit = null
           {brand.name.toUpperCase()}
         </span>
         {nav.length > 0 && (
-          <nav aria-label={brand.name} className="ez:flex ez:gap-7">
+          <nav aria-label={brand.name} className="ez:flex ez:gap-x-7">
             {nav.map((n) => (
               <a key={n.href} href={n.href} className={cn("ez:brand-label ez:no-underline", onHero ? "ez:text-white ez:hover:text-white/70" : "ez:text-fg ez:hover:text-fg/60", focusRing)}>
                 {n.label}
@@ -292,18 +292,18 @@ export function BrandLanding({ brand, shopHref = "/shop", legal, heroEdit = null
         </>
       ) : (
         <section data-slot="brand-hero" className={cn("ez:lg:grid ez:lg:h-svh ez:lg:min-h-160", photos.length ? "ez:lg:grid-cols-2" : "ez:lg:grid-cols-1")}>
-          <div className="ez:flex ez:flex-col ez:items-center ez:pt-18 ez:pb-10 ez:text-center ez:lg:justify-center ez:lg:p-15">
+          <div className="ez:flex ez:flex-col ez:items-center ez:pt-16 ez:pb-10 ez:text-center ez:lg:justify-center ez:lg:p-15">
             <h1 className="ez:m-0 ez:w-full ez:font-display ez:text-site-heading ez:font-normal">
               <Logo name={brand.name} src={brand.logo_url} className={brand.logo_url ? "ez:h-70 ez:lg:h-95" : "ez:min-h-40 ez:lg:min-h-60"} />
             </h1>
             {meta && <p className="ez:m-0 ez:mt-2 ez:font-body ez:brand-label ez:text-fg/70">{meta}</p>}
             {tagline && (
-              <p data-script={scriptOf(tagline)} className="ez:m-0 ez:mx-8 ez:mt-7 ez:font-display ez:text-site-heading ez:font-normal ez:whitespace-pre-line ez:lg:text-site-title ez:lg:font-normal ez:lg:whitespace-normal">
+              <p data-script={scriptOf(tagline)} className="ez:m-0 ez:mx-8 ez:mt-6 ez:font-display ez:text-site-heading ez:font-normal ez:whitespace-pre-line ez:lg:text-site-title ez:lg:font-normal ez:lg:whitespace-normal">
                 {tagline}
               </p>
             )}
-            <Contacts items={contacts} className="ez:mt-7.5 ez:lg:hidden" />
-            <div className="ez:mt-9 ez:hidden ez:items-center ez:gap-3 ez:lg:flex">
+            <Contacts items={contacts} className="ez:mt-8 ez:lg:hidden" />
+            <div className="ez:mt-10 ez:hidden ez:items-center ez:gap-3 ez:lg:flex">
               <ShopLink href={shopHref} className="ez:h-13 ez:px-7" />
               <ShareButton url={brand.share.url} title={brand.name} text={tagline} className="ez:size-13" />
             </div>
@@ -328,7 +328,7 @@ export function BrandLanding({ brand, shopHref = "/shop", legal, heroEdit = null
         </Section>
       )}
       {brand.scenes.length > 0 && (
-        <section data-slot="brand-scenes" className={cn("ez:pt-14", sceneInHero && "ez:lg:hidden")}>
+        <section data-slot="brand-scenes" className={cn("ez:pt-16", sceneInHero && "ez:lg:hidden")}>
           <div className={wrap}>
             <Label>{scenesLabel(brand.name)}</Label>
           </div>
@@ -346,8 +346,8 @@ export function BrandLanding({ brand, shopHref = "/shop", legal, heroEdit = null
           <Visit visit={visit} contacts={contacts} name={brand.name} logo={brand.logo_url} />
         </Section>
       )}
-      {legal ? <BrandFooter {...legalOf(legal)} className={cn(wrap, "ez:pt-14 ez:pb-8 ez:lg:pt-24 ez:lg:pb-14")} /> : <div className="ez:h-14 ez:lg:h-24" />}
-      <div data-slot="brand-bar" className="ez:sticky ez:bottom-0 ez:z-10 ez:mt-auto ez:flex ez:gap-2.5 ez:bg-linear-to-t ez:from-surface ez:from-70% ez:to-transparent ez:px-4 ez:pt-3 ez:pb-[max(1.625rem,env(safe-area-inset-bottom))] ez:lg:hidden">
+      {legal ? <BrandFooter {...legalOf(legal)} className={cn(wrap, "ez:pt-16 ez:pb-8 ez:lg:pt-24 ez:lg:pb-12")} /> : <div className="ez:h-14 ez:lg:h-24" />}
+      <div data-slot="brand-bar" className="ez:sticky ez:bottom-0 ez:z-10 ez:mt-auto ez:flex ez:gap-x-2.5 ez:bg-linear-to-t ez:from-surface ez:from-70% ez:to-transparent ez:px-4 ez:pt-3 ez:pb-[max(1.5rem,env(safe-area-inset-bottom))] ez:lg:hidden">
         <ShopLink href={shopHref} className="ez:h-13.5 ez:flex-1" />
         <ShareButton url={brand.share.url} title={brand.name} text={tagline} className="ez:size-13.5" />
       </div>

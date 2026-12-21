@@ -33,7 +33,7 @@ export function CheckoutSection({
   fold?: boolean;
 }) {
   const heading = (
-    <h2 className="ez:m-0 ez:flex ez:items-baseline ez:gap-3.5 ez:text-site-heading">
+    <h2 className="ez:m-0 ez:flex ez:items-baseline ez:gap-x-3.5 ez:text-site-heading">
       {n != null && <span data-script={scriptOf(title)} className={cn(numeralStep, "ez:text-site-heading ez:leading-none ez:text-primary")}>{n}</span>}
       {title}
     </h2>
@@ -80,10 +80,10 @@ export function CheckoutSection({
 
 export function CheckoutLines({ lines }: { lines: { id: string; name: string; option?: string | null; quantity: number; amount: string }[] }) {
   return (
-    <ul className="ez:m-0 ez:grid ez:list-none ez:gap-5 ez:border-0 ez:border-b ez:border-solid ez:border-site-field ez:p-0 ez:pb-7">
+    <ul className="ez:m-0 ez:grid ez:list-none ez:gap-5 ez:border-0 ez:border-b ez:border-solid ez:border-site-field ez:p-0 ez:pb-6">
       {lines.map((l) => (
         <li key={l.id} className="ez:flex ez:items-start ez:justify-between ez:gap-4">
-          <span className="ez:grid ez:gap-0.5">
+          <span className="ez:grid ez:gap-site-text">
             <span>{l.name}</span>
             <span className="ez:text-site-small ez:text-muted">{[l.option, `${l.quantity}개`].filter(Boolean).join(" · ")}</span>
           </span>

@@ -71,7 +71,7 @@ export function ClaimForm({
   if (state.ok) return <Notice>{state.message ?? `${label} 요청 완료`}</Notice>;
   const unit = (item: OrderItemView) => Math.round(item.paid_amount / item.quantity);
   const refund = key && quote?.key === key ? quote.value : null;
-  const row = "ez:py-2.5";
+  const row = "ez:py-3";
   return (
     <form data-slot="claim-form" action={submit} className={form}>
       <input type="hidden" name="kind" value={kind} />

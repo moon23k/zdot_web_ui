@@ -76,7 +76,7 @@ export function NightActions({
 }) {
   if (!actions.length) return null;
   return (
-    <div className={cn("ez:flex ez:flex-wrap ez:gap-2.5", className)}>
+    <div className={cn("ez:flex ez:flex-wrap ez:gap-x-2.5 ez:gap-y-3", className)}>
       {actions.map((a, i) => (
         <a
           key={a.key}
@@ -125,7 +125,7 @@ export function Header({
       <div
         className={cn(
           nightWrap,
-          "ez:flex ez:min-h-16 ez:items-center ez:gap-9 ez:lg:min-h-22"
+          "ez:flex ez:min-h-16 ez:items-center ez:gap-x-9 ez:lg:min-h-22"
         )}
       >
         <NextLink
@@ -140,12 +140,12 @@ export function Header({
         </NextLink>
         <nav
           aria-label="주요 메뉴"
-          className="ez:flex ez:min-w-0 ez:gap-9 ez:whitespace-nowrap ez:text-site-body ez:max-lg:hidden"
+          className="ez:flex ez:min-w-0 ez:gap-x-9 ez:whitespace-nowrap ez:text-site-body ez:max-lg:hidden"
         >
           <LandingNavLinks
             items={nav}
             className={cn(
-              "ez:py-1.5 ez:text-muted ez:no-underline ez:hover:text-fg",
+              "ez:py-2 ez:text-muted ez:no-underline ez:hover:text-fg",
               focusRing
             )}
             currentClassName="ez:text-fg"
@@ -159,7 +159,7 @@ export function Header({
                 href={l.href}
                 {...nightOut}
                 className={cn(
-                  "ez:py-1.5 ez:text-muted ez:no-underline ez:hover:text-fg ez:max-md:hidden",
+                  "ez:py-2 ez:text-muted ez:no-underline ez:hover:text-fg ez:max-md:hidden",
                   focusRing
                 )}
               >
@@ -170,7 +170,7 @@ export function Header({
               <a
                 href={telHref(phone)}
                 className={cn(
-                  "ez:py-1.5 ez:text-muted ez:no-underline ez:hover:text-fg",
+                  "ez:py-2 ez:text-muted ez:no-underline ez:hover:text-fg",
                   book && "ez:max-sm:hidden",
                   focusRing
                 )}
@@ -241,7 +241,7 @@ export function NightBox({
               key={r.label}
               className={cn(
                 nightHair,
-                "ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:py-2.5",
+                "ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:py-2",
                 (title || i > 0) && "ez:border-t"
               )}
             >
@@ -258,7 +258,7 @@ export function NightBox({
     </>
   );
   const box =
-    "ez:fx-glass ez:absolute ez:inset-x-4 ez:bottom-4 ez:rounded-lg ez:px-5.5 ez:pt-5 ez:pb-2.5 ez:text-fg ez:md:inset-x-auto ez:md:bottom-7 ez:md:left-7 ez:md:w-75";
+    "ez:fx-glass ez:absolute ez:inset-x-4 ez:bottom-4 ez:rounded-lg ez:px-5.5 ez:pt-5 ez:pb-3 ez:text-fg ez:md:inset-x-auto ez:md:bottom-7 ez:md:left-7 ez:md:w-75";
   if (href)
     return (
       <NextLink href={href} className={cn(box, "ez:no-underline", focusRing)}>
@@ -309,7 +309,7 @@ export function NightHero({
       data-bleed=""
       data-flush=""
       className={cn(
-        "ez:relative ez:overflow-clip ez:pt-16 ez:text-fg ez:lg:pt-22",
+        "ez:relative ez:overflow-clip ez:pt-16 ez:text-fg ez:lg:pt-20",
         bleed
       )}
     >
@@ -323,7 +323,7 @@ export function NightHero({
         <div
           className={cn(
             nightWrap,
-            "ez:relative ez:z-2 ez:flex ez:h-160 ez:flex-col ez:items-center ez:pt-14 ez:text-center ez:lg:h-200 ez:lg:pt-21"
+            "ez:relative ez:z-2 ez:flex ez:h-160 ez:flex-col ez:items-center ez:pt-12 ez:text-center ez:lg:h-200 ez:lg:pt-20"
           )}
         >
           {name ? (
@@ -348,7 +348,7 @@ export function NightHero({
           )}
           <NightActions
             actions={actions}
-            className="ez:mt-9 ez:justify-center"
+            className="ez:mt-8 ez:justify-center"
           />
         </div>
         <div className={cn(nightWrap, "ez:relative ez:z-2")}>
@@ -387,7 +387,7 @@ export function NightAbout({
       data-slot="intro"
       id={id}
       data-blank={body.length ? undefined : ""}
-      className="ez:grid ez:gap-7 ez:text-fg"
+      className="ez:grid ez:gap-site-title ez:text-fg"
     >
       <NightHead title={title} />
       <div className="ez:grid ez:items-center ez:gap-y-10 ez:lg:grid-cols-12 ez:lg:gap-x-gutter">
@@ -494,7 +494,7 @@ export function NightVisit({
       data-slot="store-info"
       id={id}
       data-blank={blank ?? !data.address ? "" : undefined}
-      className="ez:grid ez:gap-7 ez:text-fg"
+      className="ez:grid ez:gap-site-title ez:text-fg"
     >
       <NightHead title={title} />
       <div className="ez:grid ez:gap-y-10 ez:lg:grid-cols-12 ez:lg:gap-x-gutter">
@@ -505,7 +505,7 @@ export function NightVisit({
                 key={r.label}
                 className={cn(
                   nightRule,
-                  "ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:border-b ez:py-4.5 ez:text-site-item"
+                  "ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:border-b ez:py-4 ez:text-site-item"
                 )}
               >
                 <dt className="ez:shrink-0 ez:whitespace-nowrap ez:text-site-off">
@@ -517,7 +517,7 @@ export function NightVisit({
               </div>
             ))}
           </dl>
-          <NightActions actions={actions} className="ez:pt-7 ez:lg:mt-auto" />
+          <NightActions actions={actions} className="ez:pt-8 ez:lg:mt-auto" />
         </div>
         <div
           className={cn(
@@ -565,12 +565,12 @@ export function NightTable({ groups }: { groups: MenuGroup[] }) {
         <div key={g ? g.id ?? "rest" : i} className={groupCell}>
           {g ? (
             g.name && (
-              <h3 data-script={scriptOf(g.name)} className="ez:m-0 ez:pb-3.5 ez:text-site-small ez:font-normal ez:text-site-off">
+              <h3 data-script={scriptOf(g.name)} className="ez:m-0 ez:pb-3 ez:text-site-small ez:font-normal ez:text-site-off">
                 {g.name}
               </h3>
             )
           ) : (
-            <span className="ez:block ez:pb-3.5 ez:text-site-small">
+            <span className="ez:block ez:pb-3 ez:text-site-small">
               <Bar size="short" />
             </span>
           )}
@@ -645,11 +645,11 @@ export function Menu({ data }: SectionProps<"menu">) {
       data-slot="menu"
       id={PLACE_ID.menu}
       data-blank={empty ? "" : undefined}
-      className="ez:grid ez:gap-7 ez:text-fg"
+      className="ez:grid ez:gap-site-title ez:text-fg"
     >
       <NightHead title={PLACE_TITLE.menu} />
       {pictured.length > 0 && (
-        <ul className="ez:m-0 ez:grid ez:list-none ez:grid-cols-2 ez:gap-x-gutter ez:gap-y-11 ez:p-0 ez:lg:grid-cols-4">
+        <ul className="ez:m-0 ez:grid ez:list-none ez:grid-cols-2 ez:gap-x-gutter ez:gap-y-12 ez:p-0 ez:lg:grid-cols-4">
           {pictured.map((item, i) => (
             <MenuCard key={item.id} item={item} index={i} />
           ))}
@@ -710,7 +710,7 @@ export function Footer({
         <div
           className={cn(
             nightRule,
-            "ez:grid ez:gap-10 ez:border-t ez:pt-14 ez:pb-16 ez:text-site-small ez:leading-loose ez:md:grid-cols-12 ez:md:gap-x-gutter"
+            "ez:grid ez:gap-10 ez:border-t ez:pt-12 ez:pb-16 ez:text-site-small ez:leading-loose ez:md:grid-cols-12 ez:md:gap-x-gutter"
           )}
         >
           <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-3 ez:md:col-span-4">
@@ -785,7 +785,7 @@ export function Footer({
           )}
           {business.length > 0 && (
             <div className="ez:grid ez:min-w-0 ez:content-start ez:md:col-span-4 ez:md:col-start-9">
-              <p data-el="body" className="ez:m-0 ez:mb-2.5 ez:text-site-small ez:font-normal ez:text-muted">
+              <p data-el="body" className="ez:m-0 ez:mb-3 ez:text-site-small ez:font-normal ez:text-muted">
                 {LANDING_LABEL.business}
               </p>
               {business.map((r) => (

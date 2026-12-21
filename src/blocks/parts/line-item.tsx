@@ -37,7 +37,7 @@ export function LineItem({
       )}
     >
       {media}
-      <div className="ez:grid ez:gap-0.5 ez:min-w-0">
+      <div className="ez:grid ez:gap-site-text ez:min-w-0">
         {href ? (
           <NextLink data-script={scriptOf(name)} href={href} className="ez:text-site-body ez:text-fg ez:no-underline ez:hover:underline">
             {name}
@@ -49,7 +49,7 @@ export function LineItem({
         {meta}
         {problem && <Notice tone="error">{problem}</Notice>}
       </div>
-      <div className="ez:grid ez:justify-items-end ez:gap-0.5">
+      <div className="ez:grid ez:justify-items-end ez:gap-site-text">
         <strong className="ez:text-site-body ez:font-medium ez:text-fg">{amount}</strong>
         {amountNote && <span className="ez:text-site-small ez:text-muted">{amountNote}</span>}
       </div>

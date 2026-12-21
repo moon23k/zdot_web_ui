@@ -20,14 +20,14 @@ export function Hero(props: SectionProps<"hero">) {
 
 const plan = cn(
   nightRule,
-  "ez:flex ez:min-w-0 ez:flex-col ez:py-7 ez:max-lg:border-t ez:max-lg:first:border-t-0 ez:lg:min-h-70 ez:lg:border-l ez:lg:px-7 ez:lg:pb-8 ez:lg:nth-[4n+1]:border-l-0 ez:lg:nth-[4n+1]:pl-0 ez:lg:nth-[n+5]:border-t",
+  "ez:flex ez:min-w-0 ez:flex-col ez:py-8 ez:max-lg:border-t ez:max-lg:first:border-t-0 ez:lg:min-h-70 ez:lg:border-l ez:lg:px-7 ez:lg:pb-8 ez:lg:nth-[4n+1]:border-l-0 ez:lg:nth-[4n+1]:pl-0 ez:lg:nth-[n+5]:border-t",
 );
 
 const planNo = "ez:text-site-note ez:text-site-off";
 
 const planName = "ez:m-0 ez:mt-6 ez:font-display ez:text-site-heading ez:text-fg ez:lg:mt-10";
 
-const planPrice = "ez:m-0 ez:mt-2.5 ez:font-display ez:text-site-name ez:text-fg ez:lg:text-site-display-md";
+const planPrice = "ez:m-0 ez:mt-site-text ez:font-display ez:text-site-name ez:text-fg ez:lg:text-site-display-md";
 
 export function Menu({ data }: SectionProps<"menu">) {
   const groups = (data.groups ?? []).filter((g) => g.items.length);
@@ -35,7 +35,7 @@ export function Menu({ data }: SectionProps<"menu">) {
   const { pictured, listed } = menuSplit(groups);
   const shown: (MenuItem | null)[] = items.length ? menuItems(listed) : [null, null, null, null];
   return (
-    <section data-slot="menu" id={OFFICE_ID.services} data-blank={items.length ? undefined : ""} className="ez:grid ez:gap-7 ez:text-fg">
+    <section data-slot="menu" id={OFFICE_ID.services} data-blank={items.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       <NightHead title={OFFICE_TITLE.services} />
       <MenuPhotos items={pictured} look={nightMenuLook} />
       {shown.length > 0 && (
@@ -84,7 +84,7 @@ function CaseCard({ item, index }: { item: Case | null; index: number }) {
         </span>
       </li>
     );
-  const meta = [item.category, item.meta].filter((v): v is string => Boolean(v?.trim())).join(" · ");
+  const meta = [item.category, item.meta].filter((v): v is string => Boolean(v?.trim())).join("\u00a0· ");
   return (
     <li className="ez:min-w-0">
       <NextLink href={caseHref(item.id)} className={cn("ez:group ez:grid ez:content-start ez:text-fg ez:no-underline", focusRing)}>
@@ -100,9 +100,9 @@ export function Cases({ data }: SectionProps<"case_grid">) {
   const cases = data.cases ?? [];
   const shown: (Case | null)[] = cases.length ? cases : [null, null, null];
   return (
-    <section data-slot="case-grid" id={OFFICE_ID.cases} data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-7 ez:text-fg">
+    <section data-slot="case-grid" id={OFFICE_ID.cases} data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       <NightHead title={OFFICE_TITLE.cases} />
-      <ul className="ez:m-0 ez:grid ez:list-none ez:gap-x-gutter ez:gap-y-11 ez:p-0 ez:sm:grid-cols-2 ez:lg:grid-cols-3">
+      <ul className="ez:m-0 ez:grid ez:list-none ez:gap-x-gutter ez:gap-y-10 ez:p-0 ez:sm:grid-cols-2 ez:lg:grid-cols-3">
         {shown.map((c, i) => (
           <CaseCard key={c ? c.id : i} item={c} index={i} />
         ))}

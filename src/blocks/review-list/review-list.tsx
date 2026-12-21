@@ -31,7 +31,7 @@ export function ReviewList({
   return (
     <section data-slot="review-list" id="reviews" aria-label={title} className="ez:mx-[calc(50%-50vw)] ez:bg-surface-alt ez:text-fg">
       <div className="ez:mx-auto ez:grid ez:max-w-wrap ez:gap-10 ez:px-page ez:py-16 ez:lg:grid-cols-[180px_minmax(0,1fr)] ez:lg:gap-6 ez:lg:py-24">
-        <div className="ez:flex ez:flex-col ez:items-start ez:gap-7">
+        <div className="ez:flex ez:flex-col ez:items-start ez:gap-site-title">
           <h2 className="ez:m-0 ez:text-site-section">
             {title}
             {total > 0 && <span className={countSup}>{total}</span>}
@@ -43,13 +43,13 @@ export function ReviewList({
           )}
         </div>
         <div className="ez:grid ez:content-start">
-          {!items.length && <p className="ez:m-0 ez:border-0 ez:border-t ez:border-solid ez:border-site-field ez:py-7 ez:text-muted">{title} 없음</p>}
+          {!items.length && <p className="ez:m-0 ez:border-0 ez:border-t ez:border-solid ez:border-site-field ez:py-6 ez:text-muted">{title} 없음</p>}
           <ul className={lineList}>
             {items.map((r) => (
-              <li key={r.id} className="ez:grid ez:gap-2.5 ez:border-0 ez:border-t ez:border-solid ez:border-site-field ez:py-7">
+              <li key={r.id} className="ez:grid ez:gap-3 ez:border-0 ez:border-t ez:border-solid ez:border-site-field ez:py-6">
                 <div className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-3 ez:text-site-small">
                   <StarRow rating={r.rating} />
-                  <span className="ez:text-muted">{[r.author, kstDate(r.created_at)].filter(Boolean).join(" · ")}</span>
+                  <span className="ez:text-muted">{r.author && <>{r.author}{"\u00a0· "}</>}<span className="ez:num">{kstDate(r.created_at)}</span></span>
                   {r.option && <span className="ez:text-muted">{r.option}</span>}
                 </div>
                 <p className="ez:m-0 ez:whitespace-pre-line">{r.body}</p>

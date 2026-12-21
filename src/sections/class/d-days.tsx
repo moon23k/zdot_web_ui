@@ -28,7 +28,7 @@ function State({ v }: { v: SessionView }) {
   if (!v.seats) return null;
   const tone = v.full ? "ez:text-site-off" : "ez:text-muted";
   return (
-    <span className={cn("ez:inline-flex ez:items-center ez:gap-1.5 ez:text-site-note ez:whitespace-nowrap", tone)}>
+    <span className={cn("ez:inline-flex ez:items-center ez:gap-x-1.5 ez:text-site-note ez:whitespace-nowrap", tone)}>
       <span aria-hidden="true" className="ez:size-1.5 ez:shrink-0 ez:rounded-full ez:bg-current" />
       {v.seats}
     </span>
@@ -108,7 +108,7 @@ export function SessionGroups({ sessions, labels = true, id }: { sessions: Sessi
     <div id={id} className="ez:grid">
       {grouped(sessions).map((g) => (
         <div key={g.key} className="ez:grid">
-          {labels && <h3 className="ez:m-0 ez:pt-5 ez:pb-2.5 ez:font-body ez:text-site-note ez:font-normal ez:text-muted">{g.label}</h3>}
+          {labels && <h3 className="ez:m-0 ez:pt-5 ez:pb-3 ez:font-body ez:text-site-note ez:font-normal ez:text-muted">{g.label}</h3>}
           <ul className="ez:m-0 ez:list-none ez:p-0">
             {g.sessions.map((s) => (
               <SessionRow key={s.id} session={s} />
@@ -120,7 +120,7 @@ export function SessionGroups({ sessions, labels = true, id }: { sessions: Sessi
   );
 }
 
-const glassBoard = "ez:fx-glass ez:fx-round-md ez:px-3 ez:pt-3 ez:pb-2 ez:md:px-7 ez:md:pt-7 ez:md:pb-4";
+const glassBoard = "ez:fx-glass ez:fx-round-md ez:px-3 ez:pt-3 ez:pb-2 ez:md:px-7 ez:md:pt-6 ez:md:pb-4";
 
 const navButton = cn(
   "ez:flex ez:h-10 ez:items-center ez:justify-center ez:border-0 ez:bg-transparent ez:p-0 ez:text-muted ez:cursor-pointer ez:hover:text-fg ez:disabled:cursor-default ez:disabled:opacity-40 ez:disabled:hover:text-muted",
@@ -149,7 +149,7 @@ export function DayBoard({ sessions }: { sessions: Session[] }) {
                 aria-controls={id}
                 aria-label={`${d.month}월 ${d.date}일 ${d.weekday}요일${d.count ? `, 수업 ${d.count}개` : ""}`}
                 className={cn(
-                  "ez:flex ez:h-16 ez:min-w-0 ez:flex-col ez:items-center ez:justify-center ez:gap-0.5 ez:rounded-lg ez:border-0 ez:bg-transparent ez:p-0 ez:font-body ez:cursor-pointer ez:disabled:cursor-default ez:md:h-21",
+                  "ez:flex ez:h-16 ez:min-w-0 ez:flex-col ez:items-center ez:justify-center ez:gap-site-text ez:rounded-lg ez:border-0 ez:bg-transparent ez:p-0 ez:font-body ez:cursor-pointer ez:disabled:cursor-default ez:md:h-21",
                   on && "ez:fx-lift ez:bg-surface-alt",
                   insetRing,
                 )}

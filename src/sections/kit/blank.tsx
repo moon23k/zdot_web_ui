@@ -36,7 +36,7 @@ export function Lines({ strong, className }: { strong?: boolean; className?: str
 
 export function BlankStars() {
   return (
-    <span aria-hidden="true" data-slot="blank-stars" className="ez:inline-flex ez:gap-0.5 ez:text-tile-blank">
+    <span aria-hidden="true" data-slot="blank-stars" className="ez:inline-flex ez:gap-x-0.5 ez:text-tile-blank">
       {[0, 1, 2, 3, 4].map((i) => (
         <svg key={i} viewBox="0 0 24 24" fill="currentColor" className="ez:size-4">
           <path d="M12 3l2.8 5.9 6.4.9-4.6 4.5 1.1 6.4L12 17.7 6.3 20.7l1.1-6.4L2.8 9.8l6.4-.9z" />

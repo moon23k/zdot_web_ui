@@ -13,7 +13,7 @@ import type { FooterLink } from "../shop/types";
 import { DateInput, DateText, GuestSelect, NightsText, SelectedDot, StayForm } from "./booking";
 import { AmenityIcon } from "./icons";
 import { StayNavLinks } from "./nav";
-import { roomNotes, ROOMS_HREF, roomView, STAY_TITLE, stayDates } from "./shared";
+import { cancelLabel, roomNotes, ROOMS_HREF, roomView, STAY_TITLE, stayDates } from "./shared";
 import type { RoomView, StayFooterProps, StayHeaderProps, StayListProps } from "./types";
 import { StoreMap } from "../../blocks/store-map";
 import { Won } from "../../components/price";
@@ -51,7 +51,7 @@ function Foot({ href, label = STAY_TITLE.more }: { href: string; label?: string 
   );
 }
 
-const body = "ez:mt-8 ez:lg:mt-14";
+const body = "ez:mt-site-title";
 
 export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
   return (
@@ -59,7 +59,7 @@ export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
       <div className={cn(line, "ez:border-b")}>
         <div className="ez:mx-auto ez:grid ez:min-h-16 ez:max-w-wrap ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-6 ez:px-page ez:lg:min-h-22 ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
           <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-8 ez:overflow-hidden ez:whitespace-nowrap ez:text-site-body ez:max-lg:hidden">
-            <StayNavLinks items={nav} className="ez:py-1.5 ez:text-fg ez:no-underline" currentClassName="ez:font-medium" />
+            <StayNavLinks items={nav} className="ez:py-2 ez:text-fg ez:no-underline" currentClassName="ez:font-medium" />
           </nav>
           <NextLink
             data-script={scriptOf(name)}
@@ -118,7 +118,7 @@ export function Hero({ data }: SectionProps<"hero">) {
   );
 }
 
-const strip = "ez:relative ez:z-1 ez:text-fg ez:lg:[[data-slot=hero][data-variant=full]+&]:-mt-[calc(var(--ezd-section-gap)+48px)] ez:lg:[[data-section]:has(>[data-slot=hero][data-variant=full])+[data-section]>&]:-mt-[calc(var(--ezd-section-gap)+48px)]";
+const strip = "ez:relative ez:z-1 ez:text-fg ez:lg:[[data-slot=hero][data-variant=full]+&]:-mt-[calc(var(--ezd-section-step)+48px)] ez:lg:[[data-section]:has(>[data-slot=hero][data-variant=full])+[data-section]>&]:-mt-[calc(var(--ezd-section-step)+48px)]";
 
 const stripGrid = cn(line, "ez:grid ez:grid-cols-2 ez:border ez:bg-surface ez:md:min-h-24 ez:md:grid-cols-[1fr_1fr_1fr_auto]");
 
@@ -129,14 +129,14 @@ const CELLS = [
 ];
 
 function cell(i: number) {
-  return cn(line, "ez:relative ez:flex ez:min-w-0 ez:flex-col ez:justify-center ez:gap-1.5 ez:px-5 ez:py-4 ez:md:px-8 ez:md:py-0", CELLS[i]);
+  return cn(line, "ez:relative ez:flex ez:min-w-0 ez:flex-col ez:justify-center ez:gap-site-text ez:px-5 ez:py-4 ez:md:px-8 ez:md:py-0", CELLS[i]);
 }
 
 const cellLabel = "ez:text-site-small ez:text-muted";
 
-const cellValue = "ez:flex ez:items-center ez:gap-2.5 ez:text-site-item ez:font-normal";
+const cellValue = "ez:flex ez:items-center ez:gap-x-2.5 ez:text-site-item ez:font-normal";
 
-const go = "ez:col-span-2 ez:flex ez:h-auto ez:min-h-14 ez:items-center ez:justify-center ez:gap-3.5 ez:rounded-none ez:px-11 ez:font-body ez:text-site-body ez:md:col-span-1 ez:md:min-h-0";
+const go = "ez:col-span-2 ez:flex ez:h-auto ez:min-h-14 ez:items-center ez:justify-center ez:gap-x-3.5 ez:rounded-none ez:px-11 ez:font-body ez:text-site-body ez:md:col-span-1 ez:md:min-h-0";
 
 export function Booking({ data }: SectionProps<"booking_strip">) {
   const labels = [STAY_TITLE.dateIn, STAY_TITLE.dateOut, STAY_TITLE.guests];
@@ -213,9 +213,9 @@ export function Story({ data }: SectionProps<"testimonial">) {
   return (
     <section data-slot="testimonial" data-blank={review ? undefined : ""} data-bleed="" className={cn("ez:grid ez:bg-surface-alt ez:text-fg ez:lg:grid-cols-2", bleed)}>
       <Photo src={data.image} alt="" sizes="(max-width: 1024px) 100vw, 50vw" tone={1} className="ez:aspect-[4/5] ez:rounded-none ez:lg:aspect-auto ez:lg:h-225" />
-      <div className="ez:flex ez:flex-col ez:items-start ez:justify-center ez:gap-6 ez:px-page ez:py-14 ez:lg:gap-7 ez:lg:px-30 ez:lg:py-20">
+      <div className="ez:flex ez:flex-col ez:items-start ez:justify-center ez:gap-6 ez:px-page ez:py-12 ez:lg:gap-8 ez:lg:px-30 ez:lg:py-20">
         {review ? (
-          <figure className="ez:m-0 ez:grid ez:max-w-130 ez:gap-6 ez:lg:gap-7">
+          <figure className="ez:m-0 ez:grid ez:max-w-130 ez:gap-6 ez:lg:gap-8">
             {review.rating != null && <StarRow rating={review.rating} className="ez:text-muted" />}
             <blockquote data-script={scriptOf(review.body)} className="ez:m-0 ez:line-clamp-6 ez:font-display ez:text-site-heading ez:lg:text-site-name">{review.body}</blockquote>
             {(review.name || review.date) && (
@@ -260,7 +260,7 @@ function Facts({ rows }: { rows: Fact[] }) {
 }
 
 function rowGrid(flip: boolean) {
-  return cn("ez:grid ez:items-center ez:gap-7 ez:lg:gap-0", flip ? "ez:lg:grid-cols-[2fr_3fr]" : "ez:lg:grid-cols-[3fr_2fr]");
+  return cn("ez:grid ez:items-center ez:gap-8 ez:lg:gap-0", flip ? "ez:lg:grid-cols-[2fr_3fr]" : "ez:lg:grid-cols-[3fr_2fr]");
 }
 
 function rowText(flip: boolean) {
@@ -305,8 +305,8 @@ function RoomRow({ v, index, list, dates }: { v: RoomView; index: number; list?:
                 ...(v.times ? [{ label: STAY_TITLE.times, value: v.times }] : []),
               ]}
             />
-            <div className="ez:mt-7 ez:mb-1.5 ez:flex ez:flex-col">
-              {q && <span className="ez:text-site-note ez:text-muted">{[dates, q.nights].filter(Boolean).join(" · ")}</span>}
+            <div className="ez:mt-8 ez:mb-site-text ez:flex ez:flex-col">
+              {q && <span className="ez:text-site-note ez:text-muted">{[dates, q.nights].filter(Boolean).join("\u00a0· ")}</span>}
               <span className={cn("ez:text-site-heading", q ? "ez:font-medium" : "ez:font-normal", full ? "ez:text-muted" : "ez:text-fg")}><Won value={q ? q.price : v.from} /></span>
             </div>
             <div className="ez:mb-8 ez:min-h-5">
@@ -327,7 +327,7 @@ function RoomRow({ v, index, list, dates }: { v: RoomView; index: number; list?:
           <>
             <Facts rows={[...(v.guests ? [{ label: STAY_TITLE.guests, value: v.guests }] : []), { label: STAY_TITLE.price, value: v.from }]} />
             <Small items={state} className="ez:mt-3" />
-            <div className="ez:mt-9 ez:flex ez:flex-wrap ez:items-baseline ez:gap-8">
+            <div className="ez:mt-8 ez:flex ez:flex-wrap ez:items-baseline ez:gap-8">
               <NextLink href={v.href} className={cn(link, focusRing)}>
                 {STAY_TITLE.view}
               </NextLink>
@@ -361,7 +361,7 @@ function BlankRow({ index }: { index: number }) {
   );
 }
 
-const rows = "ez:flex ez:flex-col ez:gap-20 ez:lg:gap-30";
+const rows = "ez:flex ez:flex-col ez:gap-20 ez:lg:gap-24";
 
 export function Rooms({ data }: SectionProps<"room_list">) {
   const views = (data.rooms ?? []).slice(0, 2).map(roomView);
@@ -432,13 +432,13 @@ export function Amenities({ data }: SectionProps<"amenities">) {
       <ul className={cn("ez:m-0", body, line, "ez:grid ez:list-none ez:border-t ez:p-0", items.length ? cols : "ez:grid-cols-2 ez:md:grid-cols-5")}>
         {items.length
           ? items.map((it, i) => (
-              <li key={`${it.name}-${i}`} className={cn(line, "ez:flex ez:flex-col ez:items-center ez:gap-3.5 ez:border-b ez:px-2 ez:pt-10 ez:pb-9 ez:text-center ez:text-site-body")}>
+              <li key={`${it.name}-${i}`} className={cn(line, "ez:flex ez:flex-col ez:items-center ez:gap-3 ez:border-b ez:px-2 ez:pt-10 ez:pb-10 ez:text-center ez:text-site-body")}>
                 <AmenityIcon name={it.name} size="lg" className="ez:text-muted" />
                 <span className="ez:break-keep">{it.name}</span>
               </li>
             ))
           : [0, 1, 2, 3, 4].map((i) => (
-              <li key={i} className={cn(line, "ez:flex ez:flex-col ez:items-center ez:border-b ez:pt-10 ez:pb-9 ez:text-site-body")}>
+              <li key={i} className={cn(line, "ez:flex ez:flex-col ez:items-center ez:border-b ez:pt-10 ez:pb-10 ez:text-site-body")}>
                 <Bar size="short" />
               </li>
             ))}
@@ -447,13 +447,13 @@ export function Amenities({ data }: SectionProps<"amenities">) {
   );
 }
 
-const infoCol = cn(line, "ez:grid ez:content-start ez:gap-7 ez:py-10 ez:md:px-8 ez:md:pt-12 ez:md:pb-14 ez:lg:px-12");
+const infoCol = cn(line, "ez:grid ez:content-start ez:gap-site-title ez:py-10 ez:md:px-8 ez:md:pt-12 ez:md:pb-12 ez:lg:px-12");
 
 const infoHead = "ez:m-0 ez:text-site-body ez:font-normal ez:text-fg";
 
 function Clock({ label, value }: { label: string; value?: string | null }) {
   return (
-    <div className="ez:grid ez:gap-1.5">
+    <div className="ez:grid ez:gap-site-text">
       <span className="ez:text-site-note ez:text-muted">{label}</span>
       <span className="ez:font-body ez:text-site-figure-lg ez:lg:text-site-page">{value || <Bar size="short" />}</span>
     </div>
@@ -482,7 +482,7 @@ export function Info({ data }: SectionProps<"house_rules">) {
           <ul className="ez:m-0 ez:grid ez:list-none ez:p-0">
             {rules.length ? (
               rules.map((r, i) => (
-                <li data-script={scriptOf(r)} key={`${r}-${i}`} className={cn(line, "ez:border-b ez:py-2.5 ez:text-site-body ez:text-muted ez:first:pt-0 ez:last:border-b-0")}>
+                <li data-script={scriptOf(r)} key={`${r}-${i}`} className={cn(line, "ez:border-b ez:py-3 ez:text-site-body ez:text-muted ez:first:pt-0 ez:last:border-b-0")}>
                   {r}
                 </li>
               ))
@@ -501,16 +501,16 @@ export function Info({ data }: SectionProps<"house_rules">) {
                 {cancel.map((r, i) =>
                   "group" in r ? (
                     <tr key={i} className={cn(line, "ez:border-b")}>
-                      <th scope="colgroup" colSpan={2} className="ez:w-auto ez:border-0 ez:pt-5 ez:pb-2.5 ez:text-left ez:font-normal ez:text-fg">
+                      <th scope="colgroup" colSpan={2} className="ez:w-auto ez:border-0 ez:pt-5 ez:pb-2 ez:text-left ez:font-normal ez:text-fg">
                         {r.group}
                       </th>
                     </tr>
                   ) : (
                     <tr key={i} className={cn(line, "ez:border-b ez:last:border-b-0")}>
-                      <th scope="row" className="ez:w-auto ez:border-0 ez:py-2.5 ez:pr-4 ez:text-left ez:font-normal ez:text-muted">
-                        {r.label}
+                      <th scope="row" className="ez:w-3/5 ez:border-0 ez:py-3 ez:pr-4 ez:text-left ez:font-normal ez:text-muted">
+                        {cancelLabel(r.label)}
                       </th>
-                      <td className="ez:border-0 ez:py-2.5 ez:text-right ez:text-fg">{r.value}</td>
+                      <td className="ez:num ez:border-0 ez:py-3 ez:text-right ez:text-fg">{r.value}</td>
                     </tr>
                   ),
                 )}
@@ -544,11 +544,11 @@ export function Location({ data, context }: SectionProps<"location">) {
       <div className={cn(body, "ez:grid ez:items-start ez:gap-x-18 ez:gap-y-8 ez:lg:grid-cols-[2fr_1fr]")}>
         <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={address ? data.href : null} />
         <dl className={cn(line, "ez:m-0 ez:border-t")}>
-          <div className={cn(line, "ez:grid ez:gap-1.5 ez:border-b ez:py-5")}>
+          <div className={cn(line, "ez:grid ez:gap-site-text ez:border-b ez:py-5")}>
             <dt className="ez:text-site-note ez:text-muted">{STAY_TITLE.address}</dt>
             <dd data-script={scriptOf(address)} className="ez:m-0 ez:text-site-item ez:font-normal ez:leading-relaxed">{address ?? <Bar size="long" />}</dd>
           </div>
-          <div className={cn(line, "ez:grid ez:gap-1.5 ez:border-b ez:py-5")}>
+          <div className={cn(line, "ez:grid ez:gap-site-text ez:border-b ez:py-5")}>
             <dt className="ez:text-site-note ez:text-muted">{STAY_TITLE.phone}</dt>
             <dd className="ez:m-0 ez:text-site-item ez:font-normal">
               {data.phone ? (
@@ -572,7 +572,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
   return (
     <section data-slot="reviews" id="reviews" data-blank={items.length ? undefined : ""} className="ez:grid ez:text-fg">
       <Head title={STAY_TITLE.reviews} />
-      <div className="ez:mt-6 ez:flex ez:flex-wrap ez:items-center ez:justify-center ez:gap-x-4.5 ez:gap-y-2 ez:lg:mt-10">
+      <div className="ez:mt-site-title ez:flex ez:flex-wrap ez:items-center ez:justify-center ez:gap-x-4.5 ez:gap-y-2">
         {items.length ? (
           <>
             {data.average != null && <span className="ez:font-body ez:text-site-figure-lg ez:lg:text-site-page">{data.average.toFixed(1)}</span>}
@@ -588,7 +588,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
           </>
         )}
       </div>
-      <div className="ez:mt-10 ez:-mx-3 ez:flex ez:flex-wrap ez:justify-center ez:gap-y-10 ez:lg:mt-14">
+      <div className="ez:mt-10 ez:-mx-3 ez:flex ez:flex-wrap ez:justify-center ez:gap-y-10 ez:lg:mt-12">
         {items.length
           ? items.map((r, i) => {
               return (
@@ -638,13 +638,13 @@ function FooterNav({ title, items }: { title: string; items: FooterLink[] }) {
 export function Footer({ storeName, phone, hours, legal, stay, guide, account, terms }: StayFooterProps) {
   return (
     <footer data-slot="site-footer" data-variant="editorial" className={cn(line, "ez:border-t ez:text-fg")}>
-      <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-16 ez:pb-10 ez:lg:pt-28 ez:lg:pb-14">
-        <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:mb-12 ez:font-display ez:text-site-name ez:wrap-break-word ez:md:text-site-display ez:lg:mb-22 ez:lg:text-site-hero">{storeName}</p>
-        <div className="ez:grid ez:grid-cols-2 ez:gap-x-gutter ez:gap-y-10 ez:pb-12 ez:md:grid-cols-[7fr_5fr_5fr_5fr] ez:lg:pb-18">
+      <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-16 ez:pb-10 ez:lg:pt-24 ez:lg:pb-12">
+        <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:mb-12 ez:font-display ez:text-site-name ez:wrap-break-word ez:md:text-site-display ez:lg:mb-20 ez:lg:text-site-hero">{storeName}</p>
+        <div className="ez:grid ez:grid-cols-2 ez:gap-x-gutter ez:gap-y-10 ez:pb-12 ez:md:grid-cols-[7fr_5fr_5fr_5fr] ez:lg:pb-16">
           <div className="ez:col-span-2 ez:grid ez:content-start ez:gap-4 ez:md:col-span-1 ez:lg:gap-5">
             <span className="ez:text-site-note ez:text-muted">{STAY_TITLE.center}</span>
             {(phone || hours) && (
-              <div className="ez:grid ez:gap-2.5">
+              <div className="ez:grid ez:gap-site-text">
                 {phone && (
                   <a href={`tel:${phone}`} className={cn("ez:font-body ez:text-site-counter ez:text-fg ez:no-underline ez:lg:text-site-name", focusRing)}>
                     {phone}
@@ -658,8 +658,8 @@ export function Footer({ storeName, phone, hours, legal, stay, guide, account, t
           <FooterNav title={STAY_TITLE.guide} items={guide} />
           <FooterNav title={STAY_TITLE.booking} items={account} />
         </div>
-        <div className={cn(line, "ez:grid ez:gap-6 ez:border-t ez:pt-7 ez:md:grid-cols-[minmax(0,1fr)_auto]")}>
-          <div className="ez:grid ez:gap-3.5">
+        <div className={cn(line, "ez:grid ez:gap-6 ez:border-t ez:pt-8 ez:md:grid-cols-[minmax(0,1fr)_auto]")}>
+          <div className="ez:grid ez:gap-3">
             {terms.length > 0 && (
               <nav aria-label={STAY_TITLE.terms} className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2 ez:text-site-body">
                 {terms.map((l) => (
@@ -746,7 +746,7 @@ function Rates({ views, peak }: { views: RoomView[]; peak: boolean }) {
   const cols = [STAY_TITLE.weekday, STAY_TITLE.weekend, ...(peak ? [STAY_TITLE.peak, STAY_TITLE.peakWeekend] : [])];
   const th = "ez:w-auto ez:py-5 ez:pl-4 ez:text-right ez:font-normal";
   return (
-    <section id="rates" className="ez:mt-24 ez:grid ez:lg:mt-32">
+    <section id="rates" className="ez:mt-section ez:grid">
       <Head title={STAY_TITLE.rates} />
       <div className={cn(body, "ez:overflow-x-auto")}>
         <table className={cn(line, "ez:w-full ez:min-w-160 ez:table-fixed ez:border-collapse ez:border-t ez:text-site-body")}>
@@ -794,9 +794,9 @@ export function List({ title, count, crumbs, search, rooms, peak }: StayListProp
   const dates = stayDates(search.check_in, search.check_out);
   return (
     <div data-slot="stay-rooms" className="ez:grid ez:grid-cols-1 ez:pb-8 ez:text-fg ez:lg:pb-16">
-      <div className="ez:grid ez:justify-items-center ez:pt-8 ez:text-center ez:lg:pt-18">
+      <div className="ez:grid ez:justify-items-center ez:pt-8 ez:text-center ez:lg:pt-16">
         <Crumbs items={crumbs} />
-        <h1 data-el="title" className="ez:m-0 ez:mt-5 ez:font-display ez:text-site-page-sm ez:lg:mt-7 ez:lg:text-site-display-md">
+        <h1 data-el="title" className="ez:m-0 ez:mt-5 ez:font-display ez:text-site-page-sm ez:lg:mt-6 ez:lg:text-site-display-md">
           {title}
           <span className="ez:ml-3 ez:align-super ez:font-body ez:text-site-body ez:font-normal ez:text-muted">{count}</span>
         </h1>

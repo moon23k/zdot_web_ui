@@ -22,7 +22,7 @@ export function Title({ children, aside }: { children: ReactNode; aside?: ReactN
 
 export function Split({ slot, id, title, children, blank }: { slot: string; id?: string; title: ReactNode; children: ReactNode; blank?: boolean }) {
   return (
-    <section data-slot={slot} data-variant="gallery" id={id} data-blank={blank ? "" : undefined} className="ez:grid ez:gap-6 ez:text-fg ez:lg:grid-cols-[4fr_8fr]">
+    <section data-slot={slot} data-variant="gallery" id={id} data-blank={blank ? "" : undefined} className="ez:grid ez:gap-x-6 ez:gap-y-site-title ez:text-fg ez:lg:grid-cols-[4fr_8fr]">
       <h2 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:text-site-section">{title}</h2>
       <div className="ez:min-w-0">{children}</div>
     </section>
@@ -33,7 +33,7 @@ export function Pairs({ rows, cols = 1, accent }: { rows: Row[]; cols?: 1 | 2 | 
   return (
     <dl className={cn("ez:m-0 ez:grid ez:gap-x-12", { 1: "", 2: "ez:md:grid-cols-2", 3: "ez:md:grid-cols-3 ez:gap-x-6" }[cols])}>
       {rows.map((r, i) => (
-        <div key={i} className="ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-3.5">
+        <div key={i} className="ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-site-box">
           <dt className={r.value === undefined ? "ez:text-fg" : "ez:text-muted"}>{r.label}</dt>
           {r.value !== undefined && <dd className={cn("ez:m-0 ez:text-right", accent?.(r.value) && "ez:font-medium ez:text-primary")}>{r.value}</dd>}
         </div>
@@ -94,7 +94,7 @@ export function Rows({ rows }: { rows: Row[] }) {
                 {r.label}
               </th>
             ) : (
-              <td className="ez:border-0 ez:py-2.5 ez:pr-3 ez:align-baseline ez:text-site-small">{r.label}</td>
+              <td className="ez:border-0 ez:py-site-box ez:pr-3 ez:align-baseline ez:text-site-small">{r.label}</td>
             )}
             {r.value !== undefined && <td className={infoRows.value}>{r.value}</td>}
           </tr>
@@ -132,7 +132,7 @@ export function TextTabs({ items, current = 0 }: { items: string[]; current?: nu
 export function Fold({ title, children, open }: { title: string; children: ReactNode; open?: boolean }) {
   return (
     <details open={open} className="ez:group ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:last:border-b">
-      <summary className="ez:flex ez:min-h-14 ez:cursor-pointer ez:list-none ez:items-center ez:justify-between ez:gap-3 ez:py-4.5 ez:font-normal ez:[&::-webkit-details-marker]:hidden">
+      <summary className="ez:flex ez:min-h-14 ez:cursor-pointer ez:list-none ez:items-center ez:justify-between ez:gap-3 ez:py-4 ez:font-normal ez:[&::-webkit-details-marker]:hidden">
         {title}
         <span aria-hidden="true" className="ez:text-muted ez:transition-transform ez:group-open:rotate-45">
           +
@@ -144,7 +144,7 @@ export function Fold({ title, children, open }: { title: string; children: React
 }
 
 export function Card({ href, children, className }: { href?: string; children: ReactNode; className?: string }) {
-  const cls = cn("ez:grid ez:content-start ez:gap-1.5 ez:text-fg ez:no-underline", line, "ez:[padding:calc(var(--ezd-line)*8)]", className);
+  const cls = cn("ez:grid ez:content-start ez:gap-site-text ez:text-fg ez:no-underline", line, "ez:[padding:calc(var(--ezd-line)*8)]", className);
   if (!href) return <div className={cls}>{children}</div>;
   return (
     <NextLink href={href} className={cn(cls, "ez:rounded-md", focusRing)}>

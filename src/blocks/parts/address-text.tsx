@@ -12,7 +12,7 @@ export function AddressText({
   detail?: string | null;
 }) {
   return (
-    <address data-slot="address" className="ez:grid ez:gap-0.5 ez:not-italic ez:text-fg">
+    <address data-slot="address" className="ez:grid ez:gap-site-text ez:not-italic ez:text-fg">
       {recipient && (
         <span>
           {recipient}

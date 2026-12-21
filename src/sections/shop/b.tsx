@@ -25,7 +25,7 @@ const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 const heading = "ez:m-0 ez:font-body ez:text-site-heading ez:text-fg";
 
 const tlink = cn(
-  "ez:inline-flex ez:self-start ez:border-0 ez:border-b ez:border-solid ez:border-site-edge ez:pb-0.5 ez:text-site-lead ez:text-muted ez:no-underline ez:hover:border-fg ez:hover:text-fg",
+  "ez:inline-flex ez:self-start ez:border-0 ez:border-b ez:border-solid ez:border-site-edge ez:pb-1 ez:text-site-lead ez:text-muted ez:no-underline ez:hover:border-fg ez:hover:text-fg",
   focusRing,
 );
 
@@ -59,7 +59,7 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
         <form
           role="search"
           action={PRODUCTS_HREF}
-          className="ez:flex ez:h-11 ez:items-center ez:gap-2.5 ez:rounded-md ez:border ez:border-solid ez:border-site-field ez:bg-surface ez:px-4 ez:text-muted ez:focus-within:outline-2 ez:focus-within:outline-offset-2 ez:focus-within:outline-primary ez:max-lg:hidden"
+          className="ez:flex ez:h-11 ez:items-center ez:gap-x-2.5 ez:rounded-md ez:border ez:border-solid ez:border-site-field ez:bg-surface ez:px-4 ez:text-muted ez:focus-within:outline-2 ez:focus-within:outline-offset-2 ez:focus-within:outline-primary ez:max-lg:hidden"
         >
           <Icon name="search" />
           <input
@@ -94,7 +94,7 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
         </div>
       </div>
       <div className="ez:border-0 ez:border-y ez:border-solid ez:border-site-line ez:max-lg:hidden">
-        <nav aria-label="주요 메뉴" className={cn(wrap, "ez:flex ez:h-13 ez:items-center ez:gap-9 ez:overflow-hidden ez:whitespace-nowrap")}>
+        <nav aria-label="주요 메뉴" className={cn(wrap, "ez:flex ez:h-13 ez:items-center ez:gap-x-9 ez:overflow-hidden ez:whitespace-nowrap")}>
           <span className="ez:flex ez:h-5 ez:shrink-0 ez:items-center ez:border-0 ez:border-r ez:border-solid ez:border-site-line ez:pr-6">
             <NextLink href={nav.all.href} aria-label={nav.all.label} className={cn("ez:-ml-3 ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
               <MenuIcon />
@@ -112,7 +112,7 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
 function FooterColumn({ title, items }: { title: string; items: FooterLink[] }) {
   return (
     <nav aria-label={title} className="ez:flex ez:flex-col">
-      <span data-script={scriptOf(title)} className="ez:mb-3.5 ez:text-site-note ez:font-normal ez:text-fg">{title}</span>
+      <span data-script={scriptOf(title)} className="ez:mb-3 ez:text-site-note ez:font-normal ez:text-fg">{title}</span>
       {items.map((l) => (
         <NextLink
           key={l.href}
@@ -130,9 +130,9 @@ function FooterColumn({ title, items }: { title: string; items: FooterLink[] }) 
 export function Footer({ storeName, phone, hours, legal, shop, guide, account, terms }: ShopFooterProps) {
   return (
     <footer data-slot="site-footer" data-variant="catalog" className="ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:text-fg">
-      <div className={cn(wrap, "ez:grid ez:grid-cols-2 ez:gap-x-8 ez:gap-y-10 ez:pt-13 ez:pb-10 ez:md:grid-cols-4 ez:lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]")}>
+      <div className={cn(wrap, "ez:grid ez:grid-cols-2 ez:gap-x-8 ez:gap-y-10 ez:pt-12 ez:pb-10 ez:md:grid-cols-4 ez:lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]")}>
         <div className="ez:col-span-2 ez:flex ez:flex-col ez:md:col-span-4 ez:lg:col-span-1">
-          <span className="ez:mb-3.5 ez:text-site-note ez:font-normal ez:text-fg">고객센터</span>
+          <span className="ez:mb-3 ez:text-site-note ez:font-normal ez:text-fg">고객센터</span>
           {phone && (
             <a href={`tel:${phone}`} className={cn("ez:mb-2 ez:self-start ez:text-site-rank ez:font-normal ez:text-fg ez:no-underline", focusRing)}>
               {phone}
@@ -146,7 +146,7 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
         {terms.length > 0 && <FooterColumn title="약관" items={terms} />}
       </div>
       <div className={wrap}>
-        <div className="ez:grid ez:gap-x-8 ez:gap-y-1.5 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-7 ez:pb-10 ez:lg:grid-cols-[1.6fr_4fr]">
+        <div className="ez:grid ez:gap-x-8 ez:gap-y-site-text ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-6 ez:pb-10 ez:lg:grid-cols-[1.6fr_4fr]">
           <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg ez:lg:row-span-2">{storeName}</p>
           <p data-el="body" data-script={scriptOf(legal)} className="ez:m-0 ez:text-site-small ez:text-muted">{legal}</p>
           <p data-el="body" className="ez:m-0 ez:text-site-small ez:text-muted">© {storeName}. All rights reserved.</p>
@@ -180,7 +180,7 @@ function Card({ product, rank, tone, preload, shelf, sizes = CARD_SIZES }: { pro
       data-slot="product-card"
       data-sold-out={v.soldOut || undefined}
       data-sample={v.sample || undefined}
-      className={cn("ez:group ez:grid ez:min-w-0 ez:content-start ez:gap-3.5 ez:text-fg ez:no-underline", focusRing)}
+      className={cn("ez:group ez:grid ez:min-w-0 ez:content-start ez:gap-3 ez:text-fg ez:no-underline", focusRing)}
     >
       <Photo
         src={v.cover}
@@ -190,9 +190,9 @@ function Card({ product, rank, tone, preload, shelf, sizes = CARD_SIZES }: { pro
         sizes={sizes}
         className={cn(SHELF_RATIO[shelf.ratio], "ez:rounded-sm")}
       />
-      <span className="ez:flex ez:gap-3.5">
+      <span className="ez:flex ez:gap-x-3.5">
         {rank != null && <span className="ez:w-6 ez:shrink-0 ez:text-site-name ez:leading-none ez:text-muted">{rank}</span>}
-        <span className="ez:grid ez:min-w-0 ez:flex-1 ez:content-start ez:gap-1.5">
+        <span className="ez:grid ez:min-w-0 ez:flex-1 ez:content-start ez:gap-site-text">
           <span className="ez:flex ez:items-baseline ez:gap-2">
             <span data-script={scriptOf(v.name)} className="ez:min-w-0 ez:flex-1 ez:truncate ez:text-site-body ez:underline-offset-4 ez:group-hover:underline">{v.name}</span>
             {tags.map((t) => (
@@ -210,9 +210,9 @@ function Card({ product, rank, tone, preload, shelf, sizes = CARD_SIZES }: { pro
 
 function BlankCard({ tone }: { tone: number }) {
   return (
-    <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-3.5">
+    <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-3">
       <Photo src={null} alt="" tone={tone} className="ez:aspect-square ez:rounded-sm" />
-      <span className="ez:grid ez:gap-1.5">
+      <span className="ez:grid ez:gap-site-text">
         <span className="ez:text-site-body">
           <Bar />
         </span>
@@ -227,7 +227,7 @@ function Head({ title, href }: { title: string; href?: string }) {
     <div className="ez:mb-6 ez:flex ez:items-end ez:justify-between ez:gap-3">
       <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
       {href && (
-        <NextLink href={href} className={cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-0.5 ez:text-site-note ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
+        <NextLink href={href} className={cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-x-0.5 ez:text-site-note ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
           {SHOP_TITLE.more}
           <Icon name="next" size="sm" />
         </NextLink>
@@ -311,13 +311,13 @@ export function List({ title, count, crumbs, tabs, sorts, products, more, search
           </span>
         ))}
       </nav>
-      <div className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-2.5 ez:gap-y-1 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:pt-3 ez:pb-7">
+      <div className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-2.5 ez:gap-y-1 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:pt-3 ez:pb-6">
         <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-body ez:text-site-heading ez:text-fg ez:md:text-site-title">{title}</h1>
         {count != null && <span className="ez:text-site-body ez:text-muted">{count}</span>}
       </div>
       {search && <div className="ez:pt-6">{search}</div>}
       <div className="ez:grid ez:grid-cols-1 ez:gap-x-10 ez:lg:grid-cols-[13.75rem_minmax(0,1fr)]">
-        <nav aria-label="카테고리" className="ez:min-w-0 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-3 ez:lg:self-start ez:lg:border-b-0 ez:lg:pt-7">
+        <nav aria-label="카테고리" className="ez:min-w-0 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-3 ez:lg:self-start ez:lg:border-b-0 ez:lg:pt-6">
           <h2 data-el="title" className="ez:m-0 ez:mb-3 ez:font-body ez:text-site-body ez:font-normal ez:text-fg ez:max-lg:sr-only">{SHOP_TITLE.categories}</h2>
           <ul className="ez:m-0 ez:flex ez:list-none ez:gap-6 ez:overflow-x-auto ez:p-0 ez:lg:grid ez:lg:gap-0 ez:lg:overflow-visible">
             {tabs.map((t) => (
@@ -358,7 +358,7 @@ export function List({ title, count, crumbs, tabs, sorts, products, more, search
             <ProductGrid products={[]} emptyHref={emptyHref} />
           )}
           {products.length > 0 && (count != null || more) && (
-            <div className="ez:mt-16 ez:flex ez:flex-col ez:items-center ez:gap-3.5">
+            <div className="ez:mt-16 ez:flex ez:flex-col ez:items-center ez:gap-3">
               {count != null && count > 0 && (
                 <>
                   <p data-el="body" className="ez:m-0 ez:text-site-note ez:text-muted ez:tabular-nums">
@@ -482,7 +482,7 @@ function Circle({ src, alt, tone }: { src?: string | null; alt: string; tone: nu
 
 const catRow = "ez:m-0 ez:grid ez:list-none ez:grid-cols-3 ez:gap-x-4 ez:gap-y-6 ez:p-0 ez:md:flex ez:md:flex-wrap ez:md:justify-center ez:md:gap-x-10 ez:lg:gap-x-15";
 
-const catItem = "ez:flex ez:flex-col ez:items-center ez:gap-3.5 ez:md:w-33";
+const catItem = "ez:flex ez:flex-col ez:items-center ez:gap-3 ez:md:w-33";
 
 export function Categories({ data, context }: SectionProps<"category_tiles">) {
   const items: CatItem[] = (
@@ -554,7 +554,7 @@ export function Strip({ data, context }: SectionProps<"photo_band">) {
       data-blank={image ? undefined : ""}
       className="ez:grid ez:overflow-hidden ez:rounded-md ez:bg-surface-alt ez:text-fg ez:md:h-50 ez:md:grid-cols-[2fr_3fr]"
     >
-      <div className="ez:flex ez:flex-col ez:items-start ez:justify-center ez:gap-3.5 ez:px-6 ez:py-8 ez:md:px-12 ez:md:py-0">{copy}</div>
+      <div className="ez:flex ez:flex-col ez:items-start ez:justify-center ez:gap-3 ez:px-6 ez:py-8 ez:md:px-12 ez:md:py-0">{copy}</div>
       <div className="ez:relative ez:aspect-video ez:md:aspect-auto ez:md:h-full">
         <Photo src={image} alt="" tone={1} sizes="(max-width: 768px) 100vw, 780px" className="ez:absolute ez:inset-0 ez:aspect-auto ez:h-full ez:rounded-none" />
       </div>
@@ -567,7 +567,7 @@ type ReviewItem = NonNullable<SectionProps<"reviews">["data"]["items"]>[number];
 function ReviewCard({ item, product }: { item: ReviewItem; product?: ProductSummary }) {
   return (
     <article className="ez:flex ez:min-w-0 ez:gap-4 ez:rounded-md ez:border ez:border-solid ez:border-site-line ez:bg-surface ez:p-5">
-      <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-1.5">
+      <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-site-text">
         <StarRow rating={item.rating} className="ez:text-muted" />
         <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:line-clamp-2 ez:min-h-12 ez:text-site-body ez:text-pretty ez:text-fg">{item.body}</p>
         <ReviewPhotos photos={item.photos} max={3} className="ez:mt-2" />

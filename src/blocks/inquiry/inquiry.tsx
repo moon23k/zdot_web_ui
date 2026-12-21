@@ -64,12 +64,14 @@ export function InquiryGreeting({
   store,
   aiNotice,
   topics = [],
-  busy = false,
+  picked = null,
+  onTopic,
 }: {
   store: string;
   aiNotice: boolean;
   topics?: string[];
-  busy?: boolean;
+  picked?: string | null;
+  onTopic?: (topic: string) => void;
 }) {
   return (
     <section
@@ -88,12 +90,10 @@ export function InquiryGreeting({
           {topics.map((topic) => (
             <Button
               key={topic}
-              type="submit"
-              name="body"
-              value={topic}
-              variant="ghost"
+              variant={picked === topic ? "secondary" : "ghost"}
               size="sm"
-              disabled={busy}
+              aria-pressed={picked === topic}
+              onClick={onTopic && (() => onTopic(topic))}
             >
               {topic}
             </Button>

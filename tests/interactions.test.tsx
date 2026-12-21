@@ -84,7 +84,7 @@ describe("Dialog", () => {
 });
 
 describe("BuyBox", () => {
-  it("updates the total for the chosen option and opens the sheet after adding", async () => {
+  it("updates the total for the chosen option and adds without a sheet", async () => {
     const { container } = render(<BuyBox product={product} addAction={async () => ({ ok: true, message: "담았어요" })} />);
     await userEvent.click(screen.getByLabelText(/^M/));
     expect(screen.getByText("부터").parentElement).toHaveTextContent("42,000원부터");
@@ -96,7 +96,7 @@ describe("BuyBox", () => {
     expect(screen.getByRole("link", { name: "바로 구매" })).toHaveAttribute("href", "/checkout?item=v2&qty=2");
     await expectNoA11yViolations(container);
     await userEvent.click(screen.getByRole("button", { name: "장바구니" }));
-    expect(await screen.findByRole("dialog", { name: "장바구니 담기 완료" })).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("shows a sample product without any way to buy", () => {
@@ -139,14 +139,12 @@ describe("CartView", () => {
     render(<CartView lines={lines} updateAction={noop} removeAction={noop} />);
     const order = screen.getByRole("link", { name: "주문하기" });
     expect(order).toHaveAttribute("href", "/checkout?items=a,b");
-    expect(screen.getByText("2/2")).toBeInTheDocument();
     expect(screen.getByText("합계").nextElementSibling).toHaveTextContent("30,000원");
     expect(screen.getByText("구매할 수 없는 상품 1개")).toBeInTheDocument();
     expect(screen.queryByRole("checkbox", { name: "액자 선택" })).toBeNull();
     expect(screen.getByRole("button", { name: "모두 삭제" })).toBeEnabled();
     await userEvent.click(screen.getByRole("checkbox", { name: "머그컵 선택" }));
     expect(screen.getByRole("link", { name: "주문하기" })).toHaveAttribute("href", "/checkout?items=b");
-    expect(screen.getByText("1/2")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "액자 수량 늘리기" })).toBeNull();
   });
 });

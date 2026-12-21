@@ -627,7 +627,7 @@ function AddOnList({ items, photo }: { items: StayListProps["addOns"]; photo?: s
             <li key={`${a.name}-${i}`} className={cn(hair, "ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-4 ez:border-t ez:py-4.5")}>
               <span className="ez:grid ez:min-w-0 ez:gap-0.5">
                 <span data-script={scriptOf(a.name)} className="ez:text-site-item ez:font-normal ez:text-fg">{a.name}</span>
-                <span className="ez:text-site-small ez:text-muted">{`${a.unit} · ${a.pay}`}</span>
+                <span className="ez:text-site-small ez:text-muted">{[a.unit, a.pay].filter(Boolean).join(" · ")}</span>
               </span>
               <span className="ez:text-site-item ez:text-fg"><Won value={a.price} /></span>
             </li>

@@ -50,7 +50,7 @@ function Head({ title, count, aside }: { title: string; count?: number; aside?: 
 function Shot({ product, ratio, index, children }: { product: ProductSummary; ratio: number; index: number; children?: ReactNode }) {
   return (
     <span className="ez:relative ez:block">
-      <Pic src={product.cover_url} alt={product.name} ratio={ratio} tone={index} className={cn(product.sold_out && "ez:opacity-45")} />
+      <Pic src={product.cover_url} alt={product.name} ratio={ratio} tone={index} />
       {children}
     </span>
   );
@@ -75,7 +75,7 @@ function ShowcaseCard({ product, ratio, index }: { product: ProductSummary; rati
           <NextLink data-script={scriptOf(product.name)} href={href} className="ez:line-clamp-2 ez:text-site-item ez:text-fg ez:no-underline ez:hover:underline ez:underline-offset-4">
             {product.name}
           </NextLink>
-          <span className={cn("ez:shrink-0 ez:text-site-lead ez:font-normal", product.sold_out && "ez:text-muted")}><Won amount={product.sale_price} /></span>
+          <span className="ez:shrink-0 ez:text-site-lead ez:font-normal"><Won amount={product.sale_price} /></span>
         </div>
         <div className="ez:flex ez:min-h-6 ez:items-center ez:justify-between ez:gap-3 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-3.5 ez:text-site-small">
           {product.sold_out ? (
@@ -109,7 +109,7 @@ function StoreCard({ product, ratio, index }: { product: ProductSummary; ratio: 
         <span data-script={scriptOf(product.name)} className="ez:line-clamp-2 ez:text-site-lead ez:group-hover:underline ez:underline-offset-4">{product.name}</span>
         <span className="ez:flex ez:items-baseline ez:gap-2 ez:whitespace-nowrap">
           {product.sold_out ? <span className="ez:text-site-small ez:text-muted">품절</span> : sale > 0 && <span className="ez:font-normal ez:text-primary">{`${sale}%`}</span>}
-          <strong className={cn("ez:text-site-lead ez:font-medium", product.sold_out && "ez:text-muted")}><Won amount={product.sale_price} /></strong>
+          <strong className="ez:text-site-lead ez:font-medium"><Won amount={product.sale_price} /></strong>
         </span>
       </span>
     </NextLink>

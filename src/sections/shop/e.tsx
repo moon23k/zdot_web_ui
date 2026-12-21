@@ -63,7 +63,6 @@ function More({ href, label = SHOP_TITLE.more }: { href: string; label?: string 
 function Card({ product, shelf, eager, sizes = CARD_SIZES }: { product: ProductSummary; shelf: Shelf; eager?: boolean; sizes?: string }) {
   const v = shelfView(productView(product), shelf);
   const label = v.soldOut ? "품절" : v.sample ? "예시" : null;
-  const ink = v.soldOut ? "ez:text-muted" : "ez:text-fg";
   return (
     <NextLink
       href={v.href}
@@ -73,7 +72,7 @@ function Card({ product, shelf, eager, sizes = CARD_SIZES }: { product: ProductS
       className={cn("ez:group ez:flex ez:min-w-0 ez:flex-col ez:text-fg ez:no-underline", focusRing)}
     >
       <span className={cn(frame, "ez:relative ez:block ez:border-hairline ez:bg-surface-alt")}>
-        <Photo src={v.cover} alt={v.name} preload={eager} sizes={sizes} className={cn(SHELF_RATIO[shelf.ratio], "ez:rounded-none", v.soldOut && "ez:opacity-45")} />
+        <Photo src={v.cover} alt={v.name} preload={eager} sizes={sizes} className={cn(SHELF_RATIO[shelf.ratio], "ez:rounded-none")} />
         {!v.soldOut && (
           <span aria-hidden="true" className="ez:fx-glass ez:absolute ez:right-3 ez:bottom-3 ez:grid ez:size-11 ez:place-items-center ez:rounded-md ez:text-fg">
             <Icon name="bag" size="sm" />
@@ -81,8 +80,8 @@ function Card({ product, shelf, eager, sizes = CARD_SIZES }: { product: ProductS
         )}
       </span>
       <span className="ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-baseline ez:gap-x-3 ez:gap-y-1 ez:px-0.5 ez:pt-4">
-        <span data-script={scriptOf(v.name)} className={cn("ez:truncate ez:text-site-item ez:underline-offset-4 ez:group-hover:underline", ink)}>{v.name}</span>
-        <span className={cn("ez:text-site-body ez:whitespace-nowrap", ink)}><Won value={v.price} /></span>
+        <span data-script={scriptOf(v.name)} className="ez:truncate ez:text-site-item ez:text-fg ez:underline-offset-4 ez:group-hover:underline">{v.name}</span>
+        <span className="ez:text-site-body ez:text-fg ez:whitespace-nowrap"><Won value={v.price} /></span>
         {(v.rate > 0 || v.list || label) && (
           <span className="ez:col-span-2 ez:flex ez:items-baseline ez:justify-between ez:gap-3 ez:text-site-small">
             <span className="ez:flex ez:items-baseline ez:gap-2">

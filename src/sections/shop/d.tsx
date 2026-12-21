@@ -284,11 +284,11 @@ function Card({ product, shelf, sizes = CARD_SIZES, eager }: { product: ProductS
       className={cn("ez:group ez:grid ez:min-w-0 ez:content-start ez:text-fg ez:no-underline", focusRing)}
     >
       <span className="ez:fx-round-lg ez:block ez:overflow-hidden">
-        <Photo src={v.cover} alt={v.name} preload={eager} sizes={sizes} className={cn(SHELF_RATIO[shelf.ratio], "ez:rounded-none", v.soldOut && "ez:opacity-45")} />
+        <Photo src={v.cover} alt={v.name} preload={eager} sizes={sizes} className={cn(SHELF_RATIO[shelf.ratio], "ez:rounded-none")} />
       </span>
       <span className="ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-baseline ez:gap-x-3 ez:gap-y-0.5 ez:px-1.5 ez:pt-4">
-        <span data-script={scriptOf(v.name)} className={cn("ez:truncate ez:text-site-item ez:font-normal ez:underline-offset-4 ez:group-hover:underline", v.soldOut ? "ez:text-muted" : "ez:text-fg")}>{v.name}</span>
-        <span className={cn("ez:flex ez:items-baseline ez:gap-x-1.5 ez:text-site-item ez:font-normal ez:whitespace-nowrap", v.soldOut ? "ez:text-muted" : "ez:text-fg")}>
+        <span data-script={scriptOf(v.name)} className="ez:truncate ez:text-site-item ez:font-normal ez:text-fg ez:underline-offset-4 ez:group-hover:underline">{v.name}</span>
+        <span className="ez:flex ez:items-baseline ez:gap-x-1.5 ez:text-site-item ez:font-normal ez:text-fg ez:whitespace-nowrap">
           {v.rate > 0 && <span className="ez:font-medium ez:text-fg">{v.rate}%</span>}
           <Won value={v.price} />
         </span>

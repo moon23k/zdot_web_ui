@@ -96,7 +96,6 @@ export {
   InquiryGreeting,
   InquiryList,
   InquiryThread,
-  greetingOf,
   type InquiryMessageView,
   type InquiryRow,
 } from "./blocks/inquiry";

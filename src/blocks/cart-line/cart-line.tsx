@@ -10,8 +10,6 @@ import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { iconStroke } from "../../components/icon/icon";
 
-const LOW_STOCK = 5;
-
 const stepButton = cn(
   "ez:size-11 ez:m-0 ez:p-0 ez:border-0 ez:bg-transparent ez:text-site-body ez:text-fg ez:cursor-pointer",
   "ez:disabled:cursor-not-allowed ez:disabled:text-muted/50",
@@ -79,8 +77,6 @@ export function CartLine({
             <Status icon="alert" tone="danger">판매 중지</Status>
           ) : !line.enough_stock ? (
             <Status icon="alert" tone="danger">재고 부족</Status>
-          ) : line.stock_left != null && line.stock_left <= LOW_STOCK ? (
-            <span className="ez:truncate ez:text-muted">{`재고 ${line.stock_left}개`}</span>
           ) : (
             <span className="ez:truncate ez:text-muted">{line.option_label}</span>
           )}

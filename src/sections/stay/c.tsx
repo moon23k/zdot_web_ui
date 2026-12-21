@@ -422,7 +422,7 @@ function AddOnText({ a }: { a: AddOnView }) {
         <AddOnThumb src={a.image} className="ez:size-14" />
         <span className="ez:grid ez:min-w-0 ez:gap-0.5">
           <span data-script={scriptOf(a.name)} className="ez:text-site-lead ez:font-normal ez:text-fg">{a.name}</span>
-          <span className="ez:text-site-small ez:text-muted">{`${a.unit} · ${a.pay}`}</span>
+          <span className="ez:text-site-small ez:text-muted">{[a.unit, a.pay].filter(Boolean).join(" · ")}</span>
         </span>
       </span>
       <span className="ez:text-site-lead ez:text-fg"><Won value={a.price} /></span>

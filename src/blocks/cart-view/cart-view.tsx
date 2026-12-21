@@ -5,12 +5,10 @@ import { useMemo, useState } from "react";
 import { Button, ButtonLink } from "../../components/button";
 import { EmptyState } from "../../components/empty-state";
 import type { CartLineData as Line } from "../../types";
-import { Icon } from "../../components/icon";
 import { cn } from "../../utils/cn";
-import { countSup, focusRing } from "../../utils/styles";
-import type { ReactNode } from "react";
+import { focusRing } from "../../utils/styles";
 import { CartLine } from "../cart-line";
-import { BagIcon, emptyAction } from "../parts/empty-icons";
+import { emptyAction } from "../parts/empty-icons";
 import { lineList } from "../parts/line-item";
 import { SummaryRows } from "../parts/summary-rows";
 import { iconStroke } from "../../components/icon/icon";
@@ -66,13 +64,11 @@ export function CartView({
   updateAction,
   removeAction,
   checkoutHref = "/checkout",
-  after,
 }: {
   lines: Line[];
   updateAction: (data: FormData) => void | Promise<void>;
   removeAction: (data: FormData) => void | Promise<void>;
   checkoutHref?: string;
-  after?: ReactNode;
 }) {
   const [unchecked, setUnchecked] = useState<Set<string>>(new Set());
   const [buyable, blocked] = useMemo(() => {
@@ -83,7 +79,6 @@ export function CartView({
     <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-6 ez:pb-10 ez:lg:pb-14">
       <h1 className="ez:m-0 ez:text-site-page">
         장바구니
-        {lines.length > 0 && <span className={countSup}>{lines.length}</span>}
       </h1>
     </div>
   );
@@ -91,12 +86,11 @@ export function CartView({
     return (
       <div data-slot="cart-view" className="ez:text-fg">
         {head}
-        <EmptyState icon={<BagIcon />} title="장바구니 비어 있음">
+        <EmptyState title="장바구니 비어 있음">
           <ButtonLink href="/products" className={emptyAction}>
             쇼핑하기
           </ButtonLink>
         </EmptyState>
-        {after}
       </div>
     );
   }
@@ -141,9 +135,6 @@ export function CartView({
                 label="전체 선택"
               />
               전체 선택
-              <span className="ez:text-muted">
-                {picked.length}/{buyable.length}
-              </span>
             </label>
             <RemoveMany ids={ids} action={removeAction}>
               선택 삭제
@@ -167,7 +158,6 @@ export function CartView({
           <SummaryRows
             rows={[
               { label: "상품 금액", value: list },
-              { label: "배송비", value: "-" },
               ...(list > total ? [{ label: "할인", value: list - total, minus: true }] : []),
             ]}
             total={{ label: "합계", value: total }}
@@ -175,7 +165,6 @@ export function CartView({
           {picked.length ? (
             <ButtonLink href={`${checkoutHref}?items=${ids.map(encodeURIComponent).join(",")}`} block>
               주문하기
-              <Icon name="right" size="sm" />
             </ButtonLink>
           ) : (
             <Button block disabled>
@@ -184,7 +173,6 @@ export function CartView({
           )}
         </div>
       </div>
-      {after}
     </div>
   );
 }

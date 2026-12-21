@@ -608,7 +608,7 @@ function AddOnList({ items, photo }: { items: StayListProps["addOns"]; photo?: s
               <span data-script={scriptOf(a.name)} className="ez:text-site-item ez:text-fg">{a.name}</span>
               <span className="ez:flex ez:items-baseline ez:gap-2 ez:text-site-small ez:text-site-off">
                 <span className={cn("ez:text-site-body ez:text-fg", figure)}><Won value={a.price} /></span>
-                {`${a.unit} · ${a.pay}`}
+                {[a.unit, a.pay].filter(Boolean).join(" · ")}
               </span>
             </li>
           ))}

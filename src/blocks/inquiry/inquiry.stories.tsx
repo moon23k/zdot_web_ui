@@ -59,7 +59,6 @@ function ThreadExample() {
       messages={messages}
       header={
         <InquiryGreeting
-          store="달빛 디저트"
           aiNotice
           topics={["배송 문의", "상품 문의", "교환 · 환불"]}
         />

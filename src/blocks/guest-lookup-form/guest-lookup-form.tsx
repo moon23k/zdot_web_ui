@@ -22,9 +22,7 @@ export function GuestLookupForm({ action }: { action: FormAction }) {
   }, [state.redirect]);
   return (
     <form ref={box} data-slot="guest-lookup-form" action={submit} className={form}>
-      <Field label="주문번호">
-        <Input name="number" required placeholder="20261022-00001" value={number} onChange={(e) => setNumber(e.target.value)} />
-      </Field>
+      <Input name="number" aria-label="주문번호" required placeholder="20261022-00001" value={number} onChange={(e) => setNumber(e.target.value)} />
       <Field label="주문할 때 넣은 휴대폰 번호">
         <Input name="phone" required inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
       </Field>

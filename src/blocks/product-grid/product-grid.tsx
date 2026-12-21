@@ -5,7 +5,7 @@ import type { GridSpec } from "../../templates/types";
 import { pcCols } from "../../utils/styles";
 import { cn } from "../../utils/cn";
 import { ButtonLink } from "../../components/button";
-import { emptyAction, ProductsIcon } from "../parts/empty-icons";
+import { emptyAction } from "../parts/empty-icons";
 
 export function ProductGrid({
   products,
@@ -22,7 +22,7 @@ export function ProductGrid({
 }) {
   if (!products.length) {
     return (
-      <EmptyState icon={<ProductsIcon />} title="상품 없음">
+      <EmptyState title="상품 없음">
         {emptyHref && (
           <ButtonLink href={emptyHref} variant="outline" className={emptyAction}>
             전체 상품

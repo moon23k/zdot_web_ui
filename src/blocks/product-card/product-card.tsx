@@ -19,7 +19,6 @@ export function ProductCard({
   rank?: number;
 }) {
   const sale = discountRate(product.list_price, product.sale_price);
-  const tag = product.sold_out ? "품절" : sale > 0 ? `${sale}%` : null;
   return (
     <NextLink
       href={`/products/${product.id}`}
@@ -34,23 +33,23 @@ export function ProductCard({
           alt={product.name}
           preload={preload}
           tone={tone}
-          className={cn("ez:absolute ez:inset-0 ez:aspect-auto ez:h-full", product.sold_out && "ez:opacity-45")}
+          className="ez:absolute ez:inset-0 ez:aspect-auto ez:h-full"
         />
       </span>
       <span className="ez:flex ez:flex-col ez:gap-1">
-        {tag && (
-          <span className={cn(pointTag, product.sold_out && "ez:text-muted")}>
-            <span aria-hidden="true" className={cn("ez:size-1.25 ez:rounded-full", product.sold_out ? "ez:bg-muted" : "ez:bg-primary")} />
-            {tag}
+        {product.sold_out && (
+          <span className={cn(pointTag, "ez:text-muted")}>
+            <span aria-hidden="true" className="ez:size-1.25 ez:rounded-full ez:bg-muted" />
+            품절
           </span>
         )}
         {product.sample && <span className="ez:text-site-small ez:text-muted">예시</span>}
         <span className="ez:flex ez:items-baseline ez:gap-2.5">
-          {rank != null && <span className="ez:font-body ez:text-site-rank ez:font-normal ez:text-primary">{rank}</span>}
+          {rank != null && <span className="ez:font-body ez:text-site-rank ez:font-normal">{rank}</span>}
           <span data-script={scriptOf(product.name)} className="ez:line-clamp-2 ez:text-site-lead ez:group-hover:underline ez:underline-offset-4">{product.name}</span>
         </span>
         <span className="ez:flex ez:items-baseline ez:whitespace-nowrap">
-          <strong className={cn("ez:text-site-lead ez:font-medium", product.sold_out ? "ez:text-muted" : "ez:text-fg")}><Won amount={product.sale_price} /></strong>
+          <strong className="ez:text-site-lead ez:font-medium ez:text-fg"><Won amount={product.sale_price} /></strong>
           {sale > 0 && !product.sold_out && (
             <s className="ez:ml-2 ez:text-site-small ez:text-muted">
               <span className="ez:sr-only">정가 </span>

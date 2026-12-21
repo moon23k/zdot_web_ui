@@ -3,9 +3,7 @@
 import NextLink from "next/link";
 import { useActionState, useState, type ReactNode } from "react";
 import { Button, ButtonLink } from "../../components/button";
-import { Photo } from "../../components/photo";
 import { Quantity } from "../../components/quantity";
-import { Sheet } from "../../components/sheet";
 import type { FormAction, FormState, ProductDetail } from "../../types";
 import { StarRow } from "../../components/star-row";
 import { cn } from "../../utils/cn";
@@ -39,19 +37,14 @@ export function BuyBox({
   restockAction?: (data: FormData) => void | Promise<void>;
   selling?: boolean;
   checkoutPath?: string;
-  rating?: { average: number; count: number; label?: string } | null;
+  rating?: { average: number; count: number } | null;
   aside?: ReactNode;
   lead?: string[];
 }) {
   const first = product.variants.find((v) => v.in_stock) ?? product.variants[0];
   const [variantId, setVariantId] = useState(first?.id ?? "");
   const [quantity, setQuantity] = useState(1);
-  const [sheetOpen, setSheetOpen] = useState(false);
-  const [state, add, pending] = useActionState<FormState, FormData>(async (prev, data) => {
-    const next = await addAction(prev, data);
-    if (next.ok) setSheetOpen(true);
-    return next;
-  }, {});
+  const [state, add, pending] = useActionState<FormState, FormData>(addAction, {});
   const sample = product.sample;
   const soldOut = product.sold_out || (product.variants.length > 0 && !product.variants.some((v) => v.in_stock));
   const upcoming = !soldOut && product.season === "upcoming";
@@ -67,12 +60,6 @@ export function BuyBox({
     <form data-slot="buy-box" action={add} className="ez:grid ez:gap-7 ez:text-fg">
       <div className="ez:grid ez:gap-3">
         {sample && <span className="ez:text-site-small ez:text-muted">예시</span>}
-        {soldOut && (
-          <span className={cn(pointTag, "ez:text-muted")}>
-            <span aria-hidden="true" className="ez:size-1.25 ez:rounded-full ez:bg-muted" />
-            품절
-          </span>
-        )}
         {upcoming && (
           <span className={pointTag}>
             <span aria-hidden="true" className="ez:size-1.25 ez:rounded-full ez:bg-primary" />
@@ -84,9 +71,6 @@ export function BuyBox({
           <NextLink href="#reviews" className="ez:flex ez:items-center ez:gap-2 ez:text-site-small ez:text-fg ez:no-underline">
             <StarRow rating={rating.average} />
             <span>{rating.average.toFixed(1)}</span>
-            <span className="ez:text-muted">
-              {rating.label ?? "리뷰"} {rating.count}
-            </span>
           </NextLink>
         )}
       </div>
@@ -107,17 +91,10 @@ export function BuyBox({
           ))}
         </div>
       )}
-      {options && <hr className="ez:m-0 ez:h-px ez:border-0 ez:bg-site-line" />}
-      {!selling && !soldOut && (
-        <p className="ez:m-0 ez:flex ez:items-center ez:gap-2 ez:rounded-chip ez:bg-deep ez:p-3 ez:text-site-small">
-          <Status icon="alert">지금은 주문을 받지 않는 스토어예요</Status>
-        </p>
-      )}
       {options ? (
         <fieldset disabled={!selling || sample} className={cn("ez:m-0 ez:grid ez:gap-3 ez:border-0 ez:p-0", (!selling || sample) && "ez:opacity-50")}>
           <legend className="ez:mb-3 ez:flex ez:w-full ez:justify-between ez:p-0 ez:text-site-small">
             <span className="ez:text-muted">{product.option_name ?? "옵션"}</span>
-            <span>{variant?.label}</span>
           </legend>
           <div className="ez:flex ez:flex-wrap ez:gap-2">
             {product.variants.map((v) => (
@@ -205,24 +182,6 @@ export function BuyBox({
           </div>
         </>
       ) : null}
-      <Sheet open={sheetOpen} title="장바구니 담기 완료" onOpenChange={setSheetOpen}>
-        <div className="ez:flex ez:items-center ez:gap-3">
-          <Photo src={product.cover_url} alt="" sizes="64px" className="ez:w-16 ez:shrink-0 ez:aspect-[4/5]" />
-          <div className="ez:grid ez:gap-0.5">
-            <span>{product.name}</span>
-            <span className="ez:text-site-small ez:text-muted">
-              {[options ? variant?.label : null, `${quantity}개`].filter(Boolean).join(" · ")}
-            </span>
-            <strong className="ez:font-medium"><Won amount={unit * quantity} /></strong>
-          </div>
-        </div>
-        <div className="ez:grid ez:grid-cols-2 ez:gap-2">
-          <Button variant="secondary" onClick={() => setSheetOpen(false)}>
-            쇼핑 계속하기
-          </Button>
-          <ButtonLink href="/cart">장바구니 보기</ButtonLink>
-        </div>
-      </Sheet>
     </form>
   );
 }

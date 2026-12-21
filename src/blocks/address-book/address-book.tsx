@@ -52,7 +52,7 @@ export function AddressBook({
             <div className="ez:grid ez:gap-0.5">
               <span>
                 <span>{a.recipient}</span>
-                {a.is_default && <span className="ez:ml-1.5 ez:text-site-small ez:font-normal ez:text-primary">기본 배송지</span>}
+                {a.is_default && <span className="ez:ml-1.5 ez:text-site-small ez:font-normal ez:text-muted">기본 배송지</span>}
               </span>
               <span className="ez:text-site-small ez:text-muted">{a.phone}</span>
               <AddressText recipient="" postalCode={a.postal_code} address={a.address} detail={a.address_detail} />

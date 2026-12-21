@@ -39,7 +39,6 @@ export function ReviewList({
           {mean !== null && (
             <div className="ez:flex ez:items-baseline ez:gap-4">
               <span className={`${figure} ez:text-site-figure-xl`}>{mean.toFixed(1)}</span>
-              <StarRow rating={mean} />
             </div>
           )}
         </div>
@@ -50,7 +49,6 @@ export function ReviewList({
               <li key={r.id} className="ez:grid ez:gap-2.5 ez:border-0 ez:border-t ez:border-solid ez:border-site-field ez:py-7">
                 <div className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-3 ez:text-site-small">
                   <StarRow rating={r.rating} />
-                  <span>{r.rating.toFixed(1)}</span>
                   <span className="ez:text-muted">{[r.author, kstDate(r.created_at)].filter(Boolean).join(" · ")}</span>
                   {r.option && <span className="ez:text-muted">{r.option}</span>}
                 </div>

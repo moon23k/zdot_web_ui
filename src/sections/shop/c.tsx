@@ -48,11 +48,11 @@ function Card({ product, eager, shelf, sizes = CARD_SIZES }: { product: ProductS
       className={cn("ez:group ez:flex ez:min-w-0 ez:flex-col ez:text-fg ez:no-underline", focusRing)}
     >
       <div className="ez:rounded-md ez:bg-surface-alt ez:p-3 ez:md:p-4.5">
-        <Photo src={v.cover} alt={v.name} preload={eager} sizes={sizes} className={cn(SHELF_RATIO[shelf.ratio], "ez:rounded-sm ez:bg-surface", v.soldOut && "ez:opacity-45")} />
+        <Photo src={v.cover} alt={v.name} preload={eager} sizes={sizes} className={cn(SHELF_RATIO[shelf.ratio], "ez:rounded-sm ez:bg-surface")} />
       </div>
       <div className="ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-baseline ez:gap-x-3 ez:gap-y-0.5 ez:px-1 ez:pt-3.5">
-        <span data-script={scriptOf(v.name)} className={cn("ez:col-span-2 ez:truncate ez:text-site-lead ez:font-normal ez:group-hover:underline ez:underline-offset-4", v.soldOut ? "ez:text-muted" : "ez:text-fg")}>{v.name}</span>
-        <span className={cn("ez:flex ez:min-w-0 ez:flex-wrap ez:items-baseline ez:gap-x-2 ez:text-site-lead", v.soldOut ? "ez:text-muted" : "ez:text-fg")}>
+        <span data-script={scriptOf(v.name)} className="ez:col-span-2 ez:truncate ez:text-site-lead ez:font-normal ez:text-fg ez:group-hover:underline ez:underline-offset-4">{v.name}</span>
+        <span className="ez:flex ez:min-w-0 ez:flex-wrap ez:items-baseline ez:gap-x-2 ez:text-site-lead ez:text-fg">
           {v.rate > 0 && <span className="ez:font-medium ez:text-fg">{v.rate}%</span>}
           <span><Won value={v.price} /></span>
           {v.list && (

@@ -156,7 +156,7 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
   );
 }
 
-function Price({ rate, price, list, soldOut }: { rate: number; price: string; list: string | null; soldOut: boolean }) {
+function Price({ rate, price, list, soldOut }: { rate: number; price: string; list: string | null; soldOut?: boolean }) {
   return (
     <span className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-1.5">
       {rate > 0 && <span className="ez:text-site-figure ez:font-medium ez:text-fg">{rate}%</span>}
@@ -188,7 +188,7 @@ function Card({ product, rank, tone, preload, shelf, sizes = CARD_SIZES }: { pro
         tone={tone}
         preload={preload}
         sizes={sizes}
-        className={cn(SHELF_RATIO[shelf.ratio], "ez:rounded-sm", v.soldOut && "ez:opacity-45")}
+        className={cn(SHELF_RATIO[shelf.ratio], "ez:rounded-sm")}
       />
       <span className="ez:flex ez:gap-3.5">
         {rank != null && <span className="ez:w-6 ez:shrink-0 ez:text-site-name ez:leading-none ez:text-muted">{rank}</span>}
@@ -201,7 +201,7 @@ function Card({ product, rank, tone, preload, shelf, sizes = CARD_SIZES }: { pro
               </span>
             ))}
           </span>
-          <Price rate={v.rate} price={v.price} list={v.list} soldOut={v.soldOut} />
+          <Price rate={v.rate} price={v.price} list={v.list} />
         </span>
       </span>
     </NextLink>

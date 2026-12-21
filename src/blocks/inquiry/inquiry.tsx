@@ -7,7 +7,6 @@ import { Photo } from "../../components/photo";
 import { cn } from "../../utils/cn";
 import { lineList } from "../parts/line-item";
 import { kstMonthDayTime } from "../../utils/format";
-import { iconStroke } from "../../components/icon/icon";
 
 export type InquiryRow = {
   id: string;
@@ -35,39 +34,12 @@ const STATUS: Record<InquiryRow["status"], string> = {
 
 const AI_NOTICE = "빠른 답변을 위해 AI의 도움을 받고 있어요";
 
-function hasFinal(name: string): boolean {
-  const code = name.trim().charCodeAt(name.trim().length - 1) - 0xac00;
-  return code >= 0 && code <= 11171 && code % 28 !== 0;
-}
-
-export function greetingOf(store: string): string {
-  return `안녕하세요, ${store}${hasFinal(store) ? "이에요" : "예요"}`;
-}
-
-function Sparkle() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={iconStroke(12)}
-      strokeLinejoin="round"
-      className="ez:size-3 ez:shrink-0"
-    >
-      <path d="M12 3l1.6 4.8L18.5 9.5l-4.9 1.7L12 16l-1.6-4.8L5.5 9.5l4.9-1.7z" />
-    </svg>
-  );
-}
-
 export function InquiryGreeting({
-  store,
   aiNotice,
   topics = [],
   picked = null,
   onTopic,
 }: {
-  store: string;
   aiNotice: boolean;
   topics?: string[];
   picked?: string | null;
@@ -78,13 +50,7 @@ export function InquiryGreeting({
       data-slot="inquiry-greeting"
       className="ez:grid ez:max-w-180 ez:gap-3"
     >
-      <p className="ez:m-0">{greetingOf(store)}</p>
-      {aiNotice && (
-        <span className="ez:flex ez:items-center ez:gap-1 ez:text-site-small ez:text-muted">
-          <Sparkle />
-          {AI_NOTICE}
-        </span>
-      )}
+      {aiNotice && <span className="ez:text-site-small ez:text-muted">{AI_NOTICE}</span>}
       {topics.length > 0 && (
         <span className="ez:flex ez:flex-wrap ez:gap-2">
           {topics.map((topic) => (
@@ -92,7 +58,7 @@ export function InquiryGreeting({
               key={topic}
               variant="secondary"
               size="sm"
-              className={cn(picked === topic && "ez:border-fg ez:bg-surface-alt")}
+              className={cn(picked === topic && "ez:bg-surface-alt")}
               aria-pressed={picked === topic}
               onClick={onTopic && (() => onTopic(topic))}
             >
@@ -131,14 +97,7 @@ export function InquiryList({
               <span className="ez:line-clamp-1">
                 {q.preview}
               </span>
-              <span
-                className={cn(
-                  "ez:shrink-0 ez:text-site-small",
-                  q.status === "answered"
-                    ? "ez:text-primary"
-                    : "ez:text-muted"
-                )}
-              >
+              <span className="ez:shrink-0 ez:text-site-small ez:text-muted">
                 {STATUS[q.status]}
               </span>
             </span>

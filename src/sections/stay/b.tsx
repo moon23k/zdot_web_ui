@@ -465,7 +465,7 @@ export function AddOns({ data }: SectionProps<"add_ons">) {
                     <span className="ez:text-site-body ez:text-fg"><Won value={a.price} /></span>
                     <span className="ez:text-site-small ez:text-muted">/ {a.unit}</span>
                   </span>
-                  <span data-script={scriptOf(a.pay)} className="ez:text-site-small ez:text-muted">{a.pay}</span>
+                  {a.pay && <span data-script={scriptOf(a.pay)} className="ez:text-site-small ez:text-muted">{a.pay}</span>}
                 </span>
               </li>
             ))

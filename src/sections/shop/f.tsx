@@ -86,7 +86,7 @@ function Card({ product, rank, shelf, preload, sizes = CARD_SIZES }: { product: 
       className={cn("ez:group ez:grid ez:min-w-0 ez:grid-cols-1 ez:content-start ez:text-fg ez:no-underline", focusRing)}
     >
       <span className="ez:relative ez:block">
-        <span data-cutout={v.cutout ? "" : undefined} className={cn(stagePanel, "ez:p-5 ez:md:p-10", v.soldOut && "ez:opacity-45")}>
+        <span data-cutout={v.cutout ? "" : undefined} className={cn(stagePanel, "ez:p-5 ez:md:p-10")}>
           <Photo src={v.cutout ?? v.cover} alt={v.name} preload={preload} sizes={sizes} className={cn(SHELF_RATIO[shelf.ratio], "ez:rounded-none ez:bg-transparent")} />
         </span>
         {rank != null && <span className="ez:absolute ez:top-4 ez:left-5 ez:text-site-small ez:text-site-off">{String(rank).padStart(2, "0")}</span>}
@@ -96,7 +96,7 @@ function Card({ product, rank, shelf, preload, sizes = CARD_SIZES }: { product: 
       </span>
       <span className="ez:flex ez:items-baseline ez:justify-between ez:gap-3 ez:px-1 ez:pt-4">
         <span className="ez:flex ez:min-w-0 ez:items-baseline ez:gap-2">
-          <span data-script={scriptOf(v.name)} className={cn("ez:truncate ez:text-site-lead ez:underline-offset-4 ez:group-hover:underline", v.soldOut ? "ez:text-muted" : "ez:text-fg")}>{v.name}</span>
+          <span data-script={scriptOf(v.name)} className="ez:truncate ez:text-site-lead ez:text-fg ez:underline-offset-4 ez:group-hover:underline">{v.name}</span>
           {tags.map((t) => (
             <span key={t} className="ez:shrink-0 ez:text-site-small ez:text-site-off">
               {t}

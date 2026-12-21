@@ -14,7 +14,7 @@ export function AddOns({ data }: SectionProps<"add_ons">) {
             <AddOnThumb src={a?.image ?? null} />
             <span className="ez:grid ez:min-w-0 ez:gap-1">
               <span>{a ? a.name : <Bar />}</span>
-              <span className="ez:text-site-small ez:text-muted">{a ? `${a.price} · ${a.unit} · ${a.pay}` : <Bar size="short" />}</span>
+              <span className="ez:text-site-small ez:text-muted">{a ? [a.price, a.unit, a.pay].filter(Boolean).join(" · ") : <Bar size="short" />}</span>
             </span>
           </li>
         ))}

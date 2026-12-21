@@ -25,7 +25,7 @@ export function CheckoutSection({
   last,
   fold,
 }: {
-  n: number;
+  n?: number;
   title: string;
   action?: ReactNode;
   children: ReactNode;
@@ -34,7 +34,7 @@ export function CheckoutSection({
 }) {
   const heading = (
     <h2 className="ez:m-0 ez:flex ez:items-baseline ez:gap-3.5 ez:text-site-heading">
-      <span data-script={scriptOf(title)} className={cn(numeralStep, "ez:text-site-heading ez:leading-none ez:text-primary")}>{n}</span>
+      {n != null && <span data-script={scriptOf(title)} className={cn(numeralStep, "ez:text-site-heading ez:leading-none ez:text-primary")}>{n}</span>}
       {title}
     </h2>
   );

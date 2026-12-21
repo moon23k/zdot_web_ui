@@ -6,11 +6,8 @@ import { Button, ButtonLink } from "../../components/button";
 import { EmptyState } from "../../components/empty-state";
 import type { CartLineData as Line } from "../../types";
 import { Icon } from "../../components/icon";
-import { Steps } from "../site-header/path-switch";
 import { cn } from "../../utils/cn";
-import { won } from "../../utils/format";
-import { countSup, focusRing, textLink } from "../../utils/styles";
-import NextLink from "next/link";
+import { countSup, focusRing } from "../../utils/styles";
 import type { ReactNode } from "react";
 import { CartLine } from "../cart-line";
 import { BagIcon, emptyAction } from "../parts/empty-icons";
@@ -69,14 +66,12 @@ export function CartView({
   updateAction,
   removeAction,
   checkoutHref = "/checkout",
-  freeThreshold,
   after,
 }: {
   lines: Line[];
   updateAction: (data: FormData) => void | Promise<void>;
   removeAction: (data: FormData) => void | Promise<void>;
   checkoutHref?: string;
-  freeThreshold?: number | null;
   after?: ReactNode;
 }) {
   const [unchecked, setUnchecked] = useState<Set<string>>(new Set());
@@ -90,7 +85,6 @@ export function CartView({
         장바구니
         {lines.length > 0 && <span className={countSup}>{lines.length}</span>}
       </h1>
-      <Steps at={0} className="ez:max-md:hidden" />
     </div>
   );
   if (!lines.length) {
@@ -133,7 +127,6 @@ export function CartView({
       }
     />
   );
-  const left = freeThreshold != null ? Math.max(0, freeThreshold - total) : null;
   return (
     <div data-slot="cart-view" className="ez:grid ez:text-fg">
       {head}
@@ -168,21 +161,6 @@ export function CartView({
               <ul className={lineList}>{blocked.map((line) => row(line, false))}</ul>
             </>
           )}
-          {left !== null && freeThreshold && (
-            <div data-slot="free-shipping" className="ez:mt-6 ez:grid ez:gap-3">
-              <div className="ez:flex ez:items-center ez:justify-between ez:text-site-small">
-                <span className="ez:flex ez:items-center ez:gap-2">
-                  <Icon name="truck" size="sm" />
-                  <span>
-                    <span className="ez:font-normal ez:text-primary">{won(left)}</span> 더 담으면 무료배송
-                  </span>
-                </span>
-              </div>
-              <span aria-hidden="true" className="ez:relative ez:block ez:h-0.5 ez:bg-site-line">
-                <span className="ez:absolute ez:inset-y-0 ez:left-0 ez:bg-primary" style={{ width: `${Math.min(100, (total / freeThreshold) * 100)}%` }} />
-              </span>
-            </div>
-          )}
         </div>
         <div data-card="" className="ez:grid ez:gap-6 ez:rounded-md ez:bg-deep ez:p-8">
           <h2 className="ez:m-0 ez:text-site-item">결제 예정 금액</h2>
@@ -194,21 +172,16 @@ export function CartView({
             ]}
             total={{ label: "합계", value: total }}
           />
-          <div className="ez:grid ez:justify-items-center ez:gap-4">
-            {picked.length ? (
-              <ButtonLink href={`${checkoutHref}?items=${ids.map(encodeURIComponent).join(",")}`} block>
-                주문하기
-                <Icon name="right" size="sm" />
-              </ButtonLink>
-            ) : (
-              <Button block disabled>
-                주문하기
-              </Button>
-            )}
-            <NextLink href="/products" className={cn(textLink, "ez:text-site-small")}>
-              쇼핑 계속하기
-            </NextLink>
-          </div>
+          {picked.length ? (
+            <ButtonLink href={`${checkoutHref}?items=${ids.map(encodeURIComponent).join(",")}`} block>
+              주문하기
+              <Icon name="right" size="sm" />
+            </ButtonLink>
+          ) : (
+            <Button block disabled>
+              주문하기
+            </Button>
+          )}
         </div>
       </div>
       {after}

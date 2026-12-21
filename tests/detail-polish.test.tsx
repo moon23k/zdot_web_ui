@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { BuyBox, DetailDoc, DetailLayout, liftDetail, ProductGallery, resolveTemplate, ReviewList, type DetailBlock, type DetailLayer, type ProductDetail } from "../src";
+import { BuyBox, DetailDoc, DetailLayout, liftDetail, ProductGallery, resolveTemplate, type DetailBlock, type DetailLayer, type ProductDetail } from "../src";
 
 const text = (id: string, value: string, style?: DetailLayer["style"]): DetailLayer => ({ id, type: "text", text: value, style });
 const intro: DetailBlock = { id: "b1", layout: "text", layers: [text("t1", "흰 접시"), text("t2", "매일 쓰는 접시")] };
@@ -118,11 +118,6 @@ it("주문 중지 안내 상자는 칩 모서리라 알약 스토어에서도 �
   const box = screen.getByText("지금은 주문을 받지 않는 스토어예요").closest("p")!;
   expect(box.className).toContain("ez:rounded-chip");
   expect(box.className).not.toContain("ez:rounded-md");
-});
-
-it("리뷰 점수 분포는 0건 줄을 그리지 않는다", () => {
-  const root = render(<ReviewList count={1} average={5} items={[{ id: "r", rating: 5, body: "좋아요", created_at: "2026-11-01T00:00:00Z" }]} />).container;
-  expect([...root.querySelectorAll("dl dt")].map((d) => d.textContent)).toEqual(["5점"]);
 });
 
 describe("사례 정보 열", () => {

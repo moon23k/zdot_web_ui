@@ -15,7 +15,7 @@ function DefaultExample() {
       title="주문/결제"
       main={
         <>
-          <CheckoutSection n={1} title="주문자">
+          <CheckoutSection title="주문자">
             <Field label="이름">
               <Input name="orderer_name" defaultValue="김소담" />
             </Field>
@@ -23,7 +23,7 @@ function DefaultExample() {
               <Input name="orderer_phone" defaultValue="010-1234-5678" />
             </Field>
           </CheckoutSection>
-          <CheckoutSection n={2} title="배송지" last>
+          <CheckoutSection title="배송지" last>
             <AddressForm initial={addresses[0]} mock bare />
           </CheckoutSection>
         </>
@@ -57,7 +57,7 @@ function SettingExample() {
       title="주문/결제"
       main={
         <>
-          <CheckoutSection n={1} title="주문자">
+          <CheckoutSection title="주문자">
             <Field label="이름">
               <Input name="orderer_name" />
             </Field>
@@ -65,11 +65,11 @@ function SettingExample() {
               <Input name="orderer_phone" />
             </Field>
           </CheckoutSection>
-          <CheckoutSection n={2} title="배송지">
+          <CheckoutSection title="배송지">
             <AddressForm mock bare />
             <RequestNote label="배송 요청 사항(선택)" notes={["door", "guard", "call"]} />
           </CheckoutSection>
-          <CheckoutSection n={3} title="쿠폰 · 적립금" last fold>
+          <CheckoutSection title="쿠폰 · 적립금" last fold>
             <Field label="주문 쿠폰">
               <select className="ez-input" name="order_coupon_id">
                 <option value="">사용 안 함</option>

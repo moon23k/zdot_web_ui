@@ -12,7 +12,7 @@ import type { HeaderVariant, ShopSkin } from "../../templates/types";
 import { cn } from "../../utils/cn";
 import { wordmark } from "../../utils/styles";
 import { LiveNavLinks, NavLinks, type NavCategory } from "./header-nav";
-import { CheckoutSteps, PathSwitch } from "./path-switch";
+import { PathSwitch } from "./path-switch";
 import { SiteLogo } from "./site-logo";
 import { scriptOf } from "../../utils/writing";
 import { homeAnchors, homeHref } from "../../utils/home";
@@ -177,13 +177,8 @@ export function SiteHeader({
   if (!shop) return <PathSwitch prefix="/login" match={login} rest={full} />;
   const compact = (
     <header data-slot="site-header" data-variant="checkout" className="ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:bg-surface">
-      <div className="ez:mx-auto ez:grid ez:max-w-wrap ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-3 ez:px-page ez:py-2 ez:min-h-16 ez:lg:min-h-20 ez:md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ez:lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)]">
+      <div className="ez:mx-auto ez:flex ez:max-w-wrap ez:items-center ez:px-page ez:py-2 ez:min-h-16 ez:lg:min-h-20">
         <Logo name={name} logoUrl={logoUrl} />
-        <CheckoutSteps className="ez:justify-center ez:max-md:hidden" />
-        <NextLink href="/cart" className="ez:inline-flex ez:items-center ez:justify-self-end ez:gap-2 ez:text-site-small ez:text-fg ez:no-underline ez:hover:text-primary">
-          <Icon name="left" size="sm" />
-          장바구니
-        </NextLink>
       </div>
     </header>
   );

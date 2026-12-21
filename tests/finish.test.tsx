@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { classCards } from "../src/__stories__/fixtures/templates";
 import products from "../src/__stories__/fixtures/products.json";
 import { STAR_PATH as STAR, StarRow } from "../src/components/star-row";
-import { Calendar, type CalendarDate, CardRow, DetailLayout, Fold, resolveTemplate, ReviewList, SiteFooter, SiteRenderer } from "../src/index";
+import { Calendar, type CalendarDate, CardRow, DetailLayout, Fold, resolveTemplate, SiteFooter, SiteRenderer } from "../src/index";
 import { businessRows } from "../src/sections/quote/shared";
 import { roomView } from "../src/sections/stay";
 import { registrationText } from "../src/utils/format";
@@ -217,14 +217,11 @@ describe("숙박 갤러리 모바일 배치", () => {
 });
 
 describe("상세 펼침 줄", () => {
-  it("후기 운영 기준도 펼침 줄과 같은 오른쪽 + 표시", () => {
-    const root = render(<ReviewList count={1} average={4.7} items={[{ id: "r1", rating: 5, body: "좋아요", author: "김**", created_at: "2026-11-01T00:00:00Z" } as never]} notice={[{ title: "기준", body: "본문" }]} />).container;
-    const fold = render(<Fold title="상품 정보 제공 고시">본문</Fold>).container;
-    for (const summary of [root.querySelector("summary")!, fold.querySelector("summary")!]) {
-      expect(summary.className).toContain("ez:list-none");
-      expect(summary.className).toContain("ez:justify-between");
-      expect(summary.querySelector('[aria-hidden="true"]')).toHaveTextContent("+");
-    }
+  it("펼침 줄은 오른쪽 + 표시", () => {
+    const summary = render(<Fold title="상품 정보 제공 고시">본문</Fold>).container.querySelector("summary")!;
+    expect(summary.className).toContain("ez:list-none");
+    expect(summary.className).toContain("ez:justify-between");
+    expect(summary.querySelector('[aria-hidden="true"]')).toHaveTextContent("+");
   });
 
   it("문의 목록 뒤 단추는 간격을 두고, 공용 펼침 규칙이 펼침 줄을 덮지 않는다", () => {

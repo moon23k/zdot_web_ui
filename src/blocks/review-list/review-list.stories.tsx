@@ -10,12 +10,7 @@ const meta: Meta<typeof ReviewList> = {
 export default meta;
 
 function DefaultExample() {
-  return (
-    <ReviewList
-      items={reviews}
-      notice={[{ title: "숨김 기준", body: "욕설 · 광고 · 개인정보가 담긴 후기는 숨길 수 있어요." }]}
-    />
-  );
+  return <ReviewList items={reviews} />;
 }
 
 function EmptyExample() {

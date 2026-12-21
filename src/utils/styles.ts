@@ -29,8 +29,8 @@ export const hairline = "ez:border-0 ez:border-solid ez:border-site-line";
 export const infoRows = {
   table: "ez:w-full ez:border-collapse",
   row: "ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:last:border-b-0",
-  label: "ez:w-[32%] ez:border-0 ez:py-2.5 ez:pr-3 ez:text-left ez:align-baseline ez:text-site-small ez:font-normal ez:text-muted",
-  value: "ez:border-0 ez:py-2.5 ez:text-left ez:align-baseline ez:text-site-body ez:text-fg",
+  label: "ez:w-[32%] ez:border-0 ez:py-site-box ez:pr-3 ez:text-left ez:align-baseline ez:text-site-small ez:font-normal ez:text-muted",
+  value: "ez:border-0 ez:py-site-box ez:text-left ez:align-baseline ez:text-site-body ez:text-fg",
 } as const;
 
 const latinMark = "ez:font-body ez:not-italic";

@@ -14,7 +14,7 @@ function Before({ n, title, children, last }: { n: number; title: string; childr
       className={cn("ez:grid ez:gap-6 ez:border-0 ez:border-solid ez:border-site-line", !last && "ez:border-b ez:pb-10 ez:lg:pb-16")}
     >
       <div className="ez:flex ez:items-center ez:justify-between ez:gap-3">
-        <h2 className="ez:m-0 ez:flex ez:items-baseline ez:gap-3.5 ez:text-site-heading">
+        <h2 className="ez:m-0 ez:flex ez:items-baseline ez:gap-x-3.5 ez:text-site-heading">
           <span className={cn(numeralStep, "ez:text-site-heading ez:leading-none ez:text-primary")}>{n}</span>
           {title}
         </h2>

@@ -42,7 +42,7 @@
   --tracking-brand: var(--ezd-tracking);
 
   --spacing-gutter: var(--ezd-gutter);
-  --spacing-section: var(--ezd-section-gap);
+  --spacing-section: var(--ezd-section-step);
   --spacing-page: var(--ezd-pad);
 
   --container-wrap: var(--ezd-wrap);

@@ -8,7 +8,7 @@ export function Won({ value, amount }: { value?: string | null; amount?: number 
   const parts = PRICE.exec(text);
   if (!parts) return text;
   return (
-    <span data-slot="won">
+    <span data-slot="won" className="ez:num">
       {parts[1]}
       <span className="ez-won-unit">{parts[2]}</span>
     </span>

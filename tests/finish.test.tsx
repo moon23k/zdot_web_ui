@@ -142,13 +142,13 @@ describe("숙박 a 표 · 간격", () => {
   it("취소 · 환불 표: 머리칸 너비를 프레임 공용 규칙(32%)에 맡기지 않고 칸 선을 따로 긋지 않는다", () => {
     const root = home("stay", "a", [{ kind: "house_rules", data: { check_in: "15:00", check_out: "11:00", rules: ["전 객실 금연"], cancel: { rows } } }]);
     const table = root.querySelector('[data-slot="house-rules"] table')!;
-    for (const th of table.querySelectorAll("th")) expect(th.className).toContain("ez:w-auto");
+    for (const th of table.querySelectorAll("th")) expect(th.className).toContain("ez:w-3/5");
     for (const cell of table.querySelectorAll("th, td")) expect(cell.className).toContain("ez:border-0");
   });
 
   it("편의시설 목록이 제목과 띄워진다", () => {
     const root = home("stay", "a", [{ kind: "amenities", data: { items: [{ name: "무선 인터넷" }, { name: "주차" }] } }]);
-    expect(root.querySelector('[data-slot="amenities"] ul')!.className).toContain("ez:mt-8");
+    expect(root.querySelector('[data-slot="amenities"] ul')!.className).toContain("ez:mt-site-title");
   });
 
   it("추가 인원 요금은 이름과 금액이 붙어 있다", () => {

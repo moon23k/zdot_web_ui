@@ -306,7 +306,7 @@ export function designVars(design: Design | null | undefined, site?: boolean | S
     "--ezd-button-radius": buttonRadius(d),
     "--ezd-chip-radius": chipRadius(d),
     "--ezd-line": `${d.shape?.line ?? 0}px`,
-    "--ezd-section-gap": `${Math.min(d.density?.section_gap ?? 72, 120)}px`,
+    "--ezd-section-gap": `${Math.min(d.density?.section_gap ?? SYSTEM_SITE["gallery-section"], SYSTEM_SITE["gallery-section"])}px`,
     "--ezd-pad": "16px",
     "--ezd-pad-home": `${SYSTEM_SITE.pad}px`,
     "--ezd-wrap": `${SYSTEM_SITE["content-narrow"]}px`,

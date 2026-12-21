@@ -70,7 +70,7 @@ function Card({ product, sizes, preload, shelf, tags }: { product: ProductSummar
       data-slot="product-card"
       data-sold-out={v.soldOut || undefined}
       data-sample={v.sample || undefined}
-      className={cn("ez:group ez:grid ez:min-w-0 ez:content-start ez:text-fg ez:no-underline", focusRing)}
+      className={cn("ez:group ez:grid ez:min-w-0 ez:grid-cols-1 ez:content-start ez:text-fg ez:no-underline", focusRing)}
     >
       <Photo src={v.cover} alt={v.name} sizes={sizes} preload={preload} className={SHELF_RATIO[shelf.ratio]} />
       <span className="ez:grid ez:justify-items-center ez:pt-5 ez:text-center ez:lg:pt-6">
@@ -318,7 +318,7 @@ export function Categories({ data, context }: SectionProps<"category_tiles">) {
         {items.length
           ? items.map((t, i) => (
               <div key={`${t.title}-${i}`} className={cn(rowItem[3], strip && STRIP.item)}>
-                <NextLink href={t.href ?? PRODUCTS_HREF} className={cn("ez:group ez:grid ez:min-w-0 ez:content-start ez:text-fg ez:no-underline", focusRing)}>
+                <NextLink href={t.href ?? PRODUCTS_HREF} className={cn("ez:group ez:grid ez:min-w-0 ez:grid-cols-1 ez:content-start ez:text-fg ez:no-underline", focusRing)}>
                   <Photo src={t.image} alt={t.title} tone={i} sizes="(max-width: 768px) 50vw, 440px" className="ez:aspect-[3/4]" />
                   {caption(t.title, t.count)}
                 </NextLink>

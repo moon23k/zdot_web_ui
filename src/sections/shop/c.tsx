@@ -352,7 +352,7 @@ export function Categories({ data, context }: SectionProps<"category_tiles">) {
       <Head title={SHOP_TITLE.categories} href={PRODUCTS_HREF} />
       <div className={cn(gridThree, fillCols(items.length))}>
         {items.map((t, i) => (
-          <NextLink key={`${t.href}-${i}`} href={t.href} className={cn("ez:group ez:grid ez:min-w-0 ez:content-start ez:text-fg ez:no-underline", lastOdd(i, items.length, 3), focusRing)}>
+          <NextLink key={`${t.href}-${i}`} href={t.href} className={cn("ez:group ez:grid ez:min-w-0 ez:grid-cols-1 ez:content-start ez:text-fg ez:no-underline", lastOdd(i, items.length, 3), focusRing)}>
             <Pic src={t.image} alt={t.title} ratio={TILE_RATIO} tone={i} />
             <span className="ez:flex ez:items-center ez:justify-between ez:gap-3 ez:px-1 ez:pt-4">
               <span className="ez:flex ez:min-w-0 ez:items-baseline ez:gap-2">

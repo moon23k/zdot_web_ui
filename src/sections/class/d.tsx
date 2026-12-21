@@ -304,7 +304,7 @@ function ClassTile({ item, eager }: { item: ClassCard; eager?: boolean }) {
       href={item.href ?? `/products/${item.id}`}
       data-slot="class-card"
       data-sample={item.sample ? "" : undefined}
-      className={cn("ez:group ez:grid ez:min-w-0 ez:content-start ez:text-fg ez:no-underline", focusRing)}
+      className={cn("ez:group ez:grid ez:min-w-0 ez:grid-cols-1 ez:content-start ez:text-fg ez:no-underline", focusRing)}
     >
       <span className="ez:fx-round-lg ez:block ez:overflow-hidden">
         <Photo src={item.image} alt={item.name} preload={eager} sizes={CARD_SIZES} className="ez:aspect-[4/3] ez:rounded-none" />

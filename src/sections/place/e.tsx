@@ -69,21 +69,23 @@ export type NightAction = {
 
 export function NightActions({
   actions,
+  stack,
   className,
 }: {
   actions: NightAction[];
+  stack?: boolean;
   className?: string;
 }) {
   if (!actions.length) return null;
   return (
-    <div className={cn("ez:flex ez:flex-wrap ez:gap-x-2.5 ez:gap-y-3", className)}>
+    <div className={cn("ez:flex ez:flex-wrap ez:gap-x-2.5 ez:gap-y-3", stack && "ez:max-md:grid", className)}>
       {actions.map((a, i) => (
         <a
           key={a.key}
           href={a.href}
           {...(a.external ? nightOut : {})}
           aria-label={a.icon ? a.label : undefined}
-          className={cn(i === 0 ? nightSolid : nightGhost, a.icon && "ez:w-12 ez:px-0")}
+          className={cn(i === 0 ? nightSolid : nightGhost, a.icon && (stack ? "ez:px-0 ez:md:w-12" : "ez:w-12 ez:px-0"))}
         >
           {a.icon ? <Icon name={a.icon} /> : a.label}
         </a>
@@ -517,7 +519,7 @@ export function NightVisit({
               </div>
             ))}
           </dl>
-          <NightActions actions={actions} className="ez:pt-8 ez:lg:mt-auto" />
+          <NightActions actions={actions} stack className="ez:pt-8 ez:lg:mt-auto" />
         </div>
         <div
           className={cn(
@@ -618,8 +620,8 @@ function MenuCard({ item, index }: { item: MenuItem; index: number }) {
       >
         <Pic src={item.image} ratio={1} tone={index} />
       </div>
-      <div className="ez:flex ez:items-baseline ez:justify-between ez:gap-3 ez:px-0.5 ez:pt-4">
-        <span data-script={scriptOf(item.name)} className="ez:min-w-0 ez:text-site-item ez:text-fg">
+      <div className="ez:grid ez:gap-x-3 ez:gap-y-site-text ez:px-0.5 ez:pt-4 ez:md:flex ez:md:items-baseline ez:md:justify-between">
+        <span data-script={scriptOf(item.name)} className="ez:name-2 ez:min-w-0 ez:text-site-item ez:text-fg">
           {item.name}
         </span>
         {item.price && (

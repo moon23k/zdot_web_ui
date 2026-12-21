@@ -188,7 +188,7 @@ export function Hero({ data }: SectionProps<"hero">) {
   const side = (data.products ?? []).filter((p) => p.cover_url).slice(0, 2);
   const split = blank || side.length === 2;
   return (
-    <section data-slot="hero" data-variant="catalog" data-blank={blank ? "" : undefined} className={cn("ez:grid ez:gap-4 ez:text-fg ez:lg:h-120", split && "ez:lg:grid-cols-[2fr_1fr]")}>
+    <section data-slot="hero" data-variant="catalog" data-blank={blank ? "" : undefined} className={cn("ez:grid ez:grid-cols-1 ez:gap-4 ez:text-fg ez:lg:h-120", split && "ez:lg:grid-cols-[2fr_1fr]")}>
       <div className={cn("ez:grid ez:overflow-hidden ez:rounded-md ez:lg:h-full", title && "ez:bg-surface-alt ez:md:min-h-80 ez:md:grid-cols-[2fr_3fr]")}>
         <div className={cn("ez:relative ez:aspect-4/3 ez:md:aspect-video ez:lg:aspect-auto ez:lg:h-full", title && "ez:md:order-2 ez:md:aspect-auto")}>
           <Photo

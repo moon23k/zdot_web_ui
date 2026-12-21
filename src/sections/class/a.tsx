@@ -61,7 +61,7 @@ function Card({ c, preload, tags }: { c: ClassCard; preload?: boolean; tags: boo
   const detail = spec(c);
   const labels = [c.kind, c.sample && "예시"].filter(Boolean).join(" · ");
   return (
-    <NextLink href={c.href ?? CLASSES_HREF} data-slot="class-card" data-sample={c.sample || undefined} className={cn("ez:group ez:grid ez:min-w-0 ez:content-start ez:text-fg ez:no-underline", focusRing)}>
+    <NextLink href={c.href ?? CLASSES_HREF} data-slot="class-card" data-sample={c.sample || undefined} className={cn("ez:group ez:grid ez:min-w-0 ez:grid-cols-1 ez:content-start ez:text-fg ez:no-underline", focusRing)}>
       <Photo src={c.image} alt={c.name} preload={preload} sizes="(max-width: 768px) 50vw, 440px" className="ez:aspect-[4/5]" />
       <span className="ez:grid ez:justify-items-center ez:pt-5 ez:text-center ez:lg:pt-6">
         {tags && <span className="ez:mb-3 ez:block ez:h-4 ez:text-site-small ez:leading-none ez:text-muted">{labels}</span>}

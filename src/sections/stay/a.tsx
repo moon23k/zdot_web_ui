@@ -595,7 +595,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
                 <div key={`${r.name}-${i}`} className="ez:w-full ez:px-3 ez:md:w-1/3">
                   <article className={cn(line, "ez:grid ez:content-start ez:gap-5 ez:border-t ez:pt-8")}>
                     <StarRow rating={r.rating} className="ez:text-muted" />
-                    <p data-el="body" data-script={scriptOf(r.body)} className="ez:m-0 ez:line-clamp-4 ez:text-site-item ez:font-normal ez:leading-relaxed">{r.body}</p>
+                    <p data-el="body" data-script={scriptOf(r.body)} className="ez:m-0 ez:line-clamp-4 ez:min-h-[4lh] ez:text-site-item ez:font-normal ez:leading-relaxed">{r.body}</p>
                     <ReviewPhotos photos={r.photos} max={3} />
                     <ReviewMeta product={room(r.product)} name={r.name} date={r.date} tone={i} className="ez:mt-1" />
                   </article>

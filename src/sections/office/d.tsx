@@ -39,7 +39,7 @@ export function Menu({ data }: SectionProps<"menu">) {
             {shown.map((m, i) =>
               m ? (
                 <li key={m.id} className={card}>
-                  <h3 data-script={scriptOf(m.name)} className="ez:m-0 ez:text-site-item ez:font-normal">{m.name}</h3>
+                  <h3 data-script={scriptOf(m.name)} className="ez:name-2 ez:m-0 ez:text-site-item ez:font-normal">{m.name}</h3>
                   {m.price && <p data-el="body" className={price}><Won value={m.price} /></p>}
                 </li>
               ) : (
@@ -86,7 +86,7 @@ export function Cases({ data }: SectionProps<"case_grid">) {
             <li key={c.id} className="ez:min-w-0">
               <NextLink href={caseHref(c.id)} className={cn("ez:group ez:grid ez:content-start ez:text-fg ez:no-underline", focusRing)}>
                 <Pic src={c.image} ratio={4 / 3} tone={i} className={photoCard} />
-                <span data-script={scriptOf(c.title)} className="ez:px-1.5 ez:pt-4 ez:text-site-item ez:font-normal ez:group-hover:text-muted">{c.title}</span>
+                <span data-script={scriptOf(c.title)} className="ez:name-2 ez:px-1.5 ez:pt-4 ez:text-site-item ez:font-normal ez:group-hover:text-muted">{c.title}</span>
                 {line && <span data-script={scriptOf(line)} className="ez:px-1.5 ez:pt-1 ez:text-site-body ez:text-muted">{line}</span>}
               </NextLink>
             </li>

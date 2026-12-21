@@ -281,7 +281,7 @@ function Card({ product, shelf, sizes = CARD_SIZES, eager }: { product: ProductS
       data-slot="product-card"
       data-sold-out={v.soldOut ? "" : undefined}
       data-sample={v.sample ? "" : undefined}
-      className={cn("ez:group ez:grid ez:min-w-0 ez:content-start ez:text-fg ez:no-underline", focusRing)}
+      className={cn("ez:group ez:grid ez:min-w-0 ez:grid-cols-1 ez:content-start ez:text-fg ez:no-underline", focusRing)}
     >
       <span className="ez:fx-round-lg ez:block ez:overflow-hidden">
         <Photo src={v.cover} alt={v.name} preload={eager} sizes={sizes} className={cn(SHELF_RATIO[shelf.ratio], "ez:rounded-none")} />

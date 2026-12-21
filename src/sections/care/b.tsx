@@ -252,7 +252,7 @@ function Item({ item, photos, tone, heading: Heading }: { item: MenuItem; photos
   return (
     <li className={cn("ez:grid ez:min-w-0 ez:content-start", !photos && cn(dotted, "ez:border-b ez:py-6"))}>
       {photos && <Pic src={item.image} ratio={RATIO.item} tone={tone} className="ez:mb-8" />}
-      <Heading data-script={scriptOf(item.name)} className={name}>{item.name}</Heading>
+      <Heading data-script={scriptOf(item.name)} className={cn(name, photos && "ez:name-2")}>{item.name}</Heading>
       <p data-el="body" className={cn(price, "ez:mt-3")}><Won value={item.price} /></p>
     </li>
   );

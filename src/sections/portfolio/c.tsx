@@ -217,7 +217,7 @@ export function Work({ data }: SectionProps<"case_grid">) {
               <NextLink href={caseHref(c.id)} className={cn("ez:grid ez:gap-3 ez:text-fg ez:no-underline ez:hover:text-muted", focusRing)}>
                 <Pic src={c.image} ratio={0.8} tone={i} />
                 <span className="ez:grid ez:gap-1">
-                  <span data-script={scriptOf(c.title)} className="ez:text-site-body">{c.title}</span>
+                  <span data-script={scriptOf(c.title)} className="ez:name-2 ez:text-site-body">{c.title}</span>
                   {sub && <span className="ez:text-site-note ez:text-muted">{sub}</span>}
                 </span>
               </NextLink>

@@ -708,8 +708,8 @@ function ListCard({ room, eager }: { room: Room; eager?: boolean }) {
       <NextLink href={r.href} tabIndex={-1} aria-hidden="true" className="ez:block ez:rounded-md ez:bg-surface-alt ez:p-3 ez:md:p-4.5">
         <Photo src={r.image} alt="" preload={eager} sizes="(max-width: 768px) 100vw, 640px" className={cn("ez:aspect-[3/2] ez:rounded-sm ez:bg-surface", full && "ez:opacity-45")} />
       </NextLink>
-      <div className="ez:flex ez:flex-col ez:gap-3 ez:px-1 ez:pt-4 ez:sm:flex-row ez:sm:items-start ez:sm:justify-between ez:sm:gap-6">
-        <div className="ez:grid ez:min-w-0 ez:gap-site-text">
+      <div className="ez:flex ez:flex-col ez:gap-3 ez:px-1 ez:pt-4 ez:lg:flex-row ez:lg:items-start ez:lg:justify-between ez:lg:gap-6">
+        <div className="ez:grid ez:min-w-0 ez:flex-1 ez:grid-cols-1 ez:gap-site-text">
           <NextLink
             data-script={scriptOf(r.name)}
             href={r.href}
@@ -721,7 +721,7 @@ function ListCard({ room, eager }: { room: Room; eager?: boolean }) {
           {times && <span className="ez:text-site-small ez:text-muted">{times}</span>}
         </div>
         <div className="ez:flex ez:shrink-0 ez:items-center ez:justify-between ez:gap-5">
-          <div className="ez:grid ez:gap-site-text ez:sm:text-right">
+          <div className="ez:grid ez:gap-site-text ez:lg:text-right">
             {q ? (
               <span className={cn("ez:text-site-item", full ? "ez:text-muted" : "ez:text-fg")}>
                 <span className="ez:mr-1.5 ez:text-site-small ez:text-muted">{q.nights}</span>

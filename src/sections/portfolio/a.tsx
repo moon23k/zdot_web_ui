@@ -118,7 +118,7 @@ function WorkItem({ item, index }: { item: Case | null; index: number }) {
     <li className="ez:min-w-0">
       <NextLink href={caseHref(item.id)} className={cn("ez:group ez:grid ez:content-start ez:no-underline", focusRing)}>
         <Pic src={item.image} ratio={1.5} tone={index} />
-        <h3 data-script={scriptOf(item.title)} className={cn(name, "ez:pt-4 ez:group-hover:text-muted")}>{item.title}</h3>
+        <h3 data-script={scriptOf(item.title)} className={cn(name, "ez:name-2 ez:pt-4 ez:group-hover:text-muted")}>{item.title}</h3>
         {scope && <p data-el="body" data-script={scriptOf(scope)} className={cn(desc, "ez:pt-1")}>{scope}</p>}
         {line && <p data-el="body" data-script={scriptOf(line)} className={cn(meta, "ez:pt-1")}>{line}</p>}
       </NextLink>

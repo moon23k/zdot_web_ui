@@ -3,6 +3,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
+  box-sizing: content-box;
   min-height: 2lh;
 }
 

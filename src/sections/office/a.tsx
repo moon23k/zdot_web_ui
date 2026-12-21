@@ -134,7 +134,7 @@ export function Cases({ data }: SectionProps<"case_grid">) {
                     <Pic src={c.image} ratio={0.8} tone={i} />
                     <span className={caption}>
                       <span className="ez:grid ez:min-w-0">
-                        <span data-script={scriptOf(c.title)} className="ez:text-site-item ez:font-normal ez:text-fg">{c.title}</span>
+                        <span data-script={scriptOf(c.title)} className="ez:name-2 ez:text-site-item ez:font-normal ez:text-fg">{c.title}</span>
                         {meta && <span data-script={scriptOf(meta)} className="ez:text-site-small ez:text-muted">{meta}</span>}
                       </span>
                       <Icon name="right" size="sm" className="ez:shrink-0 ez:text-muted ez:group-hover:text-fg" />

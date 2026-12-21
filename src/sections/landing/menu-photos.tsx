@@ -29,7 +29,7 @@ export const auroraMenuLook: MenuPhotoLook = {
   list: "ez:grid-cols-2 ez:gap-x-4 ez:gap-y-8 ez:md:gap-x-6 ez:lg:grid-cols-4 ez:lg:gap-y-10",
   ratio: 1,
   photo: card,
-  row: "ez:flex-wrap ez:gap-x-3 ez:px-1.5 ez:pt-4 ez:text-site-item ez:font-normal",
+  row: "ez:gap-x-3 ez:px-1.5 ez:pt-4 ez:text-site-item ez:font-normal",
   name: "",
   price: "",
 };
@@ -38,7 +38,7 @@ export const nightMenuLook: MenuPhotoLook = {
   list: "ez:grid-cols-2 ez:gap-x-gutter ez:gap-y-12 ez:lg:grid-cols-4",
   ratio: 1,
   frame: cn(nightHair, "ez:overflow-hidden ez:rounded-lg ez:border ez:bg-surface-alt"),
-  row: "ez:gap-3 ez:px-0.5 ez:pt-4",
+  row: "ez:gap-x-3 ez:px-0.5 ez:pt-4",
   name: "ez:text-site-item ez:text-fg",
   price: "ez:text-site-body ez:text-fg",
 };
@@ -52,8 +52,8 @@ export function MenuPhotos({ items, look }: { items: MenuItem[]; look: MenuPhoto
         return (
           <li key={item.id} className="ez:grid ez:min-w-0 ez:content-start">
             {look.frame ? <div className={look.frame}>{pic}</div> : pic}
-            <div className={cn("ez:flex ez:items-baseline ez:justify-between", look.row)}>
-              <span data-script={scriptOf(item.name)} className={cn("ez:min-w-0", look.name)}>
+            <div className={cn("ez:grid ez:gap-y-site-text ez:md:flex ez:md:items-baseline ez:md:justify-between", look.row)}>
+              <span data-script={scriptOf(item.name)} className={cn("ez:name-2 ez:min-w-0", look.name)}>
                 {item.name}
               </span>
               {item.price && (

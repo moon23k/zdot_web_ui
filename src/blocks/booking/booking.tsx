@@ -200,7 +200,7 @@ export function RoomShelf({ title, rooms }: { title: string; rooms: { id: string
             <NextLink key={r.id} href={`/products/${r.id}`} className="ez:grid ez:gap-4 ez:text-fg ez:no-underline">
               <Photo src={r.image} alt={r.name} tone={i} sizes="(max-width: 768px) 100vw, 640px" className="ez:aspect-[16/9]" />
               <span className="ez:flex ez:items-baseline ez:justify-between ez:gap-4">
-                <span data-script={scriptOf(r.name)} className="ez:text-site-heading">{r.name}</span>
+                <span data-script={scriptOf(r.name)} className="ez:name-2 ez:text-site-heading">{r.name}</span>
                 <span className="ez:font-normal">
                   <Won value={r.price} />
                   <span className="ez:text-site-small ez:font-normal ez:text-muted"> / {r.unit}</span>

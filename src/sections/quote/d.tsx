@@ -258,7 +258,7 @@ function PlanCard({ p }: { p: PackageItem }) {
   const lines = includesOf(p);
   return (
     <li className={planCard}>
-      <span data-script={scriptOf(p.name)} className="ez:text-site-item ez:font-normal ez:break-keep ez:text-fg">{p.name}</span>
+      <span data-script={scriptOf(p.name)} className="ez:name-2 ez:text-site-item ez:font-normal ez:break-keep ez:text-fg">{p.name}</span>
       <span className="ez:mt-3 ez:flex ez:items-baseline ez:gap-1">
         <span className="ez:text-site-section ez:break-all ez:text-fg ez:lg:text-site-page">{amount}</span>
         {unit && <span className="ez:text-site-body ez:text-muted">{unit}</span>}

@@ -63,7 +63,7 @@ export function SiteRenderer({ page, context, template }: { page: { sections: Se
     <>
       {fonts && <link rel="stylesheet" href={fonts} precedence="default" />}
       {context.storeName && !titled(placed) && <h1 className="ez:sr-only">{context.storeName}</h1>}
-      <div data-slot="site-renderer" data-template={template.id} className="ez:grid ez:gap-section ez:text-site-body">
+      <div data-slot="site-renderer" data-template={template.id} className="ez:grid ez:grid-cols-1 ez:gap-section ez:text-site-body">
         {drawn.map((section, i) => {
           if (!isKind(section.kind)) return null;
           const Component = (skin?.[section.kind] ?? sections[section.kind]) as ComponentType<SectionProps>;

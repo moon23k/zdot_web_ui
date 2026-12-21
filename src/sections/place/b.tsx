@@ -343,7 +343,7 @@ function Signature({ items }: { items: MenuItem[] }) {
               className="ez:mb-5"
             />
           )}
-          <h3 data-script={scriptOf(m.name)} className={item}>{m.name}</h3>
+          <h3 data-script={scriptOf(m.name)} className={cn(item, photos && "ez:name-2")}>{m.name}</h3>
           <p data-el="body" className={cn(body, "ez:mt-4")}><Won value={m.price} /></p>
         </li>
       ))}

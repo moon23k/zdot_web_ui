@@ -464,7 +464,7 @@ function CaseTile({ c }: { c: Case }) {
   return (
     <NextLink data-slot="case-item" href={view.href} className={cn("ez:grid ez:min-w-0 ez:content-start ez:text-fg ez:no-underline", focusRing)}>
       <Pic src={view.image} alt="" ratio={4 / 3} />
-      <span data-script={scriptOf(view.title)} className="ez:mt-4 ez:text-site-item ez:font-normal ez:text-fg">{view.title}</span>
+      <span data-script={scriptOf(view.title)} className="ez:name-2 ez:mt-4 ez:text-site-item ez:font-normal ez:text-fg">{view.title}</span>
       {view.line && <span data-script={scriptOf(view.line)} className="ez:mt-1 ez:text-site-body ez:text-muted">{view.line}</span>}
     </NextLink>
   );
@@ -726,8 +726,8 @@ function ListItem({ c }: { c: Case }) {
   return (
     <NextLink data-slot="case-item" href={view.href} className={cn("ez:grid ez:min-w-0 ez:content-start ez:text-fg ez:no-underline", focusRing)}>
       <Pic src={view.image} alt="" ratio={4 / 3} />
-      <span data-script={scriptOf(view.title)} className="ez:mt-4 ez:text-site-item ez:font-normal ez:text-fg">{view.title}</span>
-      {view.line && <span data-script={scriptOf(view.line)} className="ez:mt-1 ez:text-site-body ez:text-muted">{view.line}</span>}
+      <span data-script={scriptOf(view.title)} className="ez:name-2 ez:mt-4 ez:text-site-item ez:font-normal ez:text-fg">{view.title}</span>
+      {view.line && <span data-script={scriptOf(view.line)} className="ez:name-2 ez:mt-1 ez:text-site-body ez:text-muted">{view.line}</span>}
       {view.scope && (
         <span className={cn(rule, "ez:mt-3 ez:flex ez:gap-x-2.5 ez:border-t ez:pt-3 ez:text-site-note")}>
           <span className="ez:shrink-0 ez:text-muted">{QUOTE_TITLE.scope}</span>

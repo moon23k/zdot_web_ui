@@ -27,8 +27,8 @@ export function Menu({ data }: SectionProps<"menu">) {
             {cards.map((item, i) => (
               <li key={item.id} className="ez:grid ez:min-w-0 ez:content-start">
                 <Pic src={item.image} ratio={1} tone={i} className={card} />
-                <div className="ez:flex ez:flex-wrap ez:items-baseline ez:justify-between ez:gap-x-3 ez:px-1.5 ez:pt-4 ez:text-site-item ez:font-normal">
-                  <span className="ez:min-w-0">{item.name}</span>
+                <div className="ez:grid ez:gap-y-site-text ez:md:flex ez:md:items-baseline ez:md:justify-between ez:gap-x-3 ez:px-1.5 ez:pt-4 ez:text-site-item ez:font-normal">
+                  <span className="ez:name-2 ez:min-w-0">{item.name}</span>
                   <span className="ez:shrink-0"><Won value={item.price} /></span>
                 </div>
               </li>

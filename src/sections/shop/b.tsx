@@ -180,7 +180,7 @@ function Card({ product, rank, tone, preload, shelf, sizes = CARD_SIZES }: { pro
       data-slot="product-card"
       data-sold-out={v.soldOut || undefined}
       data-sample={v.sample || undefined}
-      className={cn("ez:group ez:grid ez:min-w-0 ez:content-start ez:gap-3 ez:text-fg ez:no-underline", focusRing)}
+      className={cn("ez:group ez:grid ez:min-w-0 ez:grid-cols-1 ez:content-start ez:gap-3 ez:text-fg ez:no-underline", focusRing)}
     >
       <Photo
         src={v.cover}
@@ -192,7 +192,7 @@ function Card({ product, rank, tone, preload, shelf, sizes = CARD_SIZES }: { pro
       />
       <span className="ez:flex ez:gap-x-3.5">
         {rank != null && <span className="ez:w-6 ez:shrink-0 ez:text-site-name ez:leading-none ez:text-muted">{rank}</span>}
-        <span className="ez:grid ez:min-w-0 ez:flex-1 ez:content-start ez:gap-site-text">
+        <span className="ez:grid ez:min-w-0 ez:flex-1 ez:grid-cols-1 ez:content-start ez:gap-site-text">
           <span className="ez:flex ez:items-baseline ez:gap-2">
             <span data-script={scriptOf(v.name)} className="ez:min-w-0 ez:flex-1 ez:truncate ez:text-site-body ez:underline-offset-4 ez:group-hover:underline">{v.name}</span>
             {tags.map((t) => (
@@ -435,7 +435,7 @@ export function Hero({ data }: SectionProps<"hero">) {
       data-slot="hero"
       data-variant="full"
       data-blank={blank ? "" : undefined}
-      className={cn("ez:grid ez:gap-4 ez:text-fg ez:lg:h-120", split && "ez:lg:grid-cols-[2fr_1fr]")}
+      className={cn("ez:grid ez:grid-cols-1 ez:gap-4 ez:text-fg ez:lg:h-120", split && "ez:lg:grid-cols-[2fr_1fr]")}
     >
       <div className={cn("ez:grid ez:overflow-hidden ez:rounded-md ez:lg:h-full", title && "ez:bg-surface-alt ez:md:min-h-80 ez:md:grid-cols-[2fr_3fr]")}>
         <div className={cn("ez:relative ez:aspect-4/3 ez:md:aspect-video ez:lg:aspect-auto ez:lg:h-full", title && "ez:md:order-2 ez:md:aspect-auto")}>

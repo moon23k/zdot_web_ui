@@ -307,7 +307,7 @@ function RoomCard({ room, tone }: { room: Room; tone: number }) {
       data-slot="room-card"
       data-state={v.quote?.state}
       data-sample={v.sample || undefined}
-      className={cn("ez:group ez:grid ez:min-w-0 ez:content-start ez:text-fg ez:no-underline", focusRing)}
+      className={cn("ez:group ez:grid ez:min-w-0 ez:grid-cols-1 ez:content-start ez:text-fg ez:no-underline", focusRing)}
     >
       <span className="ez:fx-round-lg ez:block ez:overflow-hidden">
         <Photo src={v.image} alt={v.name} tone={tone} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 432px" className={cn("ez:aspect-4/3 ez:rounded-none", out && "ez:opacity-45")} />

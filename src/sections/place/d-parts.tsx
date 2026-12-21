@@ -248,7 +248,7 @@ export function AuroraStore({
             ))}
           </dl>
           {acts.length > 0 && (
-            <div className="ez:mt-auto ez:flex ez:flex-wrap ez:gap-x-2.5 ez:gap-y-3 ez:pt-8">
+            <div className="ez:mt-auto ez:grid ez:gap-y-3 ez:pt-8 ez:md:flex ez:md:flex-wrap ez:md:gap-x-2.5">
               {acts.map((a, i) => (
                 <Go key={a.key} act={a} primary={i === 0} />
               ))}

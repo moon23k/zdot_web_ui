@@ -267,7 +267,7 @@ function Work({ c }: { c: Case | null }) {
     <>
       <Pic src={view?.image} ratio={3 / 2} />
       <div className="ez:mt-5 ez:grid ez:gap-2">
-        {view ? <h3 data-script={scriptOf(view.title)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg ez:md:text-site-heading">{view.title}</h3> : <Bar className="ez:text-site-item ez:md:text-site-heading" />}
+        {view ? <h3 data-script={scriptOf(view.title)} className="ez:name-2 ez:m-0 ez:text-site-item ez:font-normal ez:text-fg ez:md:text-site-heading">{view.title}</h3> : <Bar className="ez:text-site-item ez:md:text-site-heading" />}
         <span data-script={scriptOf(view ? factLine(view) : null)} className="ez:text-site-small ez:text-muted">{view ? factLine(view) : <Bar size="long" />}</span>
       </div>
     </>
@@ -289,7 +289,7 @@ export function Cases({ data }: SectionProps<"case_grid">) {
   const record = list[0] ?? null;
   const works: (Case | null)[] = all.length ? list.slice(1, 5) : [null, null];
   return (
-    <section data-slot="case-grid" id="cases" data-blank={all.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
+    <section data-slot="case-grid" id="cases" data-blank={all.length ? undefined : ""} className="ez:grid ez:grid-cols-1 ez:gap-site-title ez:text-fg">
       <SectionHead title={QUOTE_TITLE.cases} count={all.length} more={all.length > 0} />
       <div className="ez:grid">
         <div className={cn(rule, works.length && "ez:border-b ez:pb-16 ez:lg:pb-20")}>
@@ -361,7 +361,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
   const count = data.count ?? 0;
   const shown = items.length ? items : [null, null, null];
   return (
-    <section data-slot="reviews" id="reviews" data-blank={items.length ? undefined : ""} className={cn("ez:grid ez:gap-site-title ez:text-fg", ruled)}>
+    <section data-slot="reviews" id="reviews" data-blank={items.length ? undefined : ""} className={cn("ez:grid ez:grid-cols-1 ez:gap-site-title ez:text-fg", ruled)}>
       <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-6">
         <h2 data-el="title" className={heading}>{QUOTE_TITLE.reviews}</h2>
         {items.length > 0 && data.average != null && (
@@ -374,7 +374,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
           </div>
         )}
       </div>
-      <ul className={cn(rule, "ez:m-0 ez:grid ez:list-none ez:border-t ez:p-0", REVIEW_COLS[shown.length])}>
+      <ul className={cn(rule, "ez:m-0 ez:grid ez:grid-cols-1 ez:list-none ez:border-t ez:p-0", REVIEW_COLS[shown.length])}>
         {shown.map((r, i) => {
           const product = r?.product ? context.products.find((p) => p.id === r.product) : undefined;
           return (
@@ -382,11 +382,11 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
               key={i}
               className={cn(
                 rule,
-                "ez:grid ez:content-start ez:gap-4 ez:border-b ez:py-8 ez:md:border-b-0 ez:md:border-l ez:md:px-8 ez:md:pt-8 ez:md:pb-2 ez:md:first:border-l-0 ez:md:first:pl-0",
+                "ez:flex ez:flex-col ez:gap-4 ez:border-b ez:py-8 ez:md:border-b-0 ez:md:border-l ez:md:px-8 ez:md:pt-8 ez:md:pb-2 ez:md:first:border-l-0 ez:md:first:pl-0",
               )}
             >
               {r ? <StarRow rating={r.rating} className="ez:text-fg" /> : <BlankStars />}
-              {r ? <p data-el="body" className="ez:m-0 ez:min-h-[2lh] ez:text-pretty ez:text-fg">{r.body}</p> : <Lines />}
+              {r ? <p data-el="body" className="ez:m-0 ez:min-h-[2lh] ez:grow ez:text-pretty ez:text-fg">{r.body}</p> : <Lines />}
               {r && <ReviewPhotos photos={r.photos} max={3} />}
               {r && <ReviewMeta product={product} name={r.name} date={r.date} tone={i} className="ez:mt-1" />}
             </li>

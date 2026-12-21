@@ -27,7 +27,7 @@ export const AllVariants: StoryObj<typeof meta> = {
   render: () => (
     <>
       <Section title="range">
-        <Calendar days={days} mode="range" value={{ start: "2026-11-06", end: "2026-11-08" }} />
+        <Calendar days={days} mode="range" value={{ start: "2026-11-06", end: "2026-11-08" }} scheduled={{ start: "2026-11-13", end: "2026-11-15" }} />
       </Section>
       <Section title="single">
         <Calendar days={days} />

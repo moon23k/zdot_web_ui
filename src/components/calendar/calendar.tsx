@@ -40,6 +40,7 @@ export function Calendar({
   days,
   mode = "single",
   value,
+  scheduled,
   onChange,
   name = "date",
   startName = "in",
@@ -51,6 +52,7 @@ export function Calendar({
   days: CalendarDate[];
   mode?: "single" | "range";
   value?: CalendarValue;
+  scheduled?: CalendarValue;
   onChange?: (value: CalendarValue) => void;
   name?: string;
   startName?: string;
@@ -62,7 +64,7 @@ export function Calendar({
   const [own, setOwn] = useState<CalendarValue>(value ?? {});
   const current = value ?? own;
   const list = monthKeys(days);
-  const [page, setPage] = useState(() => Math.max(0, list.indexOf((current.start ?? "").slice(0, 7))));
+  const [page, setPage] = useState(() => Math.max(0, list.indexOf((current.start ?? scheduled?.start ?? "").slice(0, 7))));
   const set = (next: CalendarValue) => {
     setOwn(next);
     onChange?.(next);
@@ -81,6 +83,7 @@ export function Calendar({
     if (current.start && current.end && iso > current.start && iso < current.end) return "inside";
     return "none";
   };
+  const held = (iso: string) => Boolean(scheduled?.start && iso >= scheduled.start && iso <= (scheduled.end ?? scheduled.start));
   const pages = list.slice(page, page + months);
   const nav = cn(
     "ez:flex ez:size-9 ez:items-center ez:justify-center ez:rounded-button ez:border ez:border-solid ez:border-site-edge ez:bg-transparent ez:font-body ez:text-site-lead ez:text-fg ez:cursor-pointer ez:disabled:text-site-off ez:disabled:cursor-default",
@@ -129,6 +132,7 @@ export function Calendar({
                   const blocked = Boolean(day.disabled) && !canEnd(day.date);
                   const outside = Boolean(day.outside);
                   const full = blocked && !outside;
+                  const now = held(day.date);
                   return (
                     <li key={day.date} data-range={look === "inside" ? "" : undefined} className={look === "inside" ? "ez:bg-point-soft" : undefined}>
                       <button
@@ -137,13 +141,15 @@ export function Calendar({
                         disabled={blocked}
                         data-outside={outside || undefined}
                         data-full={full ? "" : undefined}
+                        data-scheduled={now ? "" : undefined}
                         aria-pressed={look === "edge"}
-                        aria-label={[dayText(day.date), `${WEEKDAYS[weekday(day.date)]}요일`, day.label, availability && full ? "마감" : null].filter(Boolean).join(" ")}
+                        aria-label={[dayText(day.date), `${WEEKDAYS[weekday(day.date)]}요일`, day.label, now ? "지금 일정" : null, availability && full ? "마감" : null].filter(Boolean).join(" ")}
                         className={cn(
                           "ez:relative ez:mx-auto ez:grid ez:size-11 ez:content-center ez:gap-0.5 ez:rounded-button ez:border-0 ez:bg-transparent ez:p-0 ez:font-body ez:text-site-note ez:text-fg ez:cursor-pointer",
                           availability && !blocked && "ez:font-medium",
                           look === "edge" && (mode === "range" ? "ez:bg-point-soft ez:font-medium ez:text-primary" : "ez:font-medium"),
                           look === "edge" && "ez:shadow-[inset_0_0_0_1px_var(--ezd-primary)]",
+                          now && look !== "edge" && "ez:ring-1 ez:ring-inset ez:ring-site-edge",
                           "ez:disabled:cursor-not-allowed ez:disabled:text-site-off",
                           full && !availability && "ez:line-through",
                           focusRing,

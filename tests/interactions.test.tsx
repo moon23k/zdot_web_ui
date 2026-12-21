@@ -296,6 +296,14 @@ describe("Calendar", () => {
     expect((screen.getByRole("button", { name: /11월 8일/ }) as HTMLButtonElement).disabled).toBe(true);
     await expectNoA11yViolations(container);
   });
+
+  it("marks the scheduled dates apart from the picked range", async () => {
+    const { container } = render(<Calendar days={days} mode="range" scheduled={{ start: "2026-11-06", end: "2026-11-07" }} />);
+    expect([...container.querySelectorAll("[data-scheduled]")].map((b) => b.getAttribute("aria-label"))).toEqual(["11월 6일 금요일 12만 지금 일정", "11월 7일 토요일 12만 지금 일정"]);
+    await userEvent.click(screen.getByRole("button", { name: /11월 9일/ }));
+    expect(screen.getByRole("button", { name: /11월 9일/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: /11월 9일/ }).hasAttribute("data-scheduled")).toBe(false);
+  });
 });
 
 describe("SiteRenderer", () => {

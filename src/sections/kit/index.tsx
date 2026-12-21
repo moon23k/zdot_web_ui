@@ -161,6 +161,10 @@ export function Cols({ m = 1, pc = 3, children }: { m?: 1 | 2 | 3; pc?: 3 | 4 | 
   );
 }
 
-export const statusText = { open: "예약 가능", few: "마감 임박", full: "마감" } as const;
+export const statusText = { open: "예약 가능", full: "마감" } as const;
+
+export function seatText(s: { status: Status; seats_left?: number | null }): string {
+  return s.status !== "full" && s.seats_left != null ? `잔여 ${s.seats_left}자리` : statusText[s.status];
+}
 
 export type Status = keyof typeof statusText;

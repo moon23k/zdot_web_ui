@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { Button, ButtonLink } from "../components/button";
-import { Fold, statusText } from "../sections/kit";
+import { Fold, seatText } from "../sections/kit";
 import { cn } from "../utils/cn";
 import type { DetailData } from "./data";
 import { Won } from "../components/price";
@@ -84,7 +84,7 @@ export function BookingBox({ data }: DetailBlockProps) {
                 <input type="radio" name="session" value={s.id} checked={pick === s.id} disabled={s.status === "full"} onChange={() => setPick(s.id)} />
                 <span>{`${s.date} ${s.time}`}</span>
               </span>
-              <span className="ez:text-site-small">{s.status === "few" && s.seats_left ? `${s.seats_left}자리 남음` : statusText[s.status]}</span>
+              <span className="ez:text-site-small">{seatText(s)}</span>
             </label>
           </li>
         ))}

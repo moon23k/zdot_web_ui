@@ -5,16 +5,14 @@ import { Icon } from "../../components/icon";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { countSup, focusRing, numeral } from "../../utils/styles";
-import { Bar, BlankButton, BlankPrice, Pic, statusText } from "../kit";
+import { Bar, BlankButton, BlankPrice, Pic, seatText } from "../kit";
 import type { ClassCard, Session, Tile } from "./data";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 
-const seatText = (s: Pick<Session, "status" | "seats_left">) => (s.status === "few" && s.seats_left ? `${s.seats_left}자리 남음` : statusText[s.status]);
-
 export function SessionStatus({ session }: { session: Session }) {
   return (
-    <span data-slot="badge" className={cn("ez:inline-flex ez:items-center ez:text-site-small ez:whitespace-nowrap", session.status === "full" ? "ez:text-muted" : "ez:font-medium ez:text-primary")}>
+    <span data-slot="badge" className={cn("ez:inline-flex ez:items-center ez:text-site-small ez:whitespace-nowrap", "ez:text-muted")}>
       {seatText(session)}
     </span>
   );
@@ -69,7 +67,7 @@ function GalleryRow({ s, i }: { s: Session | null; i: number }) {
         <span data-script={scriptOf(s ? s.name : null)} className="ez:text-site-item ez:font-normal">{s ? s.name : <Bar />}</span>
         <span className="ez:text-site-small ez:text-muted">{s ? s.length : <Bar size="short" />}</span>
       </span>
-      <span className={cn("ez:text-site-small", s?.status === "few" && "ez:font-medium ez:text-primary")}>{s ? (full ? "마감" : `${s.seats_left ?? 0}자리 남음`) : null}</span>
+      <span className="ez:text-site-small">{s ? (full ? "마감" : `잔여 ${s.seats_left ?? 0}자리`) : null}</span>
       <span className="ez:font-medium ez:lg:text-right"><Won value={s?.price} /></span>
       <span className="ez:flex ez:justify-end">
         {s && !full ? (
@@ -90,7 +88,7 @@ const cohortGrid =
 function CohortRow({ s }: { s: Session | null }) {
   const full = s?.status === "full";
   const [md, wd] = (s?.day ?? "").split(" ");
-  const seats = s ? (full ? "마감" : s.seats_left != null ? `${s.seats_left}자리 남음` : statusText[s.status]) : null;
+  const seats = s ? (full ? "마감" : seatText(s)) : null;
   const span = s && (s.count && s.count > 1 ? `${s.count}회` : s.length);
   return (
     <li className={cn(cohortGrid, "ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-6", full && "ez:text-muted")}>

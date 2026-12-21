@@ -178,7 +178,7 @@ function Head({ title, href, label = CLASS_TITLE.more }: { title: string; href?:
 
 function Seats({ v }: { v: SessionView }) {
   if (!v.seats) return null;
-  return <span className={cn("ez:text-site-note ez:whitespace-nowrap", v.few ? "ez:text-fg" : "ez:text-muted")}>{v.seats}</span>;
+  return <span className="ez:text-site-note ez:whitespace-nowrap ez:text-muted">{v.seats}</span>;
 }
 
 function Near({ session }: { session: Session }) {
@@ -524,7 +524,7 @@ function Upcoming({ sessions, href }: { sessions: Session[]; href: string }) {
                 </span>
                 <span className="ez:grid ez:min-w-0">
                   <span data-script={scriptOf(v.name)} className="ez:truncate ez:text-site-note ez:text-fg ez:underline-offset-4 ez:group-hover:underline">{v.name}</span>
-                  {v.seats && <span className={cn("ez:text-site-small", v.few ? "ez:text-fg" : "ez:text-muted")}>{v.seats}</span>}
+                  {v.seats && <span className="ez:text-site-small ez:text-muted">{v.seats}</span>}
                 </span>
               </NextLink>
             </li>

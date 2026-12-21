@@ -95,7 +95,7 @@ function SessionRow({ s }: { s: Session }) {
   const v = sessionView(s);
   const meta = [v.kind, v.length, v.count].filter(Boolean).join(" · ");
   const seats = (
-    <span className={cn("ez:text-site-body", v.few && !v.full ? "ez:font-medium ez:text-fg" : "ez:text-muted")}>{v.seats}</span>
+    <span className="ez:text-site-body ez:text-muted">{v.seats}</span>
   );
   return (
     <li

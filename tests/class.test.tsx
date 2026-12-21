@@ -105,7 +105,7 @@ describe.each(letters)("class %s", (letter) => {
     expect(mainColored(list)).toHaveLength(letter === "b" ? 1 : 0);
   });
 
-  it("shows full sessions faded without booking and few seats by weight only", () => {
+  it("shows full sessions faded without booking and seats left as plain text", () => {
     const root = home(letter);
     const rows = [...root.querySelectorAll('[data-slot="class-schedule"] [data-slot="session-row"]')];
     expect(rows.length).toBeGreaterThan(0);
@@ -114,8 +114,8 @@ describe.each(letters)("class %s", (letter) => {
       expect(full).toHaveTextContent("마감");
       expect(within(full as HTMLElement).queryByText("예약하기")).toBeNull();
     }
-    const few = rows.find((r) => r.textContent?.includes("1자리 남음"));
-    if (few) expect(mainColored(few)).toHaveLength(0);
+    const open = rows.find((r) => r.textContent?.includes("잔여 1자리"));
+    if (open) expect(mainColored(open)).toHaveLength(0);
     expect(mainColored(root)).toHaveLength(letter === "b" ? 1 : 0);
   });
 

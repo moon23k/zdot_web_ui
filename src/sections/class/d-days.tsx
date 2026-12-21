@@ -26,7 +26,7 @@ const rowGrid =
 
 function State({ v }: { v: SessionView }) {
   if (!v.seats) return null;
-  const tone = v.full ? "ez:text-site-off" : v.few ? "ez:text-warning-text" : "ez:text-success";
+  const tone = v.full ? "ez:text-site-off" : "ez:text-success";
   return (
     <span className={cn("ez:inline-flex ez:items-center ez:gap-1.5 ez:text-site-note ez:whitespace-nowrap", tone)}>
       <span aria-hidden="true" className="ez:size-1.5 ez:shrink-0 ez:rounded-full ez:bg-current" />

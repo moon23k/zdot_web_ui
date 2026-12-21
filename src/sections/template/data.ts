@@ -55,8 +55,6 @@ export type AddOn = { name: string; price: number; vary?: boolean; unit: "stay" 
 
 export type CancelData = { rows?: Row[]; groups?: { title: string; rows: Row[] }[] };
 
-export const SOLD_OUT_TODAY = "오늘 마감";
-
 export type Case = { id: string; title: string; image?: string | null; meta?: string; scope?: string; href?: string; category?: string | null };
 
 export type QuoteQuestion = { id: string; label: string; options: string[] };

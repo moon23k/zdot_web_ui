@@ -4,7 +4,6 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { Button } from "../../components/button";
 import { Sheet } from "../../components/sheet";
 import { cn } from "../../utils/cn";
-import { pointTag } from "../../utils/styles";
 import { Won } from "../../components/price";
 
 const InSheet = createContext(false);
@@ -80,10 +79,7 @@ export function CardPrice({ amount, unit, tag }: { amount: string; unit: string;
     <div className={cn("ez:flex ez:items-baseline ez:gap-3", inSheet ? "ez:justify-end" : "ez:justify-between")}>
       {!inSheet && <Amount amount={amount} unit={unit} />}
       {tag && (
-        <span className={pointTag}>
-          <span aria-hidden="true" className="ez:size-1.25 ez:rounded-full ez:bg-primary" />
-          {tag}
-        </span>
+        <span className="ez:text-site-caption ez:text-muted">{tag}</span>
       )}
     </div>
   );

@@ -75,7 +75,7 @@ function StayExample() {
         }
         card={
           <>
-            <CardPrice amount="99,000원" unit="1박" tag="1실 남음" />
+            <CardPrice amount="99,000원" unit="1박" tag="잔여 1실" />
             <CardCells
               cells={[
                 { label: "체크인", value: "11월 28일 금" },

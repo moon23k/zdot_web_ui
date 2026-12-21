@@ -80,7 +80,7 @@ export function CartLine({
           ) : !line.enough_stock ? (
             <Status icon="alert" tone="danger">재고 부족</Status>
           ) : line.stock_left != null && line.stock_left <= LOW_STOCK ? (
-            <Status icon="alert" tone="danger">{`${line.stock_left}개 남음`}</Status>
+            <span className="ez:truncate ez:text-muted">{`재고 ${line.stock_left}개`}</span>
           ) : (
             <span className="ez:truncate ez:text-muted">{line.option_label}</span>
           )}

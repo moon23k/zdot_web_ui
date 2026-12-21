@@ -1,8 +1,8 @@
 import type { Business } from "../../types";
-import { dayLabel, won } from "../../utils/format";
+import { dayLabel, kstToday, won } from "../../utils/format";
 import { legalLine, termLinks } from "../shop/shared";
 import type { FooterLink } from "../shop/types";
-import { SOLD_OUT_TODAY, type AddOn, type Room } from "../template/data";
+import type { AddOn, Room } from "../template/data";
 import type { AddOnView, RoomView, StayFooterProps, StayHeaderProps, StayNavItem } from "./types";
 
 export const STAY_TITLE = {
@@ -143,7 +143,7 @@ export function roomView(room: Room): RoomView {
     guests: room.base_guests != null && room.max_guests != null ? `기준 ${room.base_guests}명 · 최대 ${room.max_guests}명` : null,
     times: room.check_in && room.check_out ? `${room.check_in} · ${room.check_out}` : null,
     from: room.price_from != null ? `1박 ${won(room.price_from)}부터` : room.price,
-    today: room.left === 0 ? SOLD_OUT_TODAY : null,
+    today: room.left === 0 ? `${dayLabel(kstToday(), "date")} 잔여 0실` : null,
     minNights: (room.min_nights ?? 1) > 1 ? `${room.min_nights}박부터` : null,
     rates: rates
       ? {

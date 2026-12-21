@@ -141,7 +141,7 @@ function NextTile({ session }: { session: Session }) {
           {when(v)} {v.time}
         </span>
         <span data-script={scriptOf(v.name)} className="ez:mt-2 ez:line-clamp-2 ez:text-site-item ez:font-normal">{v.name}</span>
-        {v.seats && <span className={cn("ez:mt-1 ez:text-site-lead", v.few ? "ez:font-medium ez:text-fg" : "ez:text-muted")}>{v.seats}</span>}
+        {v.seats && <span className="ez:mt-1 ez:text-site-lead ez:text-muted">{v.seats}</span>}
         <span className="ez:mt-auto ez:inline-flex ez:items-center ez:gap-2 ez:pt-4 ez:text-site-lead ez:font-normal ez:group-hover:underline ez:underline-offset-4">
           {CLASS_TITLE.book}
           <Icon name="right" size="sm" />
@@ -326,7 +326,7 @@ function SessionRow({ session }: { session: Session }) {
         <span data-script={scriptOf(v.name)} className={cn("ez:truncate ez:text-site-lead ez:font-normal", tone)}>{v.name}</span>
         {(v.kind || v.length || v.count) && <span className="ez:truncate ez:text-site-small ez:text-muted">{[v.kind, v.length && `${CLASS_TITLE.length} ${v.length}`, v.count].filter(Boolean).join(" · ")}</span>}
       </span>
-      <span className={cn(colLeft, "ez:text-site-lead", v.few ? "ez:font-medium ez:text-fg" : "ez:text-muted")}>{v.seats}</span>
+      <span className={cn(colLeft, "ez:text-site-lead ez:text-muted")}>{v.seats}</span>
       <span className={cn(colRight, "ez:row-start-1 ez:text-site-lead ez:lg:row-start-auto", tone)}><Won value={v.price} /></span>
       {v.full ? (
         <span className={cn(colRight, "ez:row-start-3 ez:lg:row-start-auto")} />

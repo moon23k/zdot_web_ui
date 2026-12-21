@@ -21,10 +21,10 @@ const price = "ez:text-site-body ez:whitespace-nowrap ez:text-fg";
 
 const pick = cn(buttonVariants({ variant: "outline", size: "sm" }), "ez:border-site-line ez:font-normal ez:lg:w-full");
 
-const STATE = { ok: "ez:text-success", warn: "ez:text-warning-text", err: "ez:text-danger" } as const;
+const STATE = { ok: "ez:text-success", err: "ez:text-danger" } as const;
 
 function tone(v: SessionView): string {
-  return v.full ? STATE.err : v.few ? STATE.warn : STATE.ok;
+  return v.full ? STATE.err : STATE.ok;
 }
 
 function dayText(s: Session): string {

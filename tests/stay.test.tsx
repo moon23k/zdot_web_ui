@@ -4,6 +4,7 @@ import { homeSections, paletteDesign, stayAddOns, stayRooms, staySearched } from
 import { applyTemplate, designVars, resolveTemplate, SiteFooter, SiteHeader, SiteRenderer, StayRooms } from "../src/index";
 import { dateBounds } from "../src/sections/stay/booking";
 import { roomNotes, roomView, stayDate, stayNav } from "../src/sections/stay/shared";
+import { dayLabel, kstToday } from "../src/utils/format";
 
 const letters = ["a", "b", "c"] as const;
 
@@ -119,7 +120,7 @@ describe("stay shared wording", () => {
     const views = staySearched.map(roomView);
     expect(views.map(roomNotes)).toEqual([["1실 남음"], ["2실 남음"], ["예약 마감"], ["2박부터"]]);
     expect(stayRooms.map(roomView).map((v) => v.from)[1]).toBe("1박 180,000원부터");
-    expect(stayRooms.map(roomView).map(roomNotes)[2]).toEqual(["오늘 마감"]);
+    expect(stayRooms.map(roomView).map(roomNotes)[2]).toEqual([`${dayLabel(kstToday(), "date")} 잔여 0실`]);
     expect(stayNav(["hero", "reviews"]).map((n) => n.label)).toEqual(["객실", "후기"]);
   });
 

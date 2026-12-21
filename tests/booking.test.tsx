@@ -13,7 +13,7 @@ function Harness() {
       main={<input type="hidden" name="item" value="v1" />}
       card={
         <>
-          <CardPrice amount="48,000원" unit="1인" tag="1실 남음" />
+          <CardPrice amount="48,000원" unit="1인" tag="잔여 1실" />
           <input type="hidden" name="slot" value="s1" />
           <Quantity name="qty" label="인원" value={qty} onChange={setQty} min={1} max={5} size="sm" />
           <button type="submit">제출</button>
@@ -34,7 +34,7 @@ describe("BookingFrame 모바일 시트", () => {
     expect(form.contains(sheet)).toBe(true);
     expect(sheet.className).toContain("ez:max-h-[calc(100dvh-2rem)]");
     expect(container.querySelector("aside[data-slot=booking-card]")).toBeNull();
-    expect(sheet).toHaveTextContent("1실 남음");
+    expect(sheet).toHaveTextContent("잔여 1실");
     expect(sheet).not.toHaveTextContent("48,000원");
     await userEvent.click(screen.getByRole("button", { name: "인원 수량 늘리기" }));
     const data = new FormData(form);

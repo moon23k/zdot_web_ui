@@ -120,7 +120,6 @@ function stamp(s: Session): { date: string; day: string | null } {
 export function sessionView(s: Session): SessionView {
   const full = s.status === "full";
   const when = stamp(s);
-  const few = !full && s.seats_left != null && s.seats_left > 0 && s.seats_left <= 2;
   return {
     id: s.id,
     href: s.href ?? CLASSES_HREF,
@@ -135,8 +134,7 @@ export function sessionView(s: Session): SessionView {
     image: s.image ?? null,
     price: s.price ?? null,
     full,
-    few,
-    seats: full ? CLASS_TITLE.full : s.seats_left != null ? `${s.seats_left}자리 남음` : "",
+    seats: full ? CLASS_TITLE.full : s.seats_left != null ? `잔여 ${s.seats_left}자리` : "",
   };
 }
 

@@ -40,7 +40,7 @@ function group(sessions: Session[]): { key: string; label: string; sessions: Ses
 
 function Seats({ v }: { v: SessionView }) {
   if (!v.seats) return null;
-  return <span className={cn("ez:text-site-note ez:whitespace-nowrap", v.few ? "ez:text-fg" : "ez:text-muted")}>{v.seats}</span>;
+  return <span className="ez:text-site-note ez:whitespace-nowrap ez:text-muted">{v.seats}</span>;
 }
 
 function Row({ session }: { session: Session }) {

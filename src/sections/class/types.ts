@@ -64,7 +64,6 @@ export type SessionView = {
   image: string | null;
   price: string | null;
   full: boolean;
-  few: boolean;
   seats: string;
 };
 

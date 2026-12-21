@@ -71,7 +71,7 @@ export const staySearched: Room[] = stayRooms.map((r, i) => ({
 }));
 
 const sessions = [
-  { id: "s1", date: "11월 9일 토", time: "10:30", name: "물레 입문", length: "3시간", status: "few" as const, seats_left: 2, href: "#" },
+  { id: "s1", date: "11월 9일 토", time: "10:30", name: "물레 입문", length: "3시간", status: "open" as const, seats_left: 2, href: "#" },
   { id: "s2", date: "11월 16일 토", time: "10:30", name: "물레 입문", length: "3시간", status: "open" as const, href: "#" },
   { id: "s3", date: "11월 23일 토", time: "14:00", name: "핸드빌딩", length: "2시간", status: "full" as const, href: "#" },
 ];
@@ -89,7 +89,7 @@ const weekday = (ymd: string) => "일월화수목금토"[new Date(`${ymd}T00:00:
 
 const slot = (offset: number, time: string, name: string, kind: string, length: string, seats: number, image: string, price: string, id: string, count?: number): Session => {
   const ymd = dayAt(offset);
-  return { id, ymd, date: label(ymd), day: weekday(ymd), time, name, kind, length, count, image, price, href: "#", status: seats === 0 ? "full" : seats <= 3 ? "few" : "open", seats_left: seats };
+  return { id, ymd, date: label(ymd), day: weekday(ymd), time, name, kind, length, count, image, price, href: "#", status: seats === 0 ? "full" : "open", seats_left: seats };
 };
 
 export const classSessions: Session[] = [
@@ -347,7 +347,7 @@ export const detailData: Record<TemplateMain, DetailData> = {
       { title: "7~8주 · 유약", body: "시유와 굽기 · 작품 수령" },
     ],
     cohorts: [
-      { title: "수요일 19:00–22:00", period: "11월 6일 – 12월 25일", count: "8회", status: "few", seats_left: 3, dates: ["11/6", "11/13", "11/20", "11/27", "12/4", "12/11", "12/18", "12/25"] },
+      { title: "수요일 19:00–22:00", period: "11월 6일 – 12월 25일", count: "8회", status: "open", seats_left: 3, dates: ["11/6", "11/13", "11/20", "11/27", "12/4", "12/11", "12/18", "12/25"] },
       { title: "토요일 10:00–13:00", period: "11월 9일 – 12월 28일", count: "8회", status: "full", dates: ["11/9", "11/16", "11/23", "11/30", "12/7", "12/14", "12/21", "12/28"] },
     ],
     timetable: {

@@ -87,7 +87,7 @@ describe.each(letters)("quote %s", (letter) => {
     expect(root.textContent).not.toContain(QUOTE_CONSENT);
   });
 
-  it("marks a chosen option only with a main color border in a five-column grid", () => {
+  it("marks a chosen option only with a main color border in a wrapping row", () => {
     const root = home(letter);
     const colored = mainColored(root);
     expect(colored.length).toBeGreaterThan(0);
@@ -97,7 +97,7 @@ describe.each(letters)("quote %s", (letter) => {
       expect(el.className).toContain("ez:has-checked:border-primary");
       expect(el.className).not.toMatch(/has-checked:(bg|font|text)-/);
       expect(el.querySelector("svg")).toBeNull();
-      expect(el.parentElement?.className).toContain("ez:sm:grid-cols-5");
+      expect(el.parentElement?.className).toContain("ez:flex-wrap");
     }
     expect(applyTemplate(paletteDesign, template).color?.accent).toBeUndefined();
   });

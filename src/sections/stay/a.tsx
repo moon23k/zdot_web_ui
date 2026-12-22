@@ -1,5 +1,6 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Button } from "../../components/button";
 import { Icon } from "../../components/icon";
@@ -57,15 +58,15 @@ export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
   return (
     <header data-slot="site-header" data-variant="float" className="ez:bg-surface">
       <div className={cn(line, "ez:border-b")}>
-        <div className="ez:mx-auto ez:grid ez:min-h-16 ez:max-w-wrap ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-6 ez:px-page ez:lg:min-h-22 ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-          <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-8 ez:overflow-hidden ez:whitespace-nowrap ez:text-site-body ez:max-lg:hidden">
+        <FoldRow fit={`${name}|${nav.map((n) => n.label).join("|")}`} className="ez:group ez:mx-auto ez:grid ez:min-h-16 ez:max-w-wrap ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-6 ez:px-page ez:lg:min-h-22 ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ez:lg:data-fold:grid-cols-[minmax(0,1fr)_auto] ez:lg:data-fold:gap-y-0 ez:lg:data-fold:py-2">
+          <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-8 ez:overflow-hidden ez:whitespace-nowrap ez:text-site-body ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:col-span-full ez:group-data-fold:flex-wrap">
             <StayNavLinks items={nav} className="ez:py-2 ez:text-fg ez:no-underline" currentClassName="ez:font-medium" />
           </nav>
           <NextLink
             data-script={scriptOf(name)}
             href="/"
             className={cn(
-              "ez:min-w-0 ez:font-display ez:text-site-heading ez:leading-none ez:text-fg ez:no-underline ez:lg:justify-self-center ez:lg:text-center ez:lg:text-site-logo",
+              "ez:min-w-0 ez:max-w-full ez:font-display ez:text-site-heading ez:leading-none ez:text-fg ez:no-underline ez:lg:justify-self-center ez:lg:text-center ez:lg:text-site-logo ez:lg:group-data-fold:justify-self-start ez:lg:group-data-fold:text-left",
               focusRing,
             )}
           >
@@ -79,7 +80,7 @@ export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
               {links.book.label}
             </NextLink>
           </div>
-        </div>
+        </FoldRow>
       </div>
     </header>
   );

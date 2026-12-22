@@ -1,5 +1,6 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Photo } from "../../components/photo";
 import type { SectionProps } from "../../renderer/registry";
@@ -45,18 +46,18 @@ function External({ link, className }: { link: PlaceLink; className: string }) {
 export function Header({ name, logoUrl, phone, nav, links }: PlaceHeaderProps) {
   return (
     <header data-slot="site-header" data-variant="showroom" className="ez:bg-transparent">
-      <div className="ez:mx-auto ez:grid ez:min-h-16 ez:max-w-wrap ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-6 ez:px-page ez:lg:min-h-24 ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-        <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-6 ez:overflow-hidden ez:whitespace-nowrap ez:max-lg:hidden">
+      <FoldRow fit={`${name}|${phone ?? ""}|${nav.map((n) => n.label).join("|")}`} className="ez:group ez:mx-auto ez:grid ez:min-h-16 ez:max-w-wrap ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-6 ez:px-page ez:lg:min-h-24 ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ez:lg:data-fold:grid-cols-[minmax(0,1fr)_auto] ez:lg:data-fold:gap-y-0 ez:lg:data-fold:py-2">
+        <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-6 ez:overflow-hidden ez:whitespace-nowrap ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:col-span-full ez:group-data-fold:flex-wrap ez:group-data-fold:gap-y-2 ez:group-data-fold:pb-2">
           <PlaceNavLinks items={nav} className={cn(small, focusRing)} />
         </nav>
         <NextLink
           data-script={scriptOf(name)}
           href="/"
-          className={cn("ez:min-w-0 ez:justify-self-start ez:text-site-counter ez:font-normal ez:text-fg ez:no-underline ez:lg:justify-self-center", focusRing)}
+          className={cn("ez:min-w-0 ez:max-w-full ez:justify-self-start ez:text-site-counter ez:font-normal ez:text-fg ez:no-underline ez:lg:justify-self-center ez:group-data-fold:justify-self-start", focusRing)}
         >
           <SiteLogo name={name} src={logoUrl} />
         </NextLink>
-        <div className="ez:flex ez:min-w-0 ez:items-center ez:justify-self-end ez:gap-6 ez:whitespace-nowrap">
+        <div className="ez:flex ez:items-center ez:justify-self-end ez:gap-6 ez:whitespace-nowrap">
           {links.map((l) => (
             <External key={l.key} link={l} className={cn(small, "ez:max-md:hidden", focusRing)} />
           ))}
@@ -66,7 +67,7 @@ export function Header({ name, logoUrl, phone, nav, links }: PlaceHeaderProps) {
             </a>
           )}
         </div>
-      </div>
+      </FoldRow>
     </header>
   );
 }

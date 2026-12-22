@@ -1,4 +1,5 @@
 import NextLink from "next/link";
+import { FoldRow } from "../../blocks/site-header/fold-row";
 import type { ReactNode } from "react";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Photo } from "../../components/photo";
@@ -51,12 +52,12 @@ function caseMeta(c: Case): string {
 export function Header({ name: storeName, logoUrl, nav, links }: PortfolioHeaderProps) {
   return (
     <header data-slot="site-header" className="ez:bg-surface">
-      <div className={cn(wrap, "ez:flex ez:min-h-16 ez:items-center ez:gap-8 ez:lg:min-h-20")}>
+      <FoldRow fit={`${storeName}|${[...nav, ...links].map((n) => n.label).join("|")}`} className={cn(wrap, "ez:group ez:flex ez:min-h-16 ez:items-center ez:gap-8 ez:lg:min-h-20 ez:data-fold:flex-wrap ez:data-fold:gap-y-0 ez:data-fold:py-2")}>
         <NextLink data-script={scriptOf(storeName)} href="/" className={cn("ez:min-w-0 ez:font-display ez:text-site-item ez:font-normal ez:leading-none ez:text-fg ez:no-underline", focusRing)}>
           <SiteLogo name={storeName} src={logoUrl} />
         </NextLink>
         {(nav.length > 0 || links.length > 0) && (
-          <nav aria-label="주요 메뉴" className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-5 ez:whitespace-nowrap ez:text-site-small ez:font-normal ez:md:gap-8">
+          <nav aria-label="주요 메뉴" className="ez:ml-auto ez:flex ez:shrink-0 ez:group-data-fold:ml-0 ez:group-data-fold:w-full ez:items-center ez:gap-5 ez:whitespace-nowrap ez:text-site-small ez:font-normal ez:md:gap-8">
             <PortfolioNavLinks items={nav} className={cn(plain, "ez:py-2")} />
             {links.map((l) => (
               <a key={l.key} href={l.href} {...out} className={cn(quiet, "ez:py-2 ez:max-md:hidden")}>
@@ -65,7 +66,7 @@ export function Header({ name: storeName, logoUrl, nav, links }: PortfolioHeader
             ))}
           </nav>
         )}
-      </div>
+      </FoldRow>
     </header>
   );
 }

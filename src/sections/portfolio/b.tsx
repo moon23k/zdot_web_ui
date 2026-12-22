@@ -1,4 +1,5 @@
 import NextLink from "next/link";
+import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
@@ -54,17 +55,17 @@ export function Header({ name, logoUrl, nav }: PortfolioHeaderProps) {
   return (
     <header data-slot="site-header" className="ez:bg-surface">
       <div className={wrap}>
-        <div className={cn(rule, "ez:flex ez:min-h-16 ez:items-center ez:gap-8 ez:border-b ez:py-4 ez:lg:py-6")}>
+        <FoldRow fit={`${name}|${nav.map((n) => n.label).join("|")}`} className={cn(rule, "ez:group ez:flex ez:min-h-16 ez:items-center ez:gap-8 ez:border-b ez:py-4 ez:lg:py-6 ez:data-fold:flex-wrap ez:data-fold:gap-y-2")}>
           <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:text-site-item ez:font-normal ez:leading-normal ez:text-fg ez:no-underline", focusRing)}>
             <SiteLogo name={name} src={logoUrl} />
           </NextLink>
           {nav.length > 0 && (
-            <nav aria-label="주요 메뉴" className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-4 ez:whitespace-nowrap ez:text-site-body ez:md:gap-8">
+            <nav aria-label="주요 메뉴" className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-4 ez:whitespace-nowrap ez:text-site-body ez:group-data-fold:ml-0 ez:group-data-fold:w-full ez:group-data-fold:flex-wrap ez:md:gap-8">
               <PortfolioNavLinks items={lead} className={cn(quiet, "ez:py-1")} />
               <PortfolioNavLinks items={contact} className={cn(rule, "ez:border ez:px-4 ez:py-1 ez:text-fg ez:no-underline ez:hover:border-site-edge", focusRing)} />
             </nav>
           )}
-        </div>
+        </FoldRow>
       </div>
     </header>
   );

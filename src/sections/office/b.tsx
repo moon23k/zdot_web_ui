@@ -279,8 +279,8 @@ function Rows({ rows }: { rows: Pair[] }) {
     <dl className={cn(row, "ez:m-0 ez:grid ez:border-t")}>
       {rows.map((r) => (
         <div key={r.key} className={cn(row, "ez:grid ez:grid-cols-4 ez:gap-x-gutter ez:border-b ez:py-4 ez:md:grid-cols-8")}>
-          <dt className="ez:font-normal ez:text-fg">{r.label}</dt>
-          <dd className="ez:col-span-3 ez:m-0 ez:min-w-0 ez:text-fg ez:md:col-span-7">{r.value}</dd>
+          <dt className="ez:break-keep ez:font-normal ez:text-fg ez:md:col-span-2">{r.label}</dt>
+          <dd className="ez:col-span-3 ez:m-0 ez:min-w-0 ez:text-fg ez:md:col-span-6">{r.value}</dd>
         </div>
       ))}
     </dl>

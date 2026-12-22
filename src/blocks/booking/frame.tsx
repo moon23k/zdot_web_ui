@@ -16,7 +16,7 @@ function Amount({ amount, unit }: { amount: string; unit?: string }) {
   return (
     <p className="ez:m-0 ez:text-site-heading">
       <Won value={amount} />
-      {unit && <span className="ez:text-site-small ez:font-normal ez:text-muted"> / {unit}</span>}
+      {unit && <> <span className="ez:text-site-small ez:font-normal ez:whitespace-nowrap ez:text-muted">/ {unit}</span></>}
     </p>
   );
 }

@@ -1,5 +1,6 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { EmptyState } from "../../components/empty-state";
 import { Icon } from "../../components/icon";
@@ -65,14 +66,14 @@ function MenuIcon() {
 export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
   return (
     <header data-slot="site-header" data-variant="catalog" className="ez:bg-surface ez:text-fg">
-      <div className={cn(wrap, "ez:grid ez:h-16 ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-4 ez:lg:h-21 ez:lg:grid-cols-[1fr_minmax(0,30rem)_1fr] ez:lg:gap-10")}>
+      <FoldRow fit={name} className={cn(wrap, "ez:group ez:grid ez:h-16 ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-4 ez:lg:h-21 ez:lg:grid-cols-[1fr_minmax(0,30rem)_1fr] ez:lg:gap-10 ez:lg:data-fold:h-auto ez:lg:data-fold:grid-cols-[minmax(0,1fr)_auto] ez:lg:data-fold:gap-y-4 ez:lg:data-fold:py-4")}>
         <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:text-site-heading ez:text-fg ez:no-underline", focusRing)}>
           <SiteLogo name={name} src={logoUrl} />
         </NextLink>
         <form
           role="search"
           action={links.search}
-          className="ez:flex ez:h-11 ez:items-center ez:gap-x-2.5 ez:rounded-md ez:border ez:border-solid ez:border-site-field ez:bg-surface ez:px-4 ez:text-muted ez:focus-within:outline-2 ez:focus-within:outline-offset-2 ez:focus-within:outline-primary ez:max-lg:hidden"
+          className="ez:flex ez:h-11 ez:items-center ez:gap-x-2.5 ez:rounded-md ez:border ez:border-solid ez:border-site-field ez:bg-surface ez:px-4 ez:text-muted ez:focus-within:outline-2 ez:focus-within:outline-offset-2 ez:focus-within:outline-primary ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:col-span-full"
         >
           <Icon name="search" />
           <input
@@ -98,7 +99,7 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
             <Icon name="user" size="lg" />
           </NextLink>
         </div>
-      </div>
+      </FoldRow>
       <div className={cn(line, "ez:border-y ez:max-lg:hidden")}>
         <nav aria-label="주요 메뉴" className={cn(wrap, "ez:flex ez:h-13 ez:items-center ez:gap-x-9 ez:overflow-hidden ez:whitespace-nowrap")}>
           <span className={cn(line, "ez:flex ez:h-5 ez:shrink-0 ez:items-center ez:border-r ez:pr-6")}>
@@ -334,9 +335,9 @@ function ClassItem({ item, tone, preload }: { item: ClassCard; tone: number; pre
         {detail && <span data-script={scriptOf(detail)} className="ez:truncate ez:text-site-small ez:text-muted">{detail}</span>}
         {item.price && <span className={price}><Won value={item.price} /></span>}
         {next && (
-          <span className={cn(line, "ez:mt-2 ez:flex ez:min-w-0 ez:gap-x-1.5 ez:border-t ez:pt-2 ez:text-site-small")}>
+          <span className={cn(line, "ez:mt-2 ez:flex ez:min-w-0 ez:flex-wrap ez:gap-x-1.5 ez:border-t ez:pt-2 ez:text-site-small")}>
             <span className="ez:shrink-0 ez:text-muted">{CLASS_TITLE.next}</span>
-            <span className="ez:whitespace-nowrap ez:text-fg">{next}</span>
+            <span className="ez:min-w-0 ez:break-keep ez:text-fg">{next}</span>
           </span>
         )}
       </span>
@@ -466,9 +467,9 @@ export function Faq({ context }: SectionProps<"faq">) {
 
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="ez:grid ez:min-w-0 ez:gap-1">
+    <div className="ez:grid ez:gap-1">
       <dt className="ez:text-site-note ez:text-muted">{label}</dt>
-      <dd data-script={scriptOf(children)} className="ez:m-0 ez:text-site-body ez:text-fg ez:lg:whitespace-nowrap">{children}</dd>
+      <dd data-script={scriptOf(children)} className="ez:m-0 ez:text-site-body ez:break-keep ez:text-fg">{children}</dd>
     </div>
   );
 }
@@ -487,7 +488,7 @@ export function Location({ data, context }: SectionProps<"location">) {
             {address && data.hours && <Fact label={CLASS_TITLE.hours}>{data.hours}</Fact>}
             {address && data.phone && (
               <Fact label={CLASS_TITLE.phone}>
-                <a href={`tel:${data.phone}`} className={cn("ez:text-fg ez:no-underline ez:hover:underline", focusRing)}>
+                <a href={`tel:${data.phone}`} className={cn("ez:whitespace-nowrap ez:text-fg ez:no-underline ez:hover:underline", focusRing)}>
                   {data.phone}
                 </a>
               </Fact>

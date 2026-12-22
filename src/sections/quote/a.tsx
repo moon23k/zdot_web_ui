@@ -90,7 +90,7 @@ function FigureRow({ figures, trust, blank }: { figures?: QuoteFigures; trust?: 
     }
   }
   if (trust) {
-    const cell = cn(rule, "ez:w-full ez:min-w-0 ez:sm:w-auto ez:sm:flex-1 ez:sm:border-l ez:sm:px-6 ez:first:border-l-0 ez:first:pl-0");
+    const cell = cn(rule, "ez:w-full ez:min-w-0 ez:sm:w-auto ez:sm:flex-auto ez:sm:border-l ez:sm:px-6 ez:first:border-l-0 ez:first:pl-0");
     cells.push(
       items.length ? (
         <ul key="trust" data-slot="trust-line" className={cn("ez:m-0 ez:grid ez:list-none ez:content-start ez:gap-site-text ez:p-0 ez:text-fg", cell)}>

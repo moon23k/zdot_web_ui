@@ -18,7 +18,7 @@ export function StarterForm({ data, className, children }: { data: QuoteStarter;
   );
 }
 
-export const OPTION_GRID = "ez:grid ez:grid-cols-2 ez:sm:grid-cols-5";
+export const OPTION_GRID = "ez:flex ez:flex-wrap ez:*:grow";
 
 export function OptionCell({ name, value, className, labelClassName }: { name: string; value: string; className?: string; labelClassName?: string }) {
   return (

@@ -1,5 +1,6 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Icon } from "../../components/icon";
 import { Photo } from "../../components/photo";
@@ -124,17 +125,18 @@ export function Header({
       data-variant="float"
       className="ez:bg-surface ez:text-fg"
     >
-      <div
+      <FoldRow
+        fit={`${name}|${phone ?? ""}|${[...nav, ...links].map((n) => n.label).join("|")}`}
         className={cn(
           nightWrap,
-          "ez:flex ez:min-h-16 ez:items-center ez:gap-x-9 ez:lg:min-h-22"
+          "ez:group ez:flex ez:min-h-16 ez:items-center ez:gap-x-9 ez:lg:min-h-22 ez:data-fold:flex-wrap ez:lg:data-fold:py-2"
         )}
       >
         <NextLink
           data-script={scriptOf(name)}
           href="/"
           className={cn(
-            "ez:min-w-0 ez:font-display ez:text-site-counter ez:font-normal ez:leading-none ez:text-fg ez:no-underline ez:lg:w-51 ez:lg:shrink-0",
+            "ez:min-w-0 ez:font-display ez:text-site-counter ez:font-normal ez:leading-none ez:text-fg ez:no-underline ez:lg:min-w-51",
             focusRing
           )}
         >
@@ -142,7 +144,7 @@ export function Header({
         </NextLink>
         <nav
           aria-label="주요 메뉴"
-          className="ez:flex ez:min-w-0 ez:gap-x-9 ez:whitespace-nowrap ez:text-site-body ez:max-lg:hidden"
+          className="ez:flex ez:min-w-0 ez:gap-x-9 ez:whitespace-nowrap ez:text-site-body ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:w-full ez:group-data-fold:flex-wrap"
         >
           <LandingNavLinks
             items={nav}
@@ -191,7 +193,7 @@ export function Header({
             )}
           </div>
         )}
-      </div>
+      </FoldRow>
     </header>
   );
 }
@@ -325,7 +327,7 @@ export function NightHero({
         <div
           className={cn(
             nightWrap,
-            "ez:relative ez:z-2 ez:flex ez:h-160 ez:flex-col ez:items-center ez:pt-12 ez:text-center ez:lg:h-200 ez:lg:pt-20"
+            "ez:relative ez:z-2 ez:flex ez:min-h-160 ez:flex-col ez:items-center ez:pt-12 ez:text-center ez:lg:h-200 ez:lg:pt-20"
           )}
         >
           {name ? (

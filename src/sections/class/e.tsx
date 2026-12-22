@@ -1,5 +1,6 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { buttonVariants, ButtonLink } from "../../components/button";
 import { EmptyState } from "../../components/empty-state";
@@ -61,11 +62,11 @@ function More({ href, label = CLASS_TITLE.more }: { href: string; label?: string
 export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
   return (
     <header data-slot="site-header" data-variant="float" className="ez:bg-surface ez:text-fg">
-      <div className={cn(wrap, "ez:flex ez:h-16 ez:items-center ez:gap-6 ez:lg:h-22 ez:lg:gap-0")}>
-        <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:text-site-heading ez:text-fg ez:no-underline ez:lg:w-51 ez:lg:shrink-0", focusRing)}>
+      <FoldRow fit={`${name}|${[nav.classes, ...nav.anchors].map((n) => n.label).join("|")}`} className={cn(wrap, "ez:group ez:flex ez:h-16 ez:items-center ez:gap-6 ez:lg:h-22 ez:lg:gap-0 ez:lg:data-fold:h-auto ez:lg:data-fold:flex-wrap ez:lg:data-fold:py-2")}>
+        <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:text-site-heading ez:text-fg ez:no-underline ez:lg:min-w-51 ez:lg:shrink-0", focusRing)}>
           <SiteLogo name={name} src={logoUrl} />
         </NextLink>
-        <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-x-9 ez:overflow-hidden ez:whitespace-nowrap ez:max-lg:hidden">
+        <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-x-9 ez:overflow-hidden ez:whitespace-nowrap ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:w-full ez:group-data-fold:flex-wrap ez:group-data-fold:py-2">
           <ClassNavLinks
             items={[nav.classes, ...nav.kinds, ...nav.anchors]}
             className={cn("ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}
@@ -86,7 +87,7 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
             {CLASS_TITLE.book}
           </ButtonLink>
         </div>
-      </div>
+      </FoldRow>
     </header>
   );
 }
@@ -207,7 +208,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
       <div className="ez:relative">
         <div aria-hidden="true" className="ez:fx-halo ez:z-1" />
         <div aria-hidden="true" className="ez:fx-orb ez:z-1" />
-        <div className={cn(wrap, "ez:relative ez:z-2 ez:flex ez:h-152 ez:flex-col ez:items-center ez:pt-12 ez:text-center ez:lg:h-203 ez:lg:pt-20")}>
+        <div className={cn(wrap, "ez:relative ez:z-2 ez:flex ez:min-h-152 ez:flex-col ez:items-center ez:pt-12 ez:text-center ez:lg:h-203 ez:lg:pt-20")}>
           {name ? (
             <p data-el="body" data-script={scriptOf(name)} className="ez:fx-fade ez:fx-title-xl ez:m-0 ez:max-w-full ez:break-keep">{name}</p>
           ) : (
@@ -313,19 +314,19 @@ function ClassItem({ item, tone, preload }: { item: ClassCard; tone: number; pre
       <span className={cn(frame, "ez:block ez:border-hairline ez:bg-surface-alt")}>
         <Photo src={item.image} alt={item.name} tone={tone} preload={preload} sizes="(max-width: 768px) 100vw, 430px" className="ez:aspect-[4/3] ez:rounded-none" />
       </span>
-      <span className="ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-baseline ez:gap-x-3 ez:gap-y-1 ez:px-0.5 ez:pt-4">
-        <span data-script={scriptOf(item.name)} className="ez:truncate ez:text-site-item ez:underline-offset-4 ez:group-hover:underline">{item.name}</span>
-        {item.price ? <span className={price}><Won value={item.price} /></span> : <span />}
+      <span className="ez:grid ez:grid-cols-1 ez:gap-y-1 ez:px-0.5 ez:pt-4">
+        <span data-script={scriptOf(item.name)} className="ez:name-2 ez:text-site-item ez:underline-offset-4 ez:group-hover:underline">{item.name}</span>
+        {item.price && <span className={price}><Won value={item.price} /></span>}
         {(detail || item.sample) && (
-          <span className="ez:col-span-2 ez:flex ez:items-baseline ez:justify-between ez:gap-3 ez:text-site-small ez:text-site-off">
+          <span className="ez:flex ez:items-baseline ez:justify-between ez:gap-3 ez:text-site-small ez:text-site-off">
             <span className="ez:truncate">{detail}</span>
             {item.sample && <span className="ez:shrink-0">예시</span>}
           </span>
         )}
         {next && (
-          <span className="ez:col-span-2 ez:mt-2 ez:flex ez:min-w-0 ez:gap-2 ez:border-0 ez:border-t ez:border-solid ez:border-hairline ez:pt-2 ez:text-site-small">
+          <span className="ez:mt-2 ez:flex ez:min-w-0 ez:gap-2 ez:border-0 ez:border-t ez:border-solid ez:border-hairline ez:pt-2 ez:text-site-small">
             <span className="ez:shrink-0 ez:text-site-off">{CLASS_TITLE.next}</span>
-            <span className="ez:whitespace-nowrap ez:text-muted">{next}</span>
+            <span className="ez:min-w-0 ez:break-keep ez:text-muted">{next}</span>
           </span>
         )}
       </span>
@@ -339,12 +340,12 @@ function BlankClass({ tone }: { tone: number }) {
       <span className={cn(frame, "ez:block ez:border-hairline ez:bg-surface-alt")}>
         <Photo src={null} alt="" tone={tone} className="ez:aspect-[4/3] ez:rounded-none" />
       </span>
-      <span className="ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-baseline ez:gap-x-3 ez:gap-y-2 ez:px-0.5 ez:pt-4">
+      <span className="ez:grid ez:grid-cols-1 ez:gap-y-1 ez:px-0.5 ez:pt-4">
         <span className="ez:text-site-item">
           <Bar />
         </span>
         <BlankPrice className="ez:text-site-body ez:text-muted" />
-        <span className="ez:col-span-2 ez:text-site-small">
+        <span className="ez:text-site-small">
           <Bar size="short" />
         </span>
       </span>

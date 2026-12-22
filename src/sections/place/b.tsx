@@ -1,6 +1,7 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "../../components/icon";
+import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
@@ -108,10 +109,11 @@ export function Header({
       data-variant="catalog"
       className={cn(line, "ez:border-b ez:bg-surface ez:text-fg")}
     >
-      <div
+      <FoldRow
+        fit={`${storeName}|${phone ?? ""}|${nav.map((n) => n.label).join("|")}`}
         className={cn(
           wrap,
-          "ez:flex ez:h-16 ez:items-center ez:gap-6 ez:lg:grid ez:lg:h-19 ez:lg:grid-cols-[1fr_auto_1fr]"
+          "ez:group ez:flex ez:h-16 ez:items-center ez:gap-6 ez:lg:grid ez:lg:h-19 ez:lg:grid-cols-[1fr_auto_1fr] ez:lg:data-fold:flex ez:lg:data-fold:h-auto ez:lg:data-fold:flex-wrap ez:lg:data-fold:gap-y-0 ez:lg:data-fold:py-2"
         )}
       >
         <NextLink
@@ -127,14 +129,14 @@ export function Header({
         </NextLink>
         <nav
           aria-label="주요 메뉴"
-          className="ez:flex ez:items-center ez:justify-center ez:gap-6 ez:text-site-small ez:max-lg:hidden"
+          className="ez:flex ez:items-center ez:justify-center ez:gap-6 ez:text-site-small ez:max-lg:hidden ez:group-data-fold:justify-start ez:group-data-fold:order-last ez:group-data-fold:w-full ez:group-data-fold:flex-wrap ez:group-data-fold:gap-y-2 ez:group-data-fold:py-2"
         >
           <PlaceNavLinks
             items={nav}
             className={cn("ez:whitespace-nowrap", quiet)}
           />
         </nav>
-        <div className="ez:ml-auto ez:flex ez:min-w-0 ez:items-center ez:justify-end ez:gap-6 ez:text-site-small ez:lg:ml-0">
+        <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:justify-end ez:gap-6 ez:text-site-small ez:lg:ml-0 ez:group-data-fold:ml-auto">
           {links.length > 0 && (
             <ul className="ez:m-0 ez:flex ez:list-none ez:gap-6 ez:p-0 ez:max-md:hidden">
               {links.map((l) => (
@@ -166,7 +168,7 @@ export function Header({
             </a>
           )}
         </div>
-      </div>
+      </FoldRow>
     </header>
   );
 }

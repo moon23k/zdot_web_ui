@@ -82,7 +82,7 @@ export function Header({ name: storeName, logoUrl, phone, nav, links }: CareHead
         <NextLink data-script={scriptOf(storeName)} href="/" className={cn("ez:min-w-0 ez:text-site-body ez:no-underline ez:lg:col-span-3", logo, focusRing)}>
           <SiteLogo name={storeName} src={logoUrl} />
         </NextLink>
-        <div className="ez:ml-auto ez:flex ez:min-w-0 ez:items-center ez:justify-end ez:gap-8 ez:lg:col-span-9 ez:lg:col-start-4 ez:lg:ml-0">
+        <div className="ez:ml-auto ez:flex ez:min-w-0 ez:shrink-0 ez:items-center ez:justify-end ez:gap-8 ez:lg:col-span-9 ez:lg:col-start-4 ez:lg:ml-0">
           <nav aria-label="주요 메뉴" className="ez:flex ez:items-center ez:gap-8 ez:font-display ez:text-site-body ez:max-lg:hidden">
             <CareNavLinks items={nav} className={cn("ez:whitespace-nowrap", quiet)} />
           </nav>

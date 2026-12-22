@@ -1,4 +1,5 @@
 import NextLink from "next/link";
+import { FoldRow } from "../../blocks/site-header/fold-row";
 import type { ReactNode } from "react";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Button, ButtonLink } from "../../components/button";
@@ -94,7 +95,7 @@ function Contact({ phone, hours, stack }: { phone?: string | null; hours?: strin
   return (
     <div className={cn("ez:flex ez:gap-x-6 ez:gap-y-site-text ez:text-site-note ez:text-muted", stack ? "ez:flex-col" : "ez:flex-wrap ez:justify-between")}>
       {phone && (
-        <span className="ez:inline-flex ez:items-center ez:gap-2">
+        <span className="ez:inline-flex ez:min-w-0 ez:flex-wrap ez:items-center ez:gap-2">
           <Icon name="phone" size="sm" className="ez:text-muted" />
           <span>{QUOTE_TITLE.center}</span>
           <a href={`tel:${phone}`} className={cn("ez:font-normal ez:text-fg ez:no-underline", focusRing)}>
@@ -103,7 +104,7 @@ function Contact({ phone, hours, stack }: { phone?: string | null; hours?: strin
         </span>
       )}
       {hours && (
-        <span className="ez:inline-flex ez:items-center ez:gap-2">
+        <span className="ez:inline-flex ez:min-w-0 ez:flex-wrap ez:items-center ez:gap-2">
           <span>{QUOTE_TITLE.hours}</span>
           <span className="ez:font-normal ez:text-fg">{hours}</span>
         </span>
@@ -240,12 +241,12 @@ function Cells({ figures, trust, blank, rating }: { figures?: QuoteFigures; trus
 export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
   return (
     <header data-slot="site-header" className={cn(rule, "ez:border-b ez:bg-surface")}>
-      <div className="ez:mx-auto ez:flex ez:min-h-16 ez:max-w-wrap ez:items-center ez:gap-6 ez:px-page ez:lg:min-h-18 ez:lg:gap-12">
+      <FoldRow fit={`${name}|${phone ?? ""}|${nav.map((n) => n.label).join("|")}`} className="ez:group ez:mx-auto ez:flex ez:min-h-16 ez:max-w-wrap ez:items-center ez:gap-6 ez:px-page ez:lg:min-h-18 ez:lg:gap-12 ez:lg:data-fold:flex-wrap ez:lg:data-fold:gap-y-0 ez:lg:data-fold:py-2">
         <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:text-site-counter ez:font-normal ez:text-fg ez:no-underline", focusRing)}>
           <SiteLogo name={name} src={logoUrl} />
         </NextLink>
-        <nav aria-label="주요 메뉴" className="ez:flex ez:gap-x-7.5 ez:text-site-body ez:max-lg:hidden">
-          <QuoteNavLinks items={nav} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)} currentClassName="ez:font-medium ez:text-fg" />
+        <nav aria-label="주요 메뉴" className="ez:flex ez:gap-x-7.5 ez:text-site-body ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:w-full ez:group-data-fold:flex-wrap ez:group-data-fold:gap-y-2 ez:group-data-fold:py-2">
+          <QuoteNavLinks items={nav} className={cn("ez:whitespace-nowrap ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)} currentClassName="ez:font-medium ez:text-fg" />
         </nav>
         <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-4 ez:text-site-body ez:md:gap-6">
           {phone && (
@@ -260,7 +261,7 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
             {links.request.label}
           </ButtonLink>
         </div>
-      </div>
+      </FoldRow>
     </header>
   );
 }
@@ -675,11 +676,11 @@ export function Footer({ storeName, phone, hours, business, nav, guide, account,
   return (
     <footer data-slot="site-footer" className={cn(rule, "ez:mt-12 ez:border-t ez:text-site-note ez:text-fg")}>
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-16 ez:pb-10">
-        <div className="ez:grid ez:gap-10 ez:md:grid-cols-[minmax(0,1fr)_auto_auto] ez:md:gap-16">
-          <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-5">
+        <div className="ez:grid ez:gap-10 ez:md:grid-cols-2 ez:md:gap-16 ez:lg:grid-cols-[minmax(0,1fr)_auto_auto]">
+          <div className="ez:@container ez:grid ez:min-w-0 ez:content-start ez:gap-5 ez:md:col-span-2 ez:lg:col-span-1">
             <span data-script={scriptOf(storeName)} className="ez:text-site-counter ez:font-normal ez:text-fg">{storeName}</span>
             {business.length > 0 && (
-              <dl aria-label={QUOTE_TITLE.business} className="ez:m-0 ez:grid ez:gap-y-2 ez:sm:grid-cols-2 ez:sm:gap-x-12">
+              <dl aria-label={QUOTE_TITLE.business} className="ez:m-0 ez:grid ez:gap-y-2 ez:@xl:grid-cols-2 ez:@xl:gap-x-12">
                 {business.map((r) => (
                   <div key={r.label} className="ez:flex ez:min-w-0 ez:gap-x-3.5">
                     <dt className="ez:min-w-24 ez:shrink-0 ez:text-muted">{r.label}</dt>
@@ -729,9 +730,9 @@ function ListItem({ c }: { c: Case }) {
       <span data-script={scriptOf(view.title)} className="ez:name-2 ez:mt-4 ez:text-site-item ez:font-normal ez:text-fg">{view.title}</span>
       {view.line && <span data-script={scriptOf(view.line)} className="ez:name-2 ez:mt-1 ez:text-site-body ez:text-muted">{view.line}</span>}
       {view.scope && (
-        <span className={cn(rule, "ez:mt-3 ez:flex ez:gap-x-2.5 ez:border-t ez:pt-3 ez:text-site-note")}>
+        <span className={cn(rule, "ez:mt-3 ez:flex ez:flex-wrap ez:gap-x-2.5 ez:border-t ez:pt-3 ez:text-site-note")}>
           <span className="ez:shrink-0 ez:text-muted">{QUOTE_TITLE.scope}</span>
-          <span className="ez:min-w-0 ez:text-fg">{view.scope}</span>
+          <span className="ez:min-w-0 ez:break-keep ez:text-fg">{view.scope}</span>
         </span>
       )}
     </NextLink>

@@ -90,8 +90,8 @@ export function Calendar({
     focusRing,
   );
   return (
-    <div data-slot="calendar" className={cn("ez:grid ez:gap-3 ez:text-fg", className)}>
-      <div className={cn("ez:grid ez:gap-10", months > 1 && "ez:md:grid-cols-2")}>
+    <div data-slot="calendar" className={cn("ez:@container ez:grid ez:gap-3 ez:text-fg", className)}>
+      <div className={cn("ez:grid ez:gap-10", months > 1 && "ez:@2xl:grid-cols-2")}>
         {pages.map((key, k) => {
           const [y, m] = key.split("-").map(Number);
           const known = new Map(days.filter((d) => d.date.startsWith(key)).map((d) => [d.date, d]));
@@ -102,7 +102,7 @@ export function Calendar({
           });
           const blanks = weekday(shownDays[0].date);
           return (
-            <div key={key} className="ez:grid ez:gap-3">
+            <div key={key} className="ez:grid ez:gap-3 ez:self-start">
               <div className="ez:flex ez:h-9 ez:items-center ez:justify-between">
                 <strong className="ez:font-normal">{`${y}년 ${m}월`}</strong>
                 <span className="ez:flex ez:gap-x-1.5">
@@ -145,7 +145,7 @@ export function Calendar({
                         aria-pressed={look === "edge"}
                         aria-label={[dayText(day.date), `${WEEKDAYS[weekday(day.date)]}요일`, day.label, now ? "지금 일정" : null, availability && full ? "마감" : null].filter(Boolean).join(" ")}
                         className={cn(
-                          "ez:relative ez:mx-auto ez:grid ez:size-11 ez:content-center ez:gap-1 ez:rounded-button ez:border-0 ez:bg-transparent ez:p-0 ez:font-body ez:text-site-note ez:text-fg ez:cursor-pointer",
+                          "ez:relative ez:mx-auto ez:grid ez:aspect-square ez:w-full ez:max-w-11 ez:content-center ez:gap-1 ez:rounded-button ez:border-0 ez:bg-transparent ez:p-0 ez:font-body ez:text-site-note ez:text-fg ez:cursor-pointer",
                           availability && !blocked && "ez:font-medium",
                           look === "edge" && (mode === "range" ? "ez:bg-point-soft ez:font-medium ez:text-primary" : "ez:font-medium"),
                           look === "edge" && "ez:shadow-[inset_0_0_0_1px_var(--ezd-primary)]",

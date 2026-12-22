@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { StarRow } from "../../components/star-row";
+import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
@@ -64,11 +65,11 @@ function Doc({ slot, id, title, blank, children }: { slot: string; id: string; t
 export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
   return (
     <header data-slot="site-header" className={cn(line, "ez:border-b ez:bg-surface")}>
-      <div className="ez:mx-auto ez:flex ez:h-16 ez:max-w-wrap ez:items-center ez:gap-6 ez:px-page ez:lg:h-18 ez:lg:gap-12">
+      <FoldRow fit={`${name}|${phone ?? ""}|${nav.map((n) => n.label).join("|")}`} className="ez:group ez:mx-auto ez:flex ez:h-16 ez:max-w-wrap ez:items-center ez:gap-6 ez:px-page ez:lg:h-18 ez:lg:gap-12 ez:lg:data-fold:h-auto ez:lg:data-fold:flex-wrap ez:lg:data-fold:gap-y-0 ez:lg:data-fold:py-2">
         <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:font-display ez:text-site-heading ez:text-fg ez:no-underline", focusRing)}>
           <SiteLogo name={name} src={logoUrl} />
         </NextLink>
-        <nav aria-label="주요 메뉴" className="ez:flex ez:gap-8 ez:text-site-body ez:max-lg:hidden">
+        <nav aria-label="주요 메뉴" className="ez:flex ez:gap-8 ez:text-site-body ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:w-full ez:group-data-fold:flex-wrap ez:group-data-fold:gap-y-2 ez:group-data-fold:py-2">
           <QuoteNavLinks items={nav} className={cn("ez:whitespace-nowrap ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)} currentClassName="ez:font-medium ez:text-fg" />
         </nav>
         <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-x-4 ez:text-site-body ez:lg:gap-x-7">
@@ -86,7 +87,7 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
             {links.request.label}
           </ButtonLink>
         </div>
-      </div>
+      </FoldRow>
     </header>
   );
 }

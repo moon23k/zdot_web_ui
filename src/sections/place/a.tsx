@@ -1,5 +1,6 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Photo } from "../../components/photo";
 import type { SectionProps } from "../../renderer/registry";
@@ -84,7 +85,7 @@ export function Header({ name, logoUrl, phone, nav, links }: PlaceHeaderProps) {
       className="ez:bg-surface"
     >
       <div className={cn(rule, "ez:border-b")}>
-        <div className="ez:mx-auto ez:flex ez:min-h-16 ez:max-w-wrap ez:items-center ez:gap-8 ez:px-page ez:lg:min-h-22">
+        <FoldRow fit={`${name}|${phone ?? ""}|${nav.map((n) => n.label).join("|")}`} className="ez:group ez:mx-auto ez:flex ez:min-h-16 ez:max-w-wrap ez:items-center ez:gap-8 ez:px-page ez:lg:min-h-22 ez:lg:data-fold:flex-wrap ez:lg:data-fold:gap-y-0 ez:lg:data-fold:py-2">
           <NextLink
             data-script={scriptOf(name)}
             href="/"
@@ -97,7 +98,7 @@ export function Header({ name, logoUrl, phone, nav, links }: PlaceHeaderProps) {
           </NextLink>
           <nav
             aria-label="주요 메뉴"
-            className="ez:ml-auto ez:flex ez:min-w-0 ez:gap-8 ez:whitespace-nowrap ez:text-site-small ez:font-normal ez:max-lg:hidden"
+            className="ez:ml-auto ez:flex ez:min-w-0 ez:gap-8 ez:whitespace-nowrap ez:text-site-small ez:font-normal ez:max-lg:hidden ez:group-data-fold:ml-0 ez:group-data-fold:order-last ez:group-data-fold:w-full ez:group-data-fold:flex-wrap ez:group-data-fold:gap-y-2 ez:group-data-fold:py-2"
           >
             <PlaceNavLinks
               items={nav}
@@ -108,7 +109,7 @@ export function Header({ name, logoUrl, phone, nav, links }: PlaceHeaderProps) {
             />
           </nav>
           {(links.length > 0 || phone) && (
-            <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-8 ez:whitespace-nowrap ez:text-site-small ez:font-normal ez:lg:ml-0">
+            <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-8 ez:whitespace-nowrap ez:text-site-small ez:font-normal ez:lg:ml-0 ez:group-data-fold:ml-auto">
               {links.map((l) => (
                 <a
                   key={l.key}
@@ -135,7 +136,7 @@ export function Header({ name, logoUrl, phone, nav, links }: PlaceHeaderProps) {
               )}
             </div>
           )}
-        </div>
+        </FoldRow>
       </div>
     </header>
   );

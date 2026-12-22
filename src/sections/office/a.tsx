@@ -1,4 +1,5 @@
 import NextLink from "next/link";
+import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Icon } from "../../components/icon";
 import { Photo } from "../../components/photo";
@@ -51,7 +52,7 @@ function Consult({ phone, links }: { phone: string | null; links: PlaceLink[] })
 export function Header({ name, logoUrl, phone, nav, links }: OfficeHeaderProps) {
   return (
     <header data-slot="site-header" className="ez:bg-surface">
-      <div className="ez:mx-auto ez:flex ez:min-h-16 ez:max-w-wrap ez:items-center ez:gap-8 ez:px-page ez:lg:grid ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+      <FoldRow fit={`${name}|${phone ?? ""}|${nav.map((n) => n.label).join("|")}`} className="ez:group ez:mx-auto ez:flex ez:min-h-16 ez:max-w-wrap ez:items-center ez:gap-8 ez:px-page ez:lg:grid ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ez:lg:data-fold:flex ez:lg:data-fold:flex-wrap ez:lg:data-fold:gap-y-0 ez:lg:data-fold:py-2">
         <NextLink
           data-script={scriptOf(name)}
           href="/"
@@ -62,13 +63,13 @@ export function Header({ name, logoUrl, phone, nav, links }: OfficeHeaderProps) 
         >
           <SiteLogo name={name} src={logoUrl} />
         </NextLink>
-        <nav aria-label="주요 메뉴" className="ez:flex ez:gap-12 ez:whitespace-nowrap ez:text-site-body ez:max-lg:hidden">
+        <nav aria-label="주요 메뉴" className="ez:flex ez:gap-12 ez:whitespace-nowrap ez:text-site-body ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:w-full ez:group-data-fold:flex-wrap ez:group-data-fold:gap-y-2 ez:group-data-fold:py-2">
           <OfficeNavLinks items={nav} className={cn("ez:py-2 ez:text-fg ez:no-underline ez:hover:text-muted", focusRing)} />
         </nav>
-        <div className="ez:ml-auto ez:flex ez:justify-self-end ez:lg:ml-0">
+        <div className="ez:ml-auto ez:flex ez:justify-self-end ez:lg:ml-0 ez:group-data-fold:ml-auto">
           <Consult phone={phone} links={links} />
         </div>
-      </div>
+      </FoldRow>
     </header>
   );
 }

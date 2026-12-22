@@ -1,6 +1,7 @@
 import NextLink from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ProductGrid } from "../../blocks/product-grid";
+import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
@@ -94,16 +95,16 @@ function Card({ product, rank, shelf, preload, sizes = CARD_SIZES }: { product: 
           <Icon name="bag" size="sm" />
         </span>
       </span>
-      <span className="ez:flex ez:items-baseline ez:justify-between ez:gap-3 ez:px-1 ez:pt-4">
+      <span className="ez:grid ez:grid-cols-1 ez:gap-y-site-text ez:px-1 ez:pt-4">
         <span className="ez:flex ez:min-w-0 ez:items-baseline ez:gap-2">
-          <span data-script={scriptOf(v.name)} className="ez:truncate ez:text-site-lead ez:text-fg ez:underline-offset-4 ez:group-hover:underline">{v.name}</span>
+          <span data-script={scriptOf(v.name)} className="ez:name-2 ez:min-w-0 ez:text-site-lead ez:text-fg ez:underline-offset-4 ez:group-hover:underline">{v.name}</span>
           {tags.map((t) => (
             <span key={t} className="ez:shrink-0 ez:text-site-small ez:text-site-off">
               {t}
             </span>
           ))}
         </span>
-        <span className="ez:flex ez:shrink-0 ez:flex-wrap ez:items-baseline ez:justify-end ez:gap-x-1.5 ez:text-site-lead ez:text-muted">
+        <span className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-1.5 ez:text-site-lead ez:text-muted">
           {v.rate > 0 && <span className="ez:font-medium ez:text-fg">{v.rate}%</span>}
           <span><Won value={v.price} /></span>
           {v.list && (
@@ -124,7 +125,7 @@ function BlankCard() {
       <span className={cn(stagePanel, "ez:p-5 ez:md:p-10")}>
         <Photo src={null} alt="" className="ez:aspect-square ez:rounded-none ez:bg-transparent" />
       </span>
-      <span className="ez:flex ez:items-center ez:justify-between ez:gap-3 ez:px-1 ez:pt-4 ez:text-site-lead">
+      <span className="ez:grid ez:grid-cols-1 ez:gap-y-site-text ez:px-1 ez:pt-4 ez:text-site-lead">
         <Bar />
         <BlankPrice className="ez:text-muted" />
       </span>
@@ -168,8 +169,8 @@ function Row({ slot, title, aside, items, shelf, ranked }: { slot: string; title
 export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps) {
   return (
     <header data-slot="site-header" data-variant="stage" className="ez:bg-surface ez:text-fg">
-      <div className="ez:mx-auto ez:grid ez:min-h-16 ez:max-w-wrap ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-6 ez:px-page ez:lg:min-h-20 ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-        <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-8 ez:overflow-hidden ez:whitespace-nowrap ez:max-lg:hidden">
+      <FoldRow fit={`${name}|${[nav.fresh, nav.best, ...nav.categories].map((n) => n.label).join("|")}`} className="ez:group ez:mx-auto ez:grid ez:min-h-16 ez:max-w-wrap ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-6 ez:px-page ez:lg:min-h-20 ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ez:lg:data-fold:grid-cols-[minmax(0,1fr)_auto] ez:lg:data-fold:gap-y-0 ez:lg:data-fold:py-2">
+        <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-8 ez:overflow-hidden ez:whitespace-nowrap ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:col-span-full ez:group-data-fold:flex-wrap">
           <ShopNavLinks
             items={[nav.fresh, nav.best, ...nav.categories]}
             className={cn("ez:py-2 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}
@@ -179,7 +180,7 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
         <NextLink
           data-script={scriptOf(name)}
           href="/"
-          className={cn("ez:min-w-0 ez:text-site-heading ez:leading-none ez:text-fg ez:no-underline ez:lg:justify-self-center ez:lg:text-center", focusRing)}
+          className={cn("ez:min-w-0 ez:max-w-full ez:text-site-heading ez:leading-none ez:text-fg ez:no-underline ez:lg:justify-self-center ez:lg:text-center ez:lg:group-data-fold:justify-self-start ez:lg:group-data-fold:text-left", focusRing)}
         >
           <SiteLogo name={name} src={logoUrl} />
         </NextLink>
@@ -199,7 +200,7 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
             ) : null}
           </NextLink>
         </div>
-      </div>
+      </FoldRow>
     </header>
   );
 }
@@ -563,7 +564,7 @@ export function List({ title, count, crumbs, tabs, sorts, products, more, search
         {count != null && <span className="ez:text-site-item ez:font-normal ez:text-muted">{count}</span>}
       </div>
       {search && <div className="ez:mt-6">{search}</div>}
-      <div className="ez:mt-8 ez:flex ez:flex-col ez:gap-x-6 ez:gap-y-2 ez:md:flex-row ez:md:items-center ez:md:justify-between ez:lg:mt-10">
+      <div className="ez:mt-8 ez:flex ez:flex-col ez:gap-x-6 ez:gap-y-2 ez:md:flex-row ez:md:flex-wrap ez:md:items-center ez:md:justify-between ez:lg:mt-10">
         <nav aria-label="카테고리" className="ez:-mx-page ez:flex ez:min-w-0 ez:gap-x-7 ez:overflow-x-auto ez:px-page ez:whitespace-nowrap ez:md:mx-0 ez:md:px-0">
           {tabs.map((t) => (
             <NextLink
@@ -577,7 +578,7 @@ export function List({ title, count, crumbs, tabs, sorts, products, more, search
             </NextLink>
           ))}
         </nav>
-        <nav aria-label="정렬" className="ez:flex ez:shrink-0 ez:flex-wrap ez:gap-x-5">
+        <nav aria-label="정렬" className="ez:flex ez:shrink-0 ez:flex-wrap ez:gap-x-5 ez:md:ml-auto">
           {sorts.map((s) => (
             <NextLink
               key={s.href}

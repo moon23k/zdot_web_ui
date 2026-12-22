@@ -1,6 +1,7 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { ProductGrid } from "../../blocks/product-grid";
+import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Icon } from "../../components/icon";
 import { Photo } from "../../components/photo";
@@ -65,11 +66,11 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
   return (
     <header data-slot="site-header" data-variant="aurora" className="ez:relative ez:z-10 ez:bg-transparent ez:pt-3 ez:lg:pt-6">
       <div className={wrap}>
-        <div className="ez:fx-glass ez:grid ez:h-14 ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-x-6 ez:rounded-full ez:pr-2 ez:pl-5 ez:lg:h-17 ez:lg:grid-cols-[auto_minmax(0,1fr)_auto] ez:lg:gap-x-9 ez:lg:pr-3 ez:lg:pl-8">
-          <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:justify-self-start ez:text-site-item ez:font-normal ez:text-fg ez:no-underline", focusRing)}>
+        <FoldRow fit={`${name}|${[nav.fresh, nav.best, ...nav.categories].map((n) => n.label).join("|")}`} className="ez:group ez:fx-glass ez:grid ez:h-14 ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-x-6 ez:rounded-full ez:pr-2 ez:pl-5 ez:lg:h-17 ez:lg:grid-cols-[auto_minmax(0,1fr)_auto] ez:lg:data-fold:grid-cols-[minmax(0,1fr)_auto] ez:lg:data-fold:h-auto ez:lg:data-fold:py-2 ez:lg:gap-x-9 ez:lg:pr-3 ez:lg:pl-8">
+          <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:max-w-full ez:justify-self-start ez:text-site-item ez:font-normal ez:text-fg ez:no-underline", focusRing)}>
             <SiteLogo name={name} src={logoUrl} />
           </NextLink>
-          <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:justify-end ez:gap-x-9 ez:overflow-hidden ez:whitespace-nowrap ez:max-lg:hidden">
+          <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:justify-end ez:gap-x-9 ez:overflow-hidden ez:whitespace-nowrap ez:max-lg:hidden ez:group-data-fold:justify-center ez:group-data-fold:order-last ez:group-data-fold:col-span-full ez:group-data-fold:flex-wrap ez:group-data-fold:gap-y-2 ez:group-data-fold:pb-2">
             <ShopNavLinks
               items={[nav.fresh, nav.best, ...nav.categories]}
               className={cn("ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}
@@ -94,7 +95,7 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
               {nav.all.label}
             </NextLink>
           </div>
-        </div>
+        </FoldRow>
       </div>
     </header>
   );
@@ -286,25 +287,19 @@ function Card({ product, shelf, sizes = CARD_SIZES, eager }: { product: ProductS
       <span className="ez:fx-round-lg ez:block ez:overflow-hidden">
         <Photo src={v.cover} alt={v.name} preload={eager} sizes={sizes} className={cn(SHELF_RATIO[shelf.ratio], "ez:rounded-none")} />
       </span>
-      <span className="ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-baseline ez:gap-x-3 ez:gap-y-site-text ez:px-1.5 ez:pt-4">
-        <span data-script={scriptOf(v.name)} className="ez:truncate ez:text-site-item ez:font-normal ez:text-fg ez:underline-offset-4 ez:group-hover:underline">{v.name}</span>
-        <span className="ez:flex ez:items-baseline ez:gap-x-1.5 ez:text-site-item ez:font-normal ez:text-fg ez:whitespace-nowrap">
+      <span className="ez:grid ez:grid-cols-1 ez:gap-y-site-text ez:px-1.5 ez:pt-4">
+        <span data-script={scriptOf(v.name)} className="ez:name-2 ez:text-site-item ez:font-normal ez:text-fg ez:underline-offset-4 ez:group-hover:underline">{v.name}</span>
+        <span className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-1.5 ez:text-site-item ez:font-normal ez:text-fg">
           {v.rate > 0 && <span className="ez:font-medium ez:text-fg">{v.rate}%</span>}
           <Won value={v.price} />
+          {v.list && (
+            <s className="ez:text-site-small ez:text-muted">
+              <span className="ez:sr-only">정가 </span>
+              {v.list}
+            </s>
+          )}
+          {label && <span className="ez:ml-auto ez:text-site-small ez:text-muted">{label}</span>}
         </span>
-        {(label || v.list) && (
-          <>
-            <span className="ez:text-site-small ez:text-muted">{label}</span>
-            {v.list ? (
-              <s className="ez:justify-self-end ez:text-site-small ez:text-muted">
-                <span className="ez:sr-only">정가 </span>
-                {v.list}
-              </s>
-            ) : (
-              <span />
-            )}
-          </>
-        )}
       </span>
     </NextLink>
   );
@@ -316,7 +311,7 @@ function BlankCard({ tone, ratio }: { tone: number; ratio: Shelf["ratio"] }) {
       <span className="ez:fx-round-lg ez:block ez:overflow-hidden">
         <Photo src={null} alt="" tone={tone} className={cn(SHELF_RATIO[ratio], "ez:rounded-none")} />
       </span>
-      <span className="ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-x-3 ez:px-1.5 ez:pt-4 ez:text-site-item">
+      <span className="ez:grid ez:grid-cols-1 ez:gap-y-site-text ez:px-1.5 ez:pt-4 ez:text-site-item">
         <Bar />
         <BlankPrice className="ez:text-muted" />
       </span>

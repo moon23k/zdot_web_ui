@@ -1,4 +1,5 @@
 import NextLink from "next/link";
+import { FoldRow } from "../../blocks/site-header/fold-row";
 import type { ReactNode } from "react";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import type { SectionProps } from "../../renderer/registry";
@@ -72,7 +73,7 @@ export function Header({ name, logoUrl, phone, nav, links }: CareHeaderProps) {
   const book = bookingLink(links);
   return (
     <header data-slot="site-header" data-variant="float" className="ez:bg-surface">
-      <div className="ez:mx-auto ez:flex ez:min-h-20 ez:max-w-wrap ez:items-center ez:gap-8 ez:px-page ez:lg:min-h-40">
+      <FoldRow fit={`${name}|${phone ?? ""}|${nav.map((n) => n.label).join("|")}`} className="ez:group ez:mx-auto ez:flex ez:min-h-20 ez:max-w-wrap ez:items-center ez:gap-8 ez:px-page ez:lg:min-h-40 ez:lg:data-fold:flex-wrap ez:lg:data-fold:gap-y-0 ez:lg:data-fold:py-2">
         <NextLink
           data-script={scriptOf(name)}
           href="/"
@@ -80,11 +81,11 @@ export function Header({ name, logoUrl, phone, nav, links }: CareHeaderProps) {
         >
           <SiteLogo name={name} src={logoUrl} />
         </NextLink>
-        <nav aria-label="주요 메뉴" className="ez:ml-auto ez:flex ez:min-w-0 ez:gap-8 ez:whitespace-nowrap ez:font-display ez:text-site-item ez:max-lg:hidden">
+        <nav aria-label="주요 메뉴" className="ez:ml-auto ez:flex ez:shrink-0 ez:gap-8 ez:whitespace-nowrap ez:group-data-fold:order-last ez:group-data-fold:ml-0 ez:group-data-fold:w-full ez:group-data-fold:flex-wrap ez:group-data-fold:gap-y-2 ez:font-display ez:text-site-item ez:max-lg:hidden">
           <CareNavLinks items={nav} className={cn("ez:py-2 ez:text-fg ez:no-underline ez:hover:text-muted", focusRing)} />
         </nav>
         {book ? (
-          <div className="ez:ml-auto ez:shrink-0 ez:lg:ml-4">
+          <div className="ez:ml-auto ez:shrink-0 ez:lg:ml-4 ez:group-data-fold:ml-auto">
             <Box href={book.href} external>
               {CARE_TITLE.book}
             </Box>
@@ -93,13 +94,13 @@ export function Header({ name, logoUrl, phone, nav, links }: CareHeaderProps) {
           phone && (
             <a
               href={telHref(phone)}
-              className={cn("ez:ml-auto ez:shrink-0 ez:py-2 ez:text-site-small ez:text-fg ez:no-underline ez:hover:text-muted ez:lg:ml-4", focusRing)}
+              className={cn("ez:ml-auto ez:shrink-0 ez:py-2 ez:text-site-small ez:text-fg ez:no-underline ez:hover:text-muted ez:lg:ml-4 ez:group-data-fold:ml-auto", focusRing)}
             >
               {phone}
             </a>
           )
         )}
-      </div>
+      </FoldRow>
     </header>
   );
 }
@@ -202,7 +203,7 @@ export function Intro({ data }: SectionProps<"intro">) {
   );
 }
 
-const row = cn(rule, "ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:border-b ez:py-3");
+const row = cn(rule, "ez:flex ez:flex-wrap ez:items-baseline ez:justify-between ez:gap-x-6 ez:gap-y-1 ez:border-b ez:py-3");
 
 function MenuCard({ group }: { group: MenuGroup | null }) {
   return (
@@ -221,7 +222,7 @@ function MenuCard({ group }: { group: MenuGroup | null }) {
           ? group.items.map((item) => (
               <div key={item.id} className={row}>
                 <dt className="ez:min-w-0 ez:leading-relaxed ez:text-fg">{item.name}</dt>
-                <dd className="ez:m-0 ez:shrink-0 ez:text-muted"><Won value={item.price} /></dd>
+                <dd className="ez:m-0 ez:ml-auto ez:shrink-0 ez:text-muted"><Won value={item.price} /></dd>
               </div>
             ))
           : [0, 1, 2].map((i) => (

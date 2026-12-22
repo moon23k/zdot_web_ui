@@ -12,7 +12,7 @@ export { AuroraFooter as Footer, AuroraHeader as Header } from "../place/d-parts
 
 const list = "ez:m-0 ez:grid ez:list-none ez:gap-4 ez:p-0 ez:md:grid-cols-2 ez:md:gap-6 ez:lg:grid-cols-3";
 
-const caption = cn(glass, "ez:absolute ez:inset-x-3 ez:bottom-3 ez:flex ez:h-14 ez:items-center ez:gap-3 ez:fx-round-md ez:px-5 ez:text-site-body");
+const caption = cn(glass, "ez:absolute ez:inset-x-3 ez:bottom-3 ez:flex ez:min-h-14 ez:flex-wrap ez:items-center ez:gap-x-3 ez:gap-y-1 ez:fx-round-md ez:px-5 ez:py-2 ez:text-site-body");
 
 export function Hero(props: SectionProps<"hero">) {
   return <AuroraHero {...props} more={{ href: `/#${PORTFOLIO_ID.work}`, label: PORTFOLIO_TITLE.work }} />;
@@ -38,7 +38,7 @@ export function Cases({ data }: SectionProps<"case_grid">) {
                   <span className={caption}>
                     <span className="ez:min-w-0 ez:truncate">{c.title}</span>
                     {(c.category || c.meta) && (
-                      <span className="ez:ml-auto ez:flex ez:shrink-0 ez:gap-3 ez:text-site-small ez:text-muted">
+                      <span className="ez:ml-auto ez:flex ez:min-w-0 ez:flex-wrap ez:justify-end ez:gap-x-3 ez:text-site-small ez:break-keep ez:text-muted">
                         {c.category && <span>{c.category}</span>}
                         {c.meta && <span>{c.meta}</span>}
                       </span>

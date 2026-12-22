@@ -1,5 +1,6 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Photo } from "../../components/photo";
 import type { SectionProps } from "../../renderer/registry";
@@ -29,11 +30,11 @@ export const big = "ez:fx-round-xl ez:overflow-hidden";
 
 const box = "ez:fx-round-md";
 
-const action = "ez:inline-flex ez:shrink-0 ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:whitespace-nowrap ez:font-medium ez:no-underline";
+const action = "ez:inline-flex ez:max-w-full ez:shrink-0 ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:py-2 ez:text-center ez:break-keep ez:font-medium ez:no-underline";
 
-const tall = "ez:h-13 ez:px-7 ez:text-site-body";
+const tall = "ez:min-h-13 ez:px-7 ez:text-site-body";
 
-const small = "ez:h-11 ez:px-5 ez:text-site-body";
+const small = "ez:min-h-11 ez:px-5 ez:text-site-body";
 
 const solid = cn(action, "ez:fx-press ez:bg-primary ez:text-on-primary ez:hover:bg-primary-hover", focusRing);
 
@@ -75,14 +76,14 @@ export function AuroraHeader({ name, logoUrl, phone, nav, links }: LandingHeader
   return (
     <header data-slot="site-header" data-variant="aurora" className="ez:relative ez:z-10">
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-4 ez:lg:pt-6">
-        <div className={cn(glass, "ez:flex ez:h-14 ez:items-center ez:gap-6 ez:rounded-full ez:pr-2 ez:pl-5 ez:text-site-body ez:lg:grid ez:lg:h-17 ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ez:lg:pr-3 ez:lg:pl-8")}>
+        <FoldRow fit={`${name}|${phone ?? ""}|${[...nav, ...links].map((n) => n.label).join("|")}`} className={cn(glass, "ez:group ez:flex ez:h-14 ez:items-center ez:gap-6 ez:rounded-full ez:pr-2 ez:pl-5 ez:text-site-body ez:lg:grid ez:lg:h-17 ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ez:lg:pr-3 ez:lg:pl-8 ez:lg:data-fold:flex ez:lg:data-fold:h-auto ez:lg:data-fold:flex-wrap ez:lg:data-fold:gap-y-0 ez:lg:data-fold:rounded-lg ez:lg:data-fold:py-2")}>
           <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:justify-self-start ez:text-site-item ez:font-normal ez:text-fg ez:no-underline", focusRing)}>
             <SiteLogo name={name} src={logoUrl} />
           </NextLink>
-          <nav aria-label="주요 메뉴" className="ez:flex ez:gap-x-9 ez:whitespace-nowrap ez:max-lg:hidden">
+          <nav aria-label="주요 메뉴" className="ez:flex ez:gap-x-9 ez:whitespace-nowrap ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:w-full ez:group-data-fold:flex-wrap ez:group-data-fold:py-3">
             <LandingNavLinks items={nav} className={quiet} currentClassName="ez:text-fg" />
           </nav>
-          <div className="ez:ml-auto ez:flex ez:min-w-0 ez:items-center ez:justify-end ez:gap-6 ez:whitespace-nowrap ez:lg:ml-0">
+          <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:justify-end ez:gap-6 ez:whitespace-nowrap ez:lg:ml-0 ez:lg:group-data-fold:ml-auto">
             {rest.map((l) => (
               <a key={l.key} href={l.href} {...out} className={cn(quiet, "ez:max-xl:hidden")}>
                 {l.label}
@@ -95,7 +96,7 @@ export function AuroraHeader({ name, logoUrl, phone, nav, links }: LandingHeader
             )}
             {cta && <Go act={cta} primary size="small" />}
           </div>
-        </div>
+        </FoldRow>
       </div>
     </header>
   );

@@ -8,11 +8,10 @@ import { iconStroke } from "../icon/icon";
 
 export function Checkbox({
   label,
-  description,
   className,
   id,
   ...rest
-}: { label: ReactNode; description?: ReactNode } & ComponentProps<typeof CheckboxPrimitive.Root>) {
+}: { label: ReactNode } & ComponentProps<typeof CheckboxPrimitive.Root>) {
   const auto = useId();
   const inputId = id ?? auto;
   return (
@@ -35,7 +34,6 @@ export function Checkbox({
       </CheckboxPrimitive.Root>
       <label htmlFor={inputId} className="ez:grid ez:gap-1 ez:cursor-pointer">
         <span className="ez:text-site-lead">{label}</span>
-        {description && <span className="ez:text-site-small ez:text-muted">{description}</span>}
       </label>
     </div>
   );

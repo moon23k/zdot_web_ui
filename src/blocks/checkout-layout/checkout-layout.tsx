@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { cn } from "../../utils/cn";
-import { numeralStep } from "../../utils/styles";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { iconStroke } from "../../components/icon/icon";
@@ -18,14 +17,12 @@ export function CheckoutLayout({ title, main, aside }: { title?: string; main: R
 }
 
 export function CheckoutSection({
-  n,
   title,
   action,
   children,
   last,
   fold,
 }: {
-  n?: number;
   title: string;
   action?: ReactNode;
   children: ReactNode;
@@ -34,7 +31,6 @@ export function CheckoutSection({
 }) {
   const heading = (
     <h2 className="ez:m-0 ez:flex ez:items-baseline ez:gap-x-3.5 ez:text-site-heading">
-      {n != null && <span data-script={scriptOf(title)} className={cn(numeralStep, "ez:text-site-heading ez:leading-none ez:text-primary")}>{n}</span>}
       {title}
     </h2>
   );

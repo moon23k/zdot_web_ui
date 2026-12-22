@@ -33,7 +33,6 @@ function Action({ action }: { action: EmptyStateAction }) {
 
 export function EmptyState({
   title,
-  description,
   icon,
   action,
   align = "center",
@@ -41,7 +40,6 @@ export function EmptyState({
   children,
 }: {
   title: string;
-  description?: string;
   icon?: ReactNode;
   action?: EmptyStateAction;
   align?: EmptyStateAlign;
@@ -54,7 +52,6 @@ export function EmptyState({
       <div data-slot="empty-state" data-align={align} className={cn("ez:grid ez:gap-4 ez:py-12", ALIGN[align], className)}>
         <div className="ez:grid ez:gap-1">
           <p className={cn("ez:m-0", start ? "ez:font-normal ez:text-muted" : "ez:font-normal ez:text-fg")}>{title}</p>
-          {description && <p className="ez:m-0 ez:text-site-small ez:text-muted">{description}</p>}
         </div>
         {action && <Action action={action} />}
         {children}
@@ -68,7 +65,6 @@ export function EmptyState({
       </div>
       <div className="ez:grid ez:gap-1">
         <h2 className="ez:m-0 ez:font-body ez:text-site-body ez:font-normal ez:text-fg">{title}</h2>
-        {description && <p className="ez:m-0 ez:text-site-small ez:text-muted">{description}</p>}
       </div>
       {action && <Action action={action} />}
       {children}

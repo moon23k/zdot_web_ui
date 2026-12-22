@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { applyTemplate, Badge, Button, ButtonLink, Checkbox, CheckoutSection, designVars, EmptyState, OrderSummary, Quantity, resolveTemplate, TimeTiles } from "../src";
+import { applyTemplate, Badge, Button, ButtonLink, Checkbox, designVars, EmptyState, OrderSummary, Quantity, resolveTemplate, TimeTiles } from "../src";
 import { SiteLogo } from "../src/blocks/site-header/site-logo";
 import { Rows } from "../src/sections/kit";
 import { inkOf, onPrimary } from "../src/theme/tokens";
@@ -45,13 +45,6 @@ describe("R1 buttons", () => {
     expect(cls).toContain("ez:disabled:text-off-ink");
     expect(cls).toContain("ez:disabled:border-transparent");
     expect(cls).not.toContain("opacity");
-  });
-
-  it("gives the legacy button the same faces", () => {
-    const legacy = css("../src/styles/legacy.css").replace(/\s+/g, " ");
-    expect(legacy).toContain("background: var(--ezd-primary); color: var(--ezd-on-primary);");
-    expect(legacy).toContain(".ez-btn--secondary { background: transparent; border-color: var(--ez-color-site-edge); color: var(--ezd-text); }");
-    expect(legacy).toContain(".ez-btn:disabled { background: var(--ezd-off); border-color: transparent; color: var(--ezd-off-ink);");
   });
 
   it("derives the off face from ink and surface", () => {
@@ -128,18 +121,6 @@ describe("R2 · R3 type", () => {
     expect(system).toContain("--text-site-body--letter-spacing: -0.004em;");
     expect(system).toContain("--text-site-figure-xl: 4rem;");
     expect(system).not.toMatch(/--font-weight: (?:200|300);/);
-  });
-
-  it("numbers checkout steps in the body face", () => {
-    render(
-      <CheckoutSection n={1} title="주문자">
-        <span />
-      </CheckoutSection>,
-    );
-    const n = screen.getByText("1");
-    expect(n.className).toContain("ez:font-body");
-    expect(n.className).not.toContain("ez:font-figure");
-    expect(n.className).not.toContain("ez:italic");
   });
 
   it("sets latin store names in the body face", () => {

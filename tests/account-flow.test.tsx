@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ChoiceList, InquiryList, InquiryThread, OrderDetail, OrderList, StepList, type OrderRow, type OrderView } from "../src";
+import { ChoiceList, InquiryList, InquiryThread, OrderDetail, OrderList, type OrderRow, type OrderView } from "../src";
 
 const row = (status: OrderRow["status"], number: string): OrderRow => ({
   number,
@@ -99,15 +99,6 @@ describe("Q1 quote form parts", () => {
     expect(radios.map((r) => r.value)).toEqual(["상담 후 결정", "50만 원 이하"]);
     expect(radios.every((r) => !r.className.includes("sr-only"))).toBe(true);
     expect(group.querySelector("label")!.className).not.toContain("rounded");
-  });
-
-  it("numbers steps in body numerals and shows the value larger than the label", () => {
-    const { container } = render(<StepList items={[{ label: "제품 수", value: "1~5개" }, { label: "사진 · 연락처" }]} />);
-    const first = container.querySelector("li")!;
-    const [head, value] = [...first.children];
-    expect(head.className).toContain("ez:text-site-small");
-    expect(head.firstElementChild?.className).toContain("ez:not-italic");
-    expect(value.className).toContain("ez:text-site-body");
   });
 });
 

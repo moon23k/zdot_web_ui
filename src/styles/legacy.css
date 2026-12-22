@@ -21,8 +21,8 @@
 :where(.ez-root) a {
   color: inherit;
 }
-:where(.ez-root) :is([data-slot="site-header"], [data-slot="site-footer"], [data-slot="button"], .ez-btn, nav, button, input, select, textarea),
-:where(.ez-root) :is([data-slot="site-header"], [data-slot="site-footer"], [data-slot="button"], .ez-btn, nav, button) * {
+:where(.ez-root) :is([data-slot="site-header"], [data-slot="site-footer"], [data-slot="button"], nav, button, input, select, textarea),
+:where(.ez-root) :is([data-slot="site-header"], [data-slot="site-footer"], [data-slot="button"], nav, button) * {
   font-style: normal;
 }
 :where(.ez-root) :is([data-slot="site-header"], [data-slot="site-footer"]) {
@@ -287,34 +287,6 @@
   }
 }
 
-.ez-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 48px;
-  padding: 0 20px;
-  border-radius: var(--ezd-button-radius);
-  border: 1px solid transparent;
-  font: inherit;
-  font-weight: 500;
-  text-decoration: none;
-  cursor: pointer;
-  background: var(--ezd-primary);
-  color: var(--ezd-on-primary);
-  transition: background var(--ezd-duration), border-color var(--ezd-duration);
-}
-.ez-btn--secondary {
-  background: transparent;
-  border-color: var(--ez-color-site-edge);
-  color: var(--ezd-text);
-}
-.ez-btn:disabled {
-  background: var(--ezd-off);
-  border-color: transparent;
-  color: var(--ezd-off-ink);
-  cursor: not-allowed;
-}
 .ez-input {
   width: 100%;
   min-height: 46px;
@@ -334,16 +306,6 @@
   display: grid;
   gap: 16px;
   justify-items: center;
-}
-:where(.ez-root[data-frame="gallery"]) .ez-btn {
-  min-height: var(--ezd-control);
-  padding: 0 28px;
-  font-weight: 500;
-}
-:where(.ez-root[data-frame="gallery"]) .ez-btn--secondary {
-  background: transparent;
-  border-color: var(--ez-color-site-edge);
-  color: var(--ezd-text);
 }
 :where(.ez-root[data-frame="gallery"]) .ez-input {
   min-height: var(--ezd-control);
@@ -409,13 +371,6 @@
   line-height: var(--ez-text-site-item--line-height);
   font-weight: 400;
 }
-.ez-count {
-  margin-left: 2px;
-  vertical-align: top;
-  font-size: var(--ez-text-site-small);
-  font-weight: 400;
-  color: var(--ezd-primary);
-}
 .ez-booking-dates {
   display: grid;
   gap: 20px;
@@ -433,9 +388,6 @@
 }
 .ez-card-select {
   width: 96px;
-}
-.ez-root {
-  --ezd-hero-search-lift: 144px;
 }
 :root,
 .ez-root {
@@ -486,10 +438,4 @@
 }
 .ez-root:has([data-slot="hero"][data-variant="full"]):has([data-slot="site-header"][data-variant="float"]) .ez-main {
   padding-top: 0;
-}
-@media (min-width: 1024px) {
-  [data-slot="hero"][data-variant="full"]:has(+ [data-slot="search-bar"]) > div:last-child,
-  [data-section]:has(+ [data-section] > [data-slot="search-bar"]) > [data-slot="hero"][data-variant="full"] > div:last-child {
-    bottom: calc(var(--ezd-hero-search-lift) + 40px);
-  }
 }

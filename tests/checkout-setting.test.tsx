@@ -4,10 +4,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { CheckoutSection, checkoutOf, Field, Input, RequestNote } from "../src";
 import { cn } from "../src/utils/cn";
-import { numeralStep } from "../src/utils/styles";
 import { expectNoA11yViolations } from "./a11y";
 
-function Before({ n, title, children, last }: { n: number; title: string; children: React.ReactNode; last?: boolean }) {
+function Before({ title, children, last }: { title: string; children: React.ReactNode; last?: boolean }) {
   return (
     <section
       data-slot="checkout-section"
@@ -15,7 +14,6 @@ function Before({ n, title, children, last }: { n: number; title: string; childr
     >
       <div className="ez:flex ez:items-center ez:justify-between ez:gap-3">
         <h2 className="ez:m-0 ez:flex ez:items-baseline ez:gap-x-3.5 ez:text-site-heading">
-          <span className={cn(numeralStep, "ez:text-site-heading ez:leading-none ez:text-primary")}>{n}</span>
           {title}
         </h2>
         {undefined}
@@ -47,14 +45,14 @@ describe("CheckoutSection", () => {
   it("renders the same markup as before without fold", () => {
     for (const last of [false, true]) {
       const now = renderToStaticMarkup(
-        <CheckoutSection n={3} title="쿠폰 · 적립금" last={last}>
+        <CheckoutSection title="쿠폰 · 적립금" last={last}>
           <Field label="주문 쿠폰">
             <Input name="x" />
           </Field>
         </CheckoutSection>,
       );
       const before = renderToStaticMarkup(
-        <Before n={3} title="쿠폰 · 적립금" last={last}>
+        <Before title="쿠폰 · 적립금" last={last}>
           <Field label="주문 쿠폰">
             <Input name="x" />
           </Field>
@@ -66,7 +64,7 @@ describe("CheckoutSection", () => {
 
   it("folds to the title row and opens on click", async () => {
     const { container } = render(
-      <CheckoutSection n={3} title="쿠폰 · 적립금" last fold>
+      <CheckoutSection title="쿠폰 · 적립금" last fold>
         <Field label="주문 쿠폰">
           <Input name="x" />
         </Field>
@@ -74,7 +72,7 @@ describe("CheckoutSection", () => {
     );
     const details = container.querySelector("details")!;
     expect(details.open).toBe(false);
-    expect(screen.getByRole("heading", { name: "3 쿠폰 · 적립금" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "쿠폰 · 적립금" })).toBeTruthy();
     await userEvent.click(container.querySelector("summary")!);
     expect(details.open).toBe(true);
     await expectNoA11yViolations(container);

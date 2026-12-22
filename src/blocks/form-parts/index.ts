@@ -1,1 +1,1 @@
-export { ChoiceList, DropZone, FormLayout, PhotoAttach, StepList } from "./form-parts";
+export { ChoiceList, DropZone, FormLayout, PhotoAttach } from "./form-parts";

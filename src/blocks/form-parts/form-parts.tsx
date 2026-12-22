@@ -2,8 +2,6 @@ import type { ReactNode } from "react";
 import { buttonVariants } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { cn } from "../../utils/cn";
-import { numeralStep } from "../../utils/styles";
-import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { Choice } from "../parts/choice";
 import { iconStroke } from "../../components/icon/icon";
@@ -17,22 +15,6 @@ export function FormLayout({ title, aside, children }: { title: string; aside?: 
       </div>
       <div className="ez:grid ez:min-w-0 ez:gap-10 ez:lg:gap-12">{children}</div>
     </div>
-  );
-}
-
-export function StepList({ items }: { items: { label: string; value?: string | null }[] }) {
-  return (
-    <ol className="ez:m-0 ez:list-none ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:p-0 ez:max-lg:hidden">
-      {items.map((it, i) => (
-        <li key={`${it.label}-${i}`} className="ez:flex ez:items-baseline ez:justify-between ez:gap-4 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-4">
-          <span className="ez:flex ez:shrink-0 ez:items-baseline ez:gap-2 ez:text-site-small ez:font-normal ez:text-muted">
-            <span className={numeralStep}>{i + 1}</span>
-            <span>{it.label}</span>
-          </span>
-          {it.value && <span className="ez:truncate ez:text-site-body ez:text-fg"><Won value={it.value} /></span>}
-        </li>
-      ))}
-    </ol>
   );
 }
 

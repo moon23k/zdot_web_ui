@@ -7,16 +7,14 @@ export const legend = "ez:mb-1 ez:p-0 ez:text-site-small ez:font-normal ez:text-
 
 export function Choice({
   label,
-  description,
   className,
   ...input
-}: { label: ReactNode; description?: ReactNode } & InputHTMLAttributes<HTMLInputElement>) {
+}: { label: ReactNode } & InputHTMLAttributes<HTMLInputElement>) {
   return (
     <label data-slot="choice" className={cn("ez:flex ez:cursor-pointer ez:items-start ez:gap-x-2.5 ez:text-fg", className)}>
       <input className={cn("ez:m-0 ez:mt-1 ez:size-5 ez:shrink-0 ez:accent-primary", focusRing)} {...input} />
       <span className="ez:grid ez:gap-1">
         <span>{label}</span>
-        {description && <span className="ez:text-site-small ez:text-muted">{description}</span>}
       </span>
     </label>
   );

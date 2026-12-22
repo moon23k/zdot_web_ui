@@ -1,11 +1,9 @@
-import NextLink from "next/link";
-import { ButtonLink } from "../../components/button";
 import { EmptyState } from "../../components/empty-state";
 import type { Schemas } from "../../types";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { AddressText } from "../parts/address-text";
-import { AddressIcon, emptyAction, PlusIcon } from "../parts/empty-icons";
+import { AddressIcon } from "../parts/empty-icons";
 import { lineList } from "../parts/line-item";
 
 export type AddressRow = Schemas["AddressOut"];
@@ -21,31 +19,18 @@ export function AddressBook({
   addresses,
   removeAction,
   defaultAction,
-  editHref,
-  addHref,
 }: {
   addresses: AddressRow[];
   removeAction: Action;
   defaultAction?: Action;
-  editHref?: (id: string) => string;
-  addHref?: string;
 }) {
-  const add = addHref && (
-    <ButtonLink href={addHref} variant="outline" className={emptyAction}>
-      <PlusIcon />
-      배송지 추가
-    </ButtonLink>
-  );
   if (!addresses.length) {
     return (
-      <EmptyState icon={<AddressIcon />} title="저장한 배송지 없음" align="start">
-        {add}
-      </EmptyState>
+      <EmptyState icon={<AddressIcon />} title="저장한 배송지 없음" align="start" />
     );
   }
   return (
     <div data-slot="address-book" className="ez:grid ez:gap-2 ez:text-fg">
-      {add && <div className="ez:grid">{add}</div>}
       <ul className={lineList}>
         {addresses.map((a) => (
           <li key={a.id} className="ez:grid ez:gap-3 ez:border-0 ez:border-b ez:border-solid ez:border-primary-border ez:py-4">
@@ -58,11 +43,6 @@ export function AddressBook({
               <AddressText recipient="" postalCode={a.postal_code} address={a.address} detail={a.address_detail} />
             </div>
             <div className="ez:flex ez:flex-wrap ez:items-center ez:gap-2">
-              {editHref && (
-                <NextLink href={editHref(a.id)} className={small} aria-label={`${a.recipient} 배송지 수정`}>
-                  수정
-                </NextLink>
-              )}
               {!a.is_default && defaultAction && (
                 <form action={defaultAction}>
                   <input type="hidden" name="id" value={a.id} />

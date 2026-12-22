@@ -50,7 +50,7 @@ export {
   type CheckoutNote,
   type CheckoutSetting,
 } from "./blocks/checkout-layout";
-export { ChoiceList, DropZone, FormLayout, PhotoAttach, StepList } from "./blocks/form-parts";
+export { ChoiceList, DropZone, FormLayout, PhotoAttach } from "./blocks/form-parts";
 export { CheckoutItems, type CheckoutLine } from "./blocks/checkout-items";
 export { popupStyleOf, StorePopup, type PopupPosition, type PopupSize, type PopupStyle, type PopupStyleSetting, type StorePopupItem } from "./blocks/store-popup";
 export { PayWidget, payOf, type PayRequest, type PaySetting, type PayShape } from "./blocks/pay-widget";

@@ -15,7 +15,6 @@ export const AllVariants: StoryObj<typeof meta> = {
       <Column>
         <Checkbox label="꺼짐" />
         <Checkbox label="켜짐" defaultChecked />
-        <Checkbox label="설명 있음" description="결제와 배송에만 씁니다." />
         <Checkbox label="비활성" disabled />
       </Column>
     </Section>

@@ -3,7 +3,6 @@
 import { useActionState, useEffect, useState } from "react";
 import { Button } from "../../components/button";
 import { Field, TextArea } from "../../components/field";
-import { Photo } from "../../components/photo";
 import { Quantity } from "../../components/quantity";
 import type { FormAction, FormState, Schemas } from "../../types";
 import { cn } from "../../utils/cn";
@@ -33,13 +32,11 @@ export function ClaimForm({
   items,
   action,
   preview,
-  imageSrc,
 }: {
   kind: keyof typeof LABEL;
   items: OrderItemView[];
   action: FormAction;
   preview?: (input: ClaimPreviewInput) => Promise<ClaimPreview | null>;
-  imageSrc?: Record<string, string | null>;
 }) {
   const [state, submit, pending] = useActionState<FormState, FormData>(action, {});
   const [fault, setFault] = useState<string | null>(null);
@@ -96,9 +93,6 @@ export function ClaimForm({
                   onChange={(e) => setPicked((p) => ({ ...p, [item.id]: e.target.checked ? left : 0 }))}
                   className={cn("ez:m-0 ez:size-5 ez:shrink-0 ez:accent-primary", focusRing)}
                 />
-                {imageSrc && (
-                  <Photo src={imageSrc[item.id]} alt="" sizes="44px" className={cn("ez:w-11 ez:shrink-0 ez:aspect-[4/5]", off && "ez:opacity-45")} />
-                )}
                 <span className="ez:grid ez:min-w-0">
                   <span>
                     {item.product_name}

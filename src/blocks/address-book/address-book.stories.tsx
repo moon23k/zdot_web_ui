@@ -19,14 +19,12 @@ function DefaultExample() {
       addresses={addresses}
       removeAction={remove}
       defaultAction={remove}
-      editHref={(id) => `/me/addresses/${id}`}
-      addHref="/me/addresses/new"
     />
   );
 }
 
 function EmptyExample() {
-  return <AddressBook addresses={[]} removeAction={remove} addHref="/me/addresses/new" />;
+  return <AddressBook addresses={[]} removeAction={remove} />;
 }
 
 export const Default: StoryObj = { render: () => <DefaultExample /> };

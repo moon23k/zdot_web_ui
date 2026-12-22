@@ -23,7 +23,7 @@ export const AllVariants: StoryObj<typeof meta> = {
         <EmptyState icon={<Bag />} title="장바구니 비어 있음" action={{ label: "상품 보기", href: "/products" }} />
       </Section>
       <Section title="no icon · action(onPress)">
-        <EmptyState title="페이지를 불러오지 못했어요" description="잠시 뒤 다시 시도해 주세요." action={{ label: "다시 시도", onPress: () => {} }} />
+        <EmptyState title="페이지를 불러오지 못했어요" action={{ label: "다시 시도", onPress: () => {} }} />
       </Section>
     </>
   ),

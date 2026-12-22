@@ -11,12 +11,10 @@ export function ProductCard({
   product,
   preload,
   tone,
-  rank,
 }: {
   product: ProductSummary;
   preload?: boolean;
   tone?: number;
-  rank?: number;
 }) {
   const sale = discountRate(product.list_price, product.sale_price);
   return (
@@ -45,7 +43,6 @@ export function ProductCard({
         )}
         {product.sample && <span className="ez:text-site-small ez:text-muted">예시</span>}
         <span className="ez:flex ez:items-baseline ez:gap-x-2.5">
-          {rank != null && <span className="ez:font-body ez:text-site-rank ez:font-normal">{rank}</span>}
           <span data-script={scriptOf(product.name)} className="ez:name-2 ez:text-site-lead ez:group-hover:underline ez:underline-offset-4">{product.name}</span>
         </span>
         <span className="ez:flex ez:items-baseline ez:whitespace-nowrap">

@@ -85,7 +85,7 @@ describe.each(letters)("place %s", (letter) => {
     const { container } = render(
       <>
         <SiteHeader name="로렘 입숨" variant={template.header} main="place" phone="02-000-0000" sections={kinds} links={placeStoreLinks} cartCount={3} signedIn />
-        <SiteFooter storeName="로렘 입숨" business={business} hosting="자사닷" policies={policies} hours="매일 11:00 – 21:00" main="place" skin={template.skin} sections={kinds} address={placeInfo.address} links={placeStoreLinks} />
+        <SiteFooter storeName="로렘 입숨" business={business} hosting="몰닷" policies={policies} hours="매일 11:00 – 21:00" main="place" skin={template.skin} sections={kinds} address={placeInfo.address} links={placeStoreLinks} />
       </>,
     );
     const links = hrefs(container);

@@ -89,7 +89,7 @@ describe.each(letters)("class %s", (letter) => {
     expect(head.querySelector('a[href="/#reviews"]')).toBeNull();
     expect(head.querySelector('a[href="/orders/lookup"]')).not.toBeNull();
     expect(mainColored(head)).toHaveLength(0);
-    const foot = render(<SiteFooter storeName="흙손 공방" business={null} hosting="자사닷" policies={policies} main="class" skin={template.skin} />).container;
+    const foot = render(<SiteFooter storeName="흙손 공방" business={null} hosting="몰닷" policies={policies} main="class" skin={template.skin} />).container;
     expect(foot.querySelector('[data-slot="site-footer"]')).not.toHaveAttribute("data-variant", "full");
     for (const href of ["/login", "/orders", "/classes", "/policy/returns", "/policy/terms", "/policy/privacy"]) expect(foot.querySelector(`a[href="${href}"]`)).not.toBeNull();
   });

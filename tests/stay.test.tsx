@@ -49,7 +49,7 @@ describe.each(letters)("stay %s", (letter) => {
     expect([...nav.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/products", "/#rules"]);
     expect(head.querySelector('a[href="/products"]:not(nav a)')).toHaveTextContent("예약하기");
     expect(head.querySelector('a[href="/login"]')).not.toBeNull();
-    const foot = render(<SiteFooter storeName="로렘 입숨" business={null} hosting="자사닷" policies={policies} main="stay" skin={template.skin} />).container;
+    const foot = render(<SiteFooter storeName="로렘 입숨" business={null} hosting="몰닷" policies={policies} main="stay" skin={template.skin} />).container;
     expect(foot.querySelector('[data-slot="site-footer"]')).not.toHaveAttribute("data-variant", "full");
     for (const href of ["/products", "/products#rates", "/orders", "/orders/lookup", "/policy/returns", "/policy/terms", "/policy/privacy"]) expect(foot.querySelector(`a[href="${href}"]`)).not.toBeNull();
   });

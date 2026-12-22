@@ -33,7 +33,7 @@ const business: Business = {
 const FTC = "https://www.ftc.go.kr/bizCommPop.do?wrkr_no=2208162517";
 
 function draw(over: Partial<Business> | null = {}) {
-  const legal = { storeName: "Loma", business: over === null ? null : { ...business, ...over }, hosting: "자사닷", policies };
+  const legal = { storeName: "Loma", business: over === null ? null : { ...business, ...over }, hosting: "몰닷", policies };
   const { container } = render(<BrandLanding brand={brand} legal={legal} />);
   return container.querySelector('[data-slot="brand-footer"]') as HTMLElement;
 }
@@ -48,7 +48,7 @@ describe("브랜드 페이지 바닥글", () => {
     const body = foot.querySelector(`#${CSS.escape(toggle.getAttribute("aria-controls")!)}`) as HTMLElement;
     expect(body).not.toBeNull();
     expect(body.hidden).toBe(true);
-    expect(items(body)).toEqual(["대표자 김대표", "주소 서울 성동구 연무장길 12", "전화 02-123-4567", "이메일 cs@loma.kr", "사업자등록번호 220-81-62517", "통신판매업 신고번호 2026-서울성동-0002", "호스팅 제공 자사닷"]);
+    expect(items(body)).toEqual(["대표자 김대표", "주소 서울 성동구 연무장길 12", "전화 02-123-4567", "이메일 cs@loma.kr", "사업자등록번호 220-81-62517", "통신판매업 신고번호 2026-서울성동-0002", "호스팅 제공 몰닷"]);
     expect(within(foot).getAllByRole("link").map((a) => a.textContent)).toEqual(["이용약관", "개인정보처리방침", "사업자정보 확인"]);
   });
 
@@ -88,7 +88,7 @@ describe("브랜드 페이지 바닥글", () => {
     const bare = draw(null);
     expect(within(bare).queryByRole("link", { name: "사업자정보 확인" })).toBeNull();
     expect(within(bare).getByRole("button", { name: /Loma 사업자 정보/ })).toBeInTheDocument();
-    expect(items(bare.querySelector("[data-fold]")!)).toEqual(["호스팅 제공 자사닷"]);
+    expect(items(bare.querySelector("[data-fold]")!)).toEqual(["호스팅 제공 몰닷"]);
     expect(bizCheckHref(null)).toBeNull();
     expect(bizCheckHref("")).toBeNull();
   });
@@ -125,12 +125,12 @@ describe("스토어 바닥글 사업자정보 확인", () => {
   ]);
 
   it.each(cases)("%s %s", (main, skin) => {
-    const foot = render(<SiteFooter storeName="Loma" business={business} hosting="자사닷" policies={policies} main={main} skin={skin} />).container;
+    const foot = render(<SiteFooter storeName="Loma" business={business} hosting="몰닷" policies={policies} main={main} skin={skin} />).container;
     const check = within(foot).getByRole("link", { name: "사업자정보 확인" });
     expect(check).toHaveAttribute("href", FTC);
     expect(check).toHaveAttribute("target", "_blank");
     expect(check).toHaveAttribute("rel", "noopener noreferrer");
-    const none = render(<SiteFooter storeName="Loma" business={{ ...business, registration_no: "" }} hosting="자사닷" policies={policies} main={main} skin={skin} />).container;
+    const none = render(<SiteFooter storeName="Loma" business={{ ...business, registration_no: "" }} hosting="몰닷" policies={policies} main={main} skin={skin} />).container;
     expect(within(none).queryByRole("link", { name: "사업자정보 확인" })).toBeNull();
   });
 });
@@ -138,7 +138,7 @@ describe("스토어 바닥글 사업자정보 확인", () => {
 describe("결제 화면 한 줄 바닥글", () => {
   it("사업자 정보 줄 끝에 사업자정보 확인", () => {
     nav.path = "/checkout";
-    const foot = render(<SiteFooter storeName="Loma" business={business} hosting="자사닷" policies={policies} />).container.querySelector('[data-variant="line"]') as HTMLElement;
+    const foot = render(<SiteFooter storeName="Loma" business={business} hosting="몰닷" policies={policies} />).container.querySelector('[data-variant="line"]') as HTMLElement;
     expect(items(foot).at(-1)).toBe("사업자정보 확인");
     const check = within(foot).getByRole("link", { name: "사업자정보 확인" });
     expect(check).toHaveAttribute("href", FTC);

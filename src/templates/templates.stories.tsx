@@ -116,7 +116,7 @@ function Page({ main, letter, banner, design, covers, night }: { main: TemplateM
           storeName="스토어 이름"
           business={business}
           hours="평일 10:00 – 17:00"
-          hosting="자사닷"
+          hosting="몰닷"
           policies={policies}
           main={t.main}
           skin={t.skin}
@@ -160,7 +160,7 @@ function ListPage({ letter, promo }: { letter: string; promo?: boolean }) {
             promo={promo ? { title: "겨울 선물 모음", image: "/sample/hero.jpg", href: "/products?category=c3" } : null}
           />
         </main>
-        <SiteFooter storeName="스토어 이름" business={business} hosting="자사닷" policies={policies} main="shop" skin={t.skin} />
+        <SiteFooter storeName="스토어 이름" business={business} hosting="몰닷" policies={policies} main="shop" skin={t.skin} />
       </div>
     </ThemeRoot>
   );
@@ -189,7 +189,7 @@ function StayListPage({ letter, searched }: { letter: string; searched?: boolean
             photo="/sample/hero.jpg"
           />
         </main>
-        <SiteFooter storeName="스토어 이름" business={business} hours="매일 10:00 – 20:00" hosting="자사닷" policies={policies} main="stay" skin={t.skin} />
+        <SiteFooter storeName="스토어 이름" business={business} hours="매일 10:00 – 20:00" hosting="몰닷" policies={policies} main="stay" skin={t.skin} />
       </div>
     </ThemeRoot>
   );
@@ -227,7 +227,7 @@ function ClassListPage({ letter, view = "classes", sample }: { letter: string; v
             links={{ classes: "/classes", schedule: "/classes?view=schedule" }}
           />
         </main>
-        <SiteFooter storeName="스토어 이름" business={business} hours="화 – 일 11:00 – 21:00" hosting="자사닷" policies={policies} main="class" skin={t.skin} />
+        <SiteFooter storeName="스토어 이름" business={business} hours="화 – 일 11:00 – 21:00" hosting="몰닷" policies={policies} main="class" skin={t.skin} />
       </div>
     </ThemeRoot>
   );
@@ -259,7 +259,7 @@ function QuoteListPage({ letter, category }: { letter: string; category?: string
             storeName="스토어 이름"
           />
         </main>
-        <SiteFooter storeName="스토어 이름" business={business} hours="평일 10:00 – 18:00" hosting="자사닷" policies={policies} main="quote" skin={t.skin} sections={t.home.map((slot) => slot.kind)} />
+        <SiteFooter storeName="스토어 이름" business={business} hours="평일 10:00 – 18:00" hosting="몰닷" policies={policies} main="quote" skin={t.skin} sections={t.home.map((slot) => slot.kind)} />
       </div>
     </ThemeRoot>
   );

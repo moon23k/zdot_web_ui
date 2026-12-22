@@ -3,7 +3,7 @@ import { ORDER_ACTIONS, orderActions } from "../src";
 
 const delivered_at = "2026-11-10T03:00:00Z";
 
-describe("ORDER_ACTIONS는 ZDOT_API 주문 규칙을 손으로 옮긴 표다", () => {
+describe("ORDER_ACTIONS는 MALLDOT_API 주문 규칙을 손으로 옮긴 표다", () => {
   it.each([
     ["pending_payment", ["pay", "cancel"], "결제 대기: cancel_unpaid"],
     ["paid", ["cancel"], "결제 완료: cancel_paid(allowed=PAID)"],

@@ -55,7 +55,7 @@ describe.each(letters)("shop %s", (letter) => {
     expect(head.querySelector('[data-slot="site-header"]')).toHaveAttribute("data-variant", letter === "a" ? "float" : template.skin);
     expect(head.querySelector('a[href="/products?category=c1"]')).toHaveTextContent("과일청");
     expect(head.querySelector('a[aria-label="장바구니 2"]')).not.toBeNull();
-    const foot = render(<SiteFooter storeName="온기상점" business={null} hosting="자사닷" policies={policies} skin={template.skin} />).container;
+    const foot = render(<SiteFooter storeName="온기상점" business={null} hosting="몰닷" policies={policies} skin={template.skin} />).container;
     expect(foot.querySelector('[data-slot="site-footer"]')).not.toHaveAttribute("data-variant", "full");
     for (const href of ["/login", "/orders", "/me/likes", "/policy/returns", "/policy/terms", "/policy/privacy"]) expect(foot.querySelector(`a[href="${href}"]`)).not.toBeNull();
   });
@@ -154,7 +154,7 @@ describe("mail order exemption", () => {
 
   it("writes the exemption instead of a number in every footer", () => {
     for (const main of ["shop", "stay", "class", "quote"] as const) {
-      const foot = render(<SiteFooter storeName="온기상점" business={exempt} hosting="자사닷" policies={policies} main={main} skin={resolveTemplate(main, "a").skin} />).container;
+      const foot = render(<SiteFooter storeName="온기상점" business={exempt} hosting="몰닷" policies={policies} main={main} skin={resolveTemplate(main, "a").skin} />).container;
       expect(foot.textContent?.replace(/\s+/g, " ")).toMatch(/통신판매업 신고 ?면제/);
       expect(foot.textContent).not.toContain(business.mail_order_no);
     }

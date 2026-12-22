@@ -14,7 +14,7 @@ function DefaultExample() {
     <SiteFooter
       storeName="온기상점"
       business={business}
-      hosting="자사닷"
+      hosting="몰닷"
       policies={[
         { key: "terms", title: "이용약관" },
         { key: "privacy", title: "개인정보처리방침" },
@@ -28,7 +28,7 @@ function NoBusinessExample() {
     <SiteFooter
       storeName="온기상점"
       business={null}
-      hosting="자사닷"
+      hosting="몰닷"
       policies={[
         { key: "terms", title: "이용약관" },
         { key: "privacy", title: "개인정보처리방침" },
@@ -46,7 +46,7 @@ function StayExample() {
     <SiteFooter
       storeName="로렘 입숨"
       business={business}
-      hosting="자사닷"
+      hosting="몰닷"
       hours="매일 10:00 – 20:00"
       main="stay"
       skin="showroom"
@@ -67,7 +67,7 @@ function NoRegistrationExample() {
     <SiteFooter
       storeName="온기상점"
       business={{ ...business, registration_no: "" }}
-      hosting="자사닷"
+      hosting="몰닷"
       policies={[
         { key: "terms", title: "이용약관" },
         { key: "privacy", title: "개인정보처리방침" },

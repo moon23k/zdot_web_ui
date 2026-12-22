@@ -30,9 +30,9 @@ describe("바닥글 사업자 정보", () => {
   for (const main of ["shop", "stay", "class"] as const) {
     for (const skin of [undefined, ...(["a", "b", "c"] as const).map((l) => resolveTemplate(main, l).skin)]) {
       it(`${main} ${skin ?? "기본"}: 항목마다 한 덩어리, 구분점은 항목 앞에 붙어 줄 머리에서 가려진다`, () => {
-        const foot = render(<SiteFooter storeName="오후의 식탁" business={business as never} hosting="자사닷" policies={policies} main={main} skin={skin} />).container;
+        const foot = render(<SiteFooter storeName="오후의 식탁" business={business as never} hosting="몰닷" policies={policies} main={main} skin={skin} />).container;
         const line = foot.querySelector('[data-slot="dot-line"]')!;
-        expect(dotItems(line)).toEqual(["오후의 식탁", "대표 이수연", "서울 마포구 성미산로 17길 24", "사업자등록번호 105-20-58144", "통신판매업 신고 2026-서울마포-0412", "고객센터 02-123-4567", "이메일 hello@ohu-table.kr", "호스팅 제공 자사닷"]);
+        expect(dotItems(line)).toEqual(["오후의 식탁", "대표 이수연", "서울 마포구 성미산로 17길 24", "사업자등록번호 105-20-58144", "통신판매업 신고 2026-서울마포-0412", "고객센터 02-123-4567", "이메일 hello@ohu-table.kr", "호스팅 제공 몰닷"]);
         expect(line.className).toContain("ez:overflow-hidden");
         expect(line.firstElementChild!.className).toContain("ez:-ml-3");
         expect(line.firstElementChild!.className).toContain("ez:flex-wrap");
@@ -64,14 +64,14 @@ describe("예약 상자 줄 이름의 구분점", () => {
 
 describe("사업자 정보 줄을 항목으로 나눈 바닥글", () => {
   it("상호와 대표는 따로, 대표가 없으면 상호만", () => {
-    const foot = render(<SiteFooter storeName="오후의 식탁" business={{ ...business, ceo_name: null } as never} hosting="자사닷" policies={policies} main="shop" />).container;
+    const foot = render(<SiteFooter storeName="오후의 식탁" business={{ ...business, ceo_name: null } as never} hosting="몰닷" policies={policies} main="shop" />).container;
     expect(dotItems(foot).slice(0, 2)).toEqual(["오후의 식탁", "서울 마포구 성미산로 17길 24"]);
   });
 
   it.each(["quote", "office", "portfolio", "care", "place"])("%s: 줄로 이어 쓰는 바닥글은 이름과 값이 한 항목", (main) => {
     for (const letter of main === "quote" ? (["a"] as const) : (["a", "c"] as const)) {
       const skin = resolveTemplate(main, letter).skin;
-      const foot = render(<SiteFooter storeName="오후의 식탁" business={business as never} hosting="자사닷" policies={policies} main={main} skin={skin} />).container;
+      const foot = render(<SiteFooter storeName="오후의 식탁" business={business as never} hosting="몰닷" policies={policies} main={main} skin={skin} />).container;
       const items = dotItems(foot);
       expect(items, `${main} ${letter}`).toContain("사업자등록번호 105-20-58144");
       expect(items.filter((t) => t.includes(" · ")), `${main} ${letter}`).toEqual([]);
@@ -83,7 +83,7 @@ describe("사업자등록번호 표기", () => {
   const digits = { ...business, registration_no: "1052058144" };
   for (const main of ["shop", "stay", "class", "quote"] as const) {
     it(`${main}: 숫자 10자리는 3-2-5 로 끊고 줄 사이에서 갈리지 않는다`, () => {
-      const foot = render(<SiteFooter storeName="오후의 식탁" business={digits as never} hosting="자사닷" policies={policies} main={main} skin={resolveTemplate(main, "a").skin} />).container;
+      const foot = render(<SiteFooter storeName="오후의 식탁" business={digits as never} hosting="몰닷" policies={policies} main={main} skin={resolveTemplate(main, "a").skin} />).container;
       expect(foot.textContent).toContain("105-20-58144");
       expect(foot.textContent).not.toContain("1052058144");
       if (main !== "quote") expect(dotItems(foot)).toContain("사업자등록번호 105-20-58144");
@@ -94,7 +94,7 @@ describe("사업자등록번호 표기", () => {
     expect(registrationText("105-20-58144")).toBe("105-20-58144");
     expect(registrationText("1052058144")).toBe("105-20-58144");
     expect(registrationText("10520581")).toBe("10520581");
-    expect(businessRows("오후의 식탁", digits as never, "자사닷").find((r) => r.label === "사업자등록번호")?.value).toBe("105-20-58144");
+    expect(businessRows("오후의 식탁", digits as never, "몰닷").find((r) => r.label === "사업자등록번호")?.value).toBe("105-20-58144");
   });
 });
 

@@ -62,9 +62,9 @@ describe.each(letters)("quote %s", (letter) => {
   });
 
   it("puts the business information, customer center and terms in its footer", () => {
-    const foot = render(<SiteFooter storeName="로렘 입숨" business={business} hours="평일 10:00 – 18:00" hosting="자사닷" policies={policies} main="quote" skin={template.skin} sections={template.home.map((s) => s.kind)} />).container;
+    const foot = render(<SiteFooter storeName="로렘 입숨" business={business} hours="평일 10:00 – 18:00" hosting="몰닷" policies={policies} main="quote" skin={template.skin} sections={template.home.map((s) => s.kind)} />).container;
     expect(foot.querySelector('[data-slot="site-footer"]')).not.toHaveAttribute("data-variant", "full");
-    for (const text of [business.registration_no, business.ceo_name, "자사닷", "평일 10:00 – 18:00"]) expect(foot.textContent).toContain(text);
+    for (const text of [business.registration_no, business.ceo_name, "몰닷", "평일 10:00 – 18:00"]) expect(foot.textContent).toContain(text);
     for (const href of ["/cases", "/quote/lookup", "/policy/terms", "/policy/privacy"]) expect(foot.querySelector(`a[href="${href}"]`)).not.toBeNull();
   });
 

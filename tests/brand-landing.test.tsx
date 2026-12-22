@@ -138,7 +138,7 @@ describe("shop home anchors", () => {
       render(
         <>
           <SiteHeader name="로렘 입숨" variant={template.header} main="stay" sections={kinds} home={home} />
-          <SiteFooter storeName="로렘 입숨" business={null} hosting="자사닷" policies={[]} main="stay" skin={template.skin} sections={kinds} home={home} />
+          <SiteFooter storeName="로렘 입숨" business={null} hosting="몰닷" policies={[]} main="stay" skin={template.skin} sections={kinds} home={home} />
         </>,
       ).container;
     const before = [...draw().querySelectorAll("a")].map((a) => a.getAttribute("href"));

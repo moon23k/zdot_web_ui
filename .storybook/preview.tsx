@@ -9,7 +9,7 @@ import handPill from "./themes/hand-pill.json";
 import serifRounded from "./themes/serif-rounded.json";
 
 const themes: Record<string, Design | null> = {
-  zdot: null,
+  malldot: null,
   "bold-square": boldSquare as Design,
   "hand-pill": handPill as Design,
   "serif-rounded": serifRounded as Design,
@@ -32,7 +32,7 @@ const preview: Preview = {
         title: "테마",
         icon: "paintbrush",
         items: [
-          { value: "zdot", title: "ZDOT 기본" },
+          { value: "malldot", title: "MALLDOT 기본" },
           { value: "bold-square", title: "bold-square" },
           { value: "hand-pill", title: "hand-pill" },
           { value: "serif-rounded", title: "serif-rounded" },
@@ -41,7 +41,7 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { theme: "zdot" },
+  initialGlobals: { theme: "malldot" },
   parameters: {
     layout: "fullscreen",
     nextjs: { appDirectory: true },

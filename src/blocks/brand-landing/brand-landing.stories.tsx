@@ -17,7 +17,7 @@ const policies = [
   { key: "privacy", title: "개인정보처리방침" },
 ];
 
-const legal = { storeName: full.name, business, hosting: "자사닷", policies };
+const legal = { storeName: full.name, business, hosting: "몰닷", policies };
 
 export const Default: StoryObj = { render: () => <BrandLanding brand={full} legal={legal} /> };
 
@@ -28,7 +28,7 @@ export const Located: StoryObj = {
 
 export const Bare: StoryObj = {
   name: "이름만",
-  render: () => <BrandLanding brand={bareBrand} legal={{ storeName: bareBrand.name, business: null, hosting: "자사닷", policies }} />,
+  render: () => <BrandLanding brand={bareBrand} legal={{ storeName: bareBrand.name, business: null, hosting: "몰닷", policies }} />,
 };
 
 export const Card: StoryObj = {

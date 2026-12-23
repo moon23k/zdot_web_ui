@@ -131,7 +131,7 @@ function SectionHead({ title, count, more }: { title: string; count?: number; mo
 export function Header({ name, logoUrl, phone, nav, links, menu }: QuoteHeaderProps) {
   return (
     <header data-slot="site-header" className={cn(rule, "ez:border-b ez:bg-surface")}>
-      <div className="ez:mx-auto ez:flex ez:min-h-16 ez:max-w-wrap ez:items-center ez:gap-3 ez:px-page ez:lg:gap-6">
+      <div className="ez:mx-auto ez:flex ez:min-h-16 ez:max-w-wrap ez:items-center ez:gap-2 ez:px-page ez:sm:gap-3 ez:lg:gap-6">
         {menu}
         <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:text-site-counter ez:font-normal ez:text-fg ez:no-underline ez:lg:w-60 ez:lg:shrink-0", focusRing)}>
           <SiteLogo name={name} src={logoUrl} />
@@ -139,7 +139,7 @@ export function Header({ name, logoUrl, phone, nav, links, menu }: QuoteHeaderPr
         <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:flex-1 ez:flex-wrap ez:gap-x-8 ez:gap-y-1 ez:text-site-body ez:max-lg:hidden">
           <QuoteNavLinks items={nav} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)} currentClassName="ez:font-medium ez:text-fg" />
         </nav>
-        <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-6 ez:text-site-body">
+        <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-3 ez:text-site-body ez:sm:gap-6">
           {phone && (
             <a href={`tel:${phone}`} className={cn("ez:inline-flex ez:items-center ez:gap-x-1.5 ez:text-fg ez:no-underline", focusRing)}>
               <Icon name="phone" size="sm" className="ez:sm:hidden" />
@@ -149,7 +149,7 @@ export function Header({ name, logoUrl, phone, nav, links, menu }: QuoteHeaderPr
           <NextLink href={links.lookup.href} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg ez:max-md:hidden", focusRing)}>
             {links.lookup.label}
           </NextLink>
-          <ButtonLink href={links.request.href} variant="outline" className="ez:h-10 ez:min-h-0 ez:px-4.5 ez:text-site-body">
+          <ButtonLink href={links.request.href} variant="outline" className="ez:h-10 ez:min-h-0 ez:px-3 ez:text-site-body ez:sm:px-4.5">
             {links.request.label}
           </ButtonLink>
         </div>

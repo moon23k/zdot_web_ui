@@ -481,11 +481,7 @@ export function List({ view, title, count, crumbs, tabs, sorts, classes, session
         {search && <div className="ez:mt-site-title ez:w-full ez:max-w-130 ez:text-left">{search}</div>}
       </div>
       <div data-slot="catalog-bar" className={cn(line, "ez:mt-4 ez:flex ez:flex-wrap ez:items-center ez:justify-between ez:gap-x-10 ez:border-b ez:text-site-body ez:md:mt-6 ez:md:border-t")}>
-        {schedule ? (
-          <span className="ez:inline-flex ez:min-h-11 ez:items-center ez:text-muted ez:md:min-h-13">
-            {CLASS_TITLE.scheduleShort}&nbsp;<b className="ez:font-medium ez:text-fg">{sessions.length}</b>개
-          </span>
-        ) : tabs.length > 1 ? (
+        {tabs.length > 1 ? (
           <nav aria-label={CLASS_TITLE.kinds} className={cn(line, "ez:flex ez:min-w-0 ez:gap-x-7 ez:overflow-x-auto ez:whitespace-nowrap ez:max-md:w-full ez:max-md:justify-center ez:max-md:border-b")}>
             {tabs.map((t) => (
               <NextLink
@@ -499,6 +495,10 @@ export function List({ view, title, count, crumbs, tabs, sorts, classes, session
               </NextLink>
             ))}
           </nav>
+        ) : schedule ? (
+          <span className="ez:inline-flex ez:min-h-11 ez:items-center ez:text-muted ez:md:min-h-13">
+            {CLASS_TITLE.scheduleShort}&nbsp;<b className="ez:font-medium ez:text-fg">{sessions.length}</b>개
+          </span>
         ) : count != null ? (
           <span className="ez:inline-flex ez:min-h-11 ez:items-center ez:text-muted ez:md:min-h-13">
             {CLASS_TITLE.classes}&nbsp;<b className="ez:font-medium ez:text-fg">{count}</b>개

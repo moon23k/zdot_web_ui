@@ -305,6 +305,7 @@ export const C3List: StoryObj = { name: "클래스 · C3 클래스 목록", rend
 export const C1Sample: StoryObj = { name: "클래스 · C1 예시 수업", render: () => <ClassListPage letter="a" sample /> };
 export const C2Sample: StoryObj = { name: "클래스 · C2 예시 수업", render: () => <ClassListPage letter="b" sample /> };
 export const C3Sample: StoryObj = { name: "클래스 · C3 예시 수업", render: () => <ClassListPage letter="c" sample /> };
+export const C1Schedule: StoryObj = { name: "클래스 · C1 일정 전체", render: () => <ClassListPage letter="a" view="schedule" /> };
 export const C2Schedule: StoryObj = { name: "클래스 · C2 일정 전체", render: () => <ClassListPage letter="b" view="schedule" /> };
 export const T1 = story("stay", "a", "숙박 · T1 에디토리얼형");
 export const T1Banner = story("stay", "a", "숙박 · T1 배너 제목", { title: "겨울 숲속 독채", sub: "계곡 옆 본채와 별채" });

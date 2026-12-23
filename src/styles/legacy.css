@@ -411,6 +411,9 @@
 [data-slot="site-header"] {
   transition: background-color var(--ezd-duration, 200ms) ease;
 }
+[data-slot="header-pin"][data-stuck] [data-slot="site-header"] {
+  background-color: var(--ezd-surface);
+}
 :where(.ez-root) :where([id]) {
   scroll-margin-top: calc(var(--ezd-header, 64px) + 24px);
 }

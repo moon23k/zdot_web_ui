@@ -41,7 +41,10 @@
   --font-weight-title: var(--ezd-display-weight);
   --tracking-brand: var(--ezd-tracking);
 
-  --spacing-gutter: var(--ezd-gutter);
+  --spacing-gutter: var(--ezd-gutter-step);
+  --spacing-row: calc(var(--ezd-gutter-step) * 2);
+  --spacing-row-lg: calc(var(--ezd-gutter-step) * 4);
+  --spacing-gutter-half: calc(var(--ezd-gutter-step) / 2);
   --spacing-section: var(--ezd-section-step);
   --spacing-page: var(--ezd-pad);
 

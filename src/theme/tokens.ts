@@ -263,20 +263,27 @@ const BASE_SECTION = 64;
 
 const BASE_GUTTER = 16;
 
-const SITE_GUTTER = 24;
-
 function siteVars(look?: SiteLook, density?: Design["density"]): Record<string, string> {
-  const section = look?.section ?? SYSTEM_SITE["gallery-section"];
+  const top = SYSTEM_SITE["gallery-section"];
+  const wide = SYSTEM_SITE["gallery-gutter"];
   const spread = density?.section_gap ? density.section_gap / BASE_SECTION : 1;
-  const gutter = density?.grid_gutter ? density.grid_gutter / BASE_GUTTER : 1;
+  const tight = density?.grid_gutter ? density.grid_gutter / BASE_GUTTER : 1;
+  const section = Math.min(Math.round((look?.section ?? top) * spread), top);
+  const gutter = Math.min(Math.round(wide * tight), wide);
+  const step = (value: number, part: number, whole: number) => `${Math.round((value * part) / whole)}px`;
   return {
     "--ezd-wrap": `${SYSTEM_SITE.gallery}px`,
     "--ezd-wrap-home": `${SYSTEM_SITE.gallery}px`,
     "--ezd-pad-home": `${look?.pad ?? SYSTEM_SITE["gallery-pad"]}px`,
-    "--ezd-section-gap": `${Math.round(section * spread)}px`,
+    "--ezd-section-gap": `${section}px`,
+    "--ezd-section-gap-md": step(section, SYSTEM_SITE["gallery-section-tablet"], top),
+    "--ezd-section-gap-sm": step(section, SYSTEM_SITE["gallery-section-mobile"], top),
     "--ezd-control": `${SYSTEM_SITE["gallery-control"]}px`,
     "--ezd-control-sm": `${SYSTEM_SITE["gallery-control-sm"]}px`,
-    "--ezd-gutter": `${Math.round(SITE_GUTTER * gutter)}px`,
+    "--ezd-gutter": `${gutter}px`,
+    "--ezd-gutter-md": step(gutter, SYSTEM_SITE["gallery-gutter-tablet"], wide),
+    "--ezd-gutter-sm": step(gutter, SYSTEM_SITE["gallery-gutter-mobile"], wide),
+    "--ezd-header": `${SYSTEM_SITE["gallery-header"]}px`,
   };
 }
 
@@ -284,6 +291,7 @@ export function designVars(design: Design | null | undefined, site?: boolean | S
   const d = design ?? {};
   const color = { ...FALLBACK, ...(d.color ?? {}) };
   const ratio = (d.imagery?.photo_ratio ?? "1:1").replace(":", " / ");
+  const flat = Math.min(d.density?.section_gap ?? SYSTEM_SITE["gallery-section"], SYSTEM_SITE["gallery-section"]);
   const styles = d.font?.styles;
   const ink = inkOf(color.text, color.surface);
   return {
@@ -306,12 +314,17 @@ export function designVars(design: Design | null | undefined, site?: boolean | S
     "--ezd-button-radius": buttonRadius(d),
     "--ezd-chip-radius": chipRadius(d),
     "--ezd-line": `${d.shape?.line ?? 0}px`,
-    "--ezd-section-gap": `${Math.min(d.density?.section_gap ?? SYSTEM_SITE["gallery-section"], SYSTEM_SITE["gallery-section"])}px`,
+    "--ezd-section-gap": `${flat}px`,
+    "--ezd-section-gap-md": `${flat}px`,
+    "--ezd-section-gap-sm": `${Math.round(flat * 0.75)}px`,
     "--ezd-pad": "16px",
     "--ezd-pad-home": `${SYSTEM_SITE.pad}px`,
     "--ezd-wrap": `${SYSTEM_SITE["content-narrow"]}px`,
     "--ezd-wrap-home": `${SYSTEM_SITE.content + SYSTEM_SITE.pad * 2}px`,
     "--ezd-gutter": `${d.density?.grid_gutter ?? 20}px`,
+    "--ezd-gutter-md": `${d.density?.grid_gutter ?? 20}px`,
+    "--ezd-gutter-sm": `${d.density?.grid_gutter ?? 20}px`,
+    "--ezd-header": `${SYSTEM_SITE["gallery-header"]}px`,
     "--ezd-font-display": family(d.font?.display),
     "--ezd-font-body": family(d.font?.body),
     "--ezd-font-figure": SYSTEM_FONT,

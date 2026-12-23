@@ -102,7 +102,7 @@ describe.each(letters)("stay %s", (letter) => {
     expect(design.color?.accent).toBeUndefined();
     const vars = designVars(design, template.look);
     expect(vars["--ezd-foot"]).toBe("transparent");
-    expect(vars["--ezd-section-gap"]).toBe(`${resolveTemplate("shop", letter).look.section}px`);
+    expect(vars["--ezd-section-gap"]).toBe(`${Math.min(resolveTemplate("shop", letter).look.section ?? 120, 120)}px`);
     expect(template.skin).toBe(resolveTemplate("shop", letter).skin);
   });
 

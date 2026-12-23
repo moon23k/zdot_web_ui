@@ -41,7 +41,7 @@ export function BookingFrame({ action, main, card, bar }: { action: string; main
         {bar && (
           <div
             data-slot="booking-bar"
-            className="ez:sticky ez:bottom-0 ez:z-40 ez:mx-[calc(50%-50vw)] ez:mt-10 ez:flex ez:items-center ez:justify-between ez:gap-4 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:bg-surface ez:px-page ez:pt-3 ez:pb-[max(0.75rem,env(safe-area-inset-bottom))] ez:lg:hidden"
+            className="ez:fixed ez:inset-x-0 ez:bottom-0 ez:z-40 ez:flex ez:items-center ez:justify-between ez:gap-4 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:bg-surface ez:px-page ez:pt-3 ez:pb-[max(0.75rem,env(safe-area-inset-bottom))] ez:lg:hidden"
           >
             {bar.amount ? <Amount amount={bar.amount} unit={bar.unit} /> : <span />}
             <Button type="button" aria-haspopup="dialog" className="ez:w-1/2 ez:shrink-0" onClick={() => setOpen(true)}>
@@ -54,7 +54,7 @@ export function BookingFrame({ action, main, card, bar }: { action: string; main
       {!sheet && (
         <aside
           data-slot="booking-card"
-          className={cn("ez:grid ez:gap-6 ez:rounded-md ez:border ez:border-solid ez:border-site-line ez:bg-surface ez:p-6 ez:lg:sticky ez:lg:top-8 ez:lg:p-8", bar && "ez:max-lg:hidden")}
+          className={cn("ez:grid ez:gap-6 ez:rounded-md ez:border ez:border-solid ez:border-site-line ez:bg-surface ez:p-6 ez:lg:sticky ez:lg:top-22 ez:lg:p-8", bar && "ez:max-lg:hidden")}
         >
           {card}
         </aside>

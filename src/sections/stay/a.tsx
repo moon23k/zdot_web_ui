@@ -54,11 +54,12 @@ function Foot({ href, label = STAY_TITLE.more }: { href: string; label?: string 
 
 const body = "ez:mt-site-title";
 
-export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
+export function Header({ name, logoUrl, nav, links, menu }: StayHeaderProps) {
   return (
     <header data-slot="site-header" data-variant="float" className="ez:bg-surface">
       <div className={cn(line, "ez:border-b")}>
-        <FoldRow fit={`${name}|${nav.map((n) => n.label).join("|")}`} className="ez:group ez:mx-auto ez:grid ez:min-h-16 ez:max-w-wrap ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-6 ez:px-page ez:lg:min-h-22 ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ez:lg:data-fold:grid-cols-[minmax(0,1fr)_auto] ez:lg:data-fold:gap-y-0 ez:lg:data-fold:py-2">
+        <FoldRow fit={`${name}|${nav.map((n) => n.label).join("|")}`} className="ez:group ez:mx-auto ez:grid ez:min-h-16 ez:max-w-wrap ez:grid-cols-[auto_minmax(0,1fr)_auto] ez:items-center ez:gap-x-3 ez:px-page ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ez:lg:gap-x-6 ez:lg:data-fold:grid-cols-[minmax(0,1fr)_auto] ez:lg:data-fold:gap-y-0 ez:lg:data-fold:py-2">
+          {menu ?? <span className="ez:lg:hidden" />}
           <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-8 ez:overflow-hidden ez:whitespace-nowrap ez:text-site-body ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:col-span-full ez:group-data-fold:flex-wrap">
             <StayNavLinks items={nav} className="ez:py-2 ez:text-fg ez:no-underline" currentClassName="ez:font-medium" />
           </nav>
@@ -106,7 +107,7 @@ export function Hero({ data }: SectionProps<"hero">) {
       {title && (
         <div className="ez:absolute ez:inset-x-0 ez:bottom-12 ez:mx-auto ez:max-w-wrap ez:px-page ez:lg:bottom-28">
           <div className="ez:flex ez:flex-col ez:items-start ez:gap-5 ez:text-fg">
-            <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:max-w-4xl ez:font-display ez:text-site-page ez:text-balance ez:lg:text-site-display-lg">{title}</h1>
+            <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:max-w-4xl ez:font-display ez:text-site-page-sm ez:text-balance ez:md:text-site-page ez:lg:text-site-display-lg">{title}</h1>
             {sub && (
               <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:max-w-xl ez:text-site-body">
                 {sub}
@@ -362,7 +363,7 @@ function BlankRow({ index }: { index: number }) {
   );
 }
 
-const rows = "ez:flex ez:flex-col ez:gap-20 ez:lg:gap-24";
+const rows = "ez:flex ez:flex-col ez:gap-row-lg";
 
 export function Rooms({ data }: SectionProps<"room_list">) {
   const views = (data.rooms ?? []).slice(0, 2).map(roomView);
@@ -589,11 +590,11 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
           </>
         )}
       </div>
-      <div className="ez:mt-10 ez:-mx-3 ez:flex ez:flex-wrap ez:justify-center ez:gap-y-10 ez:lg:mt-12">
+      <div className="ez:mt-10 ez:-mx-gutter-half ez:flex ez:flex-wrap ez:justify-center ez:gap-y-row ez:lg:mt-12">
         {items.length
           ? items.map((r, i) => {
               return (
-                <div key={`${r.name}-${i}`} className="ez:w-full ez:px-3 ez:md:w-1/3">
+                <div key={`${r.name}-${i}`} className="ez:w-full ez:px-gutter-half ez:md:w-1/3">
                   <article className={cn(line, "ez:grid ez:content-start ez:gap-5 ez:border-t ez:pt-8")}>
                     <StarRow rating={r.rating} className="ez:text-muted" />
                     <p data-el="body" data-script={scriptOf(r.body)} className="ez:m-0 ez:line-clamp-4 ez:min-h-[4lh] ez:text-site-item ez:font-normal ez:leading-relaxed">{r.body}</p>
@@ -604,7 +605,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
               );
             })
           : [0, 1, 2].map((i) => (
-              <div key={i} className="ez:w-full ez:px-3 ez:md:w-1/3">
+              <div key={i} className="ez:w-full ez:px-gutter-half ez:md:w-1/3">
                 <div aria-hidden="true" className={cn(line, "ez:grid ez:content-start ez:gap-5 ez:border-t ez:pt-8")}>
                   <BlankStars />
                   <Lines className="ez:text-site-item" />
@@ -705,7 +706,7 @@ function Condition({ search }: { search: StayListProps["search"] }) {
     <StayForm
       initial={search}
       max={search.max}
-      className="ez:mt-8 ez:flex ez:flex-wrap ez:items-center ez:justify-center ez:gap-x-5 ez:gap-y-2 ez:text-site-body ez:text-fg ez:lg:mt-10"
+      className="ez:mt-4 ez:flex ez:flex-wrap ez:items-center ez:justify-center ez:gap-x-5 ez:gap-y-2 ez:text-site-body ez:text-fg ez:md:mt-6"
     >
       <span className="ez:inline-flex ez:items-center ez:gap-3">
         <Icon name="calendar" className="ez:text-muted" />
@@ -794,16 +795,18 @@ export function List({ title, count, crumbs, search, rooms, peak }: StayListProp
   const views = rooms.map(roomView);
   const dates = stayDates(search.check_in, search.check_out);
   return (
-    <div data-slot="stay-rooms" className="ez:grid ez:grid-cols-1 ez:pb-8 ez:text-fg ez:lg:pb-16">
-      <div className="ez:grid ez:justify-items-center ez:pt-8 ez:text-center ez:lg:pt-16">
-        <Crumbs items={crumbs} />
-        <h1 data-el="title" className="ez:m-0 ez:mt-5 ez:font-display ez:text-site-page-sm ez:lg:mt-6 ez:lg:text-site-display-md">
+    <div data-slot="stay-rooms" className="ez:grid ez:grid-cols-1 ez:text-fg">
+      <div className="ez:grid ez:justify-items-center ez:text-center">
+        <div className="ez:max-md:hidden">
+          <Crumbs items={crumbs} />
+        </div>
+        <h1 data-el="title" className="ez:m-0 ez:font-display ez:text-site-page-sm ez:md:mt-3 ez:lg:text-site-display-md">
           {title}
           <span className="ez:ml-3 ez:align-super ez:font-body ez:text-site-body ez:font-normal ez:text-muted">{count}</span>
         </h1>
         <Condition search={search} />
       </div>
-      <div className={cn(line, rows, "ez:mt-12 ez:border-t ez:pt-12 ez:lg:mt-20 ez:lg:pt-20")}>
+      <div className={cn(line, rows, "ez:mt-4 ez:border-t ez:pt-8 ez:md:mt-6 ez:lg:pt-12")}>
         {views.map((v, i) => (
           <RoomRow key={v.id} v={v} index={i} list dates={dates} />
         ))}

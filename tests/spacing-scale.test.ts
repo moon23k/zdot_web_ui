@@ -5,7 +5,7 @@ import allow from "./spacing-allow.json";
 
 const ROOT = resolve("src");
 const DIRS = ["sections", "blocks", "details", "components"];
-const SCALE = new Set(["0", "px", "1", "2", "3", "4", "5", "6", "8", "10", "12", "16", "20", "24", "section", "auto", "gutter"]);
+const SCALE = new Set(["0", "px", "1", "2", "3", "4", "5", "6", "8", "10", "12", "16", "20", "24", "section", "auto", "gutter", "row", "row-lg"]);
 const CLASS = /ez:(?:[\w\-[\]=>+:()&*.@]+:)?-?(?:mt|mb|my|pt|pb|py|gap-y|gap(?!-x)|space-y)-(\[[^\]\s]+\]|site-[a-z]+|[\w.]+)/g;
 
 function files(dir: string): string[] {

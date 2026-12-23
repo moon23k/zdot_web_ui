@@ -12,6 +12,7 @@ export type ShopHeaderProps = {
   logoUrl?: string | null;
   cartCount?: number;
   signedIn?: boolean;
+  menu?: ReactNode;
   categories: NavCategory[];
   nav: { all: ShopNavItem; fresh: ShopNavItem; best: ShopNavItem; categories: ShopNavItem[] };
   links: { search: string; account: ShopNavItem; likes: string; cart: string };

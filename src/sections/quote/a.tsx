@@ -19,7 +19,7 @@ import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 
-const ruled = cn(rule, "ez:border-t ez:pt-section");
+const ruled = cn(rule, "ez:border-t ez:pt-[calc(var(--ezd-section-step)/2)] ez:[[data-section]+[data-section]>&]:-mt-[calc(var(--ezd-section-step)/2)]");
 
 const heading = "ez:m-0 ez:font-display ez:text-site-section ez:text-fg ez:lg:text-site-figure-lg";
 
@@ -128,10 +128,11 @@ function SectionHead({ title, count, more }: { title: string; count?: number; mo
   );
 }
 
-export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
+export function Header({ name, logoUrl, phone, nav, links, menu }: QuoteHeaderProps) {
   return (
     <header data-slot="site-header" className={cn(rule, "ez:border-b ez:bg-surface")}>
-      <div className="ez:mx-auto ez:flex ez:min-h-16 ez:max-w-wrap ez:items-center ez:gap-6 ez:px-page ez:lg:min-h-18">
+      <div className="ez:mx-auto ez:flex ez:min-h-16 ez:max-w-wrap ez:items-center ez:gap-3 ez:px-page ez:lg:gap-6">
+        {menu}
         <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:text-site-counter ez:font-normal ez:text-fg ez:no-underline ez:lg:w-60 ez:lg:shrink-0", focusRing)}>
           <SiteLogo name={name} src={logoUrl} />
         </NextLink>
@@ -292,11 +293,11 @@ export function Cases({ data }: SectionProps<"case_grid">) {
     <section data-slot="case-grid" id="cases" data-blank={all.length ? undefined : ""} className="ez:grid ez:grid-cols-1 ez:gap-site-title ez:text-fg">
       <SectionHead title={QUOTE_TITLE.cases} count={all.length} more={all.length > 0} />
       <div className="ez:grid">
-        <div className={cn(rule, works.length && "ez:border-b ez:pb-16 ez:lg:pb-20")}>
+        <div className={cn(rule, works.length && "ez:border-b ez:pb-row")}>
           <Record c={record} />
         </div>
         {works.length > 0 && (
-          <div className="ez:grid ez:grid-cols-2 ez:gap-x-4 ez:gap-y-12 ez:pt-16 ez:md:gap-x-10 ez:md:gap-y-16 ez:lg:pt-20">
+          <div className="ez:grid ez:grid-cols-1 ez:gap-x-gutter ez:gap-y-row ez:pt-row ez:md:grid-cols-2">
             {works.map((c, i) => (
               <Work key={c?.id ?? i} c={c} />
             ))}
@@ -595,7 +596,7 @@ export function Footer({ storeName, phone, hours, business, nav, guide, account,
 function ListRow({ c }: { c: Case }) {
   const view = caseView(c);
   return (
-    <li data-slot="case-item" className={cn(rule, "ez:grid ez:gap-8 ez:border-b ez:py-10 ez:md:grid-cols-[minmax(0,7fr)_minmax(0,8fr)] ez:md:gap-16 ez:md:py-12")}>
+    <li data-slot="case-item" className={cn(rule, "ez:grid ez:gap-6 ez:border-b ez:py-6 ez:md:grid-cols-[minmax(0,7fr)_minmax(0,8fr)] ez:md:gap-10 ez:md:py-10 ez:lg:gap-16 ez:lg:py-12")}>
       <NextLink href={view.href} tabIndex={-1} aria-hidden="true" className="ez:block">
         <Pic src={view.image} ratio={3 / 2} />
       </NextLink>
@@ -613,13 +614,13 @@ function ListRow({ c }: { c: Case }) {
 
 export function List({ title, count, tabs, cases, request, storeName }: QuoteListProps) {
   return (
-    <div data-slot="quote-cases" className="ez:grid ez:pt-8 ez:text-fg ez:lg:pt-16">
-      <h1 data-el="title" className="ez:m-0 ez:font-display ez:text-site-name ez:text-fg ez:md:text-site-display-md">
+    <div data-slot="quote-cases" className="ez:grid ez:text-fg">
+      <h1 data-el="title" className="ez:m-0 ez:font-display ez:text-site-name ez:text-fg ez:lg:text-site-display-md">
         {title}
         <span className="ez:ml-3.5 ez:font-body ez:text-site-heading ez:text-muted">{count}</span>
       </h1>
       {tabs.length > 1 && (
-        <nav aria-label={QUOTE_TITLE.category} className="ez:mt-10 ez:flex ez:flex-wrap ez:gap-x-9 ez:gap-y-3 ez:pb-4 ez:lg:mt-12">
+        <nav aria-label={QUOTE_TITLE.category} className="ez:mt-6 ez:flex ez:flex-wrap ez:gap-x-9 ez:gap-y-3 ez:pb-4 ez:lg:mt-8">
           {tabs.map((t) => (
             <NextLink
               key={t.href}
@@ -633,12 +634,12 @@ export function List({ title, count, tabs, cases, request, storeName }: QuoteLis
           ))}
         </nav>
       )}
-      <ul className={cn(rule, "ez:m-0 ez:list-none ez:border-t ez:p-0", tabs.length > 1 ? "" : "ez:mt-10 ez:lg:mt-12")}>
+      <ul className={cn(rule, "ez:m-0 ez:list-none ez:border-t ez:p-0", tabs.length > 1 ? "" : "ez:mt-6 ez:lg:mt-8")}>
         {cases.map((c) => (
           <ListRow key={c.id} c={c} />
         ))}
       </ul>
-      <section data-slot="quote-starter" id="request" data-blank={starterState(request) === "blank" ? "" : undefined} className="ez:mt-20 ez:lg:mt-24">
+      <section data-slot="quote-starter" id="request" data-blank={starterState(request) === "blank" ? "" : undefined} className="ez:mt-section">
         <RequestBox data={request} storeName={storeName} compact />
       </section>
     </div>

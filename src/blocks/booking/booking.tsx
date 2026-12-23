@@ -80,7 +80,7 @@ export function BookingHead({ tag, title, rating, facts }: { tag?: string | null
           </span>
         )}
         <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-4">
-          <h1 data-script={scriptOf(title)} className="ez:m-0 ez:text-site-page ez:lg:text-site-display-md">{title}</h1>
+          <h1 data-script={scriptOf(title)} className="ez:m-0 ez:text-site-page-sm ez:lg:text-site-display-md">{title}</h1>
           {rating && rating.count > 0 && (
             <a href="#reviews" className="ez:flex ez:items-center ez:gap-2 ez:pb-2 ez:text-site-small ez:text-fg ez:no-underline">
               <svg viewBox="0 0 24 24" aria-hidden="true" data-star="on" className="ez:size-3.25 ez:text-primary">

@@ -16,7 +16,7 @@
   line-height: 1rem;
   letter-spacing: 0.32em;
 }
-.ez-root:has(> .ez-main [data-slot="brand-landing"]) > [data-slot="site-header"] {
+.ez-root:has(> .ez-main [data-slot="brand-landing"]) > :is([data-slot="site-header"], [data-slot="header-pin"]) {
   display: none;
 }
 .ez-root:has(> .ez-main [data-slot="brand-landing"]) > .ez-main {

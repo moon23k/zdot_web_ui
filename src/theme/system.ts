@@ -72,7 +72,13 @@ export const SYSTEM_SITE = {
   "gallery-pad": 80,
   "gallery-section": 120,
   "gallery-control": 52,
-  "gallery-control-sm": 40
+  "gallery-control-sm": 40,
+  "gallery-section-tablet": 80,
+  "gallery-section-mobile": 56,
+  "gallery-gutter": 24,
+  "gallery-gutter-tablet": 16,
+  "gallery-gutter-mobile": 12,
+  "gallery-header": 64
 };
 
 export const SYSTEM_BLANK = {

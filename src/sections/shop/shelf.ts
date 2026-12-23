@@ -21,7 +21,7 @@ export type Shelf = { [K in keyof ShelfSetting]-?: NonNullable<ShelfSetting[K]> 
 const BASE = { show_discount: true, show_list_price: true, show_sold_out: true, sort: "recent" } as const;
 
 export const SHELF_DEFAULTS: Record<ShopSkin, Shelf> = {
-  editorial: { ...BASE, cols_web: 3, cols_mobile: 2, ratio: "4:5" },
+  editorial: { ...BASE, cols_web: 4, cols_mobile: 2, ratio: "4:5" },
   catalog: { ...BASE, cols_web: 4, cols_mobile: 2, ratio: "1:1" },
   showroom: { ...BASE, cols_web: 3, cols_mobile: 2, ratio: "1:1" },
   aurora: { ...BASE, cols_web: 4, cols_mobile: 2, ratio: "4:5" },

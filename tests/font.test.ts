@@ -105,7 +105,9 @@ describe("브랜드 분위기 값", () => {
     const calm = designVars(applyTemplate({ ...round, density: { section_gap: 88, grid_gutter: 22 } }, shop), shop?.look);
     const busy = designVars(applyTemplate(round, shop), shop?.look);
     expect(parseInt(calm["--ezd-section-gap"]!)).toBeGreaterThan(parseInt(busy["--ezd-section-gap"]!));
-    expect(calm["--ezd-gutter"]).toBe("33px");
+    expect(calm["--ezd-gutter"]).toBe("24px");
+    expect(calm["--ezd-gutter-md"]).toBe("16px");
+    expect(calm["--ezd-gutter-sm"]).toBe("12px");
     expect(busy["--ezd-gutter"]).toBe("18px");
   });
 

@@ -11,6 +11,7 @@ export type ClassHeaderProps = {
   name: string;
   logoUrl?: string | null;
   signedIn?: boolean;
+  menu?: ReactNode;
   nav: { classes: ClassNavItem; kinds: ClassNavItem[]; anchors: ClassNavItem[] };
   links: { search: string; orders: ClassNavItem; account: ClassNavItem };
 };

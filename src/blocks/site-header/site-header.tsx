@@ -12,6 +12,7 @@ import type { HeaderVariant, ShopSkin } from "../../templates/types";
 import { cn } from "../../utils/cn";
 import { wordmark } from "../../utils/styles";
 import { LiveNavLinks, NavLinks, type NavCategory } from "./header-nav";
+import { HeaderMenu, HeaderPin, type MenuItem } from "./header-pin";
 import { PathSwitch } from "./path-switch";
 import { SiteLogo } from "./site-logo";
 import { scriptOf } from "../../utils/writing";
@@ -110,21 +111,33 @@ export function SiteHeader({
       )}
     </div>
   );
+  const shopMenu = shopNav(categories ?? []);
+  const classMenu = homeAnchors(classNav(sections, categories), home);
+  const items: MenuItem[] = shop
+    ? [shopMenu.all, shopMenu.fresh, shopMenu.best, ...shopMenu.categories]
+    : main === "stay"
+      ? homeAnchors(stayNav(sections), home)
+      : main === "class"
+        ? [classMenu.classes, ...classMenu.anchors]
+        : main === "quote"
+          ? homeAnchors(quoteNav(sections), home)
+          : [];
+  const menu = <HeaderMenu items={items} more={main === "quote" ? [quoteLinks(signedIn).lookup] : []} />;
   const Skin = (shop && bySkin(SHOP_DESIGNS, variant)?.Header) || null;
-  const row = "ez:mx-auto ez:grid ez:max-w-wrap ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-3 ez:px-page ez:py-2 ez:min-h-16 ez:lg:min-h-20";
+  const row = "ez:mx-auto ez:grid ez:max-w-wrap ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-3 ez:px-page ez:py-2 ez:min-h-16";
   const split = variant === "dark" || variant === "band";
   const StaySkin = (main === "stay" && bySkin(STAY_DESIGNS, variant)?.Header) || null;
   const ClassSkin = (main === "class" && bySkin(CLASS_DESIGNS, variant)?.Header) || null;
   const QuoteSkin = (main === "quote" && bySkin(QUOTE_DESIGNS, variant)?.Header) || null;
   const LandingSkin = landingDesign(main, variant)?.Header ?? null;
   const full = Skin ? (
-    <Skin name={name} logoUrl={logoUrl} cartCount={cartCount} signedIn={signedIn} categories={categories ?? []} nav={shopNav(categories ?? [])} links={shopLinks(signedIn)} />
+    <Skin name={name} logoUrl={logoUrl} cartCount={cartCount} signedIn={signedIn} categories={categories ?? []} nav={shopNav(categories ?? [])} links={shopLinks(signedIn)} menu={menu} />
   ) : StaySkin ? (
-    <StaySkin name={name} logoUrl={logoUrl} signedIn={signedIn} nav={homeAnchors(stayNav(sections), home)} links={homeAnchors(stayLinks(signedIn), home)} />
+    <StaySkin name={name} logoUrl={logoUrl} signedIn={signedIn} nav={homeAnchors(stayNav(sections), home)} links={homeAnchors(stayLinks(signedIn), home)} menu={menu} />
   ) : ClassSkin ? (
-    <ClassSkin name={name} logoUrl={logoUrl} signedIn={signedIn} nav={homeAnchors(classNav(sections, categories), home)} links={homeAnchors(classLinks(signedIn), home)} />
+    <ClassSkin name={name} logoUrl={logoUrl} signedIn={signedIn} nav={homeAnchors(classNav(sections, categories), home)} links={homeAnchors(classLinks(signedIn), home)} menu={menu} />
   ) : QuoteSkin ? (
-    <QuoteSkin name={name} logoUrl={logoUrl} signedIn={signedIn} phone={phone ?? null} nav={homeAnchors(quoteNav(sections), home)} links={homeAnchors(quoteLinks(signedIn), home)} />
+    <QuoteSkin name={name} logoUrl={logoUrl} signedIn={signedIn} phone={phone ?? null} nav={homeAnchors(quoteNav(sections), home)} links={homeAnchors(quoteLinks(signedIn), home)} menu={menu} />
   ) : LandingSkin ? (
     <LandingSkin name={name} logoUrl={logoUrl} phone={phone ?? null} address={address ?? null} nav={homeAnchors(LANDINGS[main].nav(sections, variant as ShopSkin), home)} links={landingLinks(links)} />
   ) : variant === "center" ? (
@@ -168,19 +181,29 @@ export function SiteHeader({
     );
   const login = (
     <header data-slot="site-header" data-variant="login" className="ez:bg-surface">
-      <div className="ez:mx-auto ez:flex ez:max-w-wrap ez:items-center ez:justify-between ez:gap-3 ez:px-page ez:py-2 ez:min-h-16 ez:lg:min-h-20">
+      <div className="ez:mx-auto ez:flex ez:max-w-wrap ez:items-center ez:justify-between ez:gap-3 ez:px-page ez:py-2 ez:min-h-16">
         <Logo name={name} logoUrl={logoUrl} />
         <IconLink href="/" icon="x" label="닫기" />
       </div>
     </header>
   );
-  if (!shop) return <PathSwitch prefix="/login" match={login} rest={full} />;
+  if (!shop) {
+    return (
+      <HeaderPin>
+        <PathSwitch prefix="/login" match={login} rest={full} />
+      </HeaderPin>
+    );
+  }
   const compact = (
     <header data-slot="site-header" data-variant="checkout" className="ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:bg-surface">
-      <div className="ez:mx-auto ez:flex ez:max-w-wrap ez:items-center ez:px-page ez:py-2 ez:min-h-16 ez:lg:min-h-20">
+      <div className="ez:mx-auto ez:flex ez:max-w-wrap ez:items-center ez:px-page ez:py-2 ez:min-h-16">
         <Logo name={name} logoUrl={logoUrl} />
       </div>
     </header>
   );
-  return <PathSwitch prefix="/login" match={login} rest={<PathSwitch prefix="/checkout" match={compact} rest={full} />} />;
+  return (
+    <HeaderPin>
+      <PathSwitch prefix="/login" match={login} rest={<PathSwitch prefix="/checkout" match={compact} rest={full} />} />
+    </HeaderPin>
+  );
 }

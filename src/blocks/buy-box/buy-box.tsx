@@ -15,6 +15,9 @@ import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { iconStroke } from "../../components/icon/icon";
 
+const bar =
+  "ez:flex ez:gap-2 ez:max-md:fixed ez:max-md:inset-x-0 ez:max-md:bottom-0 ez:max-md:z-40 ez:max-md:border-0 ez:max-md:border-t ez:max-md:border-solid ez:max-md:border-site-line ez:max-md:bg-surface ez:max-md:px-page ez:max-md:pt-3 ez:max-md:pb-[max(0.75rem,env(safe-area-inset-bottom))] ez:md:max-lg:flex-wrap";
+
 const bell = (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={iconStroke(16)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
@@ -130,7 +133,7 @@ export function BuyBox({
           구매 불가
         </Button>
       ) : soldOut ? (
-        <div className="ez:flex ez:gap-2">
+        <div data-slot={restockAction ? "buy-bar" : undefined} className={restockAction ? bar : "ez:flex ez:gap-2"}>
           {restockAction ? (
             <Button type="submit" variant="outline" formAction={restockAction} className="ez:flex-1">
               {bell}
@@ -165,16 +168,16 @@ export function BuyBox({
             {product.non_returnable && <Status icon="ban">교환·반품 불가</Status>}
           </div>
           {state.error && <Notice tone="error">{state.error}</Notice>}
-          <div className="ez:flex ez:gap-2">
+          <div data-slot="buy-bar" className={bar}>
             <Button type="submit" variant="outline" disabled={blocked || pending} className="ez:flex-1">
               장바구니
             </Button>
             {blocked ? (
-              <Button disabled className="ez:flex-1">
+              <Button disabled className="ez:flex-1 ez:md:max-lg:order-first ez:md:max-lg:basis-full">
                 바로 구매
               </Button>
             ) : (
-              <ButtonLink href={`${checkoutPath}?item=${encodeURIComponent(variantId)}&qty=${quantity}`} className="ez:flex-1">
+              <ButtonLink href={`${checkoutPath}?item=${encodeURIComponent(variantId)}&qty=${quantity}`} className="ez:flex-1 ez:md:max-lg:order-first ez:md:max-lg:basis-full">
                 바로 구매
               </ButtonLink>
             )}

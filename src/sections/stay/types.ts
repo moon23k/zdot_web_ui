@@ -12,6 +12,7 @@ export type StayHeaderProps = {
   name: string;
   logoUrl?: string | null;
   signedIn?: boolean;
+  menu?: ReactNode;
   nav: StayNavItem[];
   links: { account: StayNavItem; book: StayNavItem };
 };

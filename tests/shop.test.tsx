@@ -86,7 +86,7 @@ describe.each(letters)("shop %s", (letter) => {
     const vars = designVars(design, template.look);
     expect(vars["--ezd-foot"]).toBe("transparent");
     expect(vars["--ez-color-tile-2"]).toBe(design.color?.surface_alt);
-    expect(vars["--ezd-section-gap"]).toBe(`${template.look.section}px`);
+    expect(vars["--ezd-section-gap"]).toBe(`${Math.min(template.look.section ?? 120, 120)}px`);
   });
 });
 

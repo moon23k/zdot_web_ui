@@ -10,6 +10,7 @@ export type QuoteHeaderProps = {
   name: string;
   logoUrl?: string | null;
   signedIn?: boolean;
+  menu?: ReactNode;
   phone: string | null;
   nav: QuoteNavItem[];
   links: { lookup: QuoteNavItem; request: QuoteNavItem; account: QuoteNavItem };

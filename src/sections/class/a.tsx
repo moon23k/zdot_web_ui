@@ -28,9 +28,9 @@ const link = cn(textLink, "ez:font-normal ez:text-site-body");
 
 const body = "ez:mt-site-title";
 
-const row = "ez:-mx-3 ez:flex ez:flex-wrap ez:justify-center ez:gap-y-12 ez:lg:gap-y-16";
+const row = "ez:-mx-gutter-half ez:flex ez:flex-wrap ez:justify-center ez:gap-y-row";
 
-const cell = cn(ROW_ITEM[3], "ez:px-3");
+const cell = cn(ROW_ITEM[3], "ez:px-gutter-half");
 
 function Head({ title, align = "center" }: { title: string; align?: "center" | "start" }) {
   return (
@@ -66,7 +66,7 @@ function Card({ c, preload, tags }: { c: ClassCard; preload?: boolean; tags: boo
       <Photo src={c.image} alt={c.name} preload={preload} sizes="(max-width: 768px) 50vw, 440px" className="ez:aspect-[4/5]" />
       <span className="ez:grid ez:justify-items-center ez:pt-5 ez:text-center ez:lg:pt-6">
         {tags && <span className="ez:mb-3 ez:block ez:h-4 ez:text-site-small ez:leading-none ez:text-muted">{labels}</span>}
-        <span data-script={scriptOf(c.name)} className="ez:name-2 ez:text-site-item ez:font-normal ez:underline-offset-4 ez:group-hover:underline">{c.name}</span>
+        <span data-script={scriptOf(c.name)} className="ez:name-2 ez:text-site-body ez:font-normal ez:underline-offset-4 ez:group-hover:underline ez:lg:text-site-item">{c.name}</span>
         {detail && <span data-script={scriptOf(detail)} className="ez:mt-site-text ez:text-site-body ez:text-muted">{detail}</span>}
         {c.price && <span className="ez:mt-site-text ez:text-site-body"><Won value={c.price} /></span>}
         {c.next && <span data-script={scriptOf(c.next)} className="ez:mt-site-text ez:text-site-body ez:text-muted">{c.next}</span>}
@@ -168,11 +168,12 @@ function Rows({ sessions }: { sessions: Session[] }) {
   );
 }
 
-export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
+export function Header({ name, logoUrl, nav, links, menu }: ClassHeaderProps) {
   return (
     <header data-slot="site-header" data-variant="float" className="ez:bg-surface">
       <div className={cn(line, "ez:border-b")}>
-        <FoldRow fit={`${name}|${[nav.classes, ...nav.anchors].map((n) => n.label).join("|")}`} className="ez:group ez:mx-auto ez:grid ez:min-h-16 ez:max-w-wrap ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-6 ez:px-page ez:lg:min-h-22 ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ez:lg:data-fold:grid-cols-[minmax(0,1fr)_auto] ez:lg:data-fold:gap-y-0 ez:lg:data-fold:py-2">
+        <FoldRow fit={`${name}|${[nav.classes, ...nav.anchors].map((n) => n.label).join("|")}`} className="ez:group ez:mx-auto ez:grid ez:min-h-16 ez:max-w-wrap ez:grid-cols-[auto_minmax(0,1fr)_auto] ez:items-center ez:gap-x-3 ez:px-page ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ez:lg:gap-x-6 ez:lg:data-fold:grid-cols-[minmax(0,1fr)_auto] ez:lg:data-fold:gap-y-0 ez:lg:data-fold:py-2">
+          {menu ?? <span className="ez:lg:hidden" />}
           <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-8 ez:overflow-hidden ez:whitespace-nowrap ez:text-site-body ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:col-span-full ez:group-data-fold:flex-wrap">
             <ClassNavLinks items={[nav.classes, ...nav.anchors]} className="ez:py-2 ez:text-fg ez:no-underline" currentClassName="ez:font-medium" />
           </nav>
@@ -220,7 +221,7 @@ export function Hero({ data }: SectionProps<"hero">) {
       {title && (
         <div className="ez:absolute ez:inset-x-0 ez:bottom-12 ez:mx-auto ez:max-w-wrap ez:px-page ez:lg:bottom-37.5">
           <div className="ez:flex ez:flex-col ez:items-start ez:gap-5 ez:text-fg ez:lg:gap-8">
-            <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:max-w-4xl ez:font-display ez:text-site-page ez:text-balance ez:lg:text-site-display-lg">{title}</h1>
+            <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:max-w-4xl ez:font-display ez:text-site-page-sm ez:text-balance ez:md:text-site-page ez:lg:text-site-display-lg">{title}</h1>
             {sub && (
               <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:max-w-xl ez:text-site-body">
                 {sub}
@@ -472,46 +473,47 @@ export function List({ view, title, count, crumbs, tabs, sorts, classes, session
   const tags = tagged(classes);
   return (
     <div data-slot="class-catalog" data-view={view} className="ez:grid ez:grid-cols-1 ez:text-fg">
-      <div className="ez:grid ez:justify-items-center ez:pt-8 ez:text-center ez:lg:pt-16">
-        <Crumbs items={crumbs} />
-        <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:mt-5 ez:font-display ez:text-site-page-sm ez:lg:mt-8 ez:lg:text-site-display-md">{title}</h1>
-        {search && <div className="ez:mt-site-page ez:w-full ez:max-w-130 ez:text-left">{search}</div>}
-        {tabs.length > 1 && (
-          <nav aria-label={CLASS_TITLE.kinds} className="ez:mt-site-page ez:flex ez:flex-wrap ez:justify-center ez:gap-x-10 ez:gap-y-1 ez:text-site-body">
+      <div className="ez:grid ez:justify-items-center ez:text-center">
+        <div className="ez:max-md:hidden">
+          <Crumbs items={crumbs} />
+        </div>
+        <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-page-sm ez:md:mt-3 ez:lg:text-site-display-md">{title}</h1>
+        {search && <div className="ez:mt-site-title ez:w-full ez:max-w-130 ez:text-left">{search}</div>}
+      </div>
+      <div data-slot="catalog-bar" className={cn(line, "ez:mt-4 ez:flex ez:flex-wrap ez:items-center ez:justify-between ez:gap-x-10 ez:border-b ez:text-site-body ez:md:mt-6 ez:md:border-t")}>
+        {schedule ? (
+          <span className="ez:inline-flex ez:min-h-11 ez:items-center ez:text-muted ez:md:min-h-13">
+            {CLASS_TITLE.scheduleShort}&nbsp;<b className="ez:font-medium ez:text-fg">{sessions.length}</b>개
+          </span>
+        ) : tabs.length > 1 ? (
+          <nav aria-label={CLASS_TITLE.kinds} className={cn(line, "ez:flex ez:min-w-0 ez:gap-x-7 ez:overflow-x-auto ez:whitespace-nowrap ez:max-md:w-full ez:max-md:justify-center ez:max-md:border-b")}>
             {tabs.map((t) => (
               <NextLink
                 key={t.href}
                 href={t.href}
                 aria-current={t.on ? "page" : undefined}
-                className={cn("ez:inline-flex ez:min-h-11 ez:items-center ez:gap-x-1.5 ez:no-underline ez:hover:text-fg", t.on ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}
+                className={cn("ez:inline-flex ez:min-h-11 ez:items-center ez:gap-x-1.5 ez:no-underline ez:hover:text-fg ez:md:min-h-13", t.on ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}
               >
                 {t.label}
                 {t.count != null && <span className="ez:text-site-small ez:font-normal ez:text-muted">{t.count}</span>}
               </NextLink>
             ))}
           </nav>
-        )}
-      </div>
-      <div className={cn(line, "ez:mt-10 ez:flex ez:flex-wrap ez:items-center ez:justify-between ez:gap-x-6 ez:gap-y-2 ez:border-y ez:py-3 ez:text-site-body ez:lg:mt-16")}>
-        {schedule ? (
-          <span className="ez:text-muted">
-            {CLASS_TITLE.scheduleShort} <b className="ez:font-medium ez:text-fg">{sessions.length}</b>개
-          </span>
         ) : count != null ? (
-          <span className="ez:text-muted">
-            {CLASS_TITLE.classes} <b className="ez:font-medium ez:text-fg">{count}</b>개
+          <span className="ez:inline-flex ez:min-h-11 ez:items-center ez:text-muted ez:md:min-h-13">
+            {CLASS_TITLE.classes}&nbsp;<b className="ez:font-medium ez:text-fg">{count}</b>개
           </span>
         ) : (
           <span />
         )}
         {!schedule && sorts.length > 0 && (
-          <nav aria-label="정렬" className="ez:flex ez:flex-wrap ez:gap-x-7">
+          <nav aria-label="정렬" className="ez:flex ez:min-w-0 ez:gap-x-6 ez:overflow-x-auto ez:whitespace-nowrap ez:max-md:w-full ez:max-md:justify-center ez:max-md:text-site-small ez:md:gap-x-7">
             {sorts.map((s) => (
               <NextLink
                 key={s.href}
                 href={s.href}
                 aria-current={s.on ? "true" : undefined}
-                className={cn("ez:inline-flex ez:min-h-11 ez:items-center ez:no-underline ez:hover:text-fg", s.on ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}
+                className={cn("ez:inline-flex ez:min-h-11 ez:items-center ez:no-underline ez:hover:text-fg ez:md:min-h-13", s.on ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}
               >
                 {s.label}
               </NextLink>
@@ -519,20 +521,20 @@ export function List({ view, title, count, crumbs, tabs, sorts, classes, session
           </nav>
         )}
       </div>
-      <div className="ez:mt-10 ez:lg:mt-12">
+      <div className="ez:mt-6 ez:md:mt-8">
         {empty ? (
           <EmptyState title={schedule ? "예정된 일정 없음" : "클래스 없음"} action={emptyHref ? { label: CLASS_TITLE.all, href: emptyHref } : undefined} />
         ) : schedule ? (
           <Rows sessions={sessions} />
         ) : (
-          <div className="ez:grid ez:grid-cols-2 ez:gap-x-gutter ez:gap-y-12 ez:lg:grid-cols-3 ez:lg:gap-y-20">
+          <div className="ez:grid ez:grid-cols-2 ez:gap-x-gutter ez:gap-y-row ez:lg:grid-cols-3">
             {classes.map((c, i) => (
               <Card key={c.id} c={c} preload={i < 3} tags={tags} />
             ))}
           </div>
         )}
       </div>
-      <div className="ez:mt-16 ez:mb-8 ez:flex ez:justify-center ez:lg:mt-24 ez:lg:mb-16">
+      <div className="ez:mt-12 ez:flex ez:justify-center ez:lg:mt-16">
         <NextLink href={schedule ? links.classes : links.schedule} className={cn(link, focusRing)}>
           {schedule ? CLASS_TITLE.all : CLASS_TITLE.scheduleAll}
         </NextLink>

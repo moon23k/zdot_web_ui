@@ -6,7 +6,7 @@ export const quote: TemplateDesign[] = [
     main: "quote",
     letter: "a",
     name: "사례형",
-    look: { tone: "paper", radius: 0, shape: "square", kit: "off", section: 104, pad: 80 },
+    look: { tone: "paper", radius: 0, shape: "square", kit: "off", section: 120, pad: 80 },
     header: "editorial",
     skin: "editorial",
     cta: "견적 요청",

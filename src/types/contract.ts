@@ -321,6 +321,8 @@ export interface Schemas {
     ship_due_at?: string | null;
     payment_method?: string | null;
     use_at?: string | null;
+    use_end_at?: string | null;
+    guests?: number | null;
   };
   PickupOut: {
     name: string;

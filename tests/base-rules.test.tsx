@@ -47,6 +47,14 @@ describe("R1 buttons", () => {
     expect(cls).not.toContain("opacity");
   });
 
+  it("keeps its own face while loading", () => {
+    render(<Button loading>주문하기</Button>);
+    const cls = screen.getByRole("button", { name: /주문하기/ }).className;
+    expect(cls).toContain("ez:disabled:bg-primary");
+    expect(cls).toContain("ez:disabled:text-on-primary");
+    expect(cls).not.toContain("ez:disabled:bg-off");
+  });
+
   it("derives the off face from ink and surface", () => {
     const vars = designVars({ color: { text: "#1d1d1b", surface: "#ffffff" } });
     expect(vars["--ezd-off"]).toBe("color-mix(in srgb, #1d1d1b 6%, #ffffff)");

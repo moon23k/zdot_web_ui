@@ -36,3 +36,11 @@ export const WithoutContact: StoryObj = {
     </div>
   ),
 };
+
+export const WithError: StoryObj = {
+  render: () => (
+    <div className="ez:max-w-md">
+      <AddressForm mock error="배송지를 입력해 주세요." />
+    </div>
+  ),
+};

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { productDetail } from "../../__stories__/fixtures/commerce";
-import { BuyBox } from "../../index";
+import { BuyBox, LikeButton } from "../../index";
 
 const meta: Meta<typeof BuyBox> = {
   title: "Blocks/BuyBox",
@@ -44,7 +44,7 @@ function SoldOutExample() {
     <BuyBox
       product={{ ...productDetail, name: "울 가디건", list_price: 89000, sale_price: 79000, option_name: null, sold_out: true, variants: [{ id: "v7", label: null, price: 79000, in_stock: false, arrivals: 0 }] }}
       addAction={async () => ({})}
-      restockAction={async () => {}}
+      restockAction={async () => ({ ok: true })}
     />
   );
 }
@@ -60,3 +60,7 @@ export const SoldOut: StoryObj = { render: () => <SoldOutExample /> };
 export const WithLead: StoryObj = {
   render: () => <BuyBox product={productDetail} lead={["린넨 셔츠", "프렌치 린넨 100%"]} addAction={async () => ({})} />,
 };
+
+export const Like: StoryObj = { render: () => <LikeButton id="p" liked={false} action={async () => ({ ok: true })} /> };
+
+export const Liked: StoryObj = { render: () => <LikeButton id="p" liked action={async () => ({ ok: true })} /> };

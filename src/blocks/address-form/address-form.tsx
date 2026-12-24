@@ -34,12 +34,16 @@ export function AddressForm({
   onPostalChange,
   bare,
   contact = true,
+  error,
+  hidden = false,
 }: {
   initial?: AddressValue;
   mock?: boolean;
   onPostalChange?: (postal: string) => void;
   bare?: boolean;
   contact?: boolean;
+  error?: string | null;
+  hidden?: boolean;
 }) {
   const [postal, setPostal] = useState(initial?.postal_code ?? "");
   const [address, setAddress] = useState(initial?.address ?? "");
@@ -61,7 +65,11 @@ export function AddressForm({
     }
   };
   return (
-    <fieldset data-slot="address-form" className={cn(fieldset, "ez:gap-6 ez:md:grid-cols-2", bare && "ez:md:col-span-2")}>
+    <fieldset
+      data-slot="address-form"
+      disabled={hidden}
+      className={cn(fieldset, "ez:gap-6 ez:md:grid-cols-2", bare && "ez:md:col-span-2", hidden && "ez:hidden")}
+    >
       <legend className={cn(legend, "ez:mb-4 ez:text-site-heading ez:text-fg", bare && "ez:sr-only")}>배송지</legend>
       {contact && (
         <>
@@ -85,6 +93,7 @@ export function AddressForm({
             value={postal ? `(${postal}) ${address}` : ""}
             readOnly
             required
+            aria-invalid={Boolean(error) || undefined}
             placeholder="(04524) 서울특별시 중구 세종대로 110"
             onClick={search}
             className="ez:cursor-pointer ez:border-b-0"
@@ -93,6 +102,11 @@ export function AddressForm({
             주소 검색
           </Button>
         </div>
+        {error && !failed && (
+          <span className="ez:text-site-caption ez:text-danger" role="alert">
+            {error}
+          </span>
+        )}
         {failed && (
           <span className="ez:text-site-caption ez:text-danger" role="alert">
             주소 검색을 불러오지 못했어요. 잠시 후 다시 눌러 주세요.

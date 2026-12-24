@@ -1,14 +1,17 @@
+"use client";
+
+import { startTransition, useOptimistic, useState } from "react";
 import { EmptyState } from "../../components/empty-state";
 import type { Schemas } from "../../types";
+import { attempt, formOf, type DataAction } from "../../utils/attempt";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { AddressText } from "../parts/address-text";
 import { AddressIcon } from "../parts/empty-icons";
 import { lineList } from "../parts/line-item";
+import { Notice } from "../parts/notice";
 
 export type AddressRow = Schemas["AddressOut"];
-
-type Action = (data: FormData) => void | Promise<void>;
 
 const small = cn(
   "ez:inline-flex ez:h-8 ez:items-center ez:whitespace-nowrap ez:rounded-md ez:border ez:border-solid ez:border-primary-border ez:bg-transparent ez:px-3 ez:font-body ez:text-site-small ez:text-fg ez:no-underline ez:cursor-pointer ez:hover:bg-primary-tint",
@@ -16,14 +19,24 @@ const small = cn(
 );
 
 export function AddressBook({
-  addresses,
+  addresses: saved,
   removeAction,
   defaultAction,
 }: {
   addresses: AddressRow[];
-  removeAction: Action;
-  defaultAction?: Action;
+  removeAction: DataAction;
+  defaultAction?: DataAction;
 }) {
+  const [addresses, patch] = useOptimistic(saved, (rows, { id, removed }: { id: string; removed: boolean }) =>
+    removed ? rows.filter((a) => a.id !== id) : rows.map((a) => ({ ...a, is_default: a.id === id })),
+  );
+  const [failed, setFailed] = useState<{ id: string; error: string } | null>(null);
+  const run = (id: string, removed: boolean, action: DataAction) =>
+    startTransition(async () => {
+      patch({ id, removed });
+      const error = await attempt(() => action(formOf({ id })));
+      startTransition(() => setFailed(error ? { id, error } : null));
+    });
   if (!addresses.length) {
     return (
       <EmptyState icon={<AddressIcon />} title="저장한 배송지 없음" align="start" />
@@ -44,26 +57,22 @@ export function AddressBook({
             </div>
             <div className="ez:flex ez:flex-wrap ez:items-center ez:gap-2">
               {!a.is_default && defaultAction && (
-                <form action={defaultAction}>
-                  <input type="hidden" name="id" value={a.id} />
-                  <button type="submit" className={small}>
-                    기본으로 설정
-                  </button>
-                </form>
+                <button type="button" onClick={() => run(a.id, false, defaultAction)} className={small}>
+                  기본으로 설정
+                </button>
               )}
               {!a.is_default && (
-                <form action={removeAction}>
-                  <input type="hidden" name="id" value={a.id} />
-                  <button
-                    type="submit"
-                    aria-label={`${a.recipient} 배송지 삭제`}
-                    className={cn(small, "ez:border-transparent ez:px-2 ez:text-muted")}
-                  >
-                    삭제
-                  </button>
-                </form>
+                <button
+                  type="button"
+                  onClick={() => run(a.id, true, removeAction)}
+                  aria-label={`${a.recipient} 배송지 삭제`}
+                  className={cn(small, "ez:border-transparent ez:px-2 ez:text-muted")}
+                >
+                  삭제
+                </button>
               )}
             </div>
+            {failed?.id === a.id && <Notice tone="error">{failed.error}</Notice>}
           </li>
         ))}
       </ul>

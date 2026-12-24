@@ -39,6 +39,16 @@ export const buttonVariants = cva(
 
 type Variants = VariantProps<typeof buttonVariants>;
 
+const quietBusy = "ez:disabled:border-site-edge ez:disabled:bg-transparent ez:disabled:text-fg";
+
+const busy: Record<ButtonVariant, string> = {
+  primary: "ez:disabled:bg-primary ez:disabled:text-on-primary",
+  secondary: quietBusy,
+  ghost: "ez:disabled:bg-transparent ez:disabled:text-fg",
+  outline: quietBusy,
+  danger: "ez:disabled:bg-danger ez:disabled:text-on-danger",
+};
+
 export function Button({
   variant,
   size,
@@ -57,7 +67,7 @@ export function Button({
       data-slot="button"
       aria-busy={loading || undefined}
       disabled={disabled || loading}
-      className={cn(buttonVariants({ variant, size, block, icon }), className)}
+      className={cn(buttonVariants({ variant, size, block, icon }), loading && busy[variant ?? "primary"], className)}
       {...rest}
     >
       {loading && (

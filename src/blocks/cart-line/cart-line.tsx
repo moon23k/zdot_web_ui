@@ -1,33 +1,35 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { Photo } from "../../components/photo";
+import { Quantity } from "../../components/quantity";
 import type { CartLineData as Line } from "../../types";
 import { cn } from "../../utils/cn";
 import { discountRate, won } from "../../utils/format";
 import { focusRing } from "../../utils/styles";
+import { Notice } from "../parts/notice";
 import { Status } from "../parts/status";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { iconStroke } from "../../components/icon/icon";
 
-const stepButton = cn(
-  "ez:size-11 ez:m-0 ez:p-0 ez:border-0 ez:bg-transparent ez:text-site-body ez:text-fg ez:cursor-pointer",
-  "ez:disabled:cursor-not-allowed ez:disabled:text-muted/50",
-  focusRing,
-);
+const MAX = 99;
 
 export function CartLine({
   line,
-  updateAction,
-  removeAction,
+  onQuantity,
+  onRemove,
   selector,
+  error,
 }: {
   line: Line;
-  updateAction: (data: FormData) => void | Promise<void>;
-  removeAction: (data: FormData) => void | Promise<void>;
+  onQuantity: (quantity: number) => void;
+  onRemove: () => void;
   selector?: ReactNode;
+  error?: string | null;
 }) {
   const available = line.sellable && line.enough_stock;
+  const left = line.stock_left ?? null;
+  const steppable = line.sellable && (line.enough_stock || (left !== null && left > 0));
   const listTotal = line.list_price * line.quantity;
   const discount = discountRate(listTotal, line.line_total);
   return (
@@ -57,20 +59,16 @@ export function CartLine({
           >
             {line.name}
           </NextLink>
-          {available && (
-            <form action={removeAction}>
-              <input type="hidden" name="variant_id" value={line.variant_id} />
-              <button
-                type="submit"
-                aria-label={`${line.name} 삭제`}
-                className={cn("ez:-my-3 ez:-mr-3.5 ez:flex ez:size-11 ez:items-center ez:justify-center ez:border-0 ez:bg-transparent ez:p-0 ez:text-muted ez:cursor-pointer", focusRing)}
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={iconStroke(16)} strokeLinecap="round" aria-hidden="true">
-                  <path d="M6 6l12 12M18 6L6 18" />
-                </svg>
-              </button>
-            </form>
-          )}
+          <button
+            type="button"
+            onClick={onRemove}
+            aria-label={`${line.name} 삭제`}
+            className={cn("ez:-my-3 ez:-mr-3.5 ez:flex ez:size-11 ez:items-center ez:justify-center ez:border-0 ez:bg-transparent ez:p-0 ez:text-muted ez:cursor-pointer", focusRing)}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={iconStroke(16)} strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
         </div>
         <div className="ez:mt-site-text ez:flex ez:items-baseline ez:justify-between ez:gap-2 ez:text-site-small ez:whitespace-nowrap">
           {!line.sellable ? (
@@ -94,27 +92,19 @@ export function CartLine({
           {discount > 0 && available && <span className="ez:sr-only">할인가 </span>}
           <Won amount={line.line_total} />
         </strong>
-        <div className="ez:mt-auto ez:flex ez:items-center ez:pt-2">
-          {available ? (
-            <form action={updateAction} className="ez:inline-flex ez:h-11 ez:items-center ez:rounded-button ez:border ez:border-solid ez:border-site-line">
-              <input type="hidden" name="variant_id" value={line.variant_id} />
-              <button type="submit" name="quantity" value={line.quantity - 1} disabled={line.quantity <= 1} aria-label={`${line.name} 수량 줄이기`} className={stepButton}>
-                −
-              </button>
-              <span
-                aria-label={`수량 ${line.quantity}개`}
-                className={cn("ez:w-7 ez:text-center ez:font-normal", line.enough_stock ? "ez:text-fg" : "ez:text-danger")}
-              >
-                {line.quantity}
-              </span>
-              <button type="submit" name="quantity" value={line.quantity + 1} disabled={!available} aria-label={`${line.name} 수량 늘리기`} className={stepButton}>
-                +
-              </button>
-            </form>
+        <div className="ez:mt-auto ez:flex ez:items-center ez:gap-3 ez:pt-2">
+          {steppable ? (
+            <Quantity label={line.name} value={line.quantity} max={Math.min(MAX, left ?? MAX)} onChange={onQuantity} />
           ) : (
             <span className="ez:text-site-small ez:text-muted">{line.quantity}개</span>
           )}
+          {steppable && left !== null && line.quantity >= left && <span className="ez:text-site-small ez:text-muted">재고 {left}개</span>}
         </div>
+        {error && (
+          <Notice tone="error" className="ez:mt-2">
+            {error}
+          </Notice>
+        )}
       </div>
     </li>
   );

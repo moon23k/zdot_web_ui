@@ -9,15 +9,14 @@ const meta: Meta<typeof CartLine> = {
 };
 export default meta;
 
-async function update() {
-  "use server";
-}
+const noop = () => {};
 
 function DefaultExample() {
   return (
     <ul className="ez:m-0 ez:list-none ez:p-0">
-      <CartLine line={cartLines[0]} updateAction={update} removeAction={update} />
-      <CartLine line={blockedLine} updateAction={update} removeAction={update} />
+      <CartLine line={cartLines[0]} onQuantity={noop} onRemove={noop} />
+      <CartLine line={{ ...cartLines[0], variant_id: "over", quantity: 5, stock_left: 5 }} onQuantity={noop} onRemove={noop} error="린넨 셔츠 재고가 부족해요" />
+      <CartLine line={blockedLine} onQuantity={noop} onRemove={noop} />
     </ul>
   );
 }

@@ -1,10 +1,11 @@
 "use client";
 
 import { Checkbox as CheckboxPrimitive } from "radix-ui";
-import { useMemo, useState } from "react";
+import { startTransition, useMemo, useOptimistic, useRef, useState, useTransition } from "react";
 import { Button, ButtonLink } from "../../components/button";
 import { EmptyState } from "../../components/empty-state";
 import type { CartLineData as Line } from "../../types";
+import { attempt, formOf, type DataAction } from "../../utils/attempt";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { CartLine } from "../cart-line";
@@ -39,38 +40,70 @@ function Box(props: { checked: boolean; disabled?: boolean; onChange?: (v: boole
   );
 }
 
-function RemoveMany({ ids, action, children }: { ids: string[]; action: (data: FormData) => void | Promise<void>; children: string }) {
+function RemoveMany({ disabled, onRemove, children }: { disabled?: boolean; onRemove: () => void; children: string }) {
   return (
-    <form action={action}>
-      {ids.map((id) => (
-        <input key={id} type="hidden" name="variant_id" value={id} />
-      ))}
-      <button
-        type="submit"
-        disabled={!ids.length}
-        className={cn(
-          "ez:-mr-2 ez:h-11 ez:border-0 ez:bg-transparent ez:px-2 ez:font-body ez:text-site-small ez:text-muted ez:cursor-pointer ez:disabled:cursor-not-allowed ez:disabled:opacity-45",
-          focusRing,
-        )}
-      >
-        {children}
-      </button>
-    </form>
+    <button
+      type="button"
+      onClick={onRemove}
+      disabled={disabled}
+      className={cn(
+        "ez:-mr-2 ez:h-11 ez:border-0 ez:bg-transparent ez:px-2 ez:font-body ez:text-site-small ez:text-muted ez:cursor-pointer ez:disabled:cursor-not-allowed ez:disabled:opacity-45",
+        focusRing,
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
+const SETTLE = 300;
+
+type Patch = { ids: string[]; quantity: number | null };
+
+function patched(lines: Line[], { ids, quantity }: Patch): Line[] {
+  if (quantity === null) return lines.filter((l) => !ids.includes(l.variant_id));
+  return lines.map((l) =>
+    ids.includes(l.variant_id)
+      ? { ...l, quantity, line_total: l.unit_price * quantity, enough_stock: l.stock_left == null ? l.enough_stock : quantity <= l.stock_left }
+      : l,
   );
 }
 
 export function CartView({
-  lines,
+  lines: saved,
   updateAction,
   removeAction,
   checkoutHref = "/checkout",
 }: {
   lines: Line[];
-  updateAction: (data: FormData) => void | Promise<void>;
-  removeAction: (data: FormData) => void | Promise<void>;
+  updateAction: DataAction;
+  removeAction: DataAction;
   checkoutHref?: string;
 }) {
   const [unchecked, setUnchecked] = useState<Set<string>>(new Set());
+  const [lines, patch] = useOptimistic(saved, patched);
+  const [failed, setFailed] = useState<Record<string, string | null>>({});
+  const [saving, startSaving] = useTransition();
+  const turns = useRef<Record<string, number>>({});
+  const report = (ids: string[], error: string | null) =>
+    setFailed((prev) => ({ ...prev, ...Object.fromEntries(ids.map((id) => [id, error])) }));
+  const setQuantity = (id: string, quantity: number) =>
+    startSaving(async () => {
+      patch({ ids: [id], quantity });
+      const turn = (turns.current[id] ?? 0) + 1;
+      turns.current[id] = turn;
+      await new Promise((done) => setTimeout(done, SETTLE));
+      if (turns.current[id] !== turn) return;
+      const error = await attempt(() => updateAction(formOf({ variant_id: id, quantity })));
+      startTransition(() => report([id], error));
+    });
+  const remove = (ids: string[]) =>
+    startSaving(async () => {
+      patch({ ids, quantity: null });
+      for (const id of ids) turns.current[id] = (turns.current[id] ?? 0) + 1;
+      const error = await attempt(() => removeAction(formOf({ variant_id: ids })));
+      startTransition(() => report(ids, error));
+    });
   const [buyable, blocked] = useMemo(() => {
     const ok = lines.filter((l) => l.sellable && l.enough_stock);
     return [ok, lines.filter((l) => !ok.includes(l))];
@@ -110,8 +143,9 @@ export function CartView({
     <CartLine
       key={line.variant_id}
       line={line}
-      updateAction={updateAction}
-      removeAction={removeAction}
+      onQuantity={(quantity) => setQuantity(line.variant_id, quantity)}
+      onRemove={() => remove([line.variant_id])}
+      error={failed[line.variant_id] ?? null}
       selector={
         available ? (
           <Box checked={!unchecked.has(line.variant_id)} onChange={(on) => toggle(line.variant_id, on)} label={`${line.name} 선택`} />
@@ -136,7 +170,7 @@ export function CartView({
               />
               전체 선택
             </label>
-            <RemoveMany ids={ids} action={removeAction}>
+            <RemoveMany disabled={!ids.length} onRemove={() => remove(ids)}>
               선택 삭제
             </RemoveMany>
           </div>
@@ -145,7 +179,7 @@ export function CartView({
             <>
               <div className="ez:flex ez:h-11 ez:items-center ez:justify-between ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:text-site-small ez:text-muted">
                 <span>구매할 수 없는 상품 {blocked.length}개</span>
-                <RemoveMany ids={blocked.map((l) => l.variant_id)} action={removeAction}>
+                <RemoveMany onRemove={() => remove(blocked.map((l) => l.variant_id))}>
                   모두 삭제
                 </RemoveMany>
               </div>
@@ -162,7 +196,11 @@ export function CartView({
             ]}
             total={{ label: "합계", value: total }}
           />
-          {picked.length ? (
+          {picked.length && saving ? (
+            <Button block loading>
+              주문하기
+            </Button>
+          ) : picked.length ? (
             <ButtonLink href={`${checkoutHref}?items=${ids.map(encodeURIComponent).join(",")}`} block>
               주문하기
             </ButtonLink>

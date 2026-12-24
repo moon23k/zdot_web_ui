@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "./a11y";
-import { AccountShell, AddressForm, BuyBox, Button, Calendar, CartView, Checkbox, ClaimForm, Dialog, Field, OrderSummary, PhotoAttach, Quantity, resolveTemplate, ReviewForm, reviewWord, Select, SiteRenderer, type ProductDetail } from "../src";
+import { AccountShell, AddressForm, BuyBox, Button, Calendar, CartView, Checkbox, ClaimForm, Dialog, Field, LikeButton, OrderSummary, PhotoAttach, Quantity, resolveTemplate, ReviewForm, reviewWord, Select, SiteRenderer, type DataAction, type FormState, type ProductDetail } from "../src";
 
 
 const product: ProductDetail = {
@@ -107,11 +107,41 @@ describe("BuyBox", () => {
     expect(screen.queryByText("바로 구매")).toBeNull();
   });
 
+  it("asks for the phone number and keeps the restock alert as done", async () => {
+    const restock = vi.fn<(data: FormData) => Promise<FormState>>(async () => ({ ok: true }));
+    const add = vi.fn(async () => ({}));
+    restock.mockResolvedValueOnce({ error: "번호를 확인해 주세요" });
+    render(<BuyBox product={{ ...product, sold_out: true }} addAction={add} restockAction={restock} />);
+    await userEvent.click(screen.getByRole("button", { name: "재입고 알림" }));
+    await userEvent.type(screen.getByRole("textbox", { name: "휴대폰 번호" }), "010-1234-5678");
+    await userEvent.click(screen.getByRole("button", { name: "신청" }));
+    expect(await screen.findByText("번호를 확인해 주세요")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "신청" }));
+    expect(await screen.findByRole("button", { name: "재입고 알림 신청 완료" })).toBeDisabled();
+    expect(restock.mock.calls[1][0].get("phone")).toBe("010-1234-5678");
+    expect(restock.mock.calls[1][0].get("variant")).toBeTruthy();
+    expect(add).not.toHaveBeenCalled();
+  });
+
   it("offers only a restock alert when sold out", () => {
-    render(<BuyBox product={{ ...product, sold_out: true }} addAction={async () => ({})} restockAction={async () => {}} />);
+    render(<BuyBox product={{ ...product, sold_out: true }} addAction={async () => ({})} restockAction={async () => ({ ok: true })} />);
     expect(screen.getByRole("button", { name: "재입고 알림" })).toBeEnabled();
     expect(screen.queryByRole("button", { name: "장바구니" })).toBeNull();
     expect(screen.queryByText("바로 구매")).toBeNull();
+  });
+});
+
+describe("LikeButton", () => {
+  it("flips at once and flips back with a reason when saving fails", async () => {
+    let settle: (value: { error?: string }) => void = () => {};
+    const action = vi.fn<DataAction>(() => new Promise((resolve) => (settle = resolve)));
+    render(<LikeButton id="p" liked={false} action={action} />);
+    await userEvent.click(screen.getByRole("button", { name: "찜하기" }));
+    expect(screen.getByRole("button", { name: "찜 취소" })).toHaveAttribute("aria-pressed", "true");
+    expect(action.mock.calls[0][0].get("liked")).toBe("0");
+    settle({ error: "저장하지 못했어요" });
+    expect(await screen.findByRole("alert")).toHaveTextContent("저장하지 못했어요");
+    expect(screen.getByRole("button", { name: "찜하기" })).toHaveAttribute("aria-pressed", "false");
   });
 });
 
@@ -126,6 +156,25 @@ describe("AddressForm", () => {
   });
 });
 
+describe("AddressForm hidden", () => {
+  it("keeps what was typed but sends nothing while hidden", async () => {
+    const form = (hidden: boolean) => (
+      <form data-testid="form">
+        <AddressForm mock hidden={hidden} />
+      </form>
+    );
+    const { rerender } = render(form(false));
+    await userEvent.click(screen.getByRole("button", { name: "주소 검색" }));
+    await userEvent.type(screen.getByRole("textbox", { name: "상세 주소" }), "3층");
+    const sent = () => new FormData(screen.getByTestId<HTMLFormElement>("form"));
+    rerender(form(true));
+    expect([...sent().keys()]).toEqual([]);
+    rerender(form(false));
+    expect(sent().get("postal_code")).toBe("06236");
+    expect(sent().get("address_detail")).toBe("3층");
+  });
+});
+
 describe("CartView", () => {
   const base = { product_id: "p", option_label: null, image_url: null, list_price: 10000, sellable: true, enough_stock: true, inputs: [] };
   const lines = [
@@ -134,6 +183,17 @@ describe("CartView", () => {
     { ...base, variant_id: "c", name: "액자", unit_price: 30000, quantity: 2, line_total: 60000, enough_stock: false, inputs: [] },
   ];
   const noop = async () => {};
+
+  it("keeps one line's failure on screen while another line saves", async () => {
+    const update = vi.fn<DataAction>(async (data) => (data.get("variant_id") === "a" ? { error: "재고가 부족해요" } : { ok: true }));
+    render(<CartView lines={lines} updateAction={update} removeAction={noop} />);
+    await userEvent.click(screen.getByRole("button", { name: "머그컵 수량 늘리기" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("재고가 부족해요");
+    await userEvent.click(screen.getByRole("button", { name: "쿠션 수량 늘리기" }));
+    await waitFor(() => expect(update).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.getByRole("link", { name: "주문하기" })).toBeInTheDocument());
+    expect(screen.getByRole("alert")).toHaveTextContent("재고가 부족해요");
+  });
 
   it("leaves out lines that cannot be bought and follows the selection", async () => {
     render(<CartView lines={lines} updateAction={noop} removeAction={noop} />);

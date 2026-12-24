@@ -13,17 +13,11 @@ import { Notice } from "../parts/notice";
 import { Status } from "../parts/status";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
-import { iconStroke } from "../../components/icon/icon";
+import type { DataAction } from "../../utils/attempt";
+import { RestockButton } from "./restock-button";
 
 const bar =
   "ez:flex ez:gap-2 ez:max-md:fixed ez:max-md:inset-x-0 ez:max-md:bottom-0 ez:max-md:z-40 ez:max-md:border-0 ez:max-md:border-t ez:max-md:border-solid ez:max-md:border-site-line ez:max-md:bg-surface ez:max-md:px-page ez:max-md:pt-3 ez:max-md:pb-[max(0.75rem,env(safe-area-inset-bottom))] ez:md:max-lg:flex-wrap";
-
-const bell = (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={iconStroke(16)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-  </svg>
-);
 
 export function BuyBox({
   product,
@@ -37,7 +31,7 @@ export function BuyBox({
 }: {
   product: ProductDetail;
   addAction: FormAction;
-  restockAction?: (data: FormData) => void | Promise<void>;
+  restockAction?: DataAction;
   selling?: boolean;
   checkoutPath?: string;
   rating?: { average: number; count: number } | null;
@@ -51,6 +45,7 @@ export function BuyBox({
   const sample = product.sample;
   const soldOut = product.sold_out || (product.variants.length > 0 && !product.variants.some((v) => v.in_stock));
   const upcoming = !soldOut && product.season === "upcoming";
+  const restock = soldOut && !sample && !product.season ? restockAction : undefined;
   const variant = product.variants.find((v) => v.id === variantId);
   const blocked = !selling || soldOut || !variant?.in_stock;
   const unit = variant?.price ?? product.sale_price;
@@ -83,6 +78,7 @@ export function BuyBox({
           <Won amount={from ?? unit} />
           {from !== null && <span className="ez:text-site-lead ez:font-normal ez:text-muted">부터</span>}
         </span>
+        {restock && <span className="ez:text-site-small ez:font-normal ez:text-muted">품절</span>}
         {sale > 0 && !soldOut && <s className="ez:text-site-small ez:font-normal ez:text-muted">{won(product.list_price)}</s>}
       </p>
       {lead && lead.length > 0 && (
@@ -133,12 +129,9 @@ export function BuyBox({
           구매 불가
         </Button>
       ) : soldOut ? (
-        <div data-slot={restockAction ? "buy-bar" : undefined} className={restockAction ? bar : "ez:flex ez:gap-2"}>
-          {restockAction ? (
-            <Button type="submit" variant="outline" formAction={restockAction} className="ez:flex-1">
-              {bell}
-              재입고 알림
-            </Button>
+        <div data-slot={restock ? "buy-bar" : undefined} className={restock ? bar : "ez:flex ez:gap-2"}>
+          {restock ? (
+            <RestockButton product={product} action={restock} />
           ) : (
             <Button variant="outline" disabled className="ez:flex-1">
               품절
@@ -169,7 +162,7 @@ export function BuyBox({
           </div>
           {state.error && <Notice tone="error">{state.error}</Notice>}
           <div data-slot="buy-bar" className={bar}>
-            <Button type="submit" variant="outline" disabled={blocked || pending} className="ez:flex-1">
+            <Button type="submit" variant="outline" disabled={blocked} loading={pending} className="ez:flex-1">
               장바구니
             </Button>
             {blocked ? (

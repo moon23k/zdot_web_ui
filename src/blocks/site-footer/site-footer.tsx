@@ -29,9 +29,9 @@ const GUIDE: Record<string, { returns: string; account: [string, string][]; look
   quote: { returns: "취소 · 환불 규정", account: [], lookup: ["견적 조회", "/quote/lookup"] },
 };
 
-const BAR: Record<string, { label: string; href: string }> = {
-  stay: { label: "예약하기", href: "/#rooms" },
-  quote: { label: "견적 요청", href: "/quote" },
+const BAR: Record<string, { label: string; href: string; yieldTo: string }> = {
+  stay: { label: "예약하기", href: "/#rooms", yieldTo: "[data-slot=site-renderer] form" },
+  quote: { label: "견적 요청", href: "/quote", yieldTo: "[data-slot=quote-starter]" },
 };
 
 const LEGAL = new Set(["terms", "privacy"]);
@@ -161,8 +161,8 @@ export function SiteFooter({
   const tel = business?.cs_phone ? telHref(business.cs_phone) : null;
   const fixed = BAR[main];
   const lead = LANDINGS[main] ? contactMain(landingLinks(links), business?.cs_phone, main === "office" ? LANDING_LABEL.consult : undefined) : null;
-  const action = fixed ? { ...fixed, href: homeHref(fixed.href, home) } : lead;
-  const bar = action && <ActionBar action={action} tel={action.href === tel ? null : tel} yieldTo={main === "stay" ? "[data-slot=site-renderer] form" : undefined} />;
+  const action = fixed ? { label: fixed.label, href: homeHref(fixed.href, home) } : lead;
+  const bar = action && <ActionBar action={action} tel={action.href === tel ? null : tel} yieldTo={fixed?.yieldTo} />;
   if (main !== "shop") return <PathSwitch prefix="/login" match={null} rest={<>{full}{bar}</>} />;
   return <PathSwitch prefix="/login" match={null} rest={<PathSwitch prefix="/checkout" match={line} rest={full} />} />;
 }

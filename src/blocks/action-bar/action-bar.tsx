@@ -11,11 +11,18 @@ export type BarAction = { label: string; href: string; external?: boolean };
 export function ActionBar({ action, tel, yieldTo }: { action: BarAction; tel?: string | null; yieldTo?: string }) {
   const [away, setAway] = useState(false);
   useEffect(() => {
-    const target = yieldTo ? document.querySelector(yieldTo) : null;
-    if (!target) return;
-    const seen = new IntersectionObserver((entries) => setAway(entries[entries.length - 1].isIntersecting));
-    seen.observe(target);
-    return () => seen.disconnect();
+    if (!yieldTo) return;
+    const check = () => {
+      const box = document.querySelector(yieldTo)?.getBoundingClientRect();
+      setAway(Boolean(box && box.bottom > 0 && box.top < window.innerHeight));
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
   }, [yieldTo]);
   return (
     <div

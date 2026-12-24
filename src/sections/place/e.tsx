@@ -453,9 +453,11 @@ export function NightVisit({
   id: string;
   blank?: boolean;
 }) {
+  const visit = visitRows(data);
+  const shown = new Set(visit.map((r) => r.label));
   const rows: NightRow[] = [
-    ...visitRows(data),
-    ...(data.company ?? []).map((r) => ({ label: r.label, value: r.value })),
+    ...visit,
+    ...(data.company ?? []).filter((r) => !shown.has(r.label)),
   ];
   return (
     <section

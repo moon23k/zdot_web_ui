@@ -23,6 +23,7 @@ export type MenuPhotoLook = {
   row: string;
   name: string;
   price: string;
+  rows?: boolean;
 };
 
 export const auroraMenuLook: MenuPhotoLook = {
@@ -43,6 +44,13 @@ export const nightMenuLook: MenuPhotoLook = {
   price: "ez:text-site-body ez:text-fg",
 };
 
+export const menuRow =
+  "ez:max-md:flex ez:max-md:flex-row-reverse ez:max-md:items-center ez:max-md:gap-3 ez:max-md:border-0 ez:max-md:border-t ez:max-md:border-solid ez:max-md:border-site-line ez:max-md:py-3";
+
+export const menuThumb = "ez:max-md:size-18 ez:max-md:shrink-0 ez:max-md:overflow-hidden ez:max-md:rounded-[min(var(--ezd-radius-lg),16px)] ez:max-md:*:h-full ez:max-md:**:data-[slot=photo]:rounded-none";
+
+export const menuRowText = "ez:max-md:flex ez:max-md:min-w-0 ez:max-md:flex-1 ez:max-md:items-center ez:max-md:justify-between ez:max-md:gap-3 ez:max-md:p-0 ez:max-md:text-site-body";
+
 export function MenuPhotos({ items, look }: { items: MenuItem[]; look: MenuPhotoLook }) {
   if (!items.length) return null;
   return (
@@ -50,10 +58,10 @@ export function MenuPhotos({ items, look }: { items: MenuItem[]; look: MenuPhoto
       {items.map((item, i) => {
         const pic = <Pic src={item.image} ratio={look.ratio} tone={i} className={look.photo} />;
         return (
-          <li key={item.id} className="ez:grid ez:min-w-0 ez:content-start">
-            {look.frame ? <div className={look.frame}>{pic}</div> : pic}
-            <div className={cn("ez:grid ez:gap-y-site-text ez:md:flex ez:md:items-baseline ez:md:justify-between", look.row)}>
-              <span data-script={scriptOf(item.name)} className={cn("ez:name-2 ez:min-w-0", look.name)}>
+          <li key={item.id} className={cn("ez:grid ez:min-w-0 ez:content-start", look.rows && menuRow)}>
+            {look.frame || look.rows ? <div className={cn(look.frame, look.rows && menuThumb)}>{pic}</div> : pic}
+            <div className={cn("ez:grid ez:gap-y-site-text ez:md:flex ez:md:items-baseline ez:md:justify-between", look.row, look.rows && menuRowText)}>
+              <span data-script={scriptOf(item.name)} className={cn("ez:name-2 ez:min-w-0", look.rows && "ez:max-md:min-h-0", look.name)}>
                 {item.name}
               </span>
               {item.price && (

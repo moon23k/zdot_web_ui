@@ -3,12 +3,14 @@ import { homeHref } from "../../utils/home";
 import type { ReactNode } from "react";
 import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
+import { MoreLink } from "../../components/more-link";
 import { StarRow } from "../../components/star-row";
+import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
-import { focusRing, textLink } from "../../utils/styles";
+import { focusRing, swipe } from "../../utils/styles";
 import { Bar, BlankButton, BlankPrice, BlankStars, Lines, Pic } from "../kit";
 import type { Case, QuoteFigures, QuoteStarter } from "../template/data";
 import { QuoteNavLinks } from "./nav";
@@ -45,7 +47,7 @@ function tel(phone: string) {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;
 }
 
-function Doc({ slot, id, title, blank, children }: { slot: string; id: string; title: string; blank?: boolean; children: ReactNode }) {
+function Doc({ slot, id, title, blank, more, children }: { slot: string; id: string; title: string; blank?: boolean; more?: ReactNode; children: ReactNode }) {
   return (
     <section
       data-slot={slot}
@@ -55,7 +57,10 @@ function Doc({ slot, id, title, blank, children }: { slot: string; id: string; t
     >
       <div className="ez:grid ez:content-start ez:gap-site-text ez:lg:pr-10">
         <span aria-hidden="true" className="ez:text-site-small ez:text-muted ez:before:content-[counter(quote-doc,decimal-leading-zero)]" />
-        <h2 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-section ez:text-fg">{title}</h2>
+        <div className="ez:flex ez:items-center ez:justify-between ez:gap-4">
+          <h2 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-section ez:text-fg">{title}</h2>
+          {more}
+        </div>
       </div>
       <div className="ez:min-w-0 ez:lg:col-span-3">{children}</div>
     </section>
@@ -74,7 +79,7 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
         </nav>
         <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-x-4 ez:text-site-body ez:lg:gap-x-7">
           {phone && (
-            <a href={tel(phone)} className={cn("ez:inline-flex ez:items-center ez:num ez:text-fg ez:no-underline", focusRing)}>
+            <a data-twin="bar" href={tel(phone)} className={cn("ez:inline-flex ez:items-center ez:num ez:text-fg ez:no-underline", focusRing)}>
               <Icon name="phone" size="sm" className="ez:text-muted ez:sm:hidden" />
               <span className="ez:max-sm:sr-only">{phone}</span>
             </a>
@@ -83,7 +88,7 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
           <NextLink href={links.lookup.href} className={cn("ez:whitespace-nowrap ez:text-fg ez:no-underline ez:max-md:hidden", focusRing)}>
             {links.lookup.label}
           </NextLink>
-          <ButtonLink href={links.request.href} variant="outline" className="ez:h-10 ez:min-h-0 ez:px-5 ez:text-site-body">
+          <ButtonLink data-twin="bar" href={links.request.href} variant="outline" className="ez:h-10 ez:min-h-0 ez:px-5 ez:text-site-body">
             {links.request.label}
           </ButtonLink>
         </div>
@@ -151,7 +156,7 @@ function PriceSheet({ rows, storeName, blank }: { rows: { label: ReactNode; valu
             ))}
       </tbody>
       {!blank && (
-        <tfoot>
+        <tfoot data-twin="bar">
           <tr>
             <td colSpan={2} className="ez:p-0">
               <NextLink href={QUOTE_HREF} className={cn("ez:flex ez:h-15 ez:items-center ez:justify-between ez:px-6 ez:font-normal ez:text-fg ez:no-underline", focusRing)}>
@@ -197,15 +202,13 @@ export function Hero({ data, context }: SectionProps<"hero">) {
             <BlankButton variant="outline">{QUOTE_TITLE.request}</BlankButton>
           </div>
         ) : (
-          <div className="ez:mt-12 ez:flex ez:flex-wrap ez:items-center ez:gap-8">
-            <ButtonLink href={QUOTE_HREF} variant="outline" className={big}>
+          <div data-twin="bar" className="ez:mt-12 ez:flex ez:flex-wrap ez:items-center ez:gap-8">
+            <ButtonLink href={QUOTE_HREF} className={big}>
               {QUOTE_TITLE.request}
               <Icon name="right" size="sm" />
             </ButtonLink>
             {prices && (
-              <NextLink href={homeHref("/#packages", context.home)} className={cn(textLink, focusRing)}>
-                {QUOTE_TITLE.prices}
-              </NextLink>
+              <MoreLink round href={homeHref("/#packages", context.home)}>{QUOTE_TITLE.prices}</MoreLink>
             )}
           </div>
         )}
@@ -305,18 +308,16 @@ function Includes({ lines, className, keep }: { lines: string[]; className?: str
 function PackageColumns({ items }: { items: (PackageItem | null)[] }) {
   const cols = items.length === 3 ? 3 : 4;
   return (
-    <ul className={cn(line, "ez:m-0 ez:grid ez:list-none ez:grid-cols-2 ez:border-t ez:p-0", MD_COLS[cols])}>
+    <ul className={cn(line, "ez:m-0 ez:grid ez:list-none ez:grid-cols-2 ez:border-t ez:p-0", MD_COLS[cols], items[0] && cn(swipe, "ez:max-md:*:w-66"))}>
       {items.map((p, i) => (
-        <li key={p ? `${p.name}-${i}` : i} className={cn(ruled(i, cols), "ez:flex ez:flex-col ez:items-start ez:border-b ez:py-8 ez:pr-4")}>
+        <li key={p ? `${p.name}-${i}` : i} className={cn(ruled(i, cols), "ez:flex ez:flex-col ez:items-start ez:border-b ez:py-8 ez:pr-4", p && "ez:max-md:border-l-0 ez:max-md:border-b-0 ez:max-md:py-6 ez:max-md:pl-0")}>
           <span data-script={scriptOf(p ? p.name : null)} className="ez:min-h-[2lh] ez:text-site-item ez:font-normal ez:break-keep ez:text-fg">{p ? p.name : <Bar />}</span>
           <span className="ez:mt-site-text ez:text-site-rank ez:font-normal ez:text-fg ez:break-words">{p ? <Won value={p.price} /> : <BlankPrice />}</span>
           <Includes lines={includesOf(p)} keep={Boolean(p)} className={cn(line, "ez:mt-5 ez:w-full ez:border-t ez:pt-4")} />
           {p && (
-            <div className="ez:mt-auto ez:pt-5">
-              <NextLink href={QUOTE_HREF} aria-label={`${p.name} ${QUOTE_TITLE.request}`} className={cn(textLink, "ez:text-site-note", focusRing)}>
-                {QUOTE_TITLE.request}
-              </NextLink>
-            </div>
+            <MoreLink round href={QUOTE_HREF} className="ez:mt-auto ez:pt-5 ez:max-md:hidden">
+              <span className="ez:sr-only">{p.name}</span> {QUOTE_TITLE.request}
+            </MoreLink>
           )}
         </li>
       ))}
@@ -331,9 +332,9 @@ function PackageRows({ items }: { items: PackageItem[] }) {
         <li key={`${p.name}-${i}`} className={cn(line, "ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-10 ez:gap-y-2 ez:border-b ez:py-6")}>
           <span data-script={scriptOf(p.name)} className="ez:min-w-0 ez:flex-1 ez:text-site-item ez:font-normal ez:text-fg">{p.name}</span>
           <span className="ez:text-site-rank ez:font-normal ez:text-fg"><Won value={p.price} /></span>
-          <NextLink href={QUOTE_HREF} aria-label={`${p.name} ${QUOTE_TITLE.request}`} className={cn(textLink, "ez:text-site-note", focusRing)}>
-            {QUOTE_TITLE.request}
-          </NextLink>
+          <MoreLink round href={QUOTE_HREF} className="ez:-my-2 ez:self-center ez:max-md:hidden">
+            <span className="ez:sr-only">{p.name}</span> {QUOTE_TITLE.request}
+          </MoreLink>
           <Includes lines={includesOf(p)} className="ez:basis-full ez:sm:flex ez:sm:flex-wrap ez:sm:gap-x-8" />
         </li>
       ))}
@@ -357,7 +358,7 @@ export function Process({ data }: SectionProps<"process_steps">) {
     <Doc slot="process-steps" id="process" title={QUOTE_TITLE.process} blank={!steps.length}>
       <ol className={cn(line, "ez:m-0 ez:list-none ez:border-t ez:p-0")}>
         {shown.map((s, i) => (
-          <li key={i} className={cn(line, "ez:flex ez:min-h-19 ez:items-center ez:border-b ez:py-3")}>
+          <li key={i} className={cn(line, "ez:flex ez:min-h-11 ez:items-center ez:border-b ez:py-2 ez:md:min-h-19 ez:md:py-3")}>
             <span className="ez:w-18 ez:shrink-0 ez:text-site-small ez:text-muted">{String(i + 1).padStart(2, "0")}</span>
             <span data-script={scriptOf(s)} className="ez:min-w-0 ez:font-display ez:text-site-heading ez:text-fg">{s ?? <Bar />}</span>
           </li>
@@ -407,7 +408,7 @@ export function Cases({ data }: SectionProps<"case_grid">) {
   const all = data.cases ?? [];
   const shown: (Case | null)[] = all.length ? all.slice(0, 4) : [null, null, null];
   return (
-    <Doc slot="case-grid" id="cases" title={QUOTE_TITLE.cases} blank={!all.length}>
+    <Doc slot="case-grid" id="cases" title={QUOTE_TITLE.cases} blank={!all.length} more={all.length > 0 && <MoreLink round head href={CASES_HREF} className="ez:-my-2 ez:md:hidden">{QUOTE_TITLE.more}</MoreLink>}>
       <table className="ez:w-full ez:border-collapse ez:max-md:block">
         <thead className="ez:max-md:hidden">
           <tr className={cn(edge, "ez:border-b")}>
@@ -429,11 +430,8 @@ export function Cases({ data }: SectionProps<"case_grid">) {
         </tbody>
       </table>
       {all.length > 0 && (
-        <div className="ez:mt-8 ez:flex ez:justify-end">
-          <NextLink href={CASES_HREF} className={cn(textLink, focusRing)}>
-            {QUOTE_TITLE.more}
-            <Icon name="right" size="sm" />
-          </NextLink>
+        <div className="ez:mt-8 ez:flex ez:justify-end ez:max-md:hidden">
+          <MoreLink round href={CASES_HREF}>{QUOTE_TITLE.more}</MoreLink>
         </div>
       )}
     </Doc>
@@ -460,7 +458,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
           </>
         )}
       </div>
-      <ul className="ez:m-0 ez:list-none ez:p-0">
+      <ul className={cn("ez:m-0 ez:list-none ez:p-0", items.length > 1 && cn(swipe, "ez:max-md:*:w-75 ez:max-md:*:border-b-0"))}>
         {items.length
           ? items.map((r, i) => {
               const product = r.product ? context.products.find((p) => p.id === r.product) : undefined;
@@ -646,7 +644,7 @@ export function Footer({ storeName, phone, hours, business, nav, guide, account,
   return (
     <footer data-slot="site-footer" className={cn(edge, "ez:border-t ez:text-site-note ez:text-fg")}>
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-16 ez:pb-10">
-        <div className="ez:grid ez:gap-10 ez:md:grid-cols-2 ez:lg:grid-cols-12 ez:lg:gap-0">
+        <div className="ez:grid ez:gap-6 ez:md:grid-cols-2 ez:md:gap-10 ez:lg:grid-cols-12 ez:lg:gap-0">
           <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:font-display ez:text-site-rank ez:font-normal ez:text-fg ez:lg:col-span-3 ez:lg:pr-10">{storeName}</p>
           <dl aria-label={QUOTE_TITLE.business} className="ez:m-0 ez:grid ez:grid-cols-[auto_1fr] ez:content-start ez:gap-x-10 ez:gap-y-2 ez:lg:col-span-5 ez:lg:pr-10">
             {business.map((r) => (
@@ -665,6 +663,7 @@ export function Footer({ storeName, phone, hours, business, nav, guide, account,
             )}
             {hours && <span className="ez:text-muted">{`${QUOTE_TITLE.hours} ${hours}`}</span>}
           </div>
+          <FootFold title={QUOTE_TITLE.guide}>
           <nav aria-label={QUOTE_TITLE.guide} className="ez:grid ez:content-start ez:gap-2 ez:lg:col-span-2">
             {links.map((l) => (
               <NextLink key={`${l.label}-${l.href}`} href={l.href} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
@@ -672,9 +671,10 @@ export function Footer({ storeName, phone, hours, business, nav, guide, account,
               </NextLink>
             ))}
           </nav>
+          </FootFold>
         </div>
-        <div className={cn(line, "ez:mt-12 ez:flex ez:flex-wrap ez:items-center ez:gap-x-6 ez:gap-y-3 ez:border-t ez:pt-5 ez:text-site-small")}>
-          <nav aria-label={QUOTE_TITLE.terms} className="ez:flex ez:flex-wrap ez:gap-6">
+        <div className={cn(line, "ez:flex ez:flex-wrap ez:items-center ez:gap-x-6 ez:gap-y-3 ez:border-t ez:pt-5 ez:text-site-small ez:md:mt-12")}>
+          <nav aria-label={QUOTE_TITLE.terms} className="ez:flex ez:flex-wrap ez:gap-x-4 ez:gap-y-1 ez:md:gap-6">
             {terms.map((t) => (
               <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn("ez:no-underline", t.strong ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}>
                 {t.label}

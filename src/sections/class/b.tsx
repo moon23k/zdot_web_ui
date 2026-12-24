@@ -1,15 +1,19 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
+import { ContactLinks } from "../../components/contact-links";
 import { EmptyState } from "../../components/empty-state";
 import { Icon } from "../../components/icon";
+import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
-import { focusRing } from "../../utils/styles";
+import { focusRing, swipe } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
+import { contactItems } from "../landing/shared";
 import { StoreMap } from "../../blocks/store-map";
 import { fillCols, linkTarget } from "../shop/shared";
 import type { FooterLink } from "../shop/types";
@@ -32,8 +36,6 @@ const heading = "ez:m-0 ez:font-body ez:text-site-heading ez:text-fg";
 const line = "ez:border-0 ez:border-solid ez:border-site-line";
 
 const tlink = "ez:inline-flex ez:self-start ez:border-0 ez:border-b ez:border-solid ez:border-site-edge ez:pb-1 ez:text-site-lead ez:text-muted";
-
-const tlinkLive = cn(tlink, "ez:no-underline ez:hover:border-fg ez:hover:text-fg", focusRing);
 
 const moreLink = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-x-0.5 ez:text-site-note ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
@@ -116,10 +118,10 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
   );
 }
 
-function FooterColumn({ title, items }: { title: string; items: FooterLink[] }) {
+function FooterColumn({ title, items, className }: { title: string; items: FooterLink[]; className?: string }) {
   return (
-    <nav aria-label={title} className="ez:flex ez:flex-col">
-      <span data-script={scriptOf(title)} className="ez:mb-4 ez:text-site-note ez:font-normal ez:text-fg">{title}</span>
+    <nav aria-label={title} className={cn("ez:flex ez:flex-col", className)}>
+      <span data-script={scriptOf(title)} className="ez:mb-4 ez:text-site-note ez:font-normal ez:text-fg ez:max-md:hidden">{title}</span>
       {items.map((l) => (
         <NextLink
           key={l.href}
@@ -137,8 +139,8 @@ function FooterColumn({ title, items }: { title: string; items: FooterLink[] }) 
 export function Footer({ storeName, phone, hours, legal, classes, guide, account, terms }: ClassFooterProps) {
   return (
     <footer data-slot="site-footer" data-variant="catalog" className={cn(line, "ez:border-t ez:text-fg")}>
-      <div className={cn(wrap, "ez:grid ez:grid-cols-2 ez:gap-x-8 ez:gap-y-10 ez:pt-12 ez:pb-10 ez:md:grid-cols-4 ez:lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]")}>
-        <div className="ez:col-span-2 ez:flex ez:flex-col ez:md:col-span-4 ez:lg:col-span-1">
+      <div className={cn(wrap, "ez:grid ez:grid-cols-2 ez:gap-x-8 ez:pt-12 ez:md:gap-y-10 ez:md:pb-10 ez:md:grid-cols-4 ez:lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]")}>
+        <div className="ez:col-span-2 ez:flex ez:flex-col ez:max-md:pb-4 ez:md:col-span-4 ez:lg:col-span-1">
           <span className="ez:mb-4 ez:text-site-note ez:font-normal ez:text-fg">{CLASS_TITLE.center}</span>
           {phone && (
             <a href={`tel:${phone}`} className={cn("ez:mb-2 ez:self-start ez:text-site-rank ez:font-normal ez:text-fg ez:no-underline", focusRing)}>
@@ -147,13 +149,19 @@ export function Footer({ storeName, phone, hours, legal, classes, guide, account
           )}
           {hours && <span data-script={scriptOf(hours)} className="ez:text-site-note ez:text-muted">{hours}</span>}
         </div>
-        <FooterColumn title={CLASS_TITLE.classes} items={classes} />
-        <FooterColumn title="마이페이지" items={account} />
-        <FooterColumn title="이용 안내" items={guide} />
-        {terms.length > 0 && <FooterColumn title="약관" items={terms} />}
+        <FootFold title={CLASS_TITLE.classes}>
+          <FooterColumn title={CLASS_TITLE.classes} items={classes} />
+        </FootFold>
+        <FootFold title="마이페이지">
+          <FooterColumn title="마이페이지" items={account} />
+        </FootFold>
+        <FootFold title="이용 안내">
+          <FooterColumn title="이용 안내" items={guide} />
+        </FootFold>
+        {terms.length > 0 && <FooterColumn title="약관" items={terms} className={cn(line, "ez:max-md:col-span-full ez:max-md:flex-row ez:max-md:flex-wrap ez:max-md:gap-x-4 ez:max-md:gap-y-1 ez:max-md:border-t ez:max-md:py-3")} />}
       </div>
       <div className={wrap}>
-        <div className={cn(line, "ez:grid ez:gap-x-8 ez:gap-y-site-text ez:border-t ez:pt-8 ez:pb-10 ez:lg:grid-cols-[1.6fr_4fr]")}>
+        <div className={cn(line, "ez:grid ez:gap-x-8 ez:gap-y-site-text ez:border-t ez:pt-4 ez:pb-10 ez:md:pt-8 ez:lg:grid-cols-[1.6fr_4fr]")}>
           <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg ez:lg:row-span-2">{storeName}</p>
           <p data-el="body" data-script={scriptOf(legal)} className="ez:m-0 ez:text-site-small ez:text-muted">{legal}</p>
           <p data-el="body" className="ez:m-0 ez:text-site-small ez:text-muted">© {storeName}. All rights reserved.</p>
@@ -163,7 +171,7 @@ export function Footer({ storeName, phone, hours, legal, classes, guide, account
   );
 }
 
-function Head({ title, href, label = CLASS_TITLE.more }: { title: string; href?: string; label?: string }) {
+function Head({ title, href, label, more }: { title: string; href?: string; label?: string; more?: string }) {
   return (
     <div className="ez:mb-6 ez:flex ez:items-end ez:justify-between ez:gap-3">
       <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
@@ -172,6 +180,11 @@ function Head({ title, href, label = CLASS_TITLE.more }: { title: string; href?:
           {label}
           <Icon name="next" size="sm" />
         </NextLink>
+      )}
+      {more && (
+        <MoreLink head href={more} className="ez:-my-2 ez:self-center">
+          {CLASS_TITLE.more}
+        </MoreLink>
       )}
     </div>
   );
@@ -248,9 +261,9 @@ export function Hero({ data }: SectionProps<"hero">) {
                 {data.sub}
               </p>
             )}
-            <NextLink href={data.href ?? CLASSES_HREF} className={cn(tlinkLive, "ez:mt-3")}>
+            <MoreLink href={data.href ?? CLASSES_HREF} className="ez:mt-3 ez:justify-self-start">
               {CLASS_TITLE.all}
-            </NextLink>
+            </MoreLink>
           </div>
         )}
       </div>
@@ -366,8 +379,8 @@ export function Classes({ data }: SectionProps<"class_list">) {
   const items = (data.classes ?? []).slice(0, 4);
   return (
     <section data-slot="class-list" id="classes" data-variant="catalog" data-blank={items.length ? undefined : ""} className="ez:text-fg">
-      <Head title={CLASS_TITLE.classes} href={items.length ? CLASSES_HREF : undefined} />
-      <div className={cn(classRow, fillCols(items.length || 4))}>{items.length ? items.map((c, i) => <ClassItem key={c.id} item={c} tone={i} />) : [0, 1, 2, 3].map((i) => <BlankClass key={i} tone={i} />)}</div>
+      <Head title={CLASS_TITLE.classes} more={items.length ? CLASSES_HREF : undefined} />
+      <div className={cn(classRow, fillCols(items.length || 4), items.length > 1 && cn(swipe, "ez:max-md:*:w-50"))}>{items.length ? items.map((c, i) => <ClassItem key={c.id} item={c} tone={i} />) : [0, 1, 2, 3].map((i) => <BlankClass key={i} tone={i} />)}</div>
     </section>
   );
 }
@@ -416,7 +429,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
     >
       <div className={wrap}>
         <Head title={CLASS_TITLE.reviews} />
-        <div className={cn("ez:grid ez:gap-4 ez:lg:gap-5", fillCols(items.length || 3))}>
+        <div className={cn("ez:grid ez:gap-4 ez:lg:gap-5", fillCols(items.length || 3), items.length > 1 && cn(swipe, "ez:max-md:*:w-75"))}>
           {items.length
             ? items.map((r, i) => <ReviewCard key={`${r.name}-${r.date ?? ""}-${i}`} item={r} cls={r.product ? context.products.find((p) => p.id === r.product) : undefined} />)
             : [0, 1, 2].map((i) => <BlankReview key={i} />)}
@@ -467,7 +480,7 @@ export function Faq({ context }: SectionProps<"faq">) {
 
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="ez:grid ez:gap-1">
+    <div className="ez:grid ez:max-md:grid-cols-[4.5rem_minmax(0,1fr)] ez:max-md:items-baseline ez:max-md:gap-x-3 ez:md:gap-1">
       <dt className="ez:text-site-note ez:text-muted">{label}</dt>
       <dd data-script={scriptOf(children)} className="ez:m-0 ez:text-site-body ez:break-keep ez:text-fg">{children}</dd>
     </div>
@@ -479,9 +492,9 @@ export function Location({ data, context }: SectionProps<"location">) {
   const href = address ? (data.href ?? mapHref(address)) : null;
   return (
     <section data-slot="location" id="location" data-variant="catalog" data-blank={address ? undefined : ""} className="ez:text-fg">
-      <div className="ez:grid ez:overflow-hidden ez:rounded-md ez:border ez:border-solid ez:border-site-line ez:lg:h-42 ez:lg:grid-cols-[26.25rem_minmax(0,1fr)]">
+      <div className="ez:grid ez:overflow-hidden ez:rounded-md ez:border ez:border-solid ez:border-site-line ez:lg:min-h-42 ez:lg:grid-cols-[26.25rem_minmax(0,1fr)]">
         <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={href} className="ez:lg:aspect-auto ez:lg:h-full" />
-        <div className="ez:grid ez:items-center ez:gap-x-8 ez:gap-y-5 ez:p-6 ez:lg:grid-cols-[9.375rem_minmax(0,1fr)_auto] ez:lg:px-10 ez:lg:py-0">
+        <div className="ez:grid ez:items-center ez:gap-x-8 ez:gap-y-5 ez:p-6 ez:lg:grid-cols-[9.375rem_minmax(0,1fr)] ez:lg:content-center ez:lg:px-10">
           <h2 data-el="title" className={heading}>{CLASS_TITLE.location}</h2>
           <dl className="ez:m-0 ez:grid ez:gap-4 ez:md:flex ez:md:flex-wrap ez:md:gap-x-12">
             <Fact label={CLASS_TITLE.address}>{address ?? <Bar size="long" />}</Fact>
@@ -494,11 +507,7 @@ export function Location({ data, context }: SectionProps<"location">) {
               </Fact>
             )}
           </dl>
-          {href && (
-            <a href={href} target="_blank" rel="noopener" className={cn(tlinkLive, "ez:self-center")}>
-              {CLASS_TITLE.map}
-            </a>
-          )}
+          {href && <ContactLinks items={contactItems({ phone: data.phone, map: href, mapLabel: CLASS_TITLE.map })} className="ez:my-0 ez:lg:col-start-2" />}
         </div>
       </div>
     </section>

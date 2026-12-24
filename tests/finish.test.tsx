@@ -98,13 +98,16 @@ describe("사업자등록번호 표기", () => {
   });
 });
 
+const MORE = '[data-slot="more-link"]';
+
 describe("모바일 2열 격자의 외톨이 칸", () => {
-  it("쇼핑몰 a: 베스트 3개는 셋째가 모바일에서 숨고, 분류 3개는 가로로 넘긴다", () => {
+  it("쇼핑몰 a: 베스트 3개와 분류 3개는 모바일에서 가로로 넘긴다", () => {
     const categories = [1, 2, 3].map((n) => ({ id: `c${n}`, name: `분류 ${n}`, cover_url: null, product_count: 2 }));
     const root = home("shop", "a", [{ kind: "category_tiles", data: {} }, { kind: "best_grid", data: { items: items.slice(0, 3) } }], { categories });
     const best = root.querySelector('[data-slot="best-grid"]')!;
     const cells = [...best.querySelectorAll('[data-slot="product-card"]')].map((card) => card.parentElement!.className);
-    expect(cells.map((c) => c.includes("ez:max-md:hidden"))).toEqual([false, false, true]);
+    expect(cells.map((c) => c.includes("ez:max-md:hidden"))).toEqual([false, false, false]);
+    expect(best.querySelector(".ez\\:max-md\\:overflow-x-auto")).not.toBeNull();
     const tiles = root.querySelector('[data-slot="category-tiles"]')!;
     expect(tiles.querySelector(".ez\\:max-md\\:overflow-x-auto")).not.toBeNull();
     expect(tiles.querySelectorAll(".ez\\:max-md\\:hidden")).toHaveLength(0);
@@ -114,13 +117,13 @@ describe("모바일 2열 격자의 외톨이 칸", () => {
     for (const letter of ["a", "c"] as const) {
       const root = home("class", letter, [{ kind: "class_list", data: { classes: classCards.slice(0, 3) } }]);
       const list = root.querySelector('[data-slot="class-list"]')!;
-      expect(list.querySelectorAll(".ez\\:max-md\\:hidden"), letter).toHaveLength(1);
+      expect([...list.querySelectorAll(".ez\\:max-md\\:hidden")].filter((el) => !el.querySelector(MORE) && !el.closest(MORE)), letter).toHaveLength(1);
     }
   });
 
   it("짝수 개면 숨기지 않는다", () => {
     const root = home("shop", "a", [{ kind: "product_grid", data: {} }], { products: items.slice(0, 4) });
-    expect(root.querySelectorAll(".ez\\:max-md\\:hidden, .ez\\:max-lg\\:hidden")).toHaveLength(0);
+    expect([...root.querySelectorAll(".ez\\:max-md\\:hidden, .ez\\:max-lg\\:hidden")].filter((el) => !el.querySelector(MORE) && !el.closest(MORE))).toHaveLength(0);
   });
 });
 

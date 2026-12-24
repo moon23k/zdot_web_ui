@@ -3,6 +3,9 @@ import type { ReactNode } from "react";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Photo } from "../../components/photo";
+import { ContactLinks } from "../../components/contact-links";
+import { FootFold } from "../../blocks/site-footer/foot-fold";
+import { contactItems, contactMain } from "../landing/shared";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
@@ -37,30 +40,6 @@ const title =
 const quiet = cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 const out = { target: "_blank", rel: "noopener noreferrer" } as const;
-
-function Go({
-  href,
-  external,
-  children,
-}: {
-  href: string;
-  external?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      {...(external ? out : {})}
-      className={cn(
-        "ez:inline-flex ez:items-center ez:gap-3 ez:justify-self-start ez:py-1 ez:text-site-small ez:font-normal ez:text-fg ez:no-underline ez:hover:text-muted",
-        focusRing
-      )}
-    >
-      {children}
-      <span aria-hidden="true" className="ez:h-px ez:w-6 ez:bg-current" />
-    </a>
-  );
-}
 
 function LinkList({ links }: { links: PlaceLink[] }) {
   if (!links.length) return null;
@@ -125,6 +104,7 @@ export function Header({ name, logoUrl, phone, nav, links }: PlaceHeaderProps) {
               ))}
               {phone && (
                 <a
+                  data-twin="bar"
                   href={telHref(phone)}
                   className={cn(
                     "ez:py-2 ez:text-fg ez:no-underline ez:hover:text-muted",
@@ -321,11 +301,12 @@ function MenuColumn({
 }
 
 const menuLook: MenuPhotoLook = {
-  list: "ez:gap-x-gutter ez:gap-y-10 ez:md:grid-cols-2 ez:lg:grid-cols-3",
+  list: "ez:gap-x-gutter ez:md:gap-y-10 ez:md:grid-cols-2 ez:lg:grid-cols-3",
   ratio: 1.5,
   row: "ez:gap-6 ez:pt-5",
   name: "ez:text-site-item ez:font-normal ez:text-fg",
   price: "ez:text-muted",
+  rows: true,
 };
 
 export function Menu({ data }: SectionProps<"menu">) {
@@ -375,7 +356,6 @@ export function Store({ data, context }: SectionProps<"store_info">) {
       ? [{ label: PLACE_TITLE.hours, value: data.hours ?? <Bar /> }]
       : []),
   ];
-  const go = Boolean(data.href || data.phone || links.length);
   return (
     <section
       data-slot="store-info"
@@ -384,7 +364,7 @@ export function Store({ data, context }: SectionProps<"store_info">) {
       className="ez:grid ez:gap-12 ez:text-fg"
     >
       <h2 data-el="title" className={display}>{PLACE_TITLE.store}</h2>
-      <article className={cn(rule, grid, "ez:border-y ez:py-12")}>
+      <article className={cn(rule, grid, "ez:max-md:gap-y-6 ez:border-y ez:py-8 ez:md:py-12")}>
         <div className="ez:min-w-0 ez:lg:col-span-6">
           <Pic src={data.image} ratio={1.5} tone={3} />
         </div>
@@ -399,13 +379,13 @@ export function Store({ data, context }: SectionProps<"store_info">) {
           <dl
             className={cn(
               rule,
-              "ez:m-0 ez:mt-8 ez:grid ez:gap-2 ez:border-t ez:pt-6"
+              "ez:m-0 ez:mt-4 ez:grid ez:border-t ez:pt-1 ez:md:mt-8 ez:md:gap-2 ez:md:pt-6"
             )}
           >
             {rows.map((r) => (
               <div
                 key={r.label}
-                className="ez:grid ez:grid-cols-[minmax(0,7rem)_minmax(0,1fr)] ez:gap-4"
+                className="ez:grid ez:max-md:grid-cols-[4.5rem_minmax(0,1fr)] ez:max-md:items-baseline ez:max-md:gap-x-3 ez:max-md:py-3 ez:md:grid-cols-[minmax(0,7rem)_minmax(0,1fr)] ez:md:gap-4"
               >
                 <dt className="ez:text-site-small ez:font-normal ez:leading-relaxed ez:text-muted">
                   {r.label}
@@ -416,23 +396,7 @@ export function Store({ data, context }: SectionProps<"store_info">) {
               </div>
             ))}
           </dl>
-          {go && (
-            <div className="ez:mt-8 ez:grid ez:gap-2">
-              {data.href && (
-                <Go href={data.href} external>
-                  {PLACE_TITLE.directions}
-                </Go>
-              )}
-              {data.phone && (
-                <Go href={telHref(data.phone)}>{PLACE_TITLE.call}</Go>
-              )}
-              {links.map((l) => (
-                <Go key={l.key} href={l.href} external>
-                  {l.label}
-                </Go>
-              ))}
-            </div>
-          )}
+          <ContactLinks main={contactMain(links, data.phone)} items={contactItems({ phone: data.phone, map: data.href, links })} className="ez:md:mt-8" />
         </div>
       </article>
     </section>
@@ -458,11 +422,12 @@ export function Footer({
       className={cn(rule, "ez:border-t ez:text-fg")}
     >
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-16 ez:pb-12 ez:lg:pt-24 ez:lg:pb-16">
-        <div className="ez:grid ez:gap-10 ez:text-site-small ez:md:grid-cols-12 ez:md:gap-x-gutter">
+        <div className="ez:grid ez:gap-4 ez:text-site-small ez:md:grid-cols-12 ez:md:gap-y-10 ez:md:gap-x-gutter">
           <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-fg ez:md:col-span-5 ez:lg:text-site-title">
             {storeName}
           </p>
           {(nav.length > 0 || links.length > 0) && (
+            <FootFold>
             <nav
               aria-label={PLACE_TITLE.links}
               className="ez:grid ez:content-start ez:gap-6 ez:md:col-span-3 ez:md:col-start-7"
@@ -480,6 +445,7 @@ export function Footer({
               )}
               <LinkList links={links} />
             </nav>
+            </FootFold>
           )}
           {(phone || contact.length > 0) && (
             <div className="ez:grid ez:content-start ez:gap-1 ez:text-muted ez:md:col-span-3 ez:md:col-start-10">
@@ -500,13 +466,13 @@ export function Footer({
         <div
           className={cn(
             rule,
-            "ez:mt-16 ez:grid ez:gap-4 ez:border-t ez:pt-6 ez:text-site-small ez:text-muted ez:lg:mt-24"
+            "ez:mt-4 ez:grid ez:gap-4 ez:border-t ez:pt-4 ez:md:mt-16 ez:md:pt-6 ez:text-site-small ez:text-muted ez:lg:mt-24"
           )}
         >
           <p data-el="body" className="ez:m-0 ez:max-w-225 ez:leading-relaxed">{legal}</p>
           <nav
             aria-label={PLACE_TITLE.terms}
-            className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2"
+            className="ez:flex ez:flex-wrap ez:gap-x-4 ez:gap-y-1 ez:md:gap-x-6 ez:md:gap-y-2"
           >
             {terms.map((t) => (
               <NextLink

@@ -1,21 +1,26 @@
 import NextLink from "next/link";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
-import { focusRing } from "../../utils/styles";
+import { focusRing, swipe } from "../../utils/styles";
 import { Bar, Pic } from "../kit";
-import { caseHref, menuItems } from "../landing/shared";
+import { caseHref, LANDING_LABEL, menuItems } from "../landing/shared";
 import { menuSplit, MenuPhotos, nightMenuLook } from "../landing/menu-photos";
-import { NightAbout, NightBox, NightHead, NightHero, nightHair, nightHours, nightRule, NightVisit } from "../place/e";
+import { Header as NightHeader, NightAbout, NightBox, NightHead, NightHero, nightHair, nightHours, nightRule, NightVisit } from "../place/e";
 import type { Case, MenuItem } from "../template/data";
 import { OFFICE_ID, OFFICE_TITLE } from "./shared";
+import type { OfficeHeaderProps } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 
-export { Footer, Header } from "../place/e";
+export { Footer } from "../place/e";
+
+export function Header(props: OfficeHeaderProps) {
+  return <NightHeader {...props} bookLabel={LANDING_LABEL.consult} />;
+}
 
 export function Hero(props: SectionProps<"hero">) {
   const rows = nightHours(props.data).reverse();
-  return <NightHero {...props} jump={{ key: "services", label: OFFICE_TITLE.services, href: `/#${OFFICE_ID.services}` }} box={rows.length ? <NightBox rows={rows} /> : null} />;
+  return <NightHero {...props} bookLabel={LANDING_LABEL.consult} jump={{ key: "services", label: OFFICE_TITLE.services, href: `/#${OFFICE_ID.services}` }} box={rows.length ? <NightBox rows={rows} /> : null} />;
 }
 
 const plan = cn(
@@ -102,7 +107,7 @@ export function Cases({ data }: SectionProps<"case_grid">) {
   return (
     <section data-slot="case-grid" id={OFFICE_ID.cases} data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       <NightHead title={OFFICE_TITLE.cases} />
-      <ul className="ez:m-0 ez:grid ez:list-none ez:gap-x-gutter ez:gap-y-10 ez:p-0 ez:sm:grid-cols-2 ez:lg:grid-cols-3">
+      <ul className={cn("ez:m-0 ez:grid ez:list-none ez:gap-x-gutter ez:gap-y-10 ez:p-0 ez:md:grid-cols-2 ez:lg:grid-cols-3 ez:max-md:*:w-71", swipe)}>
         {shown.map((c, i) => (
           <CaseCard key={c ? c.id : i} item={c} index={i} />
         ))}
@@ -116,5 +121,5 @@ export function Intro(props: SectionProps<"intro">) {
 }
 
 export function Store(props: SectionProps<"store_info">) {
-  return <NightVisit {...props} title={OFFICE_TITLE.contact} id={OFFICE_ID.company} blank={!props.data.address && !props.data.company?.length} />;
+  return <NightVisit {...props} bookLabel={LANDING_LABEL.consult} title={OFFICE_TITLE.contact} id={OFFICE_ID.company} blank={!props.data.address && !props.data.company?.length} />;
 }

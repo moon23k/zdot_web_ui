@@ -1,12 +1,14 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
+import { MoreLink } from "../../components/more-link";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
-import { focusRing, textLink } from "../../utils/styles";
+import { focusRing, swipe, textLink } from "../../utils/styles";
 import { Bar, BlankButton, BlankPrice, BlankStars, Lines, Pic } from "../kit";
 import type { Case, QuoteFigures, QuoteStarter, TemplateSectionData } from "../template/data";
 import { QuoteNavLinks } from "./nav";
@@ -119,10 +121,9 @@ function SectionHead({ title, count, more }: { title: string; count?: number; mo
         {count ? <span className="ez:ml-3 ez:font-body ez:text-site-counter ez:text-muted">{count}</span> : null}
       </h2>
       {more && (
-        <NextLink href={CASES_HREF} className={cn(textLink, "ez:text-site-body", focusRing)}>
+        <MoreLink head href={CASES_HREF} className="ez:-my-2 ez:self-center">
           {QUOTE_TITLE.more}
-          <Icon name="right" size="sm" />
-        </NextLink>
+        </MoreLink>
       )}
     </div>
   );
@@ -141,7 +142,7 @@ export function Header({ name, logoUrl, phone, nav, links, menu }: QuoteHeaderPr
         </nav>
         <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-3 ez:text-site-body ez:sm:gap-6">
           {phone && (
-            <a href={`tel:${phone}`} className={cn("ez:inline-flex ez:items-center ez:gap-x-1.5 ez:text-fg ez:no-underline", focusRing)}>
+            <a data-twin="bar" href={`tel:${phone}`} className={cn("ez:inline-flex ez:items-center ez:gap-x-1.5 ez:text-fg ez:no-underline", focusRing)}>
               <Icon name="phone" size="sm" className="ez:sm:hidden" />
               <span className="ez:max-sm:sr-only">{phone}</span>
             </a>
@@ -149,7 +150,7 @@ export function Header({ name, logoUrl, phone, nav, links, menu }: QuoteHeaderPr
           <NextLink href={links.lookup.href} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg ez:max-md:hidden", focusRing)}>
             {links.lookup.label}
           </NextLink>
-          <ButtonLink href={links.request.href} variant="outline" className="ez:h-10 ez:min-h-0 ez:px-3 ez:text-site-body ez:sm:px-4.5">
+          <ButtonLink data-twin="bar" href={links.request.href} variant="outline" className="ez:h-10 ez:min-h-0 ez:px-3 ez:text-site-body ez:sm:px-4.5">
             {links.request.label}
           </ButtonLink>
         </div>
@@ -193,14 +194,12 @@ export function Hero({ data, context }: SectionProps<"hero">) {
               {QUOTE_TITLE.request}
             </BlankButton>
           ) : (
-            <div className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-7 ez:gap-y-6">
-              <ButtonLink href={QUOTE_HREF} variant="outline" className="ez:h-14 ez:px-7 ez:text-site-item">
+            <div data-twin="bar" className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-7 ez:gap-y-6">
+              <ButtonLink href={QUOTE_HREF} className="ez:h-14 ez:px-7 ez:text-site-item">
                 {QUOTE_TITLE.request}
                 <Icon name="right" size="sm" />
               </ButtonLink>
-              <NextLink href={CASES_HREF} className={cn(textLink, "ez:text-site-body", focusRing)}>
-                {QUOTE_TITLE.cases}
-              </NextLink>
+              <MoreLink href={CASES_HREF}>{QUOTE_TITLE.cases}</MoreLink>
             </div>
           )}
         </div>
@@ -252,10 +251,9 @@ function Record({ c }: { c: Case | null }) {
         {view ? <h3 data-script={scriptOf(view.title)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-fg ez:md:text-site-title">{view.title}</h3> : <Bar size="long" className="ez:text-site-heading ez:md:text-site-title" />}
         <FactTable facts={view?.facts ?? []} blank={!view} />
         {view && (
-          <NextLink href={view.href} aria-label={`${view.title} ${QUOTE_TITLE.view}`} className={cn(textLink, "ez:mt-auto ez:text-site-body", focusRing)}>
-            {QUOTE_TITLE.view}
-            <Icon name="right" size="sm" />
-          </NextLink>
+          <MoreLink href={view.href} className="ez:mt-auto">
+            <span className="ez:sr-only">{view.title}</span> {QUOTE_TITLE.view}
+          </MoreLink>
         )}
       </div>
     </div>
@@ -293,11 +291,16 @@ export function Cases({ data }: SectionProps<"case_grid">) {
     <section data-slot="case-grid" id="cases" data-blank={all.length ? undefined : ""} className="ez:grid ez:grid-cols-1 ez:gap-site-title ez:text-fg">
       <SectionHead title={QUOTE_TITLE.cases} count={all.length} more={all.length > 0} />
       <div className="ez:grid">
-        <div className={cn(rule, works.length && "ez:border-b ez:pb-row")}>
+        <div className={cn(rule, works.length && "ez:border-b ez:pb-row", record && works.length > 0 && "ez:max-md:hidden")}>
           <Record c={record} />
         </div>
         {works.length > 0 && (
-          <div className="ez:grid ez:grid-cols-1 ez:gap-x-gutter ez:gap-y-row ez:pt-row ez:md:grid-cols-2">
+          <div className={cn("ez:grid ez:grid-cols-1 ez:gap-x-gutter ez:gap-y-row ez:md:grid-cols-2 ez:md:pt-row", record ? cn(swipe, "ez:max-md:*:w-71") : "ez:pt-row")}>
+            {record && (
+              <div className="ez:md:hidden">
+                <Work c={record} />
+              </div>
+            )}
             {works.map((c, i) => (
               <Work key={c?.id ?? i} c={c} />
             ))}
@@ -345,7 +348,7 @@ export function Process({ data }: SectionProps<"process_steps">) {
       <h2 data-el="title" className={heading}>{QUOTE_TITLE.process}</h2>
       <ol className={cn(rule, "ez:m-0 ez:min-w-0 ez:list-none ez:border-t ez:p-0")}>
         {shown.map((s, i) => (
-          <li key={i} className={cn(rule, "ez:flex ez:min-h-19 ez:items-center ez:border-b ez:py-4")}>
+          <li key={i} className={cn(rule, "ez:flex ez:min-h-11 ez:items-center ez:border-b ez:py-3 ez:md:min-h-19 ez:md:py-4")}>
             <span className="ez:w-18 ez:shrink-0 ez:text-site-note ez:text-muted">{String(i + 1).padStart(2, "0")}</span>
             <span data-script={scriptOf(s)} className="ez:min-w-0 ez:text-site-item ez:font-normal ez:text-fg ez:md:text-site-counter">{s ?? <Bar />}</span>
           </li>
@@ -375,7 +378,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
           </div>
         )}
       </div>
-      <ul className={cn(rule, "ez:m-0 ez:grid ez:grid-cols-1 ez:list-none ez:border-t ez:p-0", REVIEW_COLS[shown.length])}>
+      <ul className={cn(rule, "ez:m-0 ez:grid ez:grid-cols-1 ez:list-none ez:border-t ez:p-0", REVIEW_COLS[shown.length], items.length > 1 && cn(swipe, "ez:max-md:*:w-75"))}>
         {shown.map((r, i) => {
           const product = r?.product ? context.products.find((p) => p.id === r.product) : undefined;
           return (
@@ -383,7 +386,8 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
               key={i}
               className={cn(
                 rule,
-                "ez:flex ez:flex-col ez:gap-4 ez:border-b ez:py-8 ez:md:border-b-0 ez:md:border-l ez:md:px-8 ez:md:pt-8 ez:md:pb-2 ez:md:first:border-l-0 ez:md:first:pl-0",
+                items.length < 2 && "ez:max-md:border-b",
+                "ez:flex ez:flex-col ez:gap-4 ez:py-6 ez:md:border-l ez:md:px-8 ez:md:pt-8 ez:md:pb-2 ez:md:first:border-l-0 ez:md:first:pl-0",
               )}
             >
               {r ? <StarRow rating={r.rating} className="ez:text-fg" /> : <BlankStars />}
@@ -532,7 +536,7 @@ export function Footer({ storeName, phone, hours, business, nav, guide, account,
   return (
     <footer data-slot="site-footer" className={cn(rule, "ez:border-t ez:text-fg")}>
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-16 ez:pb-12">
-        <div className={cn(rule, "ez:grid ez:gap-10 ez:border-b ez:pb-12 ez:md:grid-cols-3")}>
+        <div className={cn(rule, "ez:grid ez:gap-6 ez:border-b ez:md:grid-cols-3 ez:md:gap-10 ez:md:pb-12")}>
           <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-counter ez:font-normal ez:text-fg">{storeName}</p>
           <div className="ez:grid ez:content-start ez:gap-1">
             {(phone || hours) && <span className="ez:mb-2 ez:text-site-note ez:text-muted">{QUOTE_TITLE.center}</span>}
@@ -543,6 +547,7 @@ export function Footer({ storeName, phone, hours, business, nav, guide, account,
             )}
             {hours && <span className="ez:text-site-body ez:text-muted">{`${QUOTE_TITLE.hours} ${hours}`}</span>}
           </div>
+          <FootFold title={QUOTE_TITLE.guide}>
           <nav aria-label={QUOTE_TITLE.guide} className="ez:grid ez:content-start ez:gap-6 ez:text-site-body">
             <ul className="ez:m-0 ez:grid ez:list-none ez:gap-2 ez:p-0">
               {nav.map((l) => (
@@ -565,6 +570,7 @@ export function Footer({ storeName, phone, hours, business, nav, guide, account,
               </ul>
             )}
           </nav>
+          </FootFold>
         </div>
         {lines.length > 0 && (
           <div className={cn(rule, "ez:grid ez:gap-3 ez:border-b ez:py-8 ez:md:grid-cols-3 ez:md:gap-10")}>
@@ -580,7 +586,7 @@ export function Footer({ storeName, phone, hours, business, nav, guide, account,
         )}
         <div className="ez:flex ez:flex-wrap ez:items-center ez:justify-between ez:gap-4 ez:pt-6 ez:text-site-note ez:text-muted">
           <span>{`© ${storeName}`}</span>
-          <nav aria-label={QUOTE_TITLE.terms} className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2">
+          <nav aria-label={QUOTE_TITLE.terms} className="ez:flex ez:flex-wrap ez:gap-x-4 ez:gap-y-1 ez:md:gap-x-6 ez:md:gap-y-2">
             {[...terms, ...extra].map((t) => (
               <NextLink key={`${t.label}-${t.href}`} href={t.href} {...linkTarget(t)} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", t.strong && "ez:font-medium ez:text-fg", focusRing)}>
                 {t.label}

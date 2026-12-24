@@ -1,8 +1,10 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { ProductGrid } from "../../blocks/product-grid";
+import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Icon } from "../../components/icon";
+import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
@@ -12,7 +14,7 @@ import { focusRing, textLink } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
 import type { Tile } from "../template/data";
 import { ShopNavLinks } from "./nav";
-import { BEST_HREF, categoryHref, FRESH_HREF, lastOdd, linkTarget, PRODUCTS_HREF, productView, ROW_ITEM, SHOP_TITLE, shownCount, STRIP, type ProductView } from "./shared";
+import { BEST_HREF, categoryHref, FRESH_HREF, lastOdd, linkTarget, PRODUCTS_HREF, productView, ROW_ITEM, SHOP_TITLE, shownCount, SLIDE, STRIP, type ProductView } from "./shared";
 import { SHELF_DEFAULTS, SHELF_RATIO, shelfCols, shelfOf, shelfSizes, shelfView, type Shelf } from "./shelf";
 import type { FooterLink, ShopFooterProps, ShopHeaderProps, ShopListProps } from "./types";
 import { Won } from "../../components/price";
@@ -24,20 +26,23 @@ const link = cn(textLink, "ez:font-normal ez:text-site-body");
 
 const iconLink = cn("ez:relative ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-fg ez:no-underline", focusRing);
 
-function Head({ title }: { title: string }) {
+function Head({ title, href }: { title: string; href?: string }) {
   return (
-    <div className="ez:grid ez:justify-items-center ez:text-center">
+    <div className="ez:relative ez:grid ez:justify-items-center ez:text-center">
       <h2 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-heading ez:lg:text-site-title">{title}</h2>
+      {href && (
+        <MoreLink head href={href} className="ez:absolute ez:top-1/2 ez:right-0 ez:-translate-y-1/2 ez:md:hidden">
+          {SHOP_TITLE.more}
+        </MoreLink>
+      )}
     </div>
   );
 }
 
 function Foot({ href }: { href: string }) {
   return (
-    <div className="ez:mt-12 ez:flex ez:justify-center ez:lg:mt-16">
-      <NextLink href={href} className={cn(link, focusRing)}>
-        {SHOP_TITLE.more}
-      </NextLink>
+    <div className="ez:mt-12 ez:flex ez:justify-center ez:max-md:hidden ez:lg:mt-16">
+      <MoreLink href={href}>{SHOP_TITLE.more}</MoreLink>
     </div>
   );
 }
@@ -108,6 +113,7 @@ function Row({
   pc,
   sizes,
   shelf,
+  slide,
 }: {
   slot: string;
   title: string;
@@ -116,17 +122,19 @@ function Row({
   pc: 3 | 4;
   sizes: string;
   shelf: Shelf;
+  slide?: boolean;
 }) {
   const shown = products.slice(0, pc);
   const tags = tagged(shown);
   const count = shown.length || pc;
+  const strip = slide && shown.length > 2;
   return (
     <section data-slot={slot} data-blank={shown.length ? undefined : ""} className="ez:grid ez:text-fg">
-      <Head title={title} />
-      <div className={cn("ez:mt-site-title", row)}>
+      <Head title={title} href={shown.length ? href : undefined} />
+      <div className={cn("ez:mt-site-title", row, strip && SLIDE.row)}>
         {shown.length
           ? shown.map((p, i) => (
-              <div key={p.id} className={cn(rowItem[pc], lastOdd(i, count, pc))}>
+              <div key={p.id} className={cn(rowItem[pc], lastOdd(i, count, pc), strip && SLIDE.item)}>
                 <Card product={p} sizes={sizes} shelf={shelf} tags={tags} />
               </div>
             ))
@@ -215,9 +223,7 @@ export function Hero({ data }: SectionProps<"hero">) {
                 {sub}
               </p>
             )}
-            <NextLink href={data.href ?? PRODUCTS_HREF} className={cn(link, focusRing)}>
-              {SHOP_TITLE.more}
-            </NextLink>
+            <MoreLink href={data.href ?? PRODUCTS_HREF}>{SHOP_TITLE.more}</MoreLink>
           </div>
         </div>
       )}
@@ -244,6 +250,7 @@ export function Best({ data, context, grid }: SectionProps<"best_grid">) {
   return (
     <Row
       slot="best-grid"
+      slide
       title={SHOP_TITLE.best}
       href={BEST_HREF}
       products={data.items ?? []}
@@ -348,7 +355,7 @@ export function Wide({ data }: SectionProps<"photo_band">) {
 function FooterNav({ title, items }: { title: string; items: FooterLink[] }) {
   return (
     <nav aria-label={title} className="ez:grid ez:content-start ez:gap-4 ez:lg:gap-5">
-      <span data-script={scriptOf(title)} className="ez:text-site-note ez:text-muted">{title}</span>
+      <span data-script={scriptOf(title)} className="ez:text-site-note ez:text-muted ez:max-md:hidden">{title}</span>
       <ul className="ez:m-0 ez:grid ez:list-none ez:gap-1 ez:p-0">
         {items.map((l) => (
           <li key={l.href} className="ez:text-site-body ez:leading-loose">
@@ -367,8 +374,8 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
     <footer data-slot="site-footer" data-variant="editorial" className="ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:text-fg">
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-16 ez:pb-10 ez:lg:pt-24 ez:lg:pb-12">
         <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:mb-12 ez:font-display ez:text-site-name ez:wrap-break-word ez:md:text-site-display ez:lg:mb-20 ez:lg:text-site-hero">{storeName}</p>
-        <div className="ez:grid ez:grid-cols-2 ez:gap-x-gutter ez:gap-y-10 ez:pb-12 ez:md:grid-cols-[7fr_5fr_5fr_5fr] ez:lg:pb-16">
-          <div className="ez:col-span-2 ez:grid ez:content-start ez:gap-4 ez:md:col-span-1 ez:lg:gap-5">
+        <div className="ez:grid ez:grid-cols-2 ez:gap-x-gutter ez:max-md:border-0 ez:max-md:border-b ez:max-md:border-solid ez:max-md:border-site-line ez:md:gap-y-10 ez:md:pb-12 ez:md:grid-cols-[7fr_5fr_5fr_5fr] ez:lg:pb-16">
+          <div className="ez:col-span-2 ez:grid ez:content-start ez:gap-4 ez:max-md:pb-4 ez:md:col-span-1 ez:lg:gap-5">
             <span className="ez:text-site-note ez:text-muted">고객센터</span>
             {(phone || hours) && (
               <div className="ez:grid ez:gap-site-text">
@@ -381,14 +388,20 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
               </div>
             )}
           </div>
-          <FooterNav title="쇼핑" items={shop} />
-          <FooterNav title="이용 안내" items={guide} />
-          <FooterNav title="마이페이지" items={account} />
+          <FootFold title="쇼핑">
+            <FooterNav title="쇼핑" items={shop} />
+          </FootFold>
+          <FootFold title="이용 안내">
+            <FooterNav title="이용 안내" items={guide} />
+          </FootFold>
+          <FootFold title="마이페이지">
+            <FooterNav title="마이페이지" items={account} />
+          </FootFold>
         </div>
-        <div className="ez:grid ez:gap-6 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-6 ez:md:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="ez:grid ez:gap-6 ez:border-0 ez:border-solid ez:border-site-line ez:pt-3 ez:md:grid-cols-[minmax(0,1fr)_auto] ez:md:border-t ez:md:pt-6">
           <div className="ez:grid ez:gap-3">
             {terms.length > 0 && (
-              <nav aria-label="약관" className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2 ez:text-site-body">
+              <nav aria-label="약관" className="ez:flex ez:flex-wrap ez:gap-x-4 ez:gap-y-1 ez:text-site-body ez:md:gap-x-6 ez:md:gap-y-2">
                 {terms.map((l) => (
                   <NextLink key={l.href} href={l.href} {...linkTarget(l)} className={cn("ez:text-fg ez:no-underline ez:underline-offset-4 ez:hover:underline", l.strong && "ez:font-medium", focusRing)}>
                     {l.label}

@@ -9,7 +9,9 @@ import { focusRing, pcCols } from "../../utils/styles";
 import { Bar, Lines } from "../kit";
 import { visitRows } from "../landing/parts";
 import { LandingNavLinks } from "../landing/nav";
-import { bookingLink, LANDING_LABEL, paragraphs, telHref } from "../landing/shared";
+import { ContactLinks } from "../../components/contact-links";
+import { FootFold } from "../../blocks/site-footer/foot-fold";
+import { bookingLink, contactItems, contactMain, LANDING_LABEL, paragraphs, telHref } from "../landing/shared";
 import type { LandingFooterProps, LandingHeaderProps } from "../landing/types";
 import type { MenuGroup } from "../template/data";
 import { Won } from "../../components/price";
@@ -63,15 +65,15 @@ export function Head({ title, aside }: { title: ReactNode; aside?: ReactNode }) 
   );
 }
 
-function reach(links: LandingHeaderProps["links"], phone: string | null | undefined): Act | null {
+function reach(links: LandingHeaderProps["links"], phone: string | null | undefined, label: string = LANDING_LABEL.book): Act | null {
   const book = bookingLink(links);
-  if (book) return { key: book.key, href: book.href, label: LANDING_LABEL.book, external: true };
+  if (book) return { key: book.key, href: book.href, label, external: true };
   if (phone) return { key: "call", href: telHref(phone), label: LANDING_LABEL.call };
   return null;
 }
 
-export function AuroraHeader({ name, logoUrl, phone, nav, links }: LandingHeaderProps) {
-  const cta = reach(links, phone);
+export function AuroraHeader({ name, logoUrl, phone, nav, links, book }: LandingHeaderProps & { book?: string }) {
+  const cta = reach(links, phone, book);
   const rest = links.filter((l) => l.key !== cta?.key);
   return (
     <header data-slot="site-header" data-variant="aurora" className="ez:relative ez:z-10">
@@ -94,7 +96,11 @@ export function AuroraHeader({ name, logoUrl, phone, nav, links }: LandingHeader
                 {phone}
               </a>
             )}
-            {cta && <Go act={cta} primary size="small" />}
+            {cta && (
+              <span data-twin="bar">
+                <Go act={cta} primary size="small" />
+              </span>
+            )}
           </div>
         </FoldRow>
       </div>
@@ -102,14 +108,14 @@ export function AuroraHeader({ name, logoUrl, phone, nav, links }: LandingHeader
   );
 }
 
-export function AuroraHero({ data, context, more }: SectionProps<"hero"> & { more?: { href: string; label: string } | null }) {
+export function AuroraHero({ data, context, more, book }: SectionProps<"hero"> & { more?: { href: string; label: string } | null; book?: string }) {
   const title = data.title?.trim() || null;
   const sub = title ? data.sub?.trim() || null : null;
   const image = data.image ?? data.images?.[0] ?? null;
   const name = context.storeName?.trim() || null;
   const phone = data.phone?.trim() || null;
   const hours = data.hours?.trim() || null;
-  const cta = reach(data.links ?? [], phone);
+  const cta = reach(data.links ?? [], phone, book);
   const rows = [
     ...(hours ? [{ label: LANDING_LABEL.hours, value: hours }] : []),
     ...(phone ? [{ label: LANDING_LABEL.phone, value: phone }] : []),
@@ -132,7 +138,7 @@ export function AuroraHero({ data, context, more }: SectionProps<"hero"> & { mor
           </p>
         )}
         {(cta || more) && (
-          <div className="ez:mt-10 ez:flex ez:flex-wrap ez:gap-3">
+          <div data-twin="bar" className="ez:mt-10 ez:flex ez:flex-wrap ez:gap-3">
             {cta && <Go act={cta} primary />}
             {more && <Go act={{ key: "more", href: more.href, label: more.label }} />}
           </div>
@@ -160,9 +166,9 @@ export function AuroraHero({ data, context, more }: SectionProps<"hero"> & { mor
 export function MenuPanel({ groups }: { groups: (MenuGroup | null)[] }) {
   return (
     <div className={wash}>
-      <div className={cn("ez:grid ez:gap-4", pcCols(3, groups.length))}>
+      <div className={cn("ez:grid ez:gap-x-10", pcCols(3, groups.length))}>
         {groups.map((g, i) => (
-          <div key={g ? g.id ?? "rest" : i} className={cn(glass, box, "ez:min-w-0 ez:px-7 ez:pt-6 ez:pb-4")}>
+          <div key={g ? g.id ?? "rest" : i} className={cn(hair, "ez:min-w-0 ez:border-t ez:pt-6 ez:pb-4 ez:first:border-t-0 ez:md:border-t-0")}>
             {g ? (
               g.name && <h3 data-script={scriptOf(g.name)} className="ez:m-0 ez:pb-3 ez:text-site-small ez:font-normal ez:text-muted">{g.name}</h3>
             ) : (
@@ -228,18 +234,14 @@ export function AuroraStore({
   id,
   photo,
   extra = [],
-}: SectionProps<"store_info"> & { title: string; id: string; photo: boolean; extra?: { label: string; value: ReactNode }[] }) {
+  book,
+}: SectionProps<"store_info"> & { book?: string; title: string; id: string; photo: boolean; extra?: { label: string; value: ReactNode }[] }) {
   const rows = [...visitRows(data), ...extra];
-  const acts: Act[] = [
-    ...(data.href ? [{ key: "directions", href: data.href, label: LANDING_LABEL.directions, external: true }] : []),
-    ...(data.phone ? [{ key: "call", href: telHref(data.phone), label: LANDING_LABEL.call }] : []),
-    ...(data.links ?? []).map((l) => ({ key: l.key, href: l.href, label: l.label, external: true })),
-  ];
   return (
     <section data-slot="store-info" id={id} data-blank={data.address ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       <Head title={title} />
       <div className={cn(wash, "ez:grid ez:gap-4 ez:lg:grid-cols-12")}>
-        <div className={cn(glass, box, "ez:flex ez:min-w-0 ez:flex-col ez:px-6 ez:pt-3 ez:pb-6 ez:lg:px-8 ez:lg:pt-4 ez:lg:pb-8", photo ? "ez:lg:col-span-5" : "ez:lg:col-span-12")}>
+        <div className={cn("ez:flex ez:min-w-0 ez:flex-col", photo ? "ez:lg:col-span-5" : "ez:lg:col-span-12")}>
           <dl className={cn("ez:m-0 ez:grid", !photo && "ez:md:grid-cols-2 ez:md:gap-x-12")}>
             {rows.map((r) => (
               <div key={r.label} className={cn(hair, "ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:border-b ez:py-4")}>
@@ -248,13 +250,7 @@ export function AuroraStore({
               </div>
             ))}
           </dl>
-          {acts.length > 0 && (
-            <div className="ez:mt-auto ez:grid ez:gap-y-3 ez:pt-8 ez:md:flex ez:md:flex-wrap ez:md:gap-x-2.5">
-              {acts.map((a, i) => (
-                <Go key={a.key} act={a} primary={i === 0} />
-              ))}
-            </div>
-          )}
+          <ContactLinks look="glass" main={contactMain(data.links, data.phone, book)} items={contactItems({ phone: data.phone, map: data.href, links: data.links })} className="ez:md:mt-auto ez:md:pt-8" />
         </div>
         {photo && (
           <div className={cn(box, "ez:grid ez:min-w-0 ez:overflow-hidden ez:lg:col-span-7")}>
@@ -266,11 +262,11 @@ export function AuroraStore({
   );
 }
 
-function Column({ head, span, children }: { head: string; span: string; children: ReactNode }) {
+function Column({ head, span, quietHead, flow, children }: { head: string; span: string; quietHead?: boolean; flow?: boolean; children: ReactNode }) {
   return (
     <div className={cn("ez:grid ez:min-w-0 ez:content-start ez:gap-3", span)}>
-      <p data-el="body" className="ez:m-0 ez:text-fg">{head}</p>
-      <div className="ez:grid ez:content-start ez:text-muted">{children}</div>
+      <p data-el="body" className={cn("ez:m-0 ez:text-fg", quietHead && "ez:max-md:hidden")}>{head}</p>
+      <div className={cn("ez:grid ez:content-start ez:text-muted", flow && "ez:max-md:flex ez:max-md:flex-wrap ez:max-md:gap-x-4 ez:max-md:gap-y-1")}>{children}</div>
     </div>
   );
 }
@@ -279,7 +275,7 @@ export function AuroraFooter({ storeName, phone, hours, address, legal, business
   return (
     <footer data-slot="site-footer" data-variant="aurora" className="ez:text-fg">
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-4 ez:pb-16">
-        <div className="ez:grid ez:gap-10 ez:text-site-small ez:leading-loose ez:md:grid-cols-12 ez:md:gap-x-6">
+        <div className="ez:grid ez:gap-4 ez:text-site-small ez:leading-loose ez:md:grid-cols-12 ez:md:gap-y-10 ez:md:gap-x-6">
           <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-3 ez:md:col-span-4">
             <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-item ez:font-normal">{storeName}</p>
             {(address || phone || hours) && (
@@ -295,7 +291,8 @@ export function AuroraFooter({ storeName, phone, hours, address, legal, business
             )}
           </div>
           {(nav.length > 0 || links.length > 0) && (
-            <Column head={LANDING_LABEL.links} span="ez:md:col-span-2">
+            <FootFold>
+            <Column head={LANDING_LABEL.links} quietHead span="ez:md:col-span-2">
               {nav.map((n) => (
                 <NextLink key={n.href} href={n.href} className={cn(quiet, "ez:justify-self-start")}>
                   {n.label}
@@ -307,9 +304,10 @@ export function AuroraFooter({ storeName, phone, hours, address, legal, business
                 </a>
               ))}
             </Column>
+            </FootFold>
           )}
           {terms.length > 0 && (
-            <Column head={LANDING_LABEL.terms} span="ez:md:col-span-2">
+            <Column head={LANDING_LABEL.terms} quietHead flow span="ez:md:col-span-2">
               {terms.map((t) => (
                 <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn(quiet, "ez:justify-self-start", t.strong && "ez:text-fg")}>
                   {t.label}

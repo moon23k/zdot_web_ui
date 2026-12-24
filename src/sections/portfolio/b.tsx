@@ -6,7 +6,9 @@ import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { Bar, Lines, Pic } from "../kit";
 import { visitRows } from "../landing/parts";
-import { caseHref, LANDING_LABEL, paragraphs, telHref } from "../landing/shared";
+import { ContactLinks } from "../../components/contact-links";
+import { FootFold } from "../../blocks/site-footer/foot-fold";
+import { caseHref, contactItems, contactMain, LANDING_LABEL, paragraphs, telHref } from "../landing/shared";
 import type { Case } from "../template/data";
 import { PortfolioNavLinks } from "./nav";
 import { PORTFOLIO_ID, PORTFOLIO_TITLE } from "./shared";
@@ -20,7 +22,7 @@ const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:px-page";
 
-const caption = "ez:grid ez:grid-cols-[minmax(0,2.5rem)_minmax(0,1fr)_auto] ez:items-baseline ez:gap-x-4";
+const caption = "ez:grid ez:grid-cols-[auto_minmax(0,1fr)] ez:items-baseline ez:gap-x-2 ez:md:grid-cols-[minmax(0,2.5rem)_minmax(0,1fr)_auto] ez:md:gap-x-4";
 
 const row = "ez:grid ez:grid-cols-6 ez:gap-x-4 ez:md:grid-cols-12 ez:md:gap-x-gutter";
 
@@ -36,11 +38,6 @@ const heading = "ez:m-0 ez:font-display ez:text-fg";
 const plain = cn("ez:text-fg ez:no-underline ez:hover:text-muted", focusRing);
 
 const quiet = cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
-
-const outline = cn(
-  "ez:inline-flex ez:h-12 ez:items-center ez:justify-center ez:whitespace-nowrap ez:border ez:border-solid ez:border-site-edge ez:px-6 ez:text-site-body ez:font-medium ez:text-fg ez:no-underline ez:hover:border-site-off",
-  focusRing,
-);
 
 const out = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -79,7 +76,7 @@ function WorkItem({ item, index }: { item: Case | null; index: number }) {
         <Pic ratio={1.5} tone={index} />
         <span className={line}>
           <Bar size="short" />
-          <Bar />
+          <Bar className="ez:max-md:order-3 ez:max-md:col-span-full" />
           <Bar size="short" />
         </span>
       </li>
@@ -91,7 +88,7 @@ function WorkItem({ item, index }: { item: Case | null; index: number }) {
         <Pic src={item.image} ratio={1.5} tone={index} />
         <span className={line}>
           <span className="ez:text-muted">{serial(index)}</span>
-          <span className="ez:min-w-0 ez:break-keep ez:text-fg ez:group-hover:text-muted">{item.title}</span>
+          <span className="ez:min-w-0 ez:break-keep ez:text-fg ez:group-hover:text-muted ez:max-md:order-3 ez:max-md:col-span-full">{item.title}</span>
           <span className="ez:whitespace-nowrap ez:text-muted">{item.category}</span>
         </span>
       </NextLink>
@@ -144,7 +141,7 @@ export function Work({ data, context }: SectionProps<"case_grid">) {
             {PORTFOLIO_TITLE.work}
             {cases.length > 0 && <span className="ez:font-body ez:text-site-small ez:font-normal ez:text-muted">{cases.length}</span>}
           </h2>
-          <ul className="ez:m-0 ez:grid ez:list-none ez:gap-x-gutter ez:gap-y-12 ez:p-0 ez:md:grid-cols-2">
+          <ul className="ez:m-0 ez:grid ez:list-none ez:gap-x-gutter ez:gap-y-12 ez:p-0 ez:max-md:grid-cols-2 ez:max-md:gap-x-3 ez:max-md:gap-y-5 ez:md:grid-cols-2">
             {cards.map((c, i) => (
               <WorkItem key={c ? c.id : i} item={c} index={i} />
             ))}
@@ -197,31 +194,18 @@ export function Intro({ data }: SectionProps<"intro">) {
 }
 
 export function Contact({ data }: SectionProps<"store_info">) {
-  const actions: { key: string; href: string; text: string; external: boolean }[] = [
-    ...(data.phone ? [{ key: "call", href: telHref(data.phone), text: LANDING_LABEL.call, external: false }] : []),
-    ...(data.href ? [{ key: "directions", href: data.href, text: LANDING_LABEL.directions, external: true }] : []),
-    ...(data.links ?? []).map((l) => ({ key: l.key, href: l.href, text: l.label, external: true })),
-  ];
   return (
     <section data-slot="store-info" id={PORTFOLIO_ID.contact} data-blank={data.address ? undefined : ""} className="ez:grid ez:min-w-0 ez:content-start ez:gap-6 ez:text-fg">
       <h2 data-el="title" className="ez:sr-only">{PORTFOLIO_TITLE.contact}</h2>
       <dl className={cn(rule, "ez:m-0 ez:grid ez:border-y ez:py-2")}>
         {visitRows(data).map((r) => (
-          <div key={r.label} className="ez:grid ez:grid-cols-[minmax(0,7rem)_minmax(0,1fr)] ez:items-baseline ez:gap-4 ez:py-2 ez:text-site-body">
+          <div key={r.label} className="ez:grid ez:grid-cols-[4.5rem_minmax(0,1fr)] ez:items-baseline ez:gap-3 ez:md:grid-cols-[minmax(0,7rem)_minmax(0,1fr)] ez:md:gap-4 ez:py-2 ez:text-site-body">
             <dt className="ez:font-normal ez:text-muted">{r.label}</dt>
             <dd className="ez:m-0 ez:min-w-0 ez:text-fg">{r.value}</dd>
           </div>
         ))}
       </dl>
-      {actions.length > 0 && (
-        <div className="ez:flex ez:flex-wrap ez:gap-4">
-          {actions.map((a) => (
-            <a data-script={scriptOf(a.text)} key={a.key} href={a.href} {...(a.external ? out : {})} className={outline}>
-              {a.text}
-            </a>
-          ))}
-        </div>
-      )}
+      <ContactLinks main={contactMain(data.links, data.phone)} items={contactItems({ phone: data.phone, map: data.href, links: data.links })} className="ez:mt-0" />
     </section>
   );
 }
@@ -231,7 +215,7 @@ export function Footer({ storeName, phone, hours, address, legal, links, terms }
     <footer data-slot="site-footer" className="ez:text-fg">
       <div className={wrap}>
         <div className={cn(rule, "ez:border-t ez:pt-8 ez:pb-12")}>
-          <div className="ez:grid ez:gap-x-gutter ez:gap-y-6 ez:text-site-small ez:leading-relaxed ez:md:grid-cols-2 ez:lg:grid-cols-12">
+          <div className="ez:grid ez:gap-x-gutter ez:gap-y-4 ez:md:gap-y-6 ez:text-site-small ez:leading-relaxed ez:md:grid-cols-2 ez:lg:grid-cols-12">
             <p data-el="body" className="ez:m-0 ez:font-normal ez:lg:col-span-4">{storeName}</p>
             {(address || phone || hours) && (
               <div className="ez:grid ez:min-w-0 ez:content-start ez:lg:col-span-3 ez:lg:col-start-6">
@@ -245,6 +229,7 @@ export function Footer({ storeName, phone, hours, address, legal, links, terms }
               </div>
             )}
             {links.length > 0 && (
+              <FootFold>
               <ul className="ez:m-0 ez:grid ez:min-w-0 ez:list-none ez:content-start ez:p-0 ez:lg:col-span-2 ez:lg:col-start-9">
                 {links.map((l) => (
                   <li key={l.key}>
@@ -254,8 +239,9 @@ export function Footer({ storeName, phone, hours, address, legal, links, terms }
                   </li>
                 ))}
               </ul>
+              </FootFold>
             )}
-            <nav aria-label={LANDING_LABEL.terms} className="ez:grid ez:min-w-0 ez:content-start ez:lg:col-span-2 ez:lg:col-start-11 ez:lg:justify-items-end">
+            <nav aria-label={LANDING_LABEL.terms} className="ez:flex ez:min-w-0 ez:flex-wrap ez:gap-x-4 ez:gap-y-1 ez:md:grid ez:md:gap-0 ez:md:content-start ez:lg:col-span-2 ez:lg:col-start-11 ez:lg:justify-items-end">
               {terms.map((t) => (
                 <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn(quiet, t.strong && "ez:text-fg")}>
                   {t.label}
@@ -263,7 +249,7 @@ export function Footer({ storeName, phone, hours, address, legal, links, terms }
               ))}
             </nav>
           </div>
-          <p data-el="body" data-script={scriptOf(legal)} className="ez:m-0 ez:mt-12 ez:max-w-225 ez:text-site-small ez:leading-relaxed ez:text-muted">{legal}</p>
+          <p data-el="body" data-script={scriptOf(legal)} className="ez:m-0 ez:mt-4 ez:md:mt-12 ez:max-w-225 ez:text-site-small ez:leading-relaxed ez:text-muted">{legal}</p>
         </div>
       </div>
     </footer>

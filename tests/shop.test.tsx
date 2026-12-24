@@ -126,7 +126,8 @@ describe("shop page edges", () => {
     expect(cells(4)[3]).toContain("ez:md:max-lg:hidden");
     const best = [...view("b", 0, [{ kind: "best_grid", data: { items: items.slice(0, 7) } }]).querySelectorAll('[data-slot="best-grid"] [data-slot="product-card"]')];
     expect(best).toHaveLength(5);
-    expect(best[4].parentElement?.className).toContain("ez:max-md:hidden");
+    expect(best[4].parentElement?.className).not.toContain("ez:max-md:hidden");
+    expect(best[4].parentElement?.parentElement?.className).toContain("ez:max-md:overflow-x-auto");
     const capped = view("a", 4, [{ kind: "product_grid", data: { count: 3 } }]);
     expect(capped.querySelectorAll('[data-slot="product-grid"] [data-slot="product-card"]')).toHaveLength(3);
     const reviews = [

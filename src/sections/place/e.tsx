@@ -2,7 +2,6 @@ import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
-import { Icon } from "../../components/icon";
 import { Photo } from "../../components/photo";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
@@ -10,8 +9,12 @@ import { focusRing } from "../../utils/styles";
 import { Bar, Lines, Pic } from "../kit";
 import { LandingNavLinks } from "../landing/nav";
 import { visitRows } from "../landing/parts";
+import { ContactLinks } from "../../components/contact-links";
+import { FootFold } from "../../blocks/site-footer/foot-fold";
 import {
   bookingLink,
+  contactItems,
+  contactMain,
   LANDING_LABEL,
   menuItems,
   paragraphs,
@@ -65,30 +68,26 @@ export type NightAction = {
   label: string;
   href: string;
   external?: boolean;
-  icon?: "phone";
 };
 
 export function NightActions({
   actions,
-  stack,
   className,
 }: {
   actions: NightAction[];
-  stack?: boolean;
   className?: string;
 }) {
   if (!actions.length) return null;
   return (
-    <div className={cn("ez:flex ez:flex-wrap ez:gap-x-2.5 ez:gap-y-3", stack && "ez:max-md:grid", className)}>
+    <div data-twin="bar" className={cn("ez:flex ez:flex-wrap ez:gap-x-2.5 ez:gap-y-3", className)}>
       {actions.map((a, i) => (
         <a
           key={a.key}
           href={a.href}
           {...(a.external ? nightOut : {})}
-          aria-label={a.icon ? a.label : undefined}
-          className={cn(i === 0 ? nightSolid : nightGhost, a.icon && (stack ? "ez:px-0 ez:md:w-12" : "ez:w-12 ez:px-0"))}
+          className={i === 0 ? nightSolid : nightGhost}
         >
-          {a.icon ? <Icon name={a.icon} /> : a.label}
+          {a.label}
         </a>
       ))}
     </div>
@@ -116,7 +115,8 @@ export function Header({
   phone,
   nav,
   links,
-}: LandingHeaderProps) {
+  bookLabel = LANDING_LABEL.book,
+}: LandingHeaderProps & { bookLabel?: string }) {
   const book = bookingLink(links);
   const rest = links.filter((l) => l.key !== book?.key);
   return (
@@ -172,6 +172,7 @@ export function Header({
             ))}
             {phone && (
               <a
+                data-twin="bar"
                 href={telHref(phone)}
                 className={cn(
                   "ez:py-2 ez:text-muted ez:no-underline ez:hover:text-fg",
@@ -184,11 +185,12 @@ export function Header({
             )}
             {book && (
               <a
+                data-twin="bar"
                 href={book.href}
                 {...nightOut}
                 className={cn(nightSolid, "ez:h-11 ez:px-5 ez:text-site-small")}
               >
-                {LANDING_LABEL.book}
+                {bookLabel}
               </a>
             )}
           </div>
@@ -200,13 +202,14 @@ export function Header({
 
 export function nightReach(
   links: PlaceLink[] | null | undefined,
-  phone: string | null | undefined
+  phone: string | null | undefined,
+  label: string = LANDING_LABEL.book
 ): NightAction | null {
   const book = bookingLink(links);
   if (book)
     return {
       key: book.key,
-      label: LANDING_LABEL.book,
+      label,
       href: book.href,
       external: true,
     };
@@ -296,12 +299,13 @@ export function NightHero({
   context,
   jump,
   box,
-}: SectionProps<"hero"> & { jump?: NightAction; box?: ReactNode }) {
+  bookLabel,
+}: SectionProps<"hero"> & { jump?: NightAction; box?: ReactNode; bookLabel?: string }) {
   const heading = data.title?.trim() || null;
   const sub = heading ? data.sub?.trim() || null : null;
   const image = data.image ?? data.images?.[0] ?? null;
   const name = context.storeName?.trim() || null;
-  const reach = nightReach(data.links, data.phone);
+  const reach = nightReach(data.links, data.phone, bookLabel);
   const actions = [reach, jump].filter((a): a is NightAction => Boolean(a));
   const big =
     "ez:fx-fade ez:fx-title-xl ez:m-0 ez:mt-5 ez:max-w-full ez:font-display ez:text-balance ez:break-words";
@@ -319,15 +323,15 @@ export function NightHero({
     >
       <div
         aria-hidden="true"
-        className="ez:fx-sky ez:absolute ez:inset-x-0 ez:top-0 ez:h-176 ez:lg:h-222"
+        className="ez:fx-sky ez:absolute ez:inset-x-0 ez:top-0 ez:h-138 ez:md:h-176 ez:lg:h-222"
       />
       <div className="ez:relative ez:grid">
-        <div aria-hidden="true" className="ez:fx-halo ez:z-1" />
-        <div aria-hidden="true" className="ez:fx-orb ez:z-1" />
+        <div aria-hidden="true" className="ez:fx-halo ez:z-1 ez:max-md:-translate-y-37.5" />
+        <div aria-hidden="true" className="ez:fx-orb ez:z-1 ez:max-md:-translate-y-37.5" />
         <div
           className={cn(
             nightWrap,
-            "ez:relative ez:z-2 ez:flex ez:min-h-160 ez:flex-col ez:items-center ez:pt-12 ez:text-center ez:lg:h-200 ez:lg:pt-20"
+            "ez:relative ez:z-2 ez:flex ez:min-h-122 ez:flex-col ez:md:min-h-160 ez:items-center ez:pt-12 ez:text-center ez:lg:h-200 ez:lg:pt-20"
           )}
         >
           {name ? (
@@ -442,7 +446,9 @@ export function NightVisit({
   title,
   id,
   blank,
+  bookLabel,
 }: SectionProps<"store_info"> & {
+  bookLabel?: string;
   title: string;
   id: string;
   blank?: boolean;
@@ -450,48 +456,6 @@ export function NightVisit({
   const rows: NightRow[] = [
     ...visitRows(data),
     ...(data.company ?? []).map((r) => ({ label: r.label, value: r.value })),
-  ];
-  const links = data.links ?? [];
-  const book = bookingLink(links);
-  const actions: NightAction[] = [
-    ...(data.href
-      ? [
-          {
-            key: "directions",
-            label: LANDING_LABEL.directions,
-            href: data.href,
-            external: true,
-          },
-        ]
-      : []),
-    ...(book
-      ? [
-          {
-            key: book.key,
-            label: LANDING_LABEL.book,
-            href: book.href,
-            external: true,
-          },
-        ]
-      : []),
-    ...(data.phone
-      ? [
-          {
-            key: "call",
-            label: LANDING_LABEL.call,
-            href: telHref(data.phone),
-            icon: "phone" as const,
-          },
-        ]
-      : []),
-    ...links
-      .filter((l) => l.key !== book?.key)
-      .map((l) => ({
-        key: l.key,
-        label: l.label,
-        href: l.href,
-        external: true,
-      })),
   ];
   return (
     <section
@@ -521,7 +485,12 @@ export function NightVisit({
               </div>
             ))}
           </dl>
-          <NightActions actions={actions} stack className="ez:pt-8 ez:lg:mt-auto" />
+          <ContactLinks
+            look="night"
+            main={contactMain(data.links, data.phone, bookLabel)}
+            items={contactItems({ phone: data.phone, map: data.href, links: data.links })}
+            className="ez:md:pt-8 ez:lg:mt-auto"
+          />
         </div>
         <div
           className={cn(
@@ -714,7 +683,7 @@ export function Footer({
         <div
           className={cn(
             nightRule,
-            "ez:grid ez:gap-10 ez:border-t ez:pt-12 ez:pb-16 ez:text-site-small ez:leading-loose ez:md:grid-cols-12 ez:md:gap-x-gutter"
+            "ez:grid ez:gap-4 ez:border-t ez:md:gap-y-10 ez:pt-12 ez:pb-16 ez:text-site-small ez:leading-loose ez:md:grid-cols-12 ez:md:gap-x-gutter"
           )}
         >
           <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-3 ez:md:col-span-4">
@@ -741,6 +710,7 @@ export function Footer({
             )}
           </div>
           {(nav.length > 0 || links.length > 0) && (
+            <FootFold>
             <nav
               aria-label={LANDING_LABEL.links}
               className="ez:grid ez:min-w-0 ez:content-start ez:md:col-span-2"
@@ -765,11 +735,12 @@ export function Footer({
                 </a>
               ))}
             </nav>
+            </FootFold>
           )}
           {terms.length > 0 && (
             <nav
               aria-label={LANDING_LABEL.terms}
-              className="ez:grid ez:min-w-0 ez:content-start ez:md:col-span-2"
+              className="ez:grid ez:min-w-0 ez:max-md:flex ez:max-md:flex-wrap ez:max-md:gap-x-4 ez:max-md:gap-y-1 ez:content-start ez:md:col-span-2"
             >
               {terms.map((t) => (
                 <NextLink

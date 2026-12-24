@@ -8,7 +8,9 @@ import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { Bar, Lines, Pic } from "../kit";
 import { visitRows } from "../landing/parts";
-import { caseHref, LANDING_LABEL, paragraphs, telHref } from "../landing/shared";
+import { ContactLinks } from "../../components/contact-links";
+import { FootFold } from "../../blocks/site-footer/foot-fold";
+import { caseHref, contactItems, contactMain, LANDING_LABEL, paragraphs, telHref } from "../landing/shared";
 import type { Case } from "../template/data";
 import { PortfolioNavLinks } from "./nav";
 import { PORTFOLIO_ID, PORTFOLIO_TITLE } from "./shared";
@@ -37,11 +39,6 @@ const meta = "ez:m-0 ez:text-site-small ez:font-normal ez:text-muted";
 const quiet = cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 const plain = cn("ez:text-fg ez:no-underline ez:hover:text-muted", focusRing);
-
-const outline = cn(
-  "ez:inline-flex ez:h-12 ez:items-center ez:justify-center ez:whitespace-nowrap ez:border ez:border-solid ez:border-site-edge ez:px-6 ez:text-site-small ez:font-normal ez:text-fg ez:no-underline ez:hover:border-site-off",
-  focusRing,
-);
 
 const out = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -133,7 +130,7 @@ export function Work({ data }: SectionProps<"case_grid">) {
   return (
     <section data-slot="case-grid" id={PORTFOLIO_ID.work} data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-8 ez:text-fg">
       <h2 data-el="title" className={label}>{PORTFOLIO_TITLE.work}</h2>
-      <ul className="ez:m-0 ez:grid ez:list-none ez:gap-x-gutter ez:gap-y-8 ez:p-0 ez:md:grid-cols-2">
+      <ul className="ez:m-0 ez:grid ez:list-none ez:gap-x-gutter ez:gap-y-8 ez:p-0 ez:max-md:grid-cols-2 ez:max-md:gap-x-3 ez:max-md:gap-y-5 ez:md:grid-cols-2">
         {shown.map((c, i) => (
           <WorkItem key={c ? c.id : i} item={c} index={i} />
         ))}
@@ -172,29 +169,16 @@ export function Intro({ data, context }: SectionProps<"intro">) {
 }
 
 export function Contact({ data }: SectionProps<"store_info">) {
-  const actions: { key: string; href: string; text: string; external: boolean }[] = [
-    ...(data.phone ? [{ key: "call", href: telHref(data.phone), text: LANDING_LABEL.call, external: false }] : []),
-    ...(data.href ? [{ key: "directions", href: data.href, text: LANDING_LABEL.directions, external: true }] : []),
-    ...(data.links ?? []).map((l) => ({ key: l.key, href: l.href, text: l.label, external: true })),
-  ];
   return (
     <section data-slot="store-info" id={PORTFOLIO_ID.contact} data-blank={data.address ? undefined : ""} className="ez:grid ez:gap-12 ez:text-fg">
       <h2 data-el="title" className={label}>{PORTFOLIO_TITLE.contact}</h2>
       <div className={grid}>
         <div className="ez:min-w-0 ez:lg:col-span-5">
-          {actions.length > 0 && (
-            <div className="ez:flex ez:flex-wrap ez:gap-4">
-              {actions.map((a) => (
-                <a data-script={scriptOf(a.text)} key={a.key} href={a.href} {...(a.external ? out : {})} className={outline}>
-                  {a.text}
-                </a>
-              ))}
-            </div>
-          )}
+          <ContactLinks main={contactMain(data.links, data.phone)} items={contactItems({ phone: data.phone, map: data.href, links: data.links })} className="ez:mt-0" />
         </div>
         <dl className={cn(rule, "ez:m-0 ez:grid ez:min-w-0 ez:content-start ez:border-t ez:lg:col-span-6 ez:lg:col-start-7")}>
           {visitRows(data).map((r) => (
-            <div key={r.label} className={cn(rule, "ez:grid ez:grid-cols-[minmax(0,7rem)_minmax(0,1fr)] ez:items-baseline ez:gap-4 ez:border-b ez:py-4")}>
+            <div key={r.label} className={cn(rule, "ez:grid ez:grid-cols-[4.5rem_minmax(0,1fr)] ez:items-baseline ez:gap-3 ez:md:grid-cols-[minmax(0,7rem)_minmax(0,1fr)] ez:md:gap-4 ez:border-b ez:py-3 ez:md:py-4")}>
               <dt className="ez:text-site-small ez:font-normal ez:text-muted">{r.label}</dt>
               <dd className="ez:m-0 ez:min-w-0 ez:text-site-body ez:text-fg">{r.value}</dd>
             </div>
@@ -205,10 +189,10 @@ export function Contact({ data }: SectionProps<"store_info">) {
   );
 }
 
-function FooterItem({ head, children, className }: { head: string; children: ReactNode; className?: string }) {
+function FooterItem({ head, quietHead, children, className }: { head: string; quietHead?: boolean; children: ReactNode; className?: string }) {
   return (
     <div className={cn("ez:grid ez:min-w-0 ez:content-start ez:gap-1", className)}>
-      <p data-el="body" data-script={scriptOf(head)} className="ez:m-0 ez:text-site-small ez:font-normal ez:text-muted">{head}</p>
+      <p data-el="body" data-script={scriptOf(head)} className={cn("ez:m-0 ez:text-site-small ez:font-normal ez:text-muted", quietHead && "ez:max-md:hidden")}>{head}</p>
       {children}
     </div>
   );
@@ -237,7 +221,8 @@ export function Footer({ phone, hours, address, legal, links, terms }: Portfolio
             </FooterItem>
           )}
           {links.length > 0 && (
-            <FooterItem head={LANDING_LABEL.links} className="ez:lg:col-span-2">
+            <FootFold>
+            <FooterItem head={LANDING_LABEL.links} quietHead className="ez:lg:col-span-2">
               <ul className="ez:m-0 ez:grid ez:list-none ez:gap-1 ez:p-0">
                 {links.map((l) => (
                   <li key={l.key}>
@@ -248,11 +233,12 @@ export function Footer({ phone, hours, address, legal, links, terms }: Portfolio
                 ))}
               </ul>
             </FooterItem>
+            </FootFold>
           )}
         </div>
-        <div className="ez:mt-12 ez:grid ez:gap-3 ez:text-site-small ez:text-muted">
+        <div className="ez:mt-4 ez:md:mt-12 ez:grid ez:gap-3 ez:text-site-small ez:text-muted">
           <p data-el="body" className="ez:m-0 ez:max-w-225 ez:leading-relaxed">{legal}</p>
-          <nav aria-label={LANDING_LABEL.terms} className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2">
+          <nav aria-label={LANDING_LABEL.terms} className="ez:flex ez:flex-wrap ez:gap-x-4 ez:gap-y-1 ez:md:gap-x-6 ez:md:gap-y-2">
             {terms.map((t) => (
               <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn(quiet, t.strong && "ez:text-fg")}>
                 {t.label}

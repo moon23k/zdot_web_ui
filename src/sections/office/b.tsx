@@ -7,7 +7,9 @@ import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { Bar, Lines, Pic } from "../kit";
 import { visitRows } from "../landing/parts";
-import { LANDING_LABEL, menuItems, paragraphs, telHref } from "../landing/shared";
+import { ContactLinks } from "../../components/contact-links";
+import { FootFold } from "../../blocks/site-footer/foot-fold";
+import { contactItems, contactMain, LANDING_LABEL, menuItems, paragraphs, telHref } from "../landing/shared";
 import type { PlaceLink } from "../template/data";
 import { OfficeNavLinks } from "./nav";
 import { OFFICE_ID, OFFICE_TITLE } from "./shared";
@@ -35,11 +37,6 @@ const frame = "ez:grid ez:gap-8 ez:text-fg ez:lg:w-2/3 ez:lg:gap-12";
 const title = "ez:m-0 ez:font-display ez:text-site-page-sm ez:text-fg ez:lg:text-site-name";
 
 const quiet = cn("ez:text-fg ez:no-underline ez:underline-offset-4 ez:hover:underline", focusRing);
-
-const outline = cn(
-  "ez:inline-flex ez:h-10 ez:items-center ez:justify-center ez:whitespace-nowrap ez:border ez:border-solid ez:border-site-edge ez:px-6 ez:text-site-small ez:text-fg ez:no-underline ez:hover:border-site-off",
-  focusRing,
-);
 
 function Head({ children, as: Tag = "h2" }: { children: ReactNode; as?: "h2" | "h3" }) {
   return (
@@ -85,7 +82,7 @@ export function Header({ name, logoUrl, phone, address, nav, links }: OfficeHead
           <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-6 ez:text-site-body">
             <LinkRow links={links} className="ez:gap-x-6 ez:max-md:hidden" />
             {phone && (
-              <a href={telHref(phone)} className={cn("ez:whitespace-nowrap", quiet)}>
+              <a data-twin="bar" href={telHref(phone)} className={cn("ez:whitespace-nowrap", quiet)}>
                 {phone}
               </a>
             )}
@@ -157,7 +154,11 @@ export function Footer({ phone, hours, address, business, links, terms }: Office
             </ul>
           )}
           <div className="ez:flex ez:flex-wrap ez:items-center ez:justify-between ez:gap-x-6 ez:gap-y-2">
-            <LinkRow links={links} />
+            {links.length > 0 && (
+              <FootFold>
+                <LinkRow links={links} />
+              </FootFold>
+            )}
             {terms.length > 0 && (
               <nav aria-label={OFFICE_TITLE.terms} className="ez:flex ez:flex-wrap ez:gap-x-4 ez:gap-y-1">
                 {terms.map((t) => (
@@ -265,9 +266,9 @@ function Pairs({ rows }: { rows: Pair[] }) {
   return (
     <dl className="ez:m-0 ez:grid ez:md:grid-cols-2 ez:md:gap-x-gutter">
       {rows.map((r) => (
-        <div key={r.key} className={cn(row, "ez:grid ez:grid-cols-4 ez:gap-x-gutter ez:border-b ez:py-4 ez:first:border-t ez:md:nth-2:border-t")}>
+        <div key={r.key} className={cn(row, "ez:grid ez:grid-cols-[4.5rem_minmax(0,1fr)] ez:gap-x-3 ez:border-b ez:py-3 ez:first:border-t ez:md:grid-cols-4 ez:md:gap-x-gutter ez:md:py-4 ez:md:nth-2:border-t")}>
           <dt className="ez:font-normal ez:text-fg">{r.label}</dt>
-          <dd className="ez:col-span-3 ez:m-0 ez:min-w-0 ez:text-fg">{r.value}</dd>
+          <dd className="ez:m-0 ez:min-w-0 ez:text-fg ez:md:col-span-3">{r.value}</dd>
         </div>
       ))}
     </dl>
@@ -278,9 +279,9 @@ function Rows({ rows }: { rows: Pair[] }) {
   return (
     <dl className={cn(row, "ez:m-0 ez:grid ez:border-t")}>
       {rows.map((r) => (
-        <div key={r.key} className={cn(row, "ez:grid ez:grid-cols-4 ez:gap-x-gutter ez:border-b ez:py-4 ez:md:grid-cols-8")}>
+        <div key={r.key} className={cn(row, "ez:grid ez:grid-cols-[4.5rem_minmax(0,1fr)] ez:gap-x-3 ez:border-b ez:py-3 ez:md:grid-cols-8 ez:md:gap-x-gutter ez:md:py-4")}>
           <dt className="ez:break-keep ez:font-normal ez:text-fg ez:md:col-span-2">{r.label}</dt>
-          <dd className="ez:col-span-3 ez:m-0 ez:min-w-0 ez:text-fg ez:md:col-span-6">{r.value}</dd>
+          <dd className="ez:m-0 ez:min-w-0 ez:text-fg ez:md:col-span-6">{r.value}</dd>
         </div>
       ))}
     </dl>
@@ -291,10 +292,8 @@ const BLANK_PAIRS: Pair[] = [0, 1, 2, 3].map((i) => ({ key: `blank-${i}`, label:
 
 export function Company({ data }: SectionProps<"store_info">) {
   const company = data.company ?? [];
-  const links = data.links ?? [];
   const pairs: Pair[] = company.length ? company.map((r) => ({ key: r.label, label: r.label, value: r.value })) : BLANK_PAIRS;
   const visit = visitRows(data).map((r) => ({ key: r.label, label: r.label, value: r.value }));
-  const acts = Boolean(data.phone || data.href || links.length);
   return (
     <section data-slot="store-info" id={OFFICE_ID.company} data-blank={data.address || company.length ? undefined : ""} className="ez:grid ez:gap-section ez:text-fg ez:lg:w-2/3">
       <div className="ez:grid ez:gap-8 ez:lg:gap-12">
@@ -307,25 +306,7 @@ export function Company({ data }: SectionProps<"store_info">) {
           <Pic src={data.image} ratio={2} />
           <Rows rows={visit} />
         </div>
-        {acts && (
-          <div className="ez:flex ez:flex-wrap ez:gap-2">
-            {data.phone && (
-              <a href={telHref(data.phone)} className={outline}>
-                {OFFICE_TITLE.call}
-              </a>
-            )}
-            {data.href && (
-              <Out href={data.href} className={outline}>
-                {OFFICE_TITLE.directions}
-              </Out>
-            )}
-            {links.map((l) => (
-              <Out key={l.key} href={l.href} className={outline}>
-                {l.label}
-              </Out>
-            ))}
-          </div>
-        )}
+        <ContactLinks main={contactMain(data.links, data.phone, LANDING_LABEL.consult)} items={contactItems({ phone: data.phone, map: data.href, links: data.links })} className="ez:mt-0" />
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ import { DotLine } from "../../components/dot-line";
 import type { NavCategory } from "../../blocks/site-header/header-nav";
 import type { Business, ProductSummary } from "../../types";
 import { cn } from "../../utils/cn";
+import { swipe } from "../../utils/styles";
 import { discountRate, registrationText, won } from "../../utils/format";
 import type { FooterLink, ShopFooterProps, ShopHeaderProps, ShopNavItem } from "./types";
 
@@ -186,6 +187,8 @@ export function alone(index: number, count: number): string | undefined {
 }
 
 export const STRIP = { row: "ez:max-md:flex-nowrap ez:max-md:justify-start ez:max-md:overflow-x-auto", item: "ez:max-md:w-2/5 ez:max-md:shrink-0" } as const;
+
+export const SLIDE = { row: cn(swipe, "ez:max-md:ml-0 ez:max-md:flex-nowrap"), item: "ez:max-md:block ez:max-md:w-37 ez:max-md:px-0" } as const;
 
 export const FILL_COLS = { 1: "ez:md:grid-cols-1", 2: "ez:md:grid-cols-2", 3: "ez:md:grid-cols-3", 4: "ez:md:grid-cols-2 ez:lg:grid-cols-4" } as const;
 

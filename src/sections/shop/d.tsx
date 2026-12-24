@@ -2,18 +2,20 @@ import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { ProductGrid } from "../../blocks/product-grid";
 import { FoldRow } from "../../blocks/site-header/fold-row";
+import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Icon } from "../../components/icon";
+import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
 import { STAR_PATH } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import type { ProductSummary } from "../../types";
 import { cn } from "../../utils/cn";
 import { discountRate, won } from "../../utils/format";
-import { focusRing } from "../../utils/styles";
+import { focusRing, swipe } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
 import { ShopNavLinks } from "./nav";
-import { BEST_HREF, categoryHref, fillCols, FRESH_HREF, lastOdd, linkTarget, PRODUCTS_HREF, productView, SHOP_TITLE, shownCount } from "./shared";
+import { BEST_HREF, categoryHref, fillCols, FRESH_HREF, lastOdd, linkTarget, PRODUCTS_HREF, productView, SHOP_TITLE, shownCount, SLIDE } from "./shared";
 import { SHELF_DEFAULTS, SHELF_RATIO, shelfCols, shelfOf, shelfSizes, shelfView, type Shelf } from "./shelf";
 import type { CatalogPromo, FooterLink, ShopFooterProps, ShopHeaderProps, ShopListProps } from "./types";
 import { Won } from "../../components/price";
@@ -34,11 +36,6 @@ const glassButton = cn("ez:fx-glass ez:h-12 ez:px-7 ez:text-fg ez:lg:h-13", butt
 
 const headerButton = cn("ez:fx-press ez:h-11 ez:bg-primary ez:px-5 ez:text-on-primary ez:max-lg:hidden", button, focusRing);
 
-const moreLink = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-x-1.5 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
-
-const goLink = cn("ez:inline-flex ez:items-center ez:gap-2 ez:text-site-body ez:text-fg ez:no-underline ez:hover:underline ez:underline-offset-4", focusRing);
-
-
 const iconLink = cn("ez:relative ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-fg ez:no-underline", focusRing);
 
 const hair = "ez:border-0 ez:border-solid ez:border-hairline";
@@ -54,10 +51,9 @@ function Head({ title, aside }: { title: string; aside?: ReactNode }) {
 
 function More({ href }: { href: string }) {
   return (
-    <NextLink href={href} className={moreLink}>
+    <MoreLink head soft href={href} className="ez:-my-2">
       {SHOP_TITLE.more}
-      <Icon name="right" size="sm" />
-    </NextLink>
+    </MoreLink>
   );
 }
 
@@ -101,11 +97,11 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
   );
 }
 
-function FooterColumn({ title, items }: { title: string; items: FooterLink[] }) {
+function FooterColumn({ title, items, terms }: { title: string; items: FooterLink[]; terms?: boolean }) {
   return (
-    <nav aria-label={title} className="ez:grid ez:content-start ez:gap-3">
-      <span data-script={scriptOf(title)} className="ez:text-site-note ez:text-fg">{title}</span>
-      <ul className="ez:m-0 ez:grid ez:list-none ez:gap-2 ez:p-0 ez:text-site-note">
+    <nav aria-label={title} className={cn("ez:grid ez:content-start ez:gap-3", terms && "ez:max-md:col-span-full ez:max-md:flex ez:max-md:flex-row ez:max-md:flex-wrap ez:max-md:gap-x-4 ez:max-md:gap-y-1 ez:max-md:border-0 ez:max-md:border-t ez:max-md:border-solid ez:max-md:border-site-line ez:max-md:py-3")}>
+      <span data-script={scriptOf(title)} className="ez:max-md:hidden ez:text-site-note ez:text-fg">{title}</span>
+      <ul className={cn("ez:m-0 ez:grid ez:list-none ez:gap-2 ez:p-0 ez:text-site-note", terms && "ez:max-md:flex ez:max-md:flex-wrap ez:max-md:gap-x-4 ez:max-md:gap-y-1")}>
         {items.map((l) => (
           <li key={l.href}>
             <NextLink href={l.href} {...linkTarget(l)} className={cn("ez:no-underline ez:hover:text-fg", l.strong ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}>
@@ -122,8 +118,8 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
   return (
     <footer data-slot="site-footer" data-variant="aurora" className="ez:text-fg">
       <div className={cn(wrap, "ez:pt-16 ez:pb-12 ez:lg:pt-20 ez:lg:pb-16")}>
-        <div className="ez:grid ez:grid-cols-2 ez:gap-x-6 ez:gap-y-10 ez:md:grid-cols-4 ez:lg:grid-cols-[6fr_3fr_3fr_3fr_3fr]">
-          <div className="ez:col-span-2 ez:grid ez:content-start ez:gap-3 ez:md:col-span-4 ez:lg:col-span-1">
+        <div className="ez:grid ez:grid-cols-2 ez:gap-x-6 ez:md:grid-cols-4 ez:md:gap-y-10 ez:lg:grid-cols-[6fr_3fr_3fr_3fr_3fr]">
+          <div className="ez:col-span-2 ez:grid ez:content-start ez:gap-3 ez:max-md:pb-4 ez:md:col-span-4 ez:lg:col-span-1">
             <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg">{storeName}</p>
             {(phone || hours) && (
               <div className="ez:grid ez:gap-site-text ez:text-site-note ez:text-muted">
@@ -137,12 +133,18 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
               </div>
             )}
           </div>
-          <FooterColumn title="쇼핑" items={shop} />
-          <FooterColumn title="이용 안내" items={guide} />
-          <FooterColumn title="마이페이지" items={account} />
-          {terms.length > 0 && <FooterColumn title="약관" items={terms} />}
+          <FootFold title="쇼핑">
+            <FooterColumn title="쇼핑" items={shop} />
+          </FootFold>
+          <FootFold title="이용 안내">
+            <FooterColumn title="이용 안내" items={guide} />
+          </FootFold>
+          <FootFold title="마이페이지">
+            <FooterColumn title="마이페이지" items={account} />
+          </FootFold>
+          {terms.length > 0 && <FooterColumn terms title="약관" items={terms} />}
         </div>
-        <div className="ez:mt-12 ez:flex ez:flex-col ez:gap-3 ez:text-site-small ez:leading-relaxed ez:text-muted ez:md:flex-row ez:md:justify-between ez:md:gap-10 ez:lg:mt-16">
+        <div className="ez:mt-3 ez:flex ez:flex-col ez:gap-3 ez:text-site-small ez:leading-relaxed ez:text-muted ez:md:mt-12 ez:md:flex-row ez:md:justify-between ez:md:gap-10 ez:lg:mt-16">
           <p data-el="body" className="ez:m-0">{legal}</p>
           <p data-el="body" className="ez:m-0 ez:shrink-0">© {storeName}</p>
         </div>
@@ -321,16 +323,17 @@ function BlankCard({ tone, ratio }: { tone: number; ratio: Shelf["ratio"] }) {
 
 const gridGap = "ez:grid ez:gap-x-3 ez:gap-y-8 ez:md:gap-x-6 ez:md:gap-y-10";
 
-function Row({ slot, title, aside, items, shelf, count }: { slot: string; title: string; aside?: ReactNode; items: ProductSummary[]; shelf: Shelf; count: number }) {
+function Row({ slot, title, aside, items, shelf, count, slide }: { slot: string; title: string; aside?: ReactNode; items: ProductSummary[]; shelf: Shelf; count: number; slide?: boolean }) {
   const sizes = shelfSizes(shelf, "aurora", CARD_SIZES);
   const two = shelf.cols_mobile === 2;
+  const strip = slide && two && items.length > 2;
   return (
     <section data-slot={slot} data-variant="aurora" data-blank={items.length ? undefined : ""} className="ez:text-fg">
       <Head title={title} aside={items.length ? aside : undefined} />
-      <div className={cn(gridGap, shelfCols(shelf))}>
+      <div className={cn(gridGap, shelfCols(shelf), strip && SLIDE.row)}>
         {items.length
           ? items.map((p, i) => (
-              <div key={p.id} className={cn("ez:grid ez:min-w-0", two && lastOdd(i, items.length, 4))}>
+              <div key={p.id} className={cn("ez:grid ez:min-w-0", two && lastOdd(i, items.length, 4), strip && SLIDE.item)}>
                 <Card product={p} shelf={shelf} sizes={sizes} />
               </div>
             ))
@@ -365,7 +368,7 @@ export function Best({ data, context, grid }: SectionProps<"best_grid">) {
 
 export function NewArrivals({ data, context, grid }: SectionProps<"product_grid">) {
   const pc = grid?.pc ?? 4;
-  return <Row slot="product-grid" title={SHOP_TITLE.fresh} aside={<More href={FRESH_HREF} />} items={context.products.slice(0, shownCount(data.count, pc))} shelf={shelfOf("aurora", context.shelf)} count={pc} />;
+  return <Row slide slot="product-grid" title={SHOP_TITLE.fresh} aside={<More href={FRESH_HREF} />} items={context.products.slice(0, shownCount(data.count, pc))} shelf={shelfOf("aurora", context.shelf)} count={pc} />;
 }
 
 export function Band({ data, context }: SectionProps<"photo_band">) {
@@ -380,10 +383,9 @@ export function Band({ data, context }: SectionProps<"photo_band">) {
         {image ? (
           <>
             {name && <h2 data-el="title" data-script={scriptOf(name)} className={sectionTitle}>{name}</h2>}
-            <NextLink href={PRODUCTS_HREF} className={goLink}>
+            <MoreLink soft href={PRODUCTS_HREF}>
               {SHOP_TITLE.more}
-              <Icon name="right" size="sm" />
-            </NextLink>
+            </MoreLink>
           </>
         ) : (
           <>
@@ -443,7 +445,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
   return (
     <section data-slot="reviews" data-variant="aurora" data-blank={items.length ? undefined : ""} className="ez:text-fg">
       <Head title={SHOP_TITLE.reviews} aside={summary} />
-      <div className={cn("ez:grid ez:grid-cols-1 ez:gap-3 ez:md:gap-6", fillCols(items.length || 3))}>
+      <div className={cn("ez:grid ez:grid-cols-1 ez:gap-3 ez:md:gap-6", fillCols(items.length || 3), items.length > 1 && cn(swipe, "ez:max-md:*:w-75"))}>
         {items.length
           ? items.map((r, i) => <ReviewCard key={`${r.name}-${r.date ?? ""}-${i}`} item={r} product={r.product ? context.products.find((p) => p.id === r.product) : undefined} />)
           : [0, 1, 2].map((i) => <BlankReview key={i} />)}

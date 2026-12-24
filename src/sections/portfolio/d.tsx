@@ -1,7 +1,7 @@
 import NextLink from "next/link";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
-import { focusRing } from "../../utils/styles";
+import { focusRing, swipe } from "../../utils/styles";
 import { Bar, Pic } from "../kit";
 import { caseHref } from "../landing/shared";
 import { AuroraHero, AuroraIntro, AuroraStore, card, glass, heading } from "../place/d-parts";
@@ -10,7 +10,7 @@ import { PORTFOLIO_ID, PORTFOLIO_TITLE } from "./shared";
 
 export { AuroraFooter as Footer, AuroraHeader as Header } from "../place/d-parts";
 
-const list = "ez:m-0 ez:grid ez:list-none ez:gap-4 ez:p-0 ez:md:grid-cols-2 ez:md:gap-6 ez:lg:grid-cols-3";
+const list = cn("ez:m-0 ez:grid ez:list-none ez:gap-4 ez:p-0 ez:md:grid-cols-2 ez:md:gap-6 ez:lg:grid-cols-3 ez:max-md:*:w-71", swipe);
 
 const caption = cn(glass, "ez:absolute ez:inset-x-3 ez:bottom-3 ez:flex ez:min-h-14 ez:flex-wrap ez:items-center ez:gap-x-3 ez:gap-y-1 ez:fx-round-md ez:px-5 ez:py-2 ez:text-site-body");
 

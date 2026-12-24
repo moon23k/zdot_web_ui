@@ -120,8 +120,6 @@ export function SessionGroups({ sessions, labels = true, id }: { sessions: Sessi
   );
 }
 
-const glassBoard = "ez:fx-glass ez:fx-round-md ez:px-3 ez:pt-3 ez:pb-2 ez:md:px-7 ez:md:pt-6 ez:md:pb-4";
-
 const navButton = cn(
   "ez:flex ez:h-10 ez:items-center ez:justify-center ez:border-0 ez:bg-transparent ez:p-0 ez:text-muted ez:cursor-pointer ez:hover:text-fg ez:disabled:cursor-default ez:disabled:opacity-40 ez:disabled:hover:text-muted",
   insetRing,
@@ -131,7 +129,7 @@ export function DayBoard({ sessions }: { sessions: Session[] }) {
   const { days, selected, groups, select, canPrev, canNext, prev, next } = useScheduleDays(sessions, { span: 7, follow: 0 });
   const id = useId();
   return (
-    <div className={glassBoard}>
+    <div>
       <div className="ez:grid ez:grid-cols-[1.75rem_minmax(0,1fr)_1.75rem] ez:items-center ez:gap-1 ez:md:grid-cols-[2.5rem_minmax(0,1fr)_2.5rem]">
         <button type="button" onClick={prev} disabled={!canPrev} aria-label="이전 주" className={navButton}>
           <Icon name="back" size="sm" />

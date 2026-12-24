@@ -1,4 +1,5 @@
 import type { Business } from "../../types";
+import type { ContactLink } from "../../components/contact-links";
 import { businessRows } from "../quote/shared";
 import { legalLine, termLinks } from "../shop/shared";
 import type { MenuGroup, MenuItem, PlaceLink } from "../template/data";
@@ -37,6 +38,25 @@ export function landingLinks(links: StoreLinks | null | undefined): PlaceLink[] 
 
 export function bookingLink(links: PlaceLink[] | null | undefined): PlaceLink | null {
   return (links ?? []).find((l) => BOOKING.has(l.key)) ?? null;
+}
+
+const CONTACT: Record<string, { icon: ContactLink["icon"]; short: string }> = {
+  kakao_channel: { icon: "chat", short: "카카오톡" },
+  instagram: { icon: "instagram", short: "인스타그램" },
+};
+
+export function contactItems({ phone, map, links, mapLabel = LANDING_LABEL.directions }: { phone?: string | null; map?: string | null; links?: PlaceLink[] | null; mapLabel?: string }): ContactLink[] {
+  return [
+    ...(map ? [{ key: "map", icon: "pin" as const, label: mapLabel, short: mapLabel, href: map, external: true }] : []),
+    ...(phone ? [{ key: "phone", icon: "phone" as const, label: LANDING_LABEL.call, short: LANDING_LABEL.phone, href: telHref(phone) }] : []),
+    ...(links ?? []).flatMap(({ key, label, href }) => (CONTACT[key] ? [{ key, label, href, external: true, ...CONTACT[key] }] : [])),
+  ];
+}
+
+export function contactMain(links: PlaceLink[] | null | undefined, phone: string | null | undefined, label: string = LANDING_LABEL.book): ContactLink | null {
+  const book = bookingLink(links);
+  if (book) return { key: "book", icon: "calendar", label, short: label, href: book.href, external: true };
+  return phone ? { key: "book", icon: "phone", label: LANDING_LABEL.call, short: LANDING_LABEL.call, href: telHref(phone) } : null;
 }
 
 export function anchorNav(anchors: LandingAnchor[], kinds?: string[] | null): LandingNavItem[] {

@@ -3,11 +3,15 @@ import type { ReactNode } from "react";
 import { Icon } from "../../components/icon";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
+import { ContactLinks } from "../../components/contact-links";
+import { FootFold } from "../../blocks/site-footer/foot-fold";
+import { contactItems, contactMain } from "../landing/shared";
+import { menuRow, menuRowText, menuThumb } from "../landing/menu-photos";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { Bar, Lines, Pic } from "../kit";
-import type { MenuGroup, MenuItem, PlaceLink } from "../template/data";
+import type { MenuGroup, MenuItem } from "../template/data";
 import { PlaceNavLinks } from "./nav";
 import {
   menuItems,
@@ -41,11 +45,6 @@ const label =
 
 const quiet = cn(
   "ez:text-fg ez:no-underline ez:underline-offset-4 ez:hover:underline",
-  focusRing
-);
-
-const outline = cn(
-  "ez:inline-flex ez:h-10 ez:items-center ez:justify-center ez:whitespace-nowrap ez:border ez:border-solid ez:border-site-edge ez:px-6 ez:text-site-small ez:text-fg ez:no-underline ez:hover:border-site-off",
   focusRing
 );
 
@@ -153,6 +152,7 @@ export function Header({
           )}
           {phone && (
             <a
+              data-twin="bar"
               href={telHref(phone)}
               className={cn(
                 "ez:inline-flex ez:items-center ez:whitespace-nowrap",
@@ -198,7 +198,7 @@ export function Footer({
       <div
         className={cn(
           wrap,
-          "ez:grid ez:gap-x-6 ez:gap-y-10 ez:py-16 ez:md:grid-cols-12"
+          "ez:grid ez:gap-x-6 ez:gap-y-4 ez:py-16 ez:md:gap-y-10 ez:md:grid-cols-12"
         )}
       >
         <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-6 ez:md:col-span-8 ez:lg:col-span-6">
@@ -223,8 +223,9 @@ export function Footer({
             </ul>
           )}
         </div>
-        <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-6 ez:text-site-small ez:leading-relaxed ez:md:col-span-4 ez:md:col-start-9 ez:lg:col-span-3 ez:lg:col-start-10">
+        <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-4 ez:text-site-small ez:md:gap-6 ez:leading-relaxed ez:md:col-span-4 ez:md:col-start-9 ez:lg:col-span-3 ez:lg:col-start-10">
           {links.length > 0 && (
+            <FootFold>
             <ul
               aria-label={PLACE_TITLE.links}
               className="ez:m-0 ez:grid ez:list-none ez:gap-1 ez:p-0"
@@ -235,6 +236,7 @@ export function Footer({
                 </li>
               ))}
             </ul>
+            </FootFold>
           )}
           {terms.length > 0 && (
             <nav
@@ -334,19 +336,18 @@ function signature(items: MenuItem[]): MenuItem[] {
 function Signature({ items }: { items: MenuItem[] }) {
   const photos = items.some((i) => i.image);
   return (
-    <ul className="ez:m-0 ez:grid ez:list-none ez:gap-x-6 ez:gap-y-12 ez:p-0 ez:sm:grid-cols-2">
+    <ul className={cn("ez:m-0 ez:grid ez:list-none ez:gap-x-6 ez:p-0 ez:md:grid-cols-2", photos ? "ez:md:gap-y-12" : "ez:gap-y-12")}>
       {items.map((m, i) => (
-        <li key={m.id} className="ez:grid ez:min-w-0 ez:content-start">
+        <li key={m.id} className={cn("ez:grid ez:min-w-0 ez:content-start", photos && menuRow)}>
           {photos && (
-            <Pic
-              src={m.image}
-              ratio={RATIO.item}
-              tone={i}
-              className="ez:mb-5"
-            />
+            <div className={cn("ez:md:mb-5", menuThumb)}>
+              <Pic src={m.image} ratio={RATIO.item} tone={i} />
+            </div>
           )}
-          <h3 data-script={scriptOf(m.name)} className={cn(item, photos && "ez:name-2")}>{m.name}</h3>
-          <p data-el="body" className={cn(body, "ez:mt-4")}><Won value={m.price} /></p>
+          <div className={cn("ez:grid", photos && menuRowText)}>
+            <h3 data-script={scriptOf(m.name)} className={cn(item, photos && "ez:name-2 ez:max-md:min-h-0 ez:max-md:text-site-body")}>{m.name}</h3>
+            <p data-el="body" className={cn(body, "ez:mt-4", photos && "ez:max-md:mt-0 ez:max-md:shrink-0 ez:max-md:text-site-body")}><Won value={m.price} /></p>
+          </div>
         </li>
       ))}
     </ul>
@@ -447,40 +448,9 @@ export function Menu({ data }: SectionProps<"menu">) {
 
 function VisitRow({ term, children }: { term: string; children: ReactNode }) {
   return (
-    <div className="ez:grid ez:gap-3">
-      <dt data-script={scriptOf(term)} className={item}>{term}</dt>
+    <div className="ez:grid ez:max-md:grid-cols-[4.5rem_minmax(0,1fr)] ez:max-md:items-baseline ez:max-md:gap-x-3 ez:max-md:py-3 ez:md:gap-3">
+      <dt data-script={scriptOf(term)} className={cn(item, "ez:max-md:text-site-small ez:max-md:text-muted")}>{term}</dt>
       <dd data-script={scriptOf(children)} className={body}>{children}</dd>
-    </div>
-  );
-}
-
-function VisitActions({
-  href,
-  phone,
-  links,
-}: {
-  href?: string | null;
-  phone?: string | null;
-  links: PlaceLink[];
-}) {
-  if (!href && !phone && !links.length) return null;
-  return (
-    <div className="ez:mt-12 ez:flex ez:flex-wrap ez:gap-2">
-      {href && (
-        <OutLink href={href} className={outline}>
-          {PLACE_TITLE.directions}
-        </OutLink>
-      )}
-      {phone && (
-        <a href={telHref(phone)} className={outline}>
-          {PLACE_TITLE.call}
-        </a>
-      )}
-      {links.map((l) => (
-        <OutLink key={l.key} href={l.href} className={outline}>
-          {l.label}
-        </OutLink>
-      ))}
     </div>
   );
 }
@@ -496,7 +466,7 @@ export function Location({ data }: SectionProps<"location">) {
     >
       <Pic src={data.image} ratio={RATIO.unit} tone={2} />
       <Pair head={<h2 data-el="title" className={name}>{PLACE_TITLE.location}</h2>}>
-        <dl className="ez:m-0 ez:grid ez:gap-8">
+        <dl className="ez:m-0 ez:grid ez:md:gap-8">
           <VisitRow term={PLACE_TITLE.address}>
             {data.address ?? <Bar size="long" />}
           </VisitRow>
@@ -519,10 +489,10 @@ export function Location({ data }: SectionProps<"location">) {
             </VisitRow>
           )}
         </dl>
-        <VisitActions
-          href={data.href}
-          phone={data.phone}
-          links={data.links ?? []}
+        <ContactLinks
+          main={contactMain(data.links ?? [], data.phone)}
+          items={contactItems({ phone: data.phone, map: data.href, links: data.links })}
+          className="ez:md:mt-12"
         />
       </Pair>
     </section>

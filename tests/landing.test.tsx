@@ -58,7 +58,8 @@ describe.each(designs)("landing %s %s", (main, letter) => {
     expect(links.filter((href) => TRADE.test(href))).toEqual([]);
     expect(links).not.toContain("/cases");
     expect(root.querySelectorAll("th")).toHaveLength(0);
-    expect(mainColored(root)).toHaveLength(0);
+    const lead = mainColored(root);
+    for (const el of lead) expect(el.closest('[data-slot="contact-links"], [data-twin="bar"]')).not.toBeNull();
   });
 
   it("opens work only on its own case page", () => {

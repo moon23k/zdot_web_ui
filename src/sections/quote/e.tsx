@@ -1,13 +1,15 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { FoldRow } from "../../blocks/site-header/fold-row";
+import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
+import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
-import { focusRing } from "../../utils/styles";
+import { focusRing, swipe } from "../../utils/styles";
 import { Bar, BlankButton, BlankPrice, BlankStars, Lines } from "../kit";
 import type { FooterLink } from "../shop/types";
 import type { Case, QuoteStarter } from "../template/data";
@@ -33,8 +35,6 @@ const display = "ez:m-0 ez:font-body ez:text-site-section ez:text-fg ez:md:text-
 const figure = "ez:font-figure";
 
 const muteLink = cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
-
-const moreLink = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-x-1.5 ez:text-site-small ez:text-site-off ez:no-underline ez:hover:text-fg", focusRing);
 
 const glowFloor = "ez:pointer-events-none ez:absolute ez:inset-0 ez:bg-[radial-gradient(70%_90%_at_22%_128%,var(--ezd-glow-soft),transparent_70%)]";
 
@@ -76,7 +76,7 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
         </nav>
         <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-6 ez:text-site-body">
           {phone && (
-            <a href={tel(phone)} className={cn("ez:inline-flex ez:items-center ez:num ez:text-muted ez:no-underline ez:hover:text-fg", figure, focusRing)}>
+            <a data-twin="bar" href={tel(phone)} className={cn("ez:inline-flex ez:items-center ez:num ez:text-muted ez:no-underline ez:hover:text-fg", figure, focusRing)}>
               <Icon name="phone" className="ez:sm:hidden" />
               <span className="ez:max-sm:sr-only">{phone}</span>
             </a>
@@ -87,7 +87,7 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
           <NextLink href={links.account.href} aria-label={links.account.label} className={cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:max-lg:hidden", muteLink)}>
             <Icon name="user" />
           </NextLink>
-          <ButtonLink href={links.request.href} className="ez:h-11 ez:min-h-0 ez:px-5 ez:text-site-body">
+          <ButtonLink data-twin="bar" href={links.request.href} className="ez:h-11 ez:min-h-0 ez:px-5 ez:text-site-body">
             {links.request.label}
           </ButtonLink>
         </div>
@@ -96,10 +96,10 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
   );
 }
 
-function FooterColumn({ title, items }: { title: string; items: FooterLink[] }) {
+function FooterColumn({ title, items, terms }: { title: string; items: FooterLink[]; terms?: boolean }) {
   return (
-    <nav aria-label={title} className="ez:flex ez:flex-col ez:lg:col-span-2">
-      <span data-script={scriptOf(title)} className="ez:mb-4 ez:text-site-small ez:text-muted">{title}</span>
+    <nav aria-label={title} className={cn("ez:flex ez:flex-col ez:lg:col-span-2", terms && "ez:max-md:col-span-full ez:max-md:flex ez:max-md:flex-row ez:max-md:flex-wrap ez:max-md:gap-x-4 ez:max-md:gap-y-1 ez:max-md:border-0 ez:max-md:border-t ez:max-md:border-solid ez:max-md:border-site-line ez:max-md:py-3")}>
+      <span data-script={scriptOf(title)} className="ez:mb-4 ez:max-md:hidden ez:text-site-small ez:text-muted">{title}</span>
       {items.map((l) => (
         <NextLink
           key={`${l.label}-${l.href}`}
@@ -119,8 +119,8 @@ export function Footer({ storeName, phone, hours, business, nav, guide, account,
   return (
     <footer data-slot="site-footer" data-variant="night" className="ez:text-site-off">
       <div className={wrap}>
-        <div className={cn(line, "ez:grid ez:grid-cols-2 ez:gap-x-6 ez:gap-y-10 ez:border-t ez:pt-12 ez:pb-10 ez:md:grid-cols-4 ez:lg:grid-cols-12")}>
-          <div className="ez:col-span-2 ez:grid ez:content-start ez:gap-2 ez:md:col-span-4">
+        <div className={cn(line, "ez:grid ez:grid-cols-2 ez:gap-x-6 ez:border-t ez:pt-12 ez:pb-6 ez:md:grid-cols-4 ez:md:gap-y-10 ez:md:pb-10 ez:lg:grid-cols-12")}>
+          <div className="ez:col-span-2 ez:grid ez:content-start ez:gap-2 ez:max-md:pb-4 ez:md:col-span-4">
             <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-heading ez:text-fg">{storeName}</p>
             {phone && (
               <a href={tel(phone)} className={cn("ez:mt-2 ez:justify-self-start ez:num ez:text-site-body ez:text-fg ez:no-underline", figure, focusRing)}>
@@ -130,8 +130,10 @@ export function Footer({ storeName, phone, hours, business, nav, guide, account,
             )}
             {hours && <span className="ez:text-site-small ez:text-site-off">{`${QUOTE_TITLE.hours} ${hours}`}</span>}
           </div>
-          <FooterColumn title={QUOTE_TITLE.guide} items={links} />
-          {terms.length > 0 && <FooterColumn title={QUOTE_TITLE.terms} items={terms} />}
+          <FootFold title={QUOTE_TITLE.guide}>
+            <FooterColumn title={QUOTE_TITLE.guide} items={links} />
+          </FootFold>
+          {terms.length > 0 && <FooterColumn title={QUOTE_TITLE.terms} items={terms} terms />}
           <div className="ez:col-span-2 ez:flex ez:flex-col ez:md:col-span-4">
             <span className="ez:mb-4 ez:text-site-small ez:text-muted">{QUOTE_TITLE.business}</span>
             <dl aria-label={QUOTE_TITLE.business} className="ez:m-0 ez:grid ez:grid-cols-[auto_minmax(0,1fr)] ez:gap-x-6 ez:gap-y-1 ez:text-site-small ez:leading-relaxed">
@@ -201,7 +203,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
               {sub}
             </p>
           )}
-          <div className="ez:mt-8 ez:flex ez:flex-wrap ez:justify-center ez:gap-3">
+          <div data-twin="bar" className="ez:mt-8 ez:flex ez:flex-wrap ez:justify-center ez:gap-3">
             {blank ? (
               <BlankButton className={big}>{QUOTE_TITLE.request}</BlankButton>
             ) : (
@@ -307,10 +309,9 @@ export function Cases({ data }: SectionProps<"case_grid">) {
         ))}
       </nav>
     ) : all.length ? (
-      <NextLink href={CASES_HREF} className={moreLink}>
+      <MoreLink head href={CASES_HREF} className="ez:-my-2 ez:self-center">
         {QUOTE_TITLE.more}
-        <Icon name="next" size="sm" />
-      </NextLink>
+      </MoreLink>
     ) : null;
   return (
     <section data-slot="case-grid" id="cases" data-variant="night" data-blank={all.length ? undefined : ""} className="ez:text-fg">
@@ -357,9 +358,9 @@ type PackageItem = NonNullable<SectionProps<"package_cards">["data"]["items"]>[n
 function PackageCell({ p, index, cols }: { p: PackageItem | null; index: number; cols: number }) {
   const [amount, unit] = p ? priceParts(p.price) : ["", null];
   return (
-    <li className={cn(line, "ez:flex ez:flex-col ez:items-start ez:py-8 ez:pr-7 ez:lg:min-h-95", ruled(index, cols))}>
+    <li className={cn(line, "ez:flex ez:flex-col ez:items-start ez:py-8 ez:pr-7 ez:lg:min-h-95", ruled(index, cols), p && "ez:max-md:border-0 ez:max-md:py-6 ez:max-md:pl-0")}>
       <span className={cn("ez:h-5 ez:text-site-small ez:text-site-off", figure)}>{p ? pad(index) : null}</span>
-      <h3 data-script={scriptOf(p ? p.name : null)} className="ez:m-0 ez:mt-6 ez:font-body ez:text-site-heading ez:break-keep ez:text-fg ez:lg:mt-10">{p ? p.name : <Bar />}</h3>
+      <h3 data-script={scriptOf(p ? p.name : null)} className="ez:m-0 ez:mt-3 ez:font-body ez:text-site-heading ez:md:mt-6 ez:break-keep ez:text-fg ez:lg:mt-10">{p ? p.name : <Bar />}</h3>
       <p data-el="body" className="ez:m-0 ez:mt-site-text ez:num ez:max-w-full ez:text-site-section ez:break-words ez:text-fg ez:lg:text-site-display-sm">
         {p ? (
           <>
@@ -392,7 +393,7 @@ export function Packages({ data }: SectionProps<"package_cards">) {
   return (
     <section data-slot="package-cards" id="packages" data-variant="night" data-blank={items.length ? undefined : ""} className="ez:text-fg">
       <Head title={QUOTE_TITLE.packages} />
-      <ul className={cn(line, "ez:m-0 ez:grid ez:list-none ez:border-y ez:p-0", shown.length > 1 && "ez:sm:grid-cols-2", LG_COLS[cols])}>
+      <ul className={cn(line, "ez:m-0 ez:grid ez:list-none ez:border-y ez:p-0", shown.length > 1 && "ez:sm:grid-cols-2", LG_COLS[cols], items.length > 1 && cn(swipe, "ez:max-md:*:w-66"))}>
         {shown.map((p, i) => (
           <PackageCell key={p ? `${p.name}-${i}` : i} p={p} index={i} cols={cols} />
         ))}
@@ -410,7 +411,7 @@ export function Process({ data }: SectionProps<"process_steps">) {
       <Head title={QUOTE_TITLE.process} />
       <div className="ez:relative ez:pt-2">
         <span aria-hidden="true" className="ez:absolute ez:inset-x-0 ez:top-11.5 ez:h-px ez:bg-site-line ez:max-lg:hidden" />
-        <ol className={cn("ez:relative ez:m-0 ez:grid ez:list-none ez:gap-y-6 ez:p-0 ez:lg:gap-y-10", LG_COLS[cols])}>
+        <ol className={cn("ez:relative ez:m-0 ez:grid ez:list-none ez:p-0 ez:max-lg:*:min-h-11 ez:lg:gap-y-10", LG_COLS[cols])}>
           {shown.map((s, i) => {
             const on = Boolean(s) && i === 0;
             return (
@@ -474,7 +475,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
   return (
     <section data-slot="reviews" id="reviews" data-variant="night" data-blank={items.length ? undefined : ""} className="ez:text-fg">
       <Head title={QUOTE_TITLE.reviews} aside={aside} />
-      <div className="ez:grid ez:gap-x-6 ez:gap-y-10 ez:md:grid-cols-3">
+      <div className={cn("ez:grid ez:gap-x-6 ez:gap-y-10 ez:md:grid-cols-3", items.length > 1 && cn(swipe, "ez:max-md:*:w-75"))}>
         {items.length
           ? items.map((r, i) => <ReviewColumn key={`${r.name}-${i}`} item={r} product={r.product ? context.products.find((p) => p.id === r.product) : undefined} />)
           : [0, 1, 2].map((i) => <BlankReview key={i} />)}
@@ -483,7 +484,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
   );
 }
 
-const formBox = "ez:relative ez:grid ez:min-w-0 ez:gap-site-field ez:rounded-lg ez:border ez:border-solid ez:border-site-line ez:bg-surface ez:p-6 ez:md:p-8";
+const formBox = "ez:relative ez:grid ez:min-w-0 ez:gap-site-field";
 
 const optionGrid = "ez:mt-5 ez:grid ez:gap-2 ez:sm:grid-cols-2";
 

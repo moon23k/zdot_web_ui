@@ -1,6 +1,7 @@
 import type { SectionProps } from "../../renderer/registry";
 import { homeHref } from "../../utils/home";
 import { cn } from "../../utils/cn";
+import { swipe } from "../../utils/styles";
 import { Pic } from "../kit";
 import { menuItems } from "../landing/shared";
 import { menuSplit, MenuPhotos, nightMenuLook } from "../landing/menu-photos";
@@ -31,7 +32,7 @@ export function Band({ data }: SectionProps<"photo_band">) {
   const images = data.images?.length ? data.images : data.image ? [data.image] : [];
   const tiles = [0, 1, 2].map((i) => images[i] ?? null);
   return (
-    <section data-slot="photo-band" data-blank={images.length ? undefined : ""} className="ez:grid ez:gap-gutter ez:md:grid-cols-3">
+    <section data-slot="photo-band" data-blank={images.length ? undefined : ""} className={cn(swipe, "ez:max-md:*:w-60 ez:md:grid ez:md:gap-gutter ez:md:grid-cols-3")}>
       {tiles.map((src, i) => (
         <div key={i} className={cn(nightHair, "ez:min-w-0 ez:overflow-hidden ez:rounded-lg ez:border ez:bg-surface-alt")}>
           <Pic src={src} ratio={4 / 3} tone={i + 1} />

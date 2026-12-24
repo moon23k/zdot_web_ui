@@ -15,7 +15,10 @@ import type { ShopSkin } from "../../templates/types";
 import type { FooterLink } from "../../sections/shop/types";
 import { PathSwitch } from "../site-header/path-switch";
 import { scriptOf } from "../../utils/writing";
-import { homeAnchors } from "../../utils/home";
+import { homeAnchors, homeHref } from "../../utils/home";
+import { ActionBar } from "../action-bar";
+import { contactMain, LANDING_LABEL, telHref } from "../../sections/landing/shared";
+import { FootFold } from "./foot-fold";
 
 const link = "ez:text-fg ez:no-underline ez:hover:text-primary";
 
@@ -24,6 +27,11 @@ const GUIDE: Record<string, { returns: string; account: [string, string][]; look
   stay: { returns: "취소 · 환불 규정", account: [["예약 내역", "/orders"]], lookup: ["예약 조회", "/orders/lookup"] },
   class: { returns: "예약 변경 · 취소", account: [["예약 내역", "/orders"]], lookup: ["예약 조회", "/orders/lookup"] },
   quote: { returns: "취소 · 환불 규정", account: [], lookup: ["견적 조회", "/quote/lookup"] },
+};
+
+const BAR: Record<string, { label: string; href: string }> = {
+  stay: { label: "예약하기", href: "/#rooms" },
+  quote: { label: "견적 요청", href: "/quote" },
 };
 
 const LEGAL = new Set(["terms", "privacy"]);
@@ -94,8 +102,8 @@ export function SiteFooter({
   ) : (
     <footer data-slot="site-footer" data-variant="full" className="ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:text-site-lead">
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-12 ez:pb-10 ez:lg:pt-16">
-        <div className="ez:grid ez:gap-10 ez:md:grid-cols-[5fr_2fr_2fr_2fr] ez:md:gap-6">
-          <div className="ez:flex ez:flex-col ez:gap-3">
+        <div className="ez:grid ez:md:grid-cols-[5fr_2fr_2fr_2fr] ez:md:gap-6">
+          <div className="ez:flex ez:flex-col ez:gap-3 ez:max-md:pb-4">
             {business?.cs_phone && (
               <>
                 <span className="ez:text-site-small ez:text-muted">고객센터</span>
@@ -114,18 +122,32 @@ export function SiteFooter({
               </ButtonLink>
             </div>
           </div>
-          {columns.map((c) => (
-            <nav key={c.title} aria-label={c.title} className="ez:flex ez:flex-col ez:gap-3">
-              <span data-script={scriptOf(c.title)} className="ez:mb-1 ez:text-site-small ez:text-muted">{c.title}</span>
-              {c.items.map((l) => (
-                <NextLink key={l.href} href={l.href} {...linkTarget(l)} className={cn(link, l.strong && "ez:font-medium")}>
-                  {l.label}
-                </NextLink>
-              ))}
-            </nav>
-          ))}
+          {columns.map((c) => {
+            const terms = c.title === "약관";
+            const nav = (
+              <nav
+                key={c.title}
+                aria-label={c.title}
+                className={cn("ez:flex ez:flex-col ez:gap-3", terms && "ez:max-md:flex-row ez:max-md:flex-wrap ez:max-md:gap-x-4 ez:max-md:gap-y-1 ez:max-md:border-0 ez:max-md:border-t ez:max-md:border-solid ez:max-md:border-site-line ez:max-md:py-3")}
+              >
+                <span data-script={scriptOf(c.title)} className="ez:mb-1 ez:text-site-small ez:text-muted ez:max-md:hidden">{c.title}</span>
+                {c.items.map((l) => (
+                  <NextLink key={l.href} href={l.href} {...linkTarget(l)} className={cn(link, l.strong && "ez:font-medium")}>
+                    {l.label}
+                  </NextLink>
+                ))}
+              </nav>
+            );
+            return terms ? (
+              nav
+            ) : (
+              <FootFold key={c.title} title={c.title}>
+                {nav}
+              </FootFold>
+            );
+          })}
         </div>
-        <div className="ez:mt-12 ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-10 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-6 ez:lg:mt-16">
+        <div className="ez:mt-3 ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-10 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-6 ez:md:mt-12 ez:lg:mt-16">
           <div className="ez:grid ez:max-w-180 ez:gap-2 ez:text-site-small ez:text-muted">
             <p className="ez:m-0">{legal}</p>
           </div>
@@ -136,6 +158,11 @@ export function SiteFooter({
       </div>
     </footer>
   );
-  if (main !== "shop") return <PathSwitch prefix="/login" match={null} rest={full} />;
+  const tel = business?.cs_phone ? telHref(business.cs_phone) : null;
+  const fixed = BAR[main];
+  const lead = LANDINGS[main] ? contactMain(landingLinks(links), business?.cs_phone, main === "office" ? LANDING_LABEL.consult : undefined) : null;
+  const action = fixed ? { ...fixed, href: homeHref(fixed.href, home) } : lead;
+  const bar = action && <ActionBar action={action} tel={action.href === tel ? null : tel} yieldTo={main === "stay" ? "[data-slot=site-renderer] form" : undefined} />;
+  if (main !== "shop") return <PathSwitch prefix="/login" match={null} rest={<>{full}{bar}</>} />;
   return <PathSwitch prefix="/login" match={null} rest={<PathSwitch prefix="/checkout" match={line} rest={full} />} />;
 }

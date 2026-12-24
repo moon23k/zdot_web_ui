@@ -3,6 +3,9 @@ import type { ReactNode } from "react";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Photo } from "../../components/photo";
+import { ContactLinks } from "../../components/contact-links";
+import { FootFold } from "../../blocks/site-footer/foot-fold";
+import { contactItems, contactMain } from "../landing/shared";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
@@ -24,12 +27,6 @@ const edge = "ez:border-0 ez:border-solid ez:border-site-edge";
 const h2 = "ez:m-0 ez:shrink-0 ez:font-display ez:text-site-note ez:font-normal ez:text-fg";
 
 const small = "ez:text-site-small ez:font-normal ez:text-fg ez:no-underline ez:hover:underline ez:underline-offset-4";
-
-const boxed = cn(
-  edge,
-  "ez:inline-flex ez:h-12 ez:items-center ez:rounded-button ez:border ez:px-6 ez:text-site-note ez:font-medium ez:text-fg ez:no-underline ez:hover:bg-surface-alt",
-  focusRing,
-);
 
 const label = "ez:text-site-note ez:font-normal ez:text-fg ez:underline ez:decoration-1 ez:underline-offset-4";
 
@@ -62,7 +59,7 @@ export function Header({ name, logoUrl, phone, nav, links }: PlaceHeaderProps) {
             <External key={l.key} link={l} className={cn(small, "ez:max-md:hidden", focusRing)} />
           ))}
           {phone && (
-            <a href={telHref(phone)} className={cn(small, focusRing)}>
+            <a data-twin="bar" href={telHref(phone)} className={cn(small, focusRing)}>
               {phone}
             </a>
           )}
@@ -77,7 +74,7 @@ export function Footer({ storeName, phone, hours, address, legal, business, link
   const contact = Boolean(address || phone || hours);
   return (
     <footer data-slot="site-footer" data-variant="showroom" className="ez:text-site-small ez:text-muted">
-      <div className="ez:mx-auto ez:grid ez:max-w-wrap ez:gap-8 ez:px-page ez:py-16">
+      <div className="ez:mx-auto ez:grid ez:max-w-wrap ez:gap-4 ez:px-page ez:py-16 ez:md:gap-8">
         <div className="ez:flex ez:flex-wrap ez:items-start ez:justify-between ez:gap-x-12 ez:gap-y-6">
           {contact && (
             <div className="ez:grid ez:gap-1 ez:leading-relaxed">
@@ -90,15 +87,17 @@ export function Footer({ storeName, phone, hours, address, legal, business, link
               {hours && <span>{`${PLACE_TITLE.hours} ${hours}`}</span>}
             </div>
           )}
-          <div className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2">
+          <div className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2 ez:max-md:w-full ez:max-md:gap-y-4">
             {links.length > 0 && (
+              <FootFold>
               <nav aria-label={PLACE_TITLE.links} className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2">
                 {links.map((l) => (
                   <External key={l.key} link={l} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)} />
                 ))}
               </nav>
+              </FootFold>
             )}
-            <nav aria-label={PLACE_TITLE.terms} className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2">
+            <nav aria-label={PLACE_TITLE.terms} className="ez:flex ez:flex-wrap ez:gap-x-4 ez:gap-y-1 ez:md:gap-x-6 ez:md:gap-y-2">
               {terms.map((t) => (
                 <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", t.strong && "ez:font-medium ez:text-fg", focusRing)}>
                   {t.label}
@@ -177,8 +176,8 @@ function Lead({ title }: { title: string }) {
 
 function Pair({ term, children }: { term: string; children: ReactNode }) {
   return (
-    <div className="ez:grid ez:gap-1">
-      <dt data-script={scriptOf(term)} className={label}>{term}</dt>
+    <div className="ez:grid ez:max-md:grid-cols-[4.5rem_minmax(0,1fr)] ez:max-md:items-baseline ez:max-md:gap-x-3 ez:max-md:py-3 ez:md:gap-1">
+      <dt data-script={scriptOf(term)} className={cn(label, "ez:max-md:text-site-small ez:max-md:text-muted ez:max-md:no-underline")}>{term}</dt>
       <dd data-script={scriptOf(children)} className="ez:m-0 ez:min-w-0 ez:whitespace-pre-line ez:text-site-note ez:leading-relaxed ez:break-words ez:text-fg">{children}</dd>
     </div>
   );
@@ -195,7 +194,7 @@ export function Store({ data }: SectionProps<"store_info">) {
     <section data-slot="store-info" data-variant="showroom" id={PLACE_ID.store} data-blank={blank ? "" : undefined} className={cn(grid, "ez:gap-y-12")}>
       <div className="ez:grid ez:min-w-0 ez:content-start ez:lg:col-span-6">
         <Lead title={PLACE_TITLE.store} />
-        <dl className="ez:m-0 ez:mt-12 ez:grid ez:gap-5">
+        <dl className="ez:m-0 ez:mt-4 ez:grid ez:md:mt-12 ez:md:gap-5">
           <Pair term={PLACE_TITLE.address}>{address ?? <Bar size="long" />}</Pair>
           {(hours || blank) && <Pair term={PLACE_TITLE.hours}>{hours ?? <Bar />}</Pair>}
           {(phone || blank) && (
@@ -210,18 +209,7 @@ export function Store({ data }: SectionProps<"store_info">) {
             </Pair>
           )}
         </dl>
-        {(href || links.length > 0) && (
-          <div className="ez:mt-8 ez:flex ez:flex-wrap ez:gap-2">
-            {href && (
-              <a href={href} target="_blank" rel="noopener noreferrer" className={boxed}>
-                {PLACE_TITLE.directions}
-              </a>
-            )}
-            {links.map((l) => (
-              <External key={l.key} link={l} className={boxed} />
-            ))}
-          </div>
-        )}
+        <ContactLinks main={contactMain(links, phone)} items={contactItems({ phone, map: href, links })} className="ez:md:mt-8" />
       </div>
       <div className="ez:lg:col-span-6">
         <Pic src={data.image} ratio={1.5} tone={2} />
@@ -231,11 +219,12 @@ export function Store({ data }: SectionProps<"store_info">) {
 }
 
 const menuLook: MenuPhotoLook = {
-  list: "ez:gap-x-gutter ez:gap-y-10 ez:sm:grid-cols-2 ez:lg:grid-cols-3",
+  list: "ez:gap-x-gutter ez:md:gap-y-10 ez:md:grid-cols-2 ez:lg:grid-cols-3",
   ratio: 1.5,
   row: "ez:gap-6 ez:pt-4 ez:text-site-note ez:leading-relaxed",
   name: "ez:text-fg",
   price: "ez:text-fg",
+  rows: true,
 };
 
 export function Menu({ data }: SectionProps<"menu">) {

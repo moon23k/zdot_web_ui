@@ -55,3 +55,6 @@ const PC_COLS: Record<number, string> = {
 export function pcCols(pc: number, count: number): string {
   return PC_COLS[Math.max(1, Math.min(pc, count))];
 }
+
+export const swipe =
+  "ez:max-md:-mr-page ez:max-md:flex ez:max-md:snap-x ez:max-md:snap-mandatory ez:max-md:gap-3 ez:max-md:overflow-x-auto ez:max-md:pr-page ez:max-md:[scrollbar-width:none] ez:max-md:*:shrink-0 ez:max-md:*:snap-start";

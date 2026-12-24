@@ -42,7 +42,8 @@ describe.each(letters)("place %s", (letter) => {
     const { root } = home(letter);
     expect(hrefs(root).filter((href) => TRADE.test(href))).toEqual([]);
     expect(root.querySelectorAll("th")).toHaveLength(0);
-    expect(mainColored(root)).toHaveLength(0);
+    const lead = mainColored(root);
+    for (const el of lead) expect(el.closest('[data-slot="contact-links"], [data-twin="bar"]')).not.toBeNull();
   });
 
   it("lists the menu names and prices without links", () => {

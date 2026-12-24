@@ -8,7 +8,10 @@ import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { Bar, Lines, Pic } from "../kit";
 import { visitRows } from "../landing/parts";
-import { bookingLink, menuItems, paragraphs, telHref } from "../landing/shared";
+import { ContactLinks } from "../../components/contact-links";
+import { FootFold } from "../../blocks/site-footer/foot-fold";
+import { menuRow, menuRowText, menuThumb } from "../landing/menu-photos";
+import { bookingLink, contactItems, contactMain, menuItems, paragraphs, telHref } from "../landing/shared";
 import type { MenuGroup, MenuItem, PlaceLink } from "../template/data";
 import { CareNavLinks } from "./nav";
 import { CARE_ID, CARE_TITLE } from "./shared";
@@ -42,6 +45,11 @@ const outline = cn(
   focusRing,
 );
 
+const solid = cn(
+  "ez:inline-flex ez:h-12 ez:items-center ez:justify-center ez:whitespace-nowrap ez:rounded-button ez:bg-primary ez:px-6 ez:text-site-note ez:font-normal ez:text-on-primary ez:no-underline ez:hover:bg-primary-hover",
+  focusRing,
+);
+
 const out = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const RATIO = { hero: 4 / 3, item: 1, visit: 4 / 5 } as const;
@@ -61,13 +69,13 @@ function Book({ links, phone, className }: { links: PlaceLink[]; phone?: string 
   const book = bookingLink(links);
   if (book)
     return (
-      <a href={book.href} {...out} className={cn(outline, className)}>
+      <a data-twin="bar" href={book.href} {...out} className={cn(solid, className)}>
         {CARE_TITLE.book}
       </a>
     );
   if (phone)
     return (
-      <a href={telHref(phone)} className={cn(outline, className)}>
+      <a data-twin="bar" href={telHref(phone)} className={cn(solid, className)}>
         {CARE_TITLE.call}
       </a>
     );
@@ -87,12 +95,12 @@ export function Header({ name: storeName, logoUrl, phone, nav, links }: CareHead
             <CareNavLinks items={nav} className={cn("ez:whitespace-nowrap", quiet)} />
           </nav>
           {book ? (
-            <a href={book.href} {...out} className={outline}>
+            <a data-twin="bar" href={book.href} {...out} className={outline}>
               {CARE_TITLE.book}
             </a>
           ) : (
             phone && (
-              <a href={telHref(phone)} className={cn("ez:inline-flex ez:items-center ez:whitespace-nowrap ez:text-site-small", quiet)}>
+              <a data-twin="bar" href={telHref(phone)} className={cn("ez:inline-flex ez:items-center ez:whitespace-nowrap ez:text-site-small", quiet)}>
                 <Icon name="phone" size="sm" className="ez:text-muted ez:sm:hidden" />
                 <span className="ez:max-sm:sr-only">{phone}</span>
               </a>
@@ -109,7 +117,7 @@ export function Footer({ storeName, phone, hours, address, business, links, term
   const list = "ez:m-0 ez:grid ez:list-none ez:gap-1 ez:p-0 ez:text-site-small ez:leading-relaxed";
   return (
     <footer data-slot="site-footer" data-variant="catalog" className="ez:text-fg">
-      <div className={cn(wrap, "ez:grid ez:gap-y-10 ez:pt-24 ez:pb-12 ez:lg:grid-cols-12 ez:lg:gap-x-gutter")}>
+      <div className={cn(wrap, "ez:grid ez:gap-y-4 ez:pt-16 ez:pb-12 ez:md:gap-y-10 ez:md:pt-24 ez:lg:grid-cols-12 ez:lg:gap-x-gutter")}>
         <p data-el="body" data-script={scriptOf(storeName)} className={cn("ez:min-w-0 ez:text-site-body ez:lg:col-span-3", logo)}>{storeName}</p>
         <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-6 ez:lg:col-span-4 ez:lg:col-start-5">
           {contact.length > 0 && (
@@ -122,6 +130,7 @@ export function Footer({ storeName, phone, hours, address, business, links, term
             </ul>
           )}
           {links.length > 0 && (
+            <FootFold>
             <ul aria-label={CARE_TITLE.links} className={list}>
               {links.map((l) => (
                 <li key={l.key}>
@@ -131,9 +140,10 @@ export function Footer({ storeName, phone, hours, address, business, links, term
                 </li>
               ))}
             </ul>
+            </FootFold>
           )}
         </div>
-        <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-6 ez:lg:col-span-4 ez:lg:col-start-9">
+        <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-4 ez:md:gap-6 ez:lg:col-span-4 ez:lg:col-start-9">
           {business.length > 0 && (
             <ul aria-label={CARE_TITLE.business} className={cn(list, "ez:text-muted")}>
               {business.map((r) => (
@@ -250,10 +260,16 @@ export function Intro({ data }: SectionProps<"intro">) {
 
 function Item({ item, photos, tone, heading: Heading }: { item: MenuItem; photos: boolean; tone: number; heading: "h3" | "h4" }) {
   return (
-    <li className={cn("ez:grid ez:min-w-0 ez:content-start", !photos && cn(dotted, "ez:border-b ez:py-6"))}>
-      {photos && <Pic src={item.image} ratio={RATIO.item} tone={tone} className="ez:mb-8" />}
-      <Heading data-script={scriptOf(item.name)} className={cn(name, photos && "ez:name-2")}>{item.name}</Heading>
-      <p data-el="body" className={cn(price, "ez:mt-3")}><Won value={item.price} /></p>
+    <li className={cn("ez:grid ez:min-w-0 ez:content-start", photos ? menuRow : cn(dotted, "ez:border-b ez:py-6"))}>
+      {photos && (
+        <div className={cn("ez:md:mb-8", menuThumb)}>
+          <Pic src={item.image} ratio={RATIO.item} tone={tone} />
+        </div>
+      )}
+      <div className={cn("ez:grid", photos && menuRowText)}>
+      <Heading data-script={scriptOf(item.name)} className={cn(name, photos && "ez:name-2 ez:max-md:min-h-0 ez:max-md:text-site-body")}>{item.name}</Heading>
+      <p data-el="body" className={cn(price, "ez:mt-3", photos && "ez:max-md:mt-0 ez:max-md:shrink-0 ez:max-md:text-site-body")}><Won value={item.price} /></p>
+      </div>
     </li>
   );
 }
@@ -262,7 +278,7 @@ function Group({ group, photos, titled }: { group: MenuGroup; photos: boolean; t
   return (
     <div className="ez:grid ez:gap-8">
       {titled && group.name && <h3 data-script={scriptOf(group.name)} className={cn(small, "ez:font-display")}>{group.name}</h3>}
-      <ul className={cn("ez:m-0 ez:grid ez:list-none ez:gap-x-gutter ez:p-0 ez:sm:grid-cols-2", photos ? "ez:gap-y-16" : cn(dotted, "ez:border-t"))}>
+      <ul className={cn("ez:m-0 ez:grid ez:list-none ez:gap-x-gutter ez:p-0 ez:sm:grid-cols-2", photos ? "ez:md:gap-y-16" : cn(dotted, "ez:border-t"))}>
         {group.items.map((m, i) => (
           <Item key={m.id} item={m} photos={photos} tone={i} heading={titled && group.name ? "h4" : "h3"} />
         ))}
@@ -311,15 +327,12 @@ export function Menu({ data }: SectionProps<"menu">) {
 export function Location({ data }: SectionProps<"location">) {
   const blank = !data.address;
   const rows = visitRows(data);
-  const others = (data.links ?? []).filter((l) => l.key !== bookingLink(data.links)?.key);
-  const book = Boolean(bookingLink(data.links) || data.phone);
-  const actions = book || data.href || others.length > 0;
   return (
     <section data-slot="location" id={CARE_ID.location} data-blank={blank ? "" : undefined} className="ez:text-fg">
       <Row title={<h2 data-el="title" className={label}>{CARE_TITLE.location}</h2>}>
         <div className="ez:grid ez:gap-x-gutter ez:gap-y-10 ez:md:grid-cols-2">
           <Pic src={data.image} ratio={RATIO.visit} tone={2} />
-          <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-12">
+          <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-4 ez:md:gap-8">
             <dl className={cn(dotted, "ez:m-0 ez:grid ez:border-t")}>
               {rows.map((r) => (
                 <div key={r.label} className={cn(dotted, "ez:grid ez:grid-cols-4 ez:items-baseline ez:gap-x-6 ez:border-b ez:py-4")}>
@@ -328,21 +341,7 @@ export function Location({ data }: SectionProps<"location">) {
                 </div>
               ))}
             </dl>
-            {actions && (
-              <div className="ez:flex ez:flex-wrap ez:gap-4">
-                <Book links={data.links ?? []} phone={data.phone} />
-                {data.href && (
-                  <a href={data.href} {...out} className={outline}>
-                    {CARE_TITLE.directions}
-                  </a>
-                )}
-                {others.map((l) => (
-                  <a key={l.key} href={l.href} {...out} className={outline}>
-                    {l.label}
-                  </a>
-                ))}
-              </div>
-            )}
+            <ContactLinks main={contactMain(data.links, data.phone)} items={contactItems({ phone: data.phone, map: data.href, links: data.links })} className="ez:mt-0" />
           </div>
         </div>
       </Row>

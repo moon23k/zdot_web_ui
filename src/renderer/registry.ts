@@ -38,6 +38,7 @@ export type SectionData = {
     sessions?: Session[];
     booking?: TemplateSectionData["booking_strip"];
     cases?: Case[];
+    map?: string | null;
     figures?: QuoteFigures;
     tiers?: Row[];
     request?: QuoteStarter;

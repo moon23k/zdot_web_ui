@@ -459,3 +459,18 @@
     padding-bottom: calc(65px + max(0.75rem, env(safe-area-inset-bottom)));
   }
 }
+
+[data-slot="action-bar"] {
+  display: none;
+}
+@media (max-width: 767px) {
+  .ez-root:has([data-slot="site-renderer"]) [data-slot="action-bar"] {
+    display: flex;
+  }
+  .ez-root:has([data-slot="site-renderer"]):has([data-slot="action-bar"]) [data-slot="site-footer"] {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  .ez-root:has([data-slot="site-renderer"]):has([data-slot="action-bar"]) [data-twin="bar"] {
+    display: none;
+  }
+}

@@ -18,7 +18,7 @@ import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
 import { guideRows } from "./defaults";
 import { BestShelf, type BestTab } from "./e-best";
 import { ShopNavLinks } from "./nav";
-import { BEST_HREF, FRESH_HREF, lastOdd, linkTarget, PRODUCTS_HREF, productView, SHOP_TITLE, shownCount, SLIDE } from "./shared";
+import { BEST_HREF, FRESH_HREF, lastOdd, linkTarget, PRODUCTS_HREF, productView, SHOP_TITLE, shownCount, SLIDE, ListPrice } from "./shared";
 import { SHELF_DEFAULTS, SHELF_RATIO, shelfCols, shelfOf, shelfSizes, shelfView, type Shelf } from "./shelf";
 import type { CatalogPromo, FooterLink, ShopFooterProps, ShopHeaderProps, ShopListProps } from "./types";
 import { Won } from "../../components/price";
@@ -81,21 +81,12 @@ function Card({ product, shelf, eager, sizes = CARD_SIZES }: { product: ProductS
       </span>
       <span className="ez:grid ez:grid-cols-1 ez:gap-y-1 ez:px-0.5 ez:pt-4">
         <span data-script={scriptOf(v.name)} className="ez:name-2 ez:text-site-item ez:text-fg ez:underline-offset-4 ez:group-hover:underline">{v.name}</span>
-        <span className="ez:text-site-body ez:text-fg"><Won value={v.price} /></span>
-        {(v.rate > 0 || v.list || label) && (
-          <span className="ez:flex ez:items-baseline ez:justify-between ez:gap-3 ez:text-site-small">
-            <span className="ez:flex ez:min-w-0 ez:flex-wrap ez:items-baseline ez:gap-x-2">
-              {v.rate > 0 && <span className="ez:text-fg">{v.rate}%</span>}
-              {v.list && (
-                <s className="ez:text-site-off">
-                  <span className="ez:sr-only">정가 </span>
-                  {v.list}
-                </s>
-              )}
-            </span>
-            {label && <span className="ez:text-site-off">{label}</span>}
-          </span>
-        )}
+        <ListPrice list={v.list} />
+        <span className="ez:flex ez:items-baseline ez:gap-x-1 ez:whitespace-nowrap ez:text-site-body ez:text-fg">
+          {v.rate > 0 && <span className="ez:font-normal ez:text-primary">{v.rate}%</span>}
+          <Won value={v.price} />
+        </span>
+        {label && <span className="ez:text-site-small ez:text-site-off">{label}</span>}
       </span>
     </NextLink>
   );

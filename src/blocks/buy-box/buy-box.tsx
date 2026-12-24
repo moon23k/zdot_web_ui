@@ -72,14 +72,14 @@ export function BuyBox({
           </NextLink>
         )}
       </div>
-      <p className="ez:m-0 ez:flex ez:flex-wrap ez:items-baseline ez:gap-2 ez:text-site-heading">
+      <p data-slot="buy-price" className="ez:m-0 ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-1 ez:text-site-heading">
+        {sale > 0 && !soldOut && <s className="ez:basis-full ez:text-site-small ez:font-normal ez:text-muted">{won(product.list_price)}</s>}
         {sale > 0 && !soldOut && <span className="ez:text-primary">{sale}%</span>}
         <span className={soldOut ? "ez:text-muted" : undefined}>
           <Won amount={from ?? unit} />
           {from !== null && <span className="ez:text-site-lead ez:font-normal ez:text-muted">부터</span>}
         </span>
         {restock && <span className="ez:text-site-small ez:font-normal ez:text-muted">품절</span>}
-        {sale > 0 && !soldOut && <s className="ez:text-site-small ez:font-normal ez:text-muted">{won(product.list_price)}</s>}
       </p>
       {lead && lead.length > 0 && (
         <div data-slot="buy-lead" className="ez:grid ez:gap-2 ez:text-site-body">

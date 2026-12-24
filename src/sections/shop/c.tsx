@@ -15,7 +15,7 @@ import { focusRing } from "../../utils/styles";
 import { Bar, BlankPrice, Pic } from "../kit";
 import { guideRows } from "./defaults";
 import { ShopNavLinks } from "./nav";
-import { BEST_HREF, categoryHref, fillCols, FRESH_HREF, lastOdd, linkTarget, PRODUCTS_HREF, productView, ROW_ITEM, SHOP_TITLE, shownCount, SLIDE } from "./shared";
+import { BEST_HREF, categoryHref, fillCols, FRESH_HREF, lastOdd, linkTarget, PRODUCTS_HREF, productView, ROW_ITEM, SHOP_TITLE, shownCount, SLIDE, ListPrice } from "./shared";
 import { SHELF_DEFAULTS, SHELF_RATIO, shelfCols, shelfOf, shelfSizes, shelfView, type Shelf } from "./shelf";
 import type { CatalogPromo, FooterLink, ShopFooterProps, ShopHeaderProps, ShopListProps } from "./types";
 import { Won } from "../../components/price";
@@ -54,15 +54,10 @@ function Card({ product, eager, shelf, sizes = CARD_SIZES }: { product: ProductS
       </div>
       <div className="ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-baseline ez:gap-x-3 ez:gap-y-site-text ez:px-1 ez:pt-3">
         <span data-script={scriptOf(v.name)} className="ez:col-span-2 ez:truncate ez:text-site-lead ez:font-normal ez:text-fg ez:group-hover:underline ez:underline-offset-4">{v.name}</span>
-        <span className="ez:flex ez:min-w-0 ez:flex-wrap ez:items-baseline ez:gap-x-2 ez:text-site-lead ez:text-fg">
-          {v.rate > 0 && <span className="ez:font-medium ez:text-fg">{v.rate}%</span>}
+        <ListPrice list={v.list} className="ez:col-span-2" />
+        <span className="ez:flex ez:min-w-0 ez:items-baseline ez:gap-x-1 ez:whitespace-nowrap ez:text-site-lead ez:text-fg">
+          {v.rate > 0 && <span className="ez:font-normal ez:text-primary">{v.rate}%</span>}
           <span><Won value={v.price} /></span>
-          {v.list && (
-            <s className="ez:text-site-small ez:text-muted">
-              <span className="ez:sr-only">정가 </span>
-              {v.list}
-            </s>
-          )}
         </span>
         {label && <span className="ez:justify-self-end ez:text-site-small ez:text-muted">{label}</span>}
       </div>
@@ -237,8 +232,8 @@ function HeroProductTile({ product }: { product: HeroProduct }) {
       <span className="ez:grid ez:min-w-0 ez:content-start ez:gap-1 ez:pt-1">
         <span data-script={scriptOf(product.name)} className="ez:name-2 ez:text-site-item ez:font-normal ez:group-hover:underline ez:underline-offset-4">{product.name}</span>
         {sale != null && (
-          <span className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-2 ez:text-site-item ez:font-normal">
-            {rate > 0 && <span className="ez:font-medium">{rate}%</span>}
+          <span className="ez:flex ez:items-baseline ez:gap-x-1 ez:whitespace-nowrap ez:text-site-item ez:font-normal">
+            {rate > 0 && <span className="ez:font-normal ez:text-primary">{rate}%</span>}
             <Won amount={sale} />
           </span>
         )}

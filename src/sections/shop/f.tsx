@@ -16,7 +16,7 @@ import { discountRate, won } from "../../utils/format";
 import { focusRing, swipe } from "../../utils/styles";
 import { Bar, BlankButton, BlankPrice, BlankStars, Lines } from "../kit";
 import { ShopNavLinks } from "./nav";
-import { BEST_HREF, categoryHref, fillCols, FRESH_HREF, lastOdd, linkTarget, PRODUCTS_HREF, productView, ROW_ITEM, SHOP_TITLE, shownCount, SLIDE } from "./shared";
+import { BEST_HREF, categoryHref, fillCols, FRESH_HREF, lastOdd, linkTarget, PRODUCTS_HREF, productView, ROW_ITEM, SHOP_TITLE, shownCount, SLIDE, ListPrice } from "./shared";
 import { SHELF_DEFAULTS, SHELF_RATIO, shelfCols, shelfOf, shelfSizes, shelfView, type Shelf } from "./shelf";
 import type { FooterLink, ShopFooterProps, ShopHeaderProps, ShopListProps } from "./types";
 import { Won } from "../../components/price";
@@ -103,15 +103,10 @@ function Card({ product, rank, shelf, preload, sizes = CARD_SIZES }: { product: 
             </span>
           ))}
         </span>
-        <span className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-1.5 ez:text-site-lead ez:text-muted">
-          {v.rate > 0 && <span className="ez:font-medium ez:text-fg">{v.rate}%</span>}
+        <ListPrice list={v.list} />
+        <span className="ez:flex ez:items-baseline ez:gap-x-1 ez:whitespace-nowrap ez:text-site-lead ez:text-muted">
+          {v.rate > 0 && <span className="ez:font-normal ez:text-primary">{v.rate}%</span>}
           <span><Won value={v.price} /></span>
-          {v.list && (
-            <s className="ez:text-site-small ez:text-site-off">
-              <span className="ez:sr-only">정가 </span>
-              {v.list}
-            </s>
-          )}
         </span>
       </span>
     </NextLink>

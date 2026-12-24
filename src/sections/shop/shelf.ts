@@ -18,7 +18,7 @@ export type ShelfSetting = {
 
 export type Shelf = { [K in keyof ShelfSetting]-?: NonNullable<ShelfSetting[K]> };
 
-const BASE = { show_discount: true, show_list_price: true, show_sold_out: true, sort: "recent" } as const;
+const BASE = { show_discount: true, show_list_price: false, show_sold_out: true, sort: "recent" } as const;
 
 export const SHELF_DEFAULTS: Record<ShopSkin, Shelf> = {
   editorial: { ...BASE, cols_web: 4, cols_mobile: 2, ratio: "4:5" },

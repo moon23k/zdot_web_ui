@@ -134,7 +134,7 @@ export function Calendar({
                   const full = blocked && !outside;
                   const now = held(day.date);
                   return (
-                    <li key={day.date} data-range={look === "inside" ? "" : undefined} className={look === "inside" ? "ez:bg-point-soft" : undefined}>
+                    <li key={day.date} data-range={look === "inside" ? "" : undefined}>
                       <button
                         type="button"
                         onClick={() => pick(day)}
@@ -147,8 +147,7 @@ export function Calendar({
                         className={cn(
                           "ez:relative ez:mx-auto ez:grid ez:aspect-square ez:w-full ez:max-w-11 ez:content-center ez:gap-1 ez:rounded-button ez:border-0 ez:bg-transparent ez:p-0 ez:font-body ez:text-site-note ez:text-fg ez:cursor-pointer",
                           availability && !blocked && "ez:font-medium",
-                          look === "edge" && (mode === "range" ? "ez:bg-point-soft ez:font-medium ez:text-primary" : "ez:font-medium"),
-                          look === "edge" && "ez:shadow-[inset_0_0_0_1px_var(--ezd-primary)]",
+                          look === "edge" && "ez:font-medium",
                           now && look !== "edge" && "ez:ring-1 ez:ring-inset ez:ring-site-edge",
                           "ez:disabled:cursor-not-allowed ez:disabled:text-site-off",
                           full && !availability && "ez:line-through",

@@ -62,6 +62,16 @@ export function productView(p: ProductSummary): ProductView {
 
 const LEGAL = new Set(["terms", "privacy"]);
 
+export function ListPrice({ list, className }: { list: string | null; className?: string }) {
+  if (!list) return null;
+  return (
+    <s className={cn("ez:block ez:text-site-small ez:font-normal ez:text-muted", className)}>
+      <span className="ez:sr-only">정가 </span>
+      {list}
+    </s>
+  );
+}
+
 export const BIZ_CHECK_LABEL = "사업자정보 확인";
 
 export function bizCheckHref(registrationNo: string | null | undefined): string | null {

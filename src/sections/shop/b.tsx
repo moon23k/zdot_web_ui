@@ -15,7 +15,7 @@ import { discountRate, won } from "../../utils/format";
 import { focusRing, swipe } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
 import { ShopNavLinks } from "./nav";
-import { alone, BEST_HREF, categoryHref, fillCols, fives, FRESH_HREF, linkTarget, PRODUCTS_HREF, productView, ROW_ITEM, SHOP_TITLE, shownCount, SLIDE } from "./shared";
+import { alone, BEST_HREF, categoryHref, fillCols, fives, FRESH_HREF, linkTarget, PRODUCTS_HREF, productView, ROW_ITEM, SHOP_TITLE, shownCount, SLIDE, ListPrice } from "./shared";
 import { SHELF_DEFAULTS, SHELF_RATIO, shelfCols, shelfOf, shelfSizes, shelfView, type Shelf } from "./shelf";
 import type { FooterLink, ShopFooterProps, ShopHeaderProps, ShopListProps } from "./types";
 import { Won } from "../../components/price";
@@ -160,18 +160,15 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
   );
 }
 
-function Price({ rate, price, list, soldOut }: { rate: number; price: string; list: string | null; soldOut?: boolean }) {
+function Price({ rate, price, list = null, soldOut }: { rate: number; price: string; list?: string | null; soldOut?: boolean }) {
   return (
-    <span className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-1.5">
-      {rate > 0 && <span className="ez:text-site-figure ez:font-medium ez:text-fg">{rate}%</span>}
+    <>
+    <ListPrice list={list} />
+    <span className="ez:flex ez:items-baseline ez:gap-x-1 ez:whitespace-nowrap">
+      {rate > 0 && <span className="ez:text-site-figure ez:font-normal ez:text-primary">{rate}%</span>}
       <span className={cn("ez:text-site-figure ez:font-normal", soldOut ? "ez:text-muted" : "ez:text-fg")}><Won value={price} /></span>
-      {list && (
-        <s className="ez:text-site-small ez:text-muted">
-          <span className="ez:sr-only">정가 </span>
-          {list}
-        </s>
-      )}
     </span>
+    </>
   );
 }
 
@@ -402,10 +399,10 @@ function SideTile({ product, index }: { product: HeroProduct; index: number }) {
       <span className="ez:relative ez:block ez:aspect-square ez:md:order-2 ez:md:aspect-auto">
         <Photo src={product.cover_url} alt={product.name} tone={index + 1} sizes="(max-width: 1024px) 50vw, 210px" className="ez:absolute ez:inset-0 ez:aspect-auto ez:h-full ez:rounded-none" />
       </span>
-      <span className="ez:grid ez:content-end ez:gap-1 ez:p-4 ez:md:p-6">
+      <span className="ez:grid ez:content-start ez:gap-1 ez:p-4 ez:md:content-end ez:md:p-6">
         <span data-script={scriptOf(product.name)} className="ez:name-2 ez:text-site-body ez:underline-offset-4 ez:group-hover:underline ez:md:text-site-item">{product.name}</span>
         {product.sale_price != null && (
-          <Price rate={rate} price={won(product.sale_price)} list={rate > 0 && product.list_price != null ? won(product.list_price) : null} soldOut={!!product.sold_out} />
+          <Price rate={rate} price={won(product.sale_price)} soldOut={!!product.sold_out} />
         )}
       </span>
     </NextLink>

@@ -23,9 +23,6 @@
     background: var(--ezd-on-primary);
   }
 
-  :scope [data-slot="calendar"] li[data-range] {
-    background: color-mix(in oklab, var(--ezd-select) 55%, transparent);
-  }
   :scope [data-slot="calendar"] button[aria-pressed="true"] {
     background: var(--ezd-primary);
     color: var(--ezd-on-primary);

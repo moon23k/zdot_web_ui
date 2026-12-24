@@ -68,7 +68,8 @@ describe.each(letters)("shop %s shelf", (letter) => {
   });
 
   it("hides discount, list price and sold-out marks", () => {
-    const shown = catalog(letter);
+    expect(catalog(letter).querySelector("s")).toBeNull();
+    const shown = catalog(letter, { show_list_price: true });
     expect(shown.textContent).toContain("10%");
     expect(shown.querySelector("s")).not.toBeNull();
     expect(shown.querySelector('[data-sold-out]')).toHaveTextContent("품절");

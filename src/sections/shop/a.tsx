@@ -14,7 +14,7 @@ import { focusRing, textLink } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
 import type { Tile } from "../template/data";
 import { ShopNavLinks } from "./nav";
-import { BEST_HREF, categoryHref, FRESH_HREF, lastOdd, linkTarget, PRODUCTS_HREF, productView, ROW_ITEM, SHOP_TITLE, shownCount, SLIDE, STRIP, type ProductView } from "./shared";
+import { BEST_HREF, categoryHref, FRESH_HREF, lastOdd, linkTarget, PRODUCTS_HREF, productView, ROW_ITEM, SHOP_TITLE, shownCount, SLIDE, STRIP, ListPrice, type ProductView } from "./shared";
 import { SHELF_DEFAULTS, SHELF_RATIO, shelfCols, shelfOf, shelfSizes, shelfView, type Shelf } from "./shelf";
 import type { FooterLink, ShopFooterProps, ShopHeaderProps, ShopListProps } from "./types";
 import { Won } from "../../components/price";
@@ -49,15 +49,12 @@ function Foot({ href }: { href: string }) {
 
 function Price({ v }: { v: ProductView }) {
   return (
-    <span className="ez:mt-site-text ez:flex ez:flex-wrap ez:items-baseline ez:justify-center ez:gap-x-2 ez:text-site-body">
-      {v.rate > 0 && <span className="ez:font-medium ez:text-fg">{v.rate}%</span>}
-      <span><Won value={v.price} /></span>
-      {v.list && (
-        <s className="ez:text-site-note ez:text-muted">
-          <span className="ez:sr-only">정가 </span>
-          {v.list}
-        </s>
-      )}
+    <span className="ez:mt-site-text ez:grid ez:justify-items-center">
+      <ListPrice list={v.list} />
+      <span className="ez:flex ez:items-baseline ez:gap-x-1 ez:whitespace-nowrap ez:text-site-body">
+        {v.rate > 0 && <span className="ez:font-normal ez:text-primary">{v.rate}%</span>}
+        <span><Won value={v.price} /></span>
+      </span>
     </span>
   );
 }

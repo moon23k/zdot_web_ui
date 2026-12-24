@@ -136,6 +136,25 @@
   font-style: normal;
   letter-spacing: 0;
 }
+[data-slot="buy-price"] .ez-won-unit {
+  font-size: 0.8em;
+}
+[data-slot="calendar"] {
+  --ez-calendar-band: color-mix(in srgb, var(--ezd-text) 5%, var(--ezd-surface));
+}
+[data-slot="calendar"] button[aria-pressed="true"] {
+  background: var(--ezd-primary);
+  color: var(--ezd-on-primary);
+}
+[data-slot="calendar"] li[data-range] {
+  background: var(--ez-calendar-band);
+}
+[data-slot="calendar"] li:has(> button[aria-pressed="true"]):has(+ li[data-range]) {
+  background: linear-gradient(90deg, transparent 50%, var(--ez-calendar-band) 50%);
+}
+[data-slot="calendar"] li[data-range] + li:has(> button[aria-pressed="true"]) {
+  background: linear-gradient(90deg, var(--ez-calendar-band) 50%, transparent 50%);
+}
 .ez-check {
   display: flex;
   gap: 10px;

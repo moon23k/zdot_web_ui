@@ -288,12 +288,12 @@ describe("수업 달력의 표시", () => {
     expect(root.querySelector("[data-slot=calendar-legend]")).toBeNull();
   });
 
-  it("고른 날은 메인 컬러 1px 테두리 하나, 면 · 글자색 없이", () => {
+  it("고른 날은 aria-pressed로 메인 컬러 채움(legacy.css), 테두리 · 묽은 면 없이", () => {
     const root = render(<Calendar days={days} value={{ start: "2026-11-04" }} availability />).container;
-    const picked = cell(root, 4).className;
-    expect(picked).toContain("ez:shadow-[inset_0_0_0_1px_var(--ezd-primary)]");
-    expect(picked).not.toContain("ez:bg-point-soft");
-    expect(picked).not.toContain("ez:text-primary");
+    const picked = cell(root, 4);
+    expect(picked.getAttribute("aria-pressed")).toBe("true");
+    expect(picked.className).not.toContain("ez:shadow-[inset_0_0_0_1px_var(--ezd-primary)]");
+    expect(picked.className).not.toContain("ez:bg-point-soft");
   });
 
   it("마감 표시를 켜지 않은 달력은 취소선 그대로", () => {

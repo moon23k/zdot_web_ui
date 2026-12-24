@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { buttonVariants } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
@@ -32,7 +33,7 @@ export function ActionBar({ action, tel, yieldTo }: { action: BarAction; tel?: s
       <a
         href={action.href}
         {...(action.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        className={cn("ez:flex ez:h-13 ez:min-w-0 ez:flex-1 ez:items-center ez:justify-center ez:rounded-button ez:bg-primary ez:text-site-body ez:font-normal ez:text-on-primary ez:no-underline ez:hover:bg-primary-hover", focusRing)}
+        className={cn(buttonVariants(), "ez:min-h-13 ez:min-w-0 ez:flex-1 ez:px-0 ez:text-site-body")}
       >
         {action.label}
       </a>

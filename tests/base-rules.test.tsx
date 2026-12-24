@@ -55,6 +55,14 @@ describe("R1 buttons", () => {
     expect(cls).not.toContain("ez:disabled:bg-off");
   });
 
+  it("dims every button while pressed and never a disabled one", () => {
+    const legacy = css("../src/styles/legacy.css");
+    const rule = legacy.match(/([^{}]*):active:not\(([^{]*)\) \{\s+opacity: var\(--ez-opacity-pressed\);/);
+    for (const target of ["button", "rounded-button", "rounded-chip", "data-press", "[role=\"dialog\"]"]) expect(rule?.[1]).toContain(target);
+    for (const off of [":disabled", "[aria-disabled=\"true\"]"]) expect(rule?.[2]).toContain(off);
+    expect(css("../src/styles/system.css")).toContain("--opacity-pressed: 0.8;");
+  });
+
   it("derives the off face from ink and surface", () => {
     const vars = designVars({ color: { text: "#1d1d1b", surface: "#ffffff" } });
     expect(vars["--ezd-off"]).toBe("color-mix(in srgb, #1d1d1b 6%, #ffffff)");
@@ -77,6 +85,12 @@ describe("R2 · R3 type", () => {
     expect([kit["--ezd-title-weight"], kit["--ezd-subtitle-weight"]]).toEqual(["300", "500"]);
     const bold = designVars({ font: { display_weight: 800, styles: { title: { weight: 700, style: "normal" }, subtitle: { weight: 600, style: "normal" } } } });
     expect([bold["--ezd-display-weight"], bold["--ezd-title-weight"], bold["--ezd-subtitle-weight"]]).toEqual(["500", "500", "500"]);
+  });
+
+  it("keeps item titles and figures at 400", () => {
+    const system = css("../src/styles/system.css");
+    expect(system).toContain("--text-site-item--font-weight: var(--ezd-subtitle-weight, 400);");
+    expect(system).toContain("--text-site-figure--font-weight: 400;");
   });
 
   it("softens the ink 16% toward the ground and keeps body contrast at 7 or more", () => {

@@ -1,5 +1,6 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { buttonVariants } from "../../components/button";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Icon } from "../../components/icon";
@@ -40,10 +41,7 @@ const button = cn(
   focusRing,
 );
 
-const solid = cn(
-  "ez:inline-flex ez:h-10 ez:items-center ez:justify-center ez:rounded-button ez:bg-primary ez:px-5 ez:text-site-small ez:font-normal ez:whitespace-nowrap ez:text-on-primary ez:no-underline ez:hover:bg-primary-hover",
-  focusRing,
-);
+const solid = cn(buttonVariants({ size: "sm" }), "ez:min-h-10 ez:px-5");
 
 const quiet = cn("ez:text-fg ez:no-underline ez:hover:underline ez:underline-offset-4", focusRing);
 

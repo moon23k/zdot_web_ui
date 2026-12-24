@@ -47,7 +47,7 @@ function RemoveMany({ disabled, onRemove, children }: { disabled?: boolean; onRe
       onClick={onRemove}
       disabled={disabled}
       className={cn(
-        "ez:-mr-2 ez:h-11 ez:border-0 ez:bg-transparent ez:px-2 ez:font-body ez:text-site-small ez:text-muted ez:cursor-pointer ez:disabled:cursor-not-allowed ez:disabled:opacity-45",
+        "ez:-mr-2 ez:h-11 ez:border-0 ez:bg-transparent ez:px-2 ez:font-body ez:text-site-small ez:text-muted ez:cursor-pointer ez:disabled:cursor-not-allowed ez:disabled:text-off-ink",
         focusRing,
       )}
     >

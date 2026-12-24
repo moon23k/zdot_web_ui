@@ -95,7 +95,7 @@ export function SessionGroups({ sessions, id }: { sessions: Session[]; id?: stri
 }
 
 const navButton = cn(
-  "ez:flex ez:items-center ez:justify-center ez:border-0 ez:bg-transparent ez:p-0 ez:text-muted ez:cursor-pointer ez:hover:text-fg ez:disabled:cursor-default ez:disabled:opacity-40 ez:disabled:hover:text-muted",
+  "ez:flex ez:items-center ez:justify-center ez:border-0 ez:bg-transparent ez:p-0 ez:text-muted ez:cursor-pointer ez:hover:text-fg ez:disabled:cursor-default ez:disabled:text-off-ink",
   insetRing,
 );
 

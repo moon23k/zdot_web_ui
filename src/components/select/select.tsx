@@ -10,7 +10,7 @@ export function Select({ className, children, ...rest }: SelectHTMLAttributes<HT
         className={cn(
           "ez:box-border ez:w-full ez:m-0 ez:min-h-(--ezd-control) ez:appearance-none ez:pl-0 ez:pr-9 ez:py-3 ez:rounded-none ez:border-0 ez:border-b ez:border-solid ez:border-site-field",
           "ez:bg-transparent ez:text-fg ez:font-body ez:text-site-lead ez:cursor-pointer",
-          "ez:disabled:cursor-not-allowed ez:disabled:opacity-45 ez:aria-invalid:border-danger",
+          "ez:disabled:cursor-not-allowed ez:disabled:border-site-line ez:disabled:text-off-ink ez:disabled:opacity-100 ez:aria-invalid:border-danger",
           focusRing,
         )}
         {...rest}

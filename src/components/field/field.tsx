@@ -35,7 +35,7 @@ export function Field({
 const control = cn(
   "ez:box-border ez:w-full ez:m-0 ez:px-0 ez:py-3 ez:rounded-none ez:border-0 ez:border-b ez:border-solid ez:border-site-field",
   "ez:bg-transparent ez:text-fg ez:font-body ez:text-site-lead ez:placeholder:text-muted/65",
-  "ez:disabled:opacity-45 ez:aria-invalid:border-danger ez:outline-none ez:focus-visible:border-primary",
+  "ez:disabled:border-site-line ez:disabled:text-off-ink ez:disabled:opacity-100 ez:aria-invalid:border-danger ez:outline-none ez:focus-visible:border-primary",
 );
 
 export function Input({ className, ...rest }: InputHTMLAttributes<HTMLInputElement>) {

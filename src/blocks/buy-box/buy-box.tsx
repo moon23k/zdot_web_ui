@@ -91,7 +91,7 @@ export function BuyBox({
         </div>
       )}
       {options ? (
-        <fieldset disabled={!selling || sample} className={cn("ez:m-0 ez:grid ez:gap-3 ez:border-0 ez:p-0", (!selling || sample) && "ez:opacity-50")}>
+        <fieldset disabled={!selling || sample} className="ez:m-0 ez:grid ez:gap-3 ez:border-0 ez:p-0">
           <legend className="ez:mb-3 ez:flex ez:w-full ez:justify-between ez:p-0 ez:text-site-small">
             <span className="ez:text-muted">{product.option_name ?? "옵션"}</span>
           </legend>

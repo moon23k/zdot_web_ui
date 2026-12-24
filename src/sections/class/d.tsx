@@ -1,5 +1,6 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { buttonVariants } from "../../components/button";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
@@ -34,11 +35,11 @@ const sectionTitle = "ez:m-0 ez:text-site-section ez:text-fg ez:lg:text-site-dis
 
 const button = "ez:inline-flex ez:shrink-0 ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:text-site-body ez:font-medium ez:whitespace-nowrap ez:no-underline";
 
-const primaryButton = cn("ez:fx-press ez:h-12 ez:bg-primary ez:px-7 ez:text-on-primary ez:lg:h-13", button, focusRing);
+const primaryButton = cn(buttonVariants(), "ez:fx-press ez:min-h-12 ez:shrink-0 ez:text-site-body ez:lg:min-h-13");
 
 const glassButton = cn("ez:fx-glass ez:h-12 ez:px-7 ez:text-fg ez:lg:h-13", button, focusRing);
 
-const headerButton = cn("ez:fx-press ez:h-11 ez:bg-primary ez:px-5 ez:text-on-primary ez:max-lg:hidden", button, focusRing);
+const headerButton = cn(buttonVariants(), "ez:fx-press ez:min-h-11 ez:shrink-0 ez:px-5 ez:text-site-body ez:max-lg:hidden");
 
 const moreLink = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-x-1.5 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 

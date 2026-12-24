@@ -21,6 +21,9 @@
 :where(.ez-root) a {
   color: inherit;
 }
+:where(.ez-root, [role="dialog"]) :is(button, a[class*="rounded-button"], :is(a, label)[class*="rounded-chip"], label[class*="rounded-button"], [data-press]):active:not(:disabled, [aria-disabled="true"], :has(:disabled)) {
+  opacity: var(--ez-opacity-pressed);
+}
 :where(.ez-root) :is([data-slot="site-header"], [data-slot="site-footer"], [data-slot="button"], nav, button, input, select, textarea),
 :where(.ez-root) :is([data-slot="site-header"], [data-slot="site-footer"], [data-slot="button"], nav, button) * {
   font-style: normal;

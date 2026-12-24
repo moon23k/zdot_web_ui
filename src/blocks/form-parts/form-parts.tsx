@@ -74,7 +74,7 @@ export function DropZone({
       <label
         className={cn(
           "ez:flex ez:min-h-24 ez:min-w-60 ez:flex-1 ez:cursor-pointer ez:items-center ez:justify-center ez:gap-x-2.5 ez:rounded-md ez:border ez:border-dashed ez:border-site-faint ez:p-7 ez:text-site-note ez:text-muted ez:has-focus-visible:outline-2 ez:has-focus-visible:outline-primary",
-          disabled && "ez:cursor-not-allowed ez:opacity-45",
+          disabled && "ez:cursor-not-allowed ez:border-site-line ez:bg-off ez:text-off-ink",
         )}
       >
         <input
@@ -141,7 +141,7 @@ export function PhotoAttach({
         className={cn(
           buttonVariants({ variant: "primary", size: "sm" }),
           "ez:has-focus-visible:outline-2 ez:has-focus-visible:outline-offset-2 ez:has-focus-visible:outline-primary",
-          disabled && "ez:cursor-not-allowed ez:opacity-45",
+          disabled && "ez:cursor-not-allowed ez:bg-off ez:text-off-ink ez:hover:bg-off",
         )}
       >
         <input

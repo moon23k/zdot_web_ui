@@ -32,11 +32,12 @@ export function ContactLinks({ main, items, look = "plain", className }: { main?
             >
               <a
                 href={item.href}
+                data-press=""
                 aria-label={item.label}
                 {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className={cn(
                   "ez:flex ez:flex-col ez:items-center ez:gap-2 ez:text-site-badge ez:font-normal ez:whitespace-nowrap ez:no-underline ez:md:h-12 ez:md:flex-row ez:md:px-4.5 ez:md:text-site-note ez:md:@max-md:gap-1 ez:md:@max-md:px-3",
-                  lead ? "ez:bg-primary ez:text-on-primary ez:hover:bg-primary-hover" : "ez:text-fg ez:md:hover:bg-surface-alt",
+                  lead ? "ez:bg-primary ez:text-on-primary ez:hover:bg-primary-hover ez:md:font-medium" : "ez:text-fg ez:md:hover:bg-surface-alt",
                   focusRing,
                   "ez:md:focus-visible:-outline-offset-2",
                 )}

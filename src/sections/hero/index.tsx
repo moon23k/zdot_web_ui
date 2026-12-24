@@ -149,14 +149,14 @@ export function Hero({ data, context, variant }: SectionProps<"hero">) {
 
   if (variant === "full" && (image || !title)) {
     return (
-      <section {...mark("full")} className="ez:relative ez:mx-[calc(50%-50vw)] ez:h-130 ez:overflow-hidden ez:text-[#ffffff] ez:lg:h-190">
+      <section {...mark("full")} className="ez:relative ez:mx-[calc(50%-50vw)] ez:h-130 ez:overflow-hidden ez:text-white ez:lg:h-190">
         <Photo src={image} alt="" preload sizes="100vw" tone={0} className="ez:absolute ez:inset-0 ez:aspect-auto ez:h-full ez:rounded-none" />
         {title && (
           <>
             <span aria-hidden="true" className="ez:absolute ez:inset-0 ez:bg-[linear-gradient(rgb(20_20_18/0.34),rgb(20_20_18/0)_26%,rgb(20_20_18/0)_52%,rgb(20_20_18/0.46))]" />
             <div className="ez:absolute ez:inset-x-0 ez:bottom-10 ez:mx-auto ez:flex ez:max-w-wrap ez:flex-wrap ez:items-end ez:justify-between ez:gap-6 ez:px-page ez:lg:bottom-16">
               {heading("ez:text-site-page ez:lg:text-site-display", true)}
-              {go("ez:border-[rgb(255_255_255/0.7)] ez:bg-transparent ez:text-[#ffffff] ez:hover:border-[#ffffff]", true)}
+              {go("ez:border-white/70 ez:bg-transparent ez:text-white ez:hover:border-white", true)}
             </div>
           </>
         )}

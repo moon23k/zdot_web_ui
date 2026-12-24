@@ -366,7 +366,7 @@ function siteFont(font: Design["font"]): Design["font"] {
     body: undefined,
     display_weight: 400,
     load: [],
-    styles: { ...font?.styles, title: { weight: 400, style: "normal" }, subtitle: { weight: 500, style: "normal" } },
+    styles: { ...font?.styles, title: { weight: 400, style: "normal" }, subtitle: { weight: 400, style: "normal" } },
   };
 }
 

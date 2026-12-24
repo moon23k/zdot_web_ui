@@ -18,6 +18,7 @@
   --color-hairline: rgb(28 26 23 / 0.11);
   --color-white: #ffffff;
   --color-overlay: rgb(0 0 0 / 0.35);
+  --opacity-pressed: 0.8;
   --color-tile-1: #d8d2c8;
   --color-tile-2: #c8d2d6;
   --color-tile-3: #d6cdd3;
@@ -50,11 +51,11 @@
   --text-site-section--letter-spacing: calc(-0.022em + var(--ezd-title-tracking, 0em));
   --text-site-item: calc(1.125rem * var(--ezd-body-scale, 1));
   --text-site-item--line-height: calc(1.625rem * var(--ezd-body-scale, 1));
-  --text-site-item--font-weight: var(--ezd-subtitle-weight, 500);
+  --text-site-item--font-weight: var(--ezd-subtitle-weight, 400);
   --text-site-item--letter-spacing: -0.01em;
   --text-site-figure: calc(1rem * var(--ezd-body-scale, 1));
   --text-site-figure--line-height: calc(1.5rem * var(--ezd-body-scale, 1));
-  --text-site-figure--font-weight: 500;
+  --text-site-figure--font-weight: 400;
   --text-site-figure--letter-spacing: -0.004em;
   --text-site-body: calc(1rem * var(--ezd-body-scale, 1));
   --text-site-body--line-height: calc(1.5rem * var(--ezd-body-scale, 1));

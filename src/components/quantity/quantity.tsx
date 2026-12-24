@@ -6,7 +6,7 @@ import { focusRing } from "../../utils/styles";
 
 const step = cn(
   "ez:m-0 ez:p-0 ez:border-0 ez:bg-transparent ez:text-muted ez:cursor-pointer ez:hover:text-fg",
-  "ez:disabled:cursor-not-allowed ez:disabled:opacity-35",
+  "ez:disabled:cursor-not-allowed ez:disabled:text-off-ink",
   focusRing,
 );
 

@@ -1,5 +1,6 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { buttonVariants } from "../../components/button";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Icon } from "../../components/icon";
 import { Photo } from "../../components/photo";
@@ -45,10 +46,7 @@ const outline = cn(
   focusRing,
 );
 
-const solid = cn(
-  "ez:inline-flex ez:h-12 ez:items-center ez:justify-center ez:whitespace-nowrap ez:rounded-button ez:bg-primary ez:px-6 ez:text-site-note ez:font-normal ez:text-on-primary ez:no-underline ez:hover:bg-primary-hover",
-  focusRing,
-);
+const solid = cn(buttonVariants(), "ez:min-h-12 ez:px-6 ez:text-site-note");
 
 const out = { target: "_blank", rel: "noopener noreferrer" } as const;
 

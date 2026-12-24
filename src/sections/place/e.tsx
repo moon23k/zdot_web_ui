@@ -1,5 +1,6 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { buttonVariants } from "../../components/button";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Photo } from "../../components/photo";
@@ -43,20 +44,9 @@ export const nightOut = {
 
 const bleed = "ez:mx-[calc(50%-50vw)]";
 
-const button =
-  "ez:inline-flex ez:h-12 ez:items-center ez:justify-center ez:gap-2 ez:whitespace-nowrap ez:rounded-button ez:px-7 ez:text-site-body ez:font-medium ez:no-underline";
+export const nightSolid = cn(buttonVariants(), "ez:min-h-12 ez:text-site-body");
 
-export const nightSolid = cn(
-  button,
-  "ez:bg-primary ez:text-on-primary ez:hover:bg-primary-hover",
-  focusRing
-);
-
-export const nightGhost = cn(
-  button,
-  "ez:border ez:border-solid ez:border-site-line ez:bg-transparent ez:text-fg ez:hover:bg-raised",
-  focusRing
-);
+export const nightGhost = cn(buttonVariants({ variant: "outline" }), "ez:min-h-12 ez:border-site-line ez:text-site-body ez:hover:border-site-line ez:hover:bg-raised");
 
 const quiet = cn(
   "ez:text-site-off ez:no-underline ez:hover:text-fg",
@@ -188,7 +178,7 @@ export function Header({
                 data-twin="bar"
                 href={book.href}
                 {...nightOut}
-                className={cn(nightSolid, "ez:h-11 ez:px-5 ez:text-site-small")}
+                className={cn(nightSolid, "ez:min-h-11 ez:px-5 ez:text-site-small")}
               >
                 {bookLabel}
               </a>

@@ -81,7 +81,7 @@ describe("store font", () => {
       expect(fontHref(applied)).toBeNull();
       expect(vars["--ezd-font-display"]).toBe(designVars({})["--ezd-font-body"]);
       expect(vars["--ezd-font-body"]).toBe(designVars({})["--ezd-font-body"]);
-      expect([vars["--ezd-title-weight"], vars["--ezd-subtitle-weight"], vars["--ezd-title-style"]]).toEqual(["400", "500", "normal"]);
+      expect([vars["--ezd-title-weight"], vars["--ezd-subtitle-weight"], vars["--ezd-title-style"]]).toEqual(["400", "400", "normal"]);
     }
   });
 

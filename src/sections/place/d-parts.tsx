@@ -1,5 +1,6 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { buttonVariants } from "../../components/button";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Photo } from "../../components/photo";
@@ -38,7 +39,7 @@ const tall = "ez:min-h-13 ez:px-7 ez:text-site-body";
 
 const small = "ez:min-h-11 ez:px-5 ez:text-site-body";
 
-const solid = cn(action, "ez:fx-press ez:bg-primary ez:text-on-primary ez:hover:bg-primary-hover", focusRing);
+const solid = cn(buttonVariants(), action, "ez:fx-press ez:whitespace-normal");
 
 const clear = cn(action, glass, "ez:text-fg ez:hover:bg-surface-alt", focusRing);
 

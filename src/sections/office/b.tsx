@@ -187,7 +187,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
       className="ez:-mx-page ez:grid ez:grid-cols-[var(--ezd-pad)_minmax(0,1fr)_var(--ezd-pad)] ez:text-fg ez:lg:mr-0 ez:lg:grid-cols-[var(--ezd-pad)_minmax(0,2fr)_minmax(0,1fr)]"
     >
       <Pic src={data.image} ratio={1} className="ez:col-span-full ez:row-start-1 ez:lg:col-start-1 ez:lg:col-end-3" />
-      <div className="ez:relative ez:col-start-2 ez:row-start-1 ez:grid ez:gap-4 ez:self-start ez:pt-10 ez:lg:w-3/4 ez:lg:pt-section">
+      <div className="ez:col-start-2 ez:row-start-2 ez:grid ez:gap-4 ez:pt-6 ez:lg:w-3/4 ez:lg:pt-8">
         {head ? <h1 data-el="title" data-script={scriptOf(head)} className={line}>{head}</h1> : context.storeName ? <p data-el="body" data-script={scriptOf(context.storeName)} className={line}>{context.storeName}</p> : <Bar className="ez:text-site-page-sm ez:lg:text-site-page" />}
         {head && sub && (
           <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:text-site-body ez:text-fg">

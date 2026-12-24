@@ -24,7 +24,7 @@ const bleed = "ez:mx-[calc(50%-50vw)]";
 
 const grid = "ez:grid ez:gap-y-10 ez:lg:grid-cols-12 ez:lg:gap-x-gutter";
 
-const vertical = "ez:[writing-mode:vertical-rl]";
+const vertical = "ez:lg:[writing-mode:vertical-rl]";
 
 const title = "ez:m-0 ez:font-display ez:text-site-heading ez:text-fg ez:lg:text-site-title";
 
@@ -63,7 +63,7 @@ function Reserve({ links, phone }: { links: PlaceLink[]; phone?: string | null }
 }
 
 function VerticalBlank() {
-  return <span aria-hidden="true" data-slot="blank-bar" className="ez:block ez:h-32 ez:w-[0.62em] ez:shrink-0 ez:rounded-sm ez:bg-tile-blank ez:text-site-title" />;
+  return <span aria-hidden="true" data-slot="blank-bar" className="ez:block ez:h-[0.62em] ez:w-32 ez:lg:h-32 ez:lg:w-[0.62em] ez:shrink-0 ez:rounded-sm ez:bg-tile-blank ez:text-site-title" />;
 }
 
 export function Header({ name, logoUrl, phone, nav, links }: CareHeaderProps) {
@@ -120,8 +120,8 @@ export function Hero({ data, context }: SectionProps<"hero">) {
       data-blank={blank ? "" : undefined}
       className={cn(grid, "ez:items-start ez:text-fg ez:lg:grid-rows-[min-content_1fr]")}
     >
-      <div className="ez:flex ez:min-w-0 ez:items-start ez:gap-gutter ez:lg:col-span-5 ez:lg:col-start-8 ez:lg:row-start-1">
-        <div className="ez:grid ez:min-w-0 ez:flex-1 ez:content-start ez:gap-6">
+      <div className="ez:flex ez:min-w-0 ez:items-start ez:gap-gutter ez:max-lg:flex-col-reverse ez:max-lg:gap-6 ez:lg:col-span-5 ez:lg:col-start-8 ez:lg:row-start-1">
+        <div className="ez:grid ez:min-w-0 ez:flex-1 ez:content-start ez:gap-6 ez:max-lg:w-full ez:max-lg:empty:hidden">
           {heading ? (
             <>
               <h1 data-el="title" data-script={scriptOf(heading)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-balance">{heading}</h1>
@@ -146,7 +146,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
           blank && <VerticalBlank />
         )}
       </div>
-      <div className="ez:min-w-0 ez:lg:col-span-8 ez:lg:col-start-5 ez:lg:row-start-2 ez:lg:mt-12">
+      <div className="ez:min-w-0 ez:max-lg:order-first ez:lg:col-span-8 ez:lg:col-start-5 ez:lg:row-start-2 ez:lg:mt-12">
         <Pic src={image} ratio={1.6} tone={0} />
       </div>
       <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-6 ez:lg:col-span-4 ez:lg:col-start-1 ez:lg:row-span-2 ez:lg:row-start-1">

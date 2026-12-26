@@ -4,9 +4,8 @@ import NextLink from "next/link";
 import { useId, useState } from "react";
 import { DotLine } from "../../components/dot-line";
 import { Icon } from "../../components/icon";
-import { linkTarget } from "../../sections/shop/shared";
-import type { FooterLink } from "../../sections/shop/types";
 import { cn } from "../../utils/cn";
+import { linkTarget, type FooterLink } from "../../utils/legal";
 import { focusRing } from "../../utils/styles";
 
 const link = "ez:text-fg ez:no-underline ez:hover:text-fg/60";

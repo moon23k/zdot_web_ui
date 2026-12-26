@@ -3,6 +3,7 @@ import { homeHref } from "../../utils/home";
 import type { ReactNode } from "react";
 import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
+import { Link } from "../../components/link";
 import { MoreLink } from "../../components/more-link";
 import { StarRow } from "../../components/star-row";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
@@ -666,9 +667,9 @@ export function Footer({ storeName, phone, hours, business, nav, guide, account,
           <FootFold title={QUOTE_TITLE.guide}>
           <nav aria-label={QUOTE_TITLE.guide} className="ez:grid ez:content-start ez:gap-2 ez:lg:col-span-2">
             {links.map((l) => (
-              <NextLink key={`${l.label}-${l.href}`} href={l.href} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
+              <Link key={`${l.label}-${l.href}`} variant="quiet" href={l.href}>
                 {l.label}
-              </NextLink>
+              </Link>
             ))}
           </nav>
           </FootFold>

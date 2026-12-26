@@ -1,9 +1,10 @@
 import { Photo } from "../../components/photo";
 import { StarRow } from "../../components/star-row";
-import type { Review } from "../../sections/template/data";
-import { Bar, BlankStars, Lines } from "../../sections/kit";
 import { cn } from "../../utils/cn";
 import { scriptOf } from "../../utils/writing";
+import { Bar, BlankStars, Lines } from "../parts/blank";
+
+export type Review = { rating: number; body: string; name: string; date?: string; product?: string | null; photos?: string[] | null };
 
 export type ReviewProduct = { name: string; cover_url?: string | null };
 

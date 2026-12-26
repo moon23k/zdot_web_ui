@@ -1,5 +1,6 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { Breadcrumbs } from "../../components/breadcrumbs";
 import { buttonVariants } from "../../components/button";
 import { ProductGrid } from "../../blocks/product-grid";
 import { FoldRow } from "../../blocks/site-header/fold-row";
@@ -353,7 +354,7 @@ export function Best({ data, context, grid }: SectionProps<"best_grid">) {
         전체
       </NextLink>
       {kinds.map((c) => (
-        <NextLink data-script={scriptOf(c.name)} key={c.id} href={categoryHref(c.id)} className={cn(tabLink, "ez:text-site-off")}>
+        <NextLink data-script={scriptOf(c.name)} key={c.id} href={categoryHref(c.id)} className={cn(tabLink, "ez:text-muted")}>
           {c.name}
         </NextLink>
       ))}
@@ -415,7 +416,7 @@ function ReviewCard({ item, product }: { item: ReviewItem; product?: ProductSumm
       </span>
       <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:mt-4 ez:line-clamp-4 ez:text-site-item ez:leading-relaxed ez:text-pretty ez:text-fg">{item.body}</p>
       <ReviewPhotos photos={item.photos} max={3} className="ez:mt-4" />
-      <ReviewMeta product={product} name={item.name} date={item.date} subClassName="ez:text-site-off" className="ez:mt-auto ez:pt-5" />
+      <ReviewMeta product={product} name={item.name} date={item.date} subClassName="ez:text-muted" className="ez:mt-auto ez:pt-5" />
     </article>
   );
 }
@@ -558,32 +559,13 @@ function SortMenu({ sorts }: { sorts: ShopListProps["sorts"] }) {
   );
 }
 
-function Crumbs({ items }: { items: ShopListProps["crumbs"] }) {
-  return (
-    <nav aria-label="현재 위치" className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-1.5 ez:gap-y-site-text ez:text-site-small ez:text-muted">
-      {items.map((c, i) => (
-        <span key={c.href} className="ez:flex ez:items-center ez:gap-x-1.5">
-          {i > 0 && <Icon name="next" size="sm" />}
-          {i === items.length - 1 ? (
-            <span aria-current="page">{c.label}</span>
-          ) : (
-            <NextLink href={c.href} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
-              {c.label}
-            </NextLink>
-          )}
-        </span>
-      ))}
-    </nav>
-  );
-}
-
 export function List({ title, count, crumbs, tabs, sorts, products, more, search, promo, emptyHref, shelf = SHELF_DEFAULTS.aurora }: ShopListProps) {
   const sizes = shelfSizes(shelf, "aurora", CARD_SIZES);
   const cards: ReactNode[] = products.map((p, i) => <Card key={p.id} product={p} eager={i < 4} shelf={shelf} sizes={sizes} />);
   if (promo && cards.length) cards.splice(Math.min(4, cards.length), 0, <Promo key="promo" promo={promo} single={shelf.cols_mobile === 1} />);
   return (
     <div data-slot="catalog-view" data-variant="aurora" className="ez:grid ez:grid-cols-1 ez:pt-6 ez:text-fg ez:lg:pt-10">
-      <Crumbs items={crumbs} />
+      <Breadcrumbs items={crumbs} />
       <div className="ez:mt-4 ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-3 ez:gap-y-1">
         <h1 data-el="title" data-script={scriptOf(title)} className={sectionTitle}>{title}</h1>
         {count ? <span className="ez:text-site-item ez:font-normal ez:text-muted">{count}</span> : null}
@@ -596,7 +578,7 @@ export function List({ title, count, crumbs, tabs, sorts, products, more, search
               key={t.href}
               href={t.href}
               aria-current={t.on ? "page" : undefined}
-              className={cn("ez:inline-flex ez:shrink-0 ez:items-baseline ez:gap-x-1.5 ez:py-2 ez:text-site-body ez:no-underline ez:hover:text-fg", t.on ? "ez:fx-tab ez:font-medium ez:text-fg" : "ez:text-site-off", focusRing)}
+              className={cn("ez:inline-flex ez:shrink-0 ez:items-baseline ez:gap-x-1.5 ez:py-2 ez:text-site-body ez:no-underline ez:hover:text-fg", t.on ? "ez:fx-tab ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}
             >
               {t.label}
               {t.count != null && <span className="ez:text-site-small ez:font-normal ez:text-muted">{t.count}</span>}

@@ -1,5 +1,6 @@
 import type { ProductSummary } from "../../types";
 import type { Row, Status } from "../kit";
+import type { Review } from "../../blocks/review-card/review-card";
 
 export type Tile = { title: string; image?: string | null; href?: string; price?: string | null };
 
@@ -69,7 +70,7 @@ export type MenuItem = { id: string; name: string; price: string; image?: string
 
 export type MenuGroup = { id: string | null; name: string | null; items: MenuItem[] };
 
-export type Review = { rating: number; body: string; name: string; date?: string; product?: string | null; photos?: string[] | null };
+export type { Review };
 
 export type TemplateSectionData = {
   photo_band: { image?: string | null; images?: string[]; body?: string | null };

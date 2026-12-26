@@ -1,9 +1,12 @@
 import type { Business } from "../../types";
 import type { ContactLink } from "../../components/contact-links";
+import { telHref } from "../../utils/contact";
 import { businessRows } from "../quote/shared";
 import { legalLine, termLinks } from "../shop/shared";
 import type { MenuGroup, MenuItem, PlaceLink } from "../template/data";
 import type { LandingAnchor, LandingFooterProps, LandingNavItem } from "./types";
+
+export { paragraphs, telHref } from "../../utils/contact";
 
 export const LANDING_LABEL = {
   address: "주소",
@@ -67,19 +70,8 @@ export function menuItems(groups: MenuGroup[] | undefined): MenuItem[] {
   return (groups ?? []).flatMap((g) => g.items);
 }
 
-export function paragraphs(body: string | null | undefined): string[] {
-  return (body ?? "")
-    .split(/\n\s*\n/)
-    .map((p) => p.trim())
-    .filter(Boolean);
-}
-
 export function caseHref(id: string): string {
   return `/cases/${encodeURIComponent(id)}`;
-}
-
-export function telHref(phone: string): string {
-  return `tel:${phone.replace(/[^0-9+]/g, "")}`;
 }
 
 export type LandingFooterInput = {

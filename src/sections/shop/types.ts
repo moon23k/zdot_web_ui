@@ -3,6 +3,7 @@ import type { CatalogLink } from "../../blocks/catalog-view/classic";
 import type { NavCategory } from "../../blocks/site-header/header-nav";
 import type { SectionKind, SectionProps } from "../../renderer/registry";
 import type { ProductSummary } from "../../types";
+import type { FooterLink } from "../../utils/legal";
 import type { Shelf } from "./shelf";
 
 export type ShopNavItem = { label: string; href: string };
@@ -18,7 +19,7 @@ export type ShopHeaderProps = {
   links: { search: string; account: ShopNavItem; likes: string; cart: string };
 };
 
-export type FooterLink = { label: string; href: string; strong?: boolean; external?: boolean };
+export type { FooterLink };
 
 export type ShopFooterProps = {
   storeName: string;

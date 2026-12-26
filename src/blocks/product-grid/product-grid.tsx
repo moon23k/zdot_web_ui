@@ -1,11 +1,12 @@
 import { EmptyState } from "../../components/empty-state";
 import type { ProductSummary } from "../../types";
 import { ProductCard } from "../product-card";
-import type { GridSpec } from "../../templates/types";
 import { pcCols } from "../../utils/styles";
 import { cn } from "../../utils/cn";
 import { ButtonLink } from "../../components/button";
 import { emptyAction } from "../parts/empty-icons";
+
+export type GridSpec = { m: 1 | 2 | 3; pc: 3 | 4 | 5 | 6; ratio: number };
 
 export function ProductGrid({
   products,

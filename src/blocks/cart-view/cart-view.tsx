@@ -15,7 +15,7 @@ import { SummaryRows } from "../parts/summary-rows";
 import { iconStroke } from "../../components/icon/icon";
 
 const boxClass = cn(
-  "ez:size-5 ez:shrink-0 ez:box-border ez:p-0 ez:rounded-[min(var(--ezd-button-radius),6px)] ez:border ez:border-solid ez:border-site-faint ez:bg-surface ez:text-primary ez:cursor-pointer",
+  "ez:size-5 ez:shrink-0 ez:box-border ez:p-0 ez:rounded-[min(var(--ezd-button-radius),6px)] ez:border ez:border-solid ez:border-muted ez:bg-surface ez:text-primary ez:cursor-pointer",
   "ez:data-[state=checked]:border-primary ez:data-[state=checked]:bg-point-soft",
   "ez:disabled:cursor-not-allowed ez:disabled:border-primary-border ez:disabled:bg-deep",
   focusRing,

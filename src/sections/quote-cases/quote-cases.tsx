@@ -1,5 +1,5 @@
-import { QUOTE_DESIGNS } from "../../sections/quote";
-import type { QuoteListProps } from "../../sections/quote/types";
+import { QUOTE_DESIGNS } from "../quote";
+import type { QuoteListProps } from "../quote/types";
 import { bySkin } from "../../templates/skin";
 import type { ShopSkin } from "../../templates/types";
 

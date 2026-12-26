@@ -1,1 +1,2 @@
-export { CatalogView, Crumbs, ProductShelf, type CatalogLink } from "./catalog-view";
+export { Crumbs, type CatalogLink } from "./classic";
+export { ProductShelf } from "./product-shelf";

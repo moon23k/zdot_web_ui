@@ -1,5 +1,13 @@
-import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
+import { cloneElement, Fragment, isValidElement, useId, type AriaAttributes, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from "react";
 import { cn } from "../../utils/cn";
+
+function describe(control: ReactNode, noteId: string | undefined, invalid: boolean): ReactNode {
+  if (!noteId || !isValidElement<AriaAttributes>(control) || control.type === Fragment) return control;
+  return cloneElement(control, {
+    "aria-invalid": control.props["aria-invalid"] ?? (invalid || undefined),
+    "aria-describedby": [control.props["aria-describedby"], noteId].filter(Boolean).join(" "),
+  });
+}
 
 export function Field({
   label,
@@ -16,15 +24,19 @@ export function Field({
   className?: string;
   children: ReactNode;
 }) {
+  const id = useId();
+  const hintId = `${id}-hint`;
+  const errorId = `${id}-error`;
+  const noteId = error ? errorId : hint ? hintId : undefined;
   return (
     <div data-slot="field" className={cn("ez:grid ez:content-start ez:gap-2 ez:text-fg", wide && "ez:md:col-span-2", className)}>
       <label className="ez:grid ez:gap-2">
         <span className="ez:text-site-small ez:text-muted">{label}</span>
-        {children}
+        {describe(children, noteId, Boolean(error))}
       </label>
-      {hint && !error && <span className="ez:text-site-caption ez:text-muted">{hint}</span>}
+      {hint && !error && <span id={hintId} className="ez:text-site-caption ez:text-muted">{hint}</span>}
       {error && (
-        <span className="ez:text-site-caption ez:text-danger" role="alert">
+        <span id={errorId} className="ez:text-site-caption ez:text-danger" role="alert">
           {error}
         </span>
       )}
@@ -34,7 +46,7 @@ export function Field({
 
 const control = cn(
   "ez:box-border ez:w-full ez:m-0 ez:px-0 ez:py-3 ez:rounded-none ez:border-0 ez:border-b ez:border-solid ez:border-site-field",
-  "ez:bg-transparent ez:text-fg ez:font-body ez:text-site-lead ez:placeholder:text-muted/65",
+  "ez:bg-transparent ez:text-fg ez:font-body ez:text-site-lead ez:placeholder:text-muted",
   "ez:disabled:border-site-line ez:disabled:text-off-ink ez:disabled:opacity-100 ez:aria-invalid:border-danger ez:outline-none ez:focus-visible:border-primary",
 );
 

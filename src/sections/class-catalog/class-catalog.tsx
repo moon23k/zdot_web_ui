@@ -1,6 +1,6 @@
-import { CLASS_DESIGNS } from "../../sections/class";
-import { StandInList } from "../../sections/class/defaults";
-import type { ClassListProps } from "../../sections/class/types";
+import { CLASS_DESIGNS } from "../class";
+import { StandInList } from "../class/defaults";
+import type { ClassListProps } from "../class/types";
 import { bySkin } from "../../templates/skin";
 import type { ShopSkin } from "../../templates/types";
 

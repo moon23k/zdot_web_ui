@@ -19,3 +19,6 @@ export { Dialog } from "./components/dialog";
 export { Checkbox } from "./components/checkbox";
 export { Badge } from "./components/badge";
 export { Link } from "./components/link";
+export { Breadcrumbs, type BreadcrumbItem } from "./components/breadcrumbs";
+export { Divider } from "./components/divider";
+export { Notice } from "./components/notice";

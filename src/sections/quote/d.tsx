@@ -206,7 +206,7 @@ function BlankTile({ tone }: { tone: number }) {
   );
 }
 
-const tab = cn("ez:inline-flex ez:items-baseline ez:gap-x-1.5 ez:pb-1 ez:text-site-body ez:text-site-off ez:no-underline ez:hover:text-fg", focusRing);
+const tab = cn("ez:inline-flex ez:items-baseline ez:gap-x-1.5 ez:pb-1 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 function categoriesOf(cases: Case[]): string[] {
   return [...new Set(cases.map((c) => c.category?.trim()).filter((c): c is string => Boolean(c)))];
@@ -367,7 +367,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
                 </span>
                 <p data-el="body" data-script={scriptOf(r.body)} className="ez:m-0 ez:mt-4 ez:line-clamp-4 ez:text-site-item ez:leading-relaxed ez:whitespace-pre-line ez:text-fg">{r.body}</p>
                 <ReviewPhotos photos={r.photos} max={3} className="ez:mt-4" />
-                <ReviewMeta product={productOf(context.products, r)} name={r.name} date={r.date} tone={i} subClassName="ez:text-site-off" className="ez:mt-auto ez:pt-6" />
+                <ReviewMeta product={productOf(context.products, r)} name={r.name} date={r.date} tone={i} subClassName="ez:text-muted" className="ez:mt-auto ez:pt-6" />
               </article>
             ))
           : [0, 1, 2].map((i) => (
@@ -418,7 +418,7 @@ function StarterBody({ data }: { data: QuoteStarter }) {
           <legend className="ez:flex ez:w-full ez:items-baseline ez:justify-between ez:gap-4 ez:p-0 ez:text-site-heading ez:text-fg">
             <span className="ez:min-w-0">{q.label}</span>
             {questions.length > 1 && (
-              <span aria-hidden="true" className="ez:shrink-0 ez:text-site-small ez:text-site-off">
+              <span aria-hidden="true" className="ez:shrink-0 ez:text-site-small ez:text-muted">
                 {`${i + 1} / ${questions.length}`}
               </span>
             )}
@@ -627,7 +627,7 @@ export function List({ title, count, tabs, cases, rating, request, storeName }: 
               key={t.href}
               href={t.href}
               aria-current={t.on ? "page" : undefined}
-              className={cn("ez:inline-flex ez:items-baseline ez:gap-x-1.5 ez:pb-4 ez:text-site-body ez:text-site-off ez:no-underline ez:hover:text-fg", t.on && "ez:fx-tab ez:font-medium ez:text-fg", focusRing)}
+              className={cn("ez:inline-flex ez:items-baseline ez:gap-x-1.5 ez:pb-4 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", t.on && "ez:fx-tab ez:font-medium ez:text-fg", focusRing)}
             >
               {t.label}
               {t.count ? <span className="ez:text-site-small ez:font-normal ez:text-muted">{t.count}</span> : null}

@@ -173,7 +173,7 @@
   position: relative;
   flex: none;
   margin: 2px 0 0;
-  border: 1px solid var(--ez-color-site-faint);
+  border: 1px solid var(--ezd-muted);
   border-radius: min(var(--ezd-button-radius), 6px);
   background: var(--ezd-surface);
   cursor: pointer;

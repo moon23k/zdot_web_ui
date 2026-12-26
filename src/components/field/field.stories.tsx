@@ -20,7 +20,7 @@ export const AllVariants: StoryObj<typeof meta> = {
           <Input inputMode="numeric" />
         </Field>
         <Field label="이메일" error="이메일 형식이 아니에요">
-          <Input defaultValue="hello@" aria-invalid />
+          <Input defaultValue="hello@" />
         </Field>
         <Field label="요청 사항">
           <TextArea />

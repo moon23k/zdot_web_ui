@@ -1,3 +1,5 @@
+import type { GridSpec } from "../blocks/product-grid/product-grid";
+
 export type TemplateMain = "shop" | "class" | "stay" | "quote" | "place" | "care" | "portfolio" | "office";
 
 export type TemplateLetter = "a" | "b" | "c" | "d" | "e" | "f";
@@ -20,7 +22,7 @@ export type Look = {
 
 export type HeaderVariant = "center" | "transparent" | "dark" | "left" | "pill" | "cta" | "band" | "gallery" | ShopSkin;
 
-export type GridSpec = { m: 1 | 2 | 3; pc: 3 | 4 | 5 | 6; ratio: number };
+export type { GridSpec };
 
 export type HomeSlot = { kind: string; variant?: string; grid?: GridSpec };
 

@@ -5,7 +5,7 @@ import { cn } from "../../utils/cn";
 import { focusRing, infoRows, pcCols, textTab, textTabOn } from "../../utils/styles";
 import { scriptOf } from "../../utils/writing";
 
-export { Bar, BlankButton, BlankPrice, BlankStars, Lines } from "./blank";
+export { Bar, BlankButton, BlankPrice, BlankStars, Lines } from "../../blocks/parts/blank";
 
 export type Row = { label: ReactNode; value?: ReactNode };
 

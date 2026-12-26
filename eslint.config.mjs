@@ -24,6 +24,9 @@ const SHAPE_RULES = [
 ];
 const PRIMARY_RULE = { selector: "Literal[value=/ez:bg-primary(\\s|$)/][value=/ez:text-on-primary(\\s|$)/]", message: "주 단추는 Button · ButtonLink · buttonVariants로" };
 const COLOR_RULES = both(COLOR, "색은 토큰으로");
+const below = (upper) => ({
+  "no-restricted-imports": ["error", { patterns: [{ regex: `^(\\.{1,2}/)+(${upper.join("|")})(/|$)`, message: "가져오기는 같은 층이나 아래층만(components → blocks → sections → details · renderer · templates)" }] }],
+});
 
 export default defineConfig([
   ...nextVitals,
@@ -45,6 +48,8 @@ export default defineConfig([
     ignores: ["**/*.stories.tsx"],
     rules: { "no-restricted-syntax": ["error", ...SHAPE_RULES, ...COLOR_RULES] },
   },
+  { files: ["src/components/**/*.{ts,tsx}"], rules: below(["blocks", "sections", "details", "renderer", "templates"]) },
+  { files: ["src/blocks/**/*.{ts,tsx}"], rules: below(["sections", "details", "renderer", "templates"]) },
   { files: ["src/blocks/site-header/site-logo.tsx", "src/blocks/brand-landing/brand-card.tsx"], rules: { "@next/next/no-img-element": "off" } },
   globalIgnores(["dist/**", ".dist-next/**", ".dist-old/**", ".next/**", "storybook-static/**"]),
 ]);

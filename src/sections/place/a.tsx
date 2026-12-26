@@ -2,6 +2,7 @@ import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
+import { Link } from "../../components/link";
 import { Photo } from "../../components/photo";
 import { ContactLinks } from "../../components/contact-links";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
@@ -436,9 +437,9 @@ export function Footer({
                 <ul className="ez:m-0 ez:grid ez:list-none ez:gap-1 ez:p-0">
                   {nav.map((n) => (
                     <li key={n.href}>
-                      <NextLink href={n.href} className={quiet}>
+                      <Link variant="quiet" href={n.href}>
                         {n.label}
-                      </NextLink>
+                      </Link>
                     </li>
                   ))}
                 </ul>

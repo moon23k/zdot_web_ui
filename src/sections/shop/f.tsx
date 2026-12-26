@@ -4,6 +4,7 @@ import { ProductGrid } from "../../blocks/product-grid";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
+import { Breadcrumbs } from "../../components/breadcrumbs";
 import { ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { MoreLink } from "../../components/more-link";
@@ -89,7 +90,7 @@ function Card({ product, rank, shelf, preload, sizes = CARD_SIZES }: { product: 
         <span data-cutout={v.cutout ? "" : undefined} className={cn(stagePanel, "ez:p-5 ez:md:p-10")}>
           <Photo src={v.cutout ?? v.cover} alt={v.name} preload={preload} sizes={sizes} className={cn(SHELF_RATIO[shelf.ratio], "ez:rounded-none ez:bg-transparent")} />
         </span>
-        {rank != null && <span className="ez:absolute ez:top-4 ez:left-5 ez:text-site-small ez:text-site-off">{String(rank).padStart(2, "0")}</span>}
+        {rank != null && <span className="ez:absolute ez:top-4 ez:left-5 ez:text-site-small ez:text-muted">{String(rank).padStart(2, "0")}</span>}
         <span aria-hidden="true" className="ez:absolute ez:right-3 ez:bottom-3 ez:grid ez:size-11 ez:place-items-center ez:rounded-full ez:bg-surface ez:text-fg ez:md:right-4 ez:md:bottom-4">
           <Icon name="bag" size="sm" />
         </span>
@@ -207,7 +208,7 @@ function FooterColumn({ title, items, terms }: { title: string; items: FooterLin
       <ul className={cn("ez:m-0 ez:grid ez:list-none ez:gap-1 ez:p-0 ez:text-site-note ez:leading-relaxed", terms && "ez:max-md:flex ez:max-md:flex-wrap ez:max-md:gap-x-4 ez:max-md:gap-y-1")}>
         {items.map((l) => (
           <li key={l.href}>
-            <NextLink href={l.href} {...linkTarget(l)} className={cn("ez:no-underline ez:underline-offset-4 ez:hover:text-fg ez:hover:underline", l.strong ? "ez:font-medium ez:text-fg" : "ez:text-site-off", focusRing)}>
+            <NextLink href={l.href} {...linkTarget(l)} className={cn("ez:no-underline ez:underline-offset-4 ez:hover:text-fg ez:hover:underline", l.strong ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}>
               {l.label}
             </NextLink>
           </li>
@@ -232,7 +233,7 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
                     {phone}
                   </a>
                 )}
-                {hours && <span data-script={scriptOf(hours)} className="ez:text-site-note ez:text-site-off">{hours}</span>}
+                {hours && <span data-script={scriptOf(hours)} className="ez:text-site-note ez:text-muted">{hours}</span>}
               </div>
             )}
           </div>
@@ -260,9 +261,9 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
         <div className="ez:mt-3 ez:grid ez:gap-3 ez:md:mt-12 ez:md:grid-cols-[minmax(0,1fr)_auto] ez:md:gap-10 ez:lg:mt-16">
           <div className="ez:grid ez:gap-site-text">
             <span className="ez:text-site-note ez:text-muted">사업자 정보</span>
-            <p data-el="body" data-script={scriptOf(legal)} className="ez:m-0 ez:text-site-note ez:leading-relaxed ez:text-site-off">{legal}</p>
+            <p data-el="body" data-script={scriptOf(legal)} className="ez:m-0 ez:text-site-note ez:leading-relaxed ez:text-muted">{legal}</p>
           </div>
-          <span className="ez:self-end ez:text-site-note ez:text-site-off">© {storeName}</span>
+          <span className="ez:self-end ez:text-site-note ez:text-muted">© {storeName}</span>
         </div>
       </div>
     </footer>
@@ -375,7 +376,7 @@ function BestTabs({ categories }: { categories: SectionProps["context"]["categor
         {ALL}
       </NextLink>
       {items.map((c) => (
-        <NextLink data-script={scriptOf(c.name)} key={c.id} href={`${categoryHref(c.id)}&sort=popular`} className={cn(tab, "ez:text-site-off")}>
+        <NextLink data-script={scriptOf(c.name)} key={c.id} href={`${categoryHref(c.id)}&sort=popular`} className={cn(tab, "ez:text-muted")}>
           {c.name}
         </NextLink>
       ))}
@@ -450,7 +451,7 @@ function ReviewCard({ item, product }: { item: ReviewItem; product?: ProductSumm
       <StarRow rating={item.rating} className="ez:text-muted" />
       <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:line-clamp-4 ez:text-site-item ez:leading-relaxed ez:text-pretty ez:text-fg">{item.body}</p>
       <ReviewPhotos photos={item.photos} max={3} />
-      <ReviewMeta product={product} name={item.name} date={item.date} subClassName="ez:text-site-off" />
+      <ReviewMeta product={product} name={item.name} date={item.date} subClassName="ez:text-muted" />
     </article>
   );
 }
@@ -536,30 +537,11 @@ export function Guide({ data, context }: SectionProps<"shop_guide">) {
   );
 }
 
-function Crumbs({ items }: { items: ShopListProps["crumbs"] }) {
-  return (
-    <nav aria-label="현재 위치" className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-1.5 ez:gap-y-site-text ez:text-site-small ez:text-muted">
-      {items.map((c, i) => (
-        <span key={c.href} className="ez:flex ez:items-center ez:gap-x-1.5">
-          {i > 0 && <Icon name="next" size="sm" />}
-          {i === items.length - 1 ? (
-            <span aria-current="page">{c.label}</span>
-          ) : (
-            <NextLink href={c.href} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
-              {c.label}
-            </NextLink>
-          )}
-        </span>
-      ))}
-    </nav>
-  );
-}
-
 export function List({ title, count, crumbs, tabs, sorts, products, more, search, emptyHref, shelf = SHELF_DEFAULTS.stage }: ShopListProps) {
   const sizes = shelfSizes(shelf, "stage", CARD_SIZES);
   return (
     <div data-slot="catalog-view" data-variant="stage" className="ez:grid ez:grid-cols-1 ez:text-fg">
-      <Crumbs items={crumbs} />
+      <Breadcrumbs items={crumbs} />
       <div className="ez:mt-4 ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-3 ez:gap-y-1">
         <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:text-site-page-sm ez:text-fg ez:lg:text-site-display-md">{title}</h1>
         {count != null && <span className="ez:text-site-item ez:font-normal ez:text-muted">{count}</span>}
@@ -572,10 +554,10 @@ export function List({ title, count, crumbs, tabs, sorts, products, more, search
               key={t.href}
               href={t.href}
               aria-current={t.on ? "page" : undefined}
-              className={cn("ez:inline-flex ez:min-h-11 ez:shrink-0 ez:items-baseline ez:gap-x-1.5 ez:py-3 ez:text-site-lead ez:no-underline ez:hover:text-fg", t.on ? "ez:font-medium ez:text-fg" : "ez:text-site-off", focusRing)}
+              className={cn("ez:inline-flex ez:min-h-11 ez:shrink-0 ez:items-baseline ez:gap-x-1.5 ez:py-3 ez:text-site-lead ez:no-underline ez:hover:text-fg", t.on ? "ez:font-medium ez:text-fg" : "ez:text-muted", focusRing)}
             >
               {t.label}
-              {t.count != null && <span className="ez:text-site-small ez:font-normal ez:text-site-off">{t.count}</span>}
+              {t.count != null && <span className="ez:text-site-small ez:font-normal ez:text-muted">{t.count}</span>}
             </NextLink>
           ))}
         </nav>

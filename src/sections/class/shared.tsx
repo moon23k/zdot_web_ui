@@ -5,6 +5,8 @@ import type { FooterLink } from "../shop/types";
 import type { Session } from "../template/data";
 import type { ClassFooterProps, ClassHeaderProps, ClassNavItem, SessionView } from "./types";
 
+export { mapHref } from "../../utils/contact";
+
 export const CLASS_TITLE = {
   classes: "클래스",
   all: "전체 클래스",
@@ -140,8 +142,4 @@ export function sessionView(s: Session): SessionView {
 
 export function bookable(sessions: Session[] | undefined): Session[] {
   return (sessions ?? []).filter((s) => s.status !== "full");
-}
-
-export function mapHref(address: string): string {
-  return `https://map.naver.com/p/search/${encodeURIComponent(address)}`;
 }

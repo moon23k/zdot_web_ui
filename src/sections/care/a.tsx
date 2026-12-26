@@ -14,6 +14,7 @@ import type { MenuGroup, PlaceLink } from "../template/data";
 import { CareNavLinks } from "./nav";
 import { CARE_ID, CARE_TITLE } from "./shared";
 import type { CareFooterProps, CareHeaderProps } from "./types";
+import { Link } from "../../components/link";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
@@ -347,9 +348,9 @@ export function Footer({ storeName, phone, hours, address, legal, nav, links, te
                 <ul className="ez:m-0 ez:grid ez:list-none ez:gap-1 ez:p-0">
                   {nav.map((n) => (
                     <li key={n.href}>
-                      <NextLink href={n.href} className={quiet}>
+                      <Link variant="quiet" href={n.href}>
                         {n.label}
-                      </NextLink>
+                      </Link>
                     </li>
                   ))}
                 </ul>

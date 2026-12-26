@@ -84,14 +84,13 @@ describe("상세 본문 2열", () => {
 });
 
 describe("사진 묶음", () => {
-  it("사진 1장이면 썸네일 줄 · 장수 없이 큰 사진이 두 열을 차지", () => {
+  it("사진 1장이면 썸네일 줄 · 장수 없이 큰 사진만", () => {
     const root = render(<ProductGallery images={["/a.jpg"]} name="머그" />).container;
     expect(screen.queryByRole("group")).toBeNull();
     expect(root.querySelector('[data-slot="gallery-count"]')).toBeNull();
-    expect(root.querySelector('[data-slot="product-gallery"] > div')!.className).toContain("ez:lg:col-span-2");
   });
 
-  it("여러 장이면 고른 사진에만 안쪽 선, 장수는 묶음 아래 한 줄", async () => {
+  it("여러 장이면 큰 사진 아래 6칸 줄, 고른 사진에만 안쪽 선, 장수는 묶음 아래 한 줄", async () => {
     const root = render(<ProductGallery images={["/a.jpg", "/b.jpg", "/c.jpg"]} name="머그" />).container;
     expect(root.querySelector('[data-slot="gallery-count"]')).toHaveTextContent("1 / 3");
     await userEvent.click(screen.getByRole("button", { name: "사진 2" }));
@@ -100,6 +99,8 @@ describe("사진 묶음", () => {
     expect(picks).toHaveLength(1);
     expect(picks[0].closest("button")).toHaveAttribute("aria-label", "사진 2");
     expect(picks[0].className).toContain("ez:rounded-lg");
+    expect(screen.getByRole("group").className).toContain("ez:grid-cols-6");
+    expect(screen.getByRole("group").previousElementSibling).toContainElement(screen.getByAltText("머그"));
   });
 });
 

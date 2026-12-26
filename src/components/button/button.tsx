@@ -5,6 +5,8 @@ import type { ButtonSize, ButtonVariant } from "../../theme/contract";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 
+type Variant = ButtonVariant | "glass";
+
 const quiet = "ez:bg-transparent ez:border-site-edge ez:text-fg ez:font-medium ez:hover:border-muted";
 
 export const buttonVariants = cva(
@@ -25,7 +27,8 @@ export const buttonVariants = cva(
         ghost: "ez:bg-transparent ez:text-fg ez:font-medium ez:hover:bg-surface-alt",
         outline: quiet,
         danger: "ez:bg-danger ez:text-on-danger ez:hover:bg-danger/90",
-      } satisfies Record<ButtonVariant, string>,
+        glass: "ez:fx-glass ez:border-glass-edge ez:text-fg ez:font-medium",
+      } satisfies Record<Variant, string>,
       size: {
         md: "ez:min-h-(--ezd-control) ez:px-7 ez:text-site-lead ez:font-medium",
         sm: "ez:min-h-(--ezd-control-sm) ez:px-4.5 ez:text-site-small ez:font-medium",
@@ -33,6 +36,7 @@ export const buttonVariants = cva(
       block: { true: "ez:w-full" },
       icon: { true: "ez:aspect-square ez:px-0" },
     },
+    compoundVariants: [{ variant: "glass", size: "md", class: "ez:h-12 ez:gap-2 ez:text-site-body ez:lg:h-13" }],
     defaultVariants: { variant: "primary", size: "md" },
   },
 );
@@ -41,12 +45,13 @@ type Variants = VariantProps<typeof buttonVariants>;
 
 const quietBusy = "ez:disabled:border-site-edge ez:disabled:bg-transparent ez:disabled:text-fg";
 
-const busy: Record<ButtonVariant, string> = {
+const busy: Record<Variant, string> = {
   primary: "ez:disabled:bg-primary ez:disabled:text-on-primary",
   secondary: quietBusy,
   ghost: "ez:disabled:bg-transparent ez:disabled:text-fg",
   outline: quietBusy,
   danger: "ez:disabled:bg-danger ez:disabled:text-on-danger",
+  glass: "ez:disabled:border-glass-edge ez:disabled:bg-glass ez:disabled:text-fg",
 };
 
 export function Button({

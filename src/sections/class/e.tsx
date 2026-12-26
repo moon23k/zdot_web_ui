@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
+import { Breadcrumbs } from "../../components/breadcrumbs";
 import { ButtonLink } from "../../components/button";
 import { ContactLinks } from "../../components/contact-links";
 import { EmptyState } from "../../components/empty-state";
@@ -483,22 +484,7 @@ export function List({ view, title: heading, count, crumbs, tabs, sorts, classes
   const empty = schedule ? !sessions.length : !classes.length;
   return (
     <div data-slot="class-catalog" data-variant="night" className="ez:grid ez:grid-cols-1 ez:text-fg">
-      <nav aria-label="현재 위치" className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-1.5 ez:gap-y-1 ez:text-site-small ez:text-site-off">
-        {crumbs.map((c, i) => (
-          <span key={c.href} className="ez:inline-flex ez:items-center ez:gap-x-1.5">
-            {i > 0 && <Icon name="next" size="sm" />}
-            {i === crumbs.length - 1 ? (
-              <span aria-current="page" className="ez:text-muted">
-                {c.label}
-              </span>
-            ) : (
-              <NextLink href={c.href} className={cn("ez:text-site-off ez:no-underline ez:hover:text-fg", focusRing)}>
-                {c.label}
-              </NextLink>
-            )}
-          </span>
-        ))}
-      </nav>
+      <Breadcrumbs items={crumbs} />
       <div className="ez:mt-4 ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-3 ez:gap-y-1">
         <h1 data-el="title" data-script={scriptOf(heading)} className="ez:m-0 ez:text-site-section ez:text-fg ez:md:text-site-page">{heading}</h1>
         {count != null && <span className="ez:text-site-body ez:text-site-off">{count}</span>}

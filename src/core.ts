@@ -22,3 +22,8 @@ export { Link } from "./components/link";
 export { Breadcrumbs, type BreadcrumbItem } from "./components/breadcrumbs";
 export { Divider } from "./components/divider";
 export { Notice } from "./components/notice";
+export { SectionTitle } from "./components/section-title";
+export { PageTitle } from "./components/page-title";
+export { IconButton, IconButtonLink } from "./components/icon-button";
+export { FieldGroup } from "./components/field-group";
+export { FormStack } from "./components/form-stack";

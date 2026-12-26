@@ -1,5 +1,6 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { Breadcrumbs } from "../../components/breadcrumbs";
 import { ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
 import type { ProductSummary } from "../../types";
@@ -8,27 +9,6 @@ import { countSup, focusRing, textTab, textTabOn } from "../../utils/styles";
 import { ProductGrid } from "../product-grid";
 
 export type CatalogLink = { label: string; href: string; on?: boolean };
-
-export function Crumbs({ items }: { items: CatalogLink[] }) {
-  return (
-    <nav aria-label="현재 위치" className="ez:flex ez:items-center ez:gap-2 ez:text-site-small ez:text-muted">
-      {items.map((c, i) => (
-        <span key={c.href} className="ez:flex ez:items-center ez:gap-2">
-          {i > 0 && <span aria-hidden="true">/</span>}
-          {i === items.length - 1 ? (
-            <span aria-current="page" className="ez:text-fg">
-              {c.label}
-            </span>
-          ) : (
-            <NextLink href={c.href} className="ez:text-muted ez:no-underline ez:hover:text-fg">
-              {c.label}
-            </NextLink>
-          )}
-        </span>
-      ))}
-    </nav>
-  );
-}
 
 function SortMenu({ sorts }: { sorts: CatalogLink[] }) {
   const current = sorts.find((s) => s.on) ?? sorts[0];
@@ -77,7 +57,7 @@ export function ClassicCatalog({
   return (
     <div data-slot="catalog-view" className="ez:grid ez:grid-cols-1 ez:text-fg">
       <div className="ez:grid ez:gap-8 ez:pb-10 ez:lg:gap-12 ez:lg:pb-12">
-        <Crumbs items={crumbs} />
+        <Breadcrumbs items={crumbs} />
         <h1 className="ez:m-0 ez:text-site-page ez:lg:text-site-display">
           {title}
           {count ? <span className={cn(countSup, "ez:text-site-item")}>{count}</span> : null}

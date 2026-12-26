@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
+import { Breadcrumbs } from "../../components/breadcrumbs";
 import { ContactLinks } from "../../components/contact-links";
 import { EmptyState } from "../../components/empty-state";
 import { Icon } from "../../components/icon";
@@ -457,25 +458,6 @@ export function Footer({ storeName, phone, hours, legal, classes, guide, account
   );
 }
 
-function Crumbs({ items }: { items: ClassListProps["crumbs"] }) {
-  return (
-    <nav aria-label="현재 위치" className="ez:flex ez:flex-wrap ez:items-center ez:justify-center ez:gap-x-2.5 ez:text-site-note ez:text-muted">
-      {items.map((c, i) => (
-        <span key={c.href} className="ez:flex ez:items-center ez:gap-x-2.5">
-          {i > 0 && <span aria-hidden="true">/</span>}
-          {i === items.length - 1 ? (
-            <span aria-current="page">{c.label}</span>
-          ) : (
-            <NextLink href={c.href} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
-              {c.label}
-            </NextLink>
-          )}
-        </span>
-      ))}
-    </nav>
-  );
-}
-
 export function List({ view, title, count, crumbs, tabs, sorts, classes, sessions, links, search, emptyHref }: ClassListProps) {
   const schedule = view === "schedule";
   const empty = schedule ? !sessions.length : !classes.length;
@@ -484,7 +466,7 @@ export function List({ view, title, count, crumbs, tabs, sorts, classes, session
     <div data-slot="class-catalog" data-view={view} className="ez:grid ez:grid-cols-1 ez:text-fg">
       <div className="ez:grid ez:justify-items-center ez:text-center">
         <div className="ez:max-md:hidden">
-          <Crumbs items={crumbs} />
+          <Breadcrumbs items={crumbs} />
         </div>
         <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-page-sm ez:md:mt-3 ez:lg:text-site-display-md">{title}</h1>
         {search && <div className="ez:mt-site-title ez:w-full ez:max-w-130 ez:text-left">{search}</div>}

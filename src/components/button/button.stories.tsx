@@ -9,7 +9,7 @@ const meta = {
 } satisfies Meta<typeof Button>;
 export default meta;
 
-const variants = ["primary", "secondary", "outline", "ghost", "danger"] as const;
+const variants = ["primary", "secondary", "outline", "ghost", "danger", "glass"] as const;
 
 export const AllVariants: StoryObj<typeof meta> = {
   render: () => (

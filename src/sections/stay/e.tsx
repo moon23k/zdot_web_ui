@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
+import { Breadcrumbs } from "../../components/breadcrumbs";
 import { Button, ButtonLink } from "../../components/button";
 import { ContactLinks } from "../../components/contact-links";
 import { Icon } from "../../components/icon";
@@ -619,20 +620,7 @@ function AddOnList({ items, photo }: { items: StayListProps["addOns"]; photo?: s
 export function List({ title, count, crumbs, search, rooms, peak, addOns, photo }: StayListProps) {
   return (
     <div data-slot="stay-rooms" data-variant="night" className="ez:grid ez:grid-cols-1 ez:text-fg">
-      <nav aria-label="현재 위치" className="ez:flex ez:flex-wrap ez:items-center ez:gap-1 ez:text-site-small ez:text-site-off">
-        {crumbs.map((c, i) => (
-          <span key={c.href} className="ez:inline-flex ez:items-center ez:gap-1">
-            {i > 0 && <Icon name="next" size="sm" />}
-            {i === crumbs.length - 1 ? (
-              <span aria-current="page">{c.label}</span>
-            ) : (
-              <NextLink href={c.href} className={cn("ez:text-site-off ez:no-underline ez:hover:text-fg", focusRing)}>
-                {c.label}
-              </NextLink>
-            )}
-          </span>
-        ))}
-      </nav>
+      <Breadcrumbs items={crumbs} />
       <div className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-3 ez:gap-y-1 ez:pt-4">
         <h1 data-el="title" data-script={scriptOf(title)} className={display}>{title}</h1>
         <span className={cn("ez:text-site-body ez:text-site-off", figure)}>{count}</span>

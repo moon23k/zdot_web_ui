@@ -4,6 +4,7 @@ import { ProductGrid } from "../../blocks/product-grid";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
+import { Breadcrumbs } from "../../components/breadcrumbs";
 import { buttonVariants, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { MoreLink } from "../../components/more-link";
@@ -596,34 +597,13 @@ function SortMenu({ sorts }: { sorts: ShopListProps["sorts"] }) {
   );
 }
 
-function Crumbs({ items }: { items: ShopListProps["crumbs"] }) {
-  return (
-    <nav aria-label="현재 위치" className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-1.5 ez:gap-y-site-text ez:text-site-small ez:text-site-off">
-      {items.map((c, i) => (
-        <span key={c.href} className="ez:flex ez:items-center ez:gap-x-1.5">
-          {i > 0 && <Icon name="next" size="sm" />}
-          {i === items.length - 1 ? (
-            <span aria-current="page" className="ez:text-muted">
-              {c.label}
-            </span>
-          ) : (
-            <NextLink href={c.href} className={cn("ez:text-site-off ez:no-underline ez:hover:text-fg", focusRing)}>
-              {c.label}
-            </NextLink>
-          )}
-        </span>
-      ))}
-    </nav>
-  );
-}
-
 export function List({ title: heading, count, crumbs, tabs, sorts, products, more: next, search, promo, emptyHref, shelf = SHELF_DEFAULTS.night }: ShopListProps) {
   const sizes = shelfSizes(shelf, "night", CARD_SIZES);
   const cards: ReactNode[] = products.map((p, i) => <Card key={p.id} product={p} eager={i < 4} shelf={shelf} sizes={sizes} />);
   if (promo && cards.length) cards.splice(Math.min(4, cards.length), 0, <Promo key="promo" promo={promo} single={shelf.cols_mobile === 1} />);
   return (
     <div data-slot="catalog-view" data-variant="night" className="ez:grid ez:grid-cols-1 ez:text-fg">
-      <Crumbs items={crumbs} />
+      <Breadcrumbs items={crumbs} />
       <div className="ez:mt-4 ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-3 ez:gap-y-1">
         <h1 data-el="title" data-script={scriptOf(heading)} className="ez:m-0 ez:text-site-section ez:text-fg ez:md:text-site-page">{heading}</h1>
         {count ? <span className="ez:text-site-body ez:text-site-off">{count}</span> : null}

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
+import { Breadcrumbs } from "../../components/breadcrumbs";
 import { Button } from "../../components/button";
 import { ContactLinks } from "../../components/contact-links";
 import { Icon } from "../../components/icon";
@@ -690,25 +691,6 @@ export function Footer({ storeName, phone, hours, legal, stay, guide, account, t
   );
 }
 
-function Crumbs({ items }: { items: StayListProps["crumbs"] }) {
-  return (
-    <nav aria-label="현재 위치" className="ez:flex ez:flex-wrap ez:items-center ez:justify-center ez:gap-x-2.5 ez:text-site-note ez:text-muted">
-      {items.map((c, i) => (
-        <span key={c.href} className="ez:flex ez:items-center ez:gap-x-2.5">
-          {i > 0 && <span aria-hidden="true">/</span>}
-          {i === items.length - 1 ? (
-            <span aria-current="page">{c.label}</span>
-          ) : (
-            <NextLink href={c.href} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
-              {c.label}
-            </NextLink>
-          )}
-        </span>
-      ))}
-    </nav>
-  );
-}
-
 const sep = cn(line, "ez:border-l ez:pl-5");
 
 function Condition({ search }: { search: StayListProps["search"] }) {
@@ -808,7 +790,7 @@ export function List({ title, count, crumbs, search, rooms, peak }: StayListProp
     <div data-slot="stay-rooms" className="ez:grid ez:grid-cols-1 ez:text-fg">
       <div className="ez:grid ez:justify-items-center ez:text-center">
         <div className="ez:max-md:hidden">
-          <Crumbs items={crumbs} />
+          <Breadcrumbs items={crumbs} />
         </div>
         <h1 data-el="title" className="ez:m-0 ez:font-display ez:text-site-page-sm ez:md:mt-3 ez:lg:text-site-display-md">
           {title}

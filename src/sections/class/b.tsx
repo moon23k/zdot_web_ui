@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
+import { Breadcrumbs } from "../../components/breadcrumbs";
 import { ContactLinks } from "../../components/contact-links";
 import { EmptyState } from "../../components/empty-state";
 import { Icon } from "../../components/icon";
@@ -554,20 +555,7 @@ export function List({ view, title, count, crumbs, tabs, sorts, classes, session
   const empty = schedule ? !sessions.length : !classes.length;
   return (
     <div data-slot="class-catalog" data-variant="catalog" className="ez:grid ez:grid-cols-1 ez:text-fg">
-      <nav aria-label="현재 위치" className="ez:flex ez:flex-wrap ez:items-center ez:gap-1 ez:text-site-small ez:text-muted">
-        {crumbs.map((c, i) => (
-          <span key={c.href} className="ez:inline-flex ez:items-center ez:gap-1">
-            {i > 0 && <Icon name="next" size="sm" />}
-            {i === crumbs.length - 1 ? (
-              <span aria-current="page">{c.label}</span>
-            ) : (
-              <NextLink href={c.href} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
-                {c.label}
-              </NextLink>
-            )}
-          </span>
-        ))}
-      </nav>
+      <Breadcrumbs items={crumbs} />
       <div className={cn(line, "ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-2.5 ez:gap-y-1 ez:border-b ez:pt-3 ez:pb-6")}>
         <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-body ez:text-site-heading ez:text-fg ez:md:text-site-title">{title}</h1>
         {count != null && <span className="ez:text-site-body ez:text-muted">{count}</span>}

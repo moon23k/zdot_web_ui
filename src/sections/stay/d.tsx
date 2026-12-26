@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
+import { Breadcrumbs } from "../../components/breadcrumbs";
 import { Button, ButtonLink } from "../../components/button";
 import { ContactLinks } from "../../components/contact-links";
 import { Icon } from "../../components/icon";
@@ -324,7 +325,7 @@ function RoomCard({ room, tone }: { room: Room; tone: number }) {
           {amount}
         </span>
         <span className="ez:truncate ez:text-site-small ez:text-muted">{v.guests}</span>
-        {tag && <span className="ez:justify-self-end ez:text-site-small ez:text-site-off">{tag}</span>}
+        {tag && <span className="ez:justify-self-end ez:text-site-small ez:text-muted">{tag}</span>}
       </span>
     </NextLink>
   );
@@ -396,7 +397,7 @@ function ReviewCard({ item, room }: { item: ReviewItem; room?: SectionProps<"rev
       </span>
       <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:mt-4 ez:line-clamp-4 ez:text-site-item ez:leading-relaxed ez:whitespace-pre-line ez:text-fg">{item.body}</p>
       <ReviewPhotos photos={item.photos} max={3} className="ez:mt-4" />
-      <ReviewMeta product={room} name={item.name} date={item.date} subClassName="ez:text-site-off" className="ez:mt-auto ez:pt-6" />
+      <ReviewMeta product={room} name={item.name} date={item.date} subClassName="ez:text-muted" className="ez:mt-auto ez:pt-6" />
     </article>
   );
 }
@@ -459,25 +460,6 @@ export function Location({ data, context }: SectionProps<"location">) {
         <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={address ? data.href : null} className={mapTile} />
       </div>
     </section>
-  );
-}
-
-function Crumbs({ items }: { items: StayListProps["crumbs"] }) {
-  return (
-    <nav aria-label="현재 위치" className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-1.5 ez:gap-y-2 ez:text-site-small ez:text-muted">
-      {items.map((c, i) => (
-        <span key={c.href} className="ez:inline-flex ez:items-center ez:gap-x-1.5">
-          {i > 0 && <Icon name="next" size="sm" />}
-          {i === items.length - 1 ? (
-            <span aria-current="page">{c.label}</span>
-          ) : (
-            <NextLink href={c.href} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
-              {c.label}
-            </NextLink>
-          )}
-        </span>
-      ))}
-    </nav>
   );
 }
 
@@ -638,7 +620,7 @@ function AddOnList({ items, photo }: { items: StayListProps["addOns"]; photo?: s
 export function List({ title, count, crumbs, search, rooms, peak, addOns, photo }: StayListProps) {
   return (
     <div data-slot="stay-rooms" data-variant="aurora" className="ez:grid ez:grid-cols-1 ez:pt-6 ez:text-fg">
-      <Crumbs items={crumbs} />
+      <Breadcrumbs items={crumbs} />
       <div className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-3 ez:gap-y-1 ez:pt-4">
         <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:text-site-section ez:text-fg ez:md:text-site-page">{title}</h1>
         {count ? <span className="ez:text-site-item ez:font-normal ez:text-muted">{count}</span> : null}

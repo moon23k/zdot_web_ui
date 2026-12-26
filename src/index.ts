@@ -9,6 +9,10 @@ export { BRAND_CARD_SIZE, BRAND_LABEL, BrandCard, BrandHero, BrandLanding, HERO_
 export type { DataAction } from "./utils/attempt";
 export { homeAnchors, homeHref } from "./utils/home";
 export { ProductCard } from "./blocks/product-card";
+export { PhotoCard, PhotoCardBlank, type PhotoCardProps } from "./blocks/photo-card";
+export { MenuLinks, type MenuLink, type MenuLinksProps } from "./blocks/menu-links";
+export { HeaderFrame, type HeaderFrameProps } from "./blocks/header-frame";
+export { FooterFrame, type FooterFrameProps } from "./blocks/footer-frame";
 export { ProductGrid } from "./blocks/product-grid";
 export { CatalogView } from "./sections/catalog-view/catalog-view";
 export { Crumbs, ProductShelf, type CatalogLink } from "./blocks/catalog-view";
@@ -58,6 +62,8 @@ export { popupStyleOf, StorePopup, type PopupPosition, type PopupSize, type Popu
 export { PayWidget, payOf, type PayRequest, type PaySetting, type PayShape } from "./blocks/pay-widget";
 export { DepositInfo } from "./blocks/parts/deposit-info";
 export { OrderNumber } from "./blocks/parts/deposit-info";
+export { SummaryRows, type SummaryRow } from "./blocks/parts/summary-rows";
+export { AddressText } from "./blocks/parts/address-text";
 export { OrderList, type OrderRow } from "./blocks/order-list";
 export { OrderDoneItems, type OrderDoneItem } from "./blocks/order-done";
 export { CouponTicket, type CouponTicketData } from "./blocks/coupon-ticket";

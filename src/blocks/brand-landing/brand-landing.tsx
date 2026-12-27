@@ -170,10 +170,10 @@ function Signature({ items }: { items: BrandPage["signature"] }) {
               ) : (
                 <Photo src={null} alt={p.name} tone={i} className="ez:aspect-4/5 ez:rounded-sm" />
               )}
-              <span data-script={scriptOf(p.name)} className="ez:mt-3 ez:block ez:text-site-note ez:font-normal ez:group-hover:underline ez:underline-offset-4">
+              <span data-script={scriptOf(p.name)} className="ez:name-2 ez:mt-3 ez:text-site-note ez:font-normal ez:group-hover:underline ez:underline-offset-4">
                 {p.name}
               </span>
-              <span className="ez:mt-site-text ez:flex ez:items-baseline ez:gap-x-1.5 ez:text-site-note">
+              <span className="ez:mt-site-text ez:flex ez:items-baseline ez:gap-x-1.5 ez:text-site-note ez:whitespace-nowrap">
                 <span className="ez:text-fg/65">
                   <Won amount={sale ? p.sale_price : p.price} />
                 </span>

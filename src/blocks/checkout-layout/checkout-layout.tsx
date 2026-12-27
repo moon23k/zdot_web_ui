@@ -68,11 +68,14 @@ export function CheckoutLines({ lines }: { lines: { id: string; name: string; op
     <ul className="ez:m-0 ez:grid ez:list-none ez:gap-5 ez:border-0 ez:border-b ez:border-solid ez:border-site-field ez:p-0 ez:pb-6">
       {lines.map((l) => (
         <li key={l.id} className="ez:flex ez:items-start ez:justify-between ez:gap-4">
-          <span className="ez:grid ez:gap-site-text">
-            <span>{l.name}</span>
-            <span className="ez:text-site-small ez:text-muted">{[l.option, `${l.quantity}개`].filter(Boolean).join(" · ")}</span>
+          <span className="ez:grid ez:min-w-0 ez:gap-site-text">
+            <span className="ez:line-clamp-2">{l.name}</span>
+            <span className="ez:flex ez:min-w-0 ez:text-site-small ez:text-muted">
+              {l.option && <span className="ez:truncate">{l.option}</span>}
+              <span className="ez:shrink-0 ez:whitespace-pre">{`${l.option ? " · " : ""}${l.quantity}개`}</span>
+            </span>
           </span>
-          <span className="ez:font-normal ez:whitespace-nowrap"><Won value={l.amount} /></span>
+          <span className="ez:shrink-0 ez:font-normal ez:whitespace-nowrap"><Won value={l.amount} /></span>
         </li>
       ))}
     </ul>

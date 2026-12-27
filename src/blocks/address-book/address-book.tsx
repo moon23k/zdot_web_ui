@@ -39,7 +39,7 @@ export function AddressBook({
     });
   if (!addresses.length) {
     return (
-      <EmptyState icon={<AddressIcon />} title="저장한 배송지 없음" align="start" />
+      <EmptyState icon={<AddressIcon />} title="저장한 배송지 없음" />
     );
   }
   return (

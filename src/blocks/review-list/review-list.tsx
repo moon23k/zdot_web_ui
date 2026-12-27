@@ -44,7 +44,7 @@ export function ReviewList({
           )}
         </div>
         <div className="ez:grid ez:content-start">
-          {!items.length && <p className="ez:m-0 ez:border-0 ez:border-t ez:border-solid ez:border-site-field ez:py-6 ez:text-muted">{title} 없음</p>}
+          {!items.length && <p className="ez:m-0 ez:border-0 ez:border-t ez:border-solid ez:border-site-field ez:py-6 ez:text-center ez:text-muted">{title} 없음</p>}
           <ul className={lineList}>
             {items.map((r) => (
               <li key={r.id} className="ez:grid ez:gap-3 ez:border-0 ez:border-t ez:border-solid ez:border-site-field ez:py-6">

@@ -48,14 +48,14 @@ export function DepositInfo({ deposit }: { deposit: Schemas["DepositOut"] }) {
       data-slot="deposit-info"
       className="ez:grid ez:gap-2 ez:rounded-md ez:border ez:border-solid ez:border-primary-border ez:p-4 ez:text-site-small"
     >
-      <dl className="ez:m-0 ez:grid ez:grid-cols-[auto_1fr] ez:gap-x-4 ez:gap-y-site-text">
+      <dl className="ez:m-0 ez:grid ez:grid-cols-[auto_minmax(0,1fr)] ez:gap-x-4 ez:gap-y-site-text">
         <dt className="ez:text-muted">입금 기한</dt>
-        <dd className="ez:m-0">{kstDueTime(deposit.due_at)}</dd>
+        <dd className="ez:m-0 ez:text-right">{kstDueTime(deposit.due_at)}</dd>
         <dt className="ez:text-muted">은행</dt>
-        <dd className="ez:m-0">{deposit.bank_name}</dd>
+        <dd className="ez:m-0 ez:text-right">{deposit.bank_name}</dd>
         <dt className="ez:text-muted">계좌번호</dt>
-        <dd className="ez:m-0 ez:flex ez:items-center ez:gap-2">
-          {deposit.account_number}
+        <dd className="ez:m-0 ez:flex ez:items-center ez:justify-end ez:gap-2">
+          <span className="ez:num">{deposit.account_number}</span>
           <button
             type="button"
             onClick={copy}
@@ -70,11 +70,11 @@ export function DepositInfo({ deposit }: { deposit: Schemas["DepositOut"] }) {
         {deposit.holder && (
           <>
             <dt className="ez:text-muted">예금주</dt>
-            <dd className="ez:m-0">{deposit.holder}</dd>
+            <dd className="ez:m-0 ez:text-right">{deposit.holder}</dd>
           </>
         )}
         <dt className="ez:text-muted">입금 금액</dt>
-        <dd className="ez:m-0 ez:font-medium"><Won amount={deposit.amount} /></dd>
+        <dd className="ez:m-0 ez:text-right ez:font-medium"><Won amount={deposit.amount} /></dd>
       </dl>
       <span className="ez:text-muted">기한 초과 시 주문 자동 취소</span>
     </section>

@@ -87,7 +87,7 @@ export function OrderList({
 }) {
   if (!orders.length) {
     return (
-      <EmptyState icon={<ReceiptIcon />} title="주문 내역 없음" align="start">
+      <EmptyState icon={<ReceiptIcon />} title="주문 내역 없음">
         <ButtonLink href="/products" variant="outline" className={emptyAction}>
           쇼핑하기
         </ButtonLink>
@@ -125,7 +125,7 @@ export function OrderList({
                     <Icon name="next" size="sm" />
                   </NextLink>
                 </header>
-                <div className="ez:grid ez:grid-cols-[auto_minmax(0,1fr)] ez:items-center ez:gap-x-5 ez:gap-y-3 ez:md:grid-cols-[auto_minmax(0,1fr)_auto]">
+                <div className="ez:grid ez:grid-cols-[auto_minmax(0,1fr)] ez:items-center ez:gap-x-5 ez:gap-y-3">
                   <NextLink href={href} tabIndex={-1} aria-hidden="true" className="ez:block">
                     <Photo src={o.image_url} alt="" sizes="88px" className={cn("ez:w-18 ez:aspect-[4/5] ez:md:w-22", canceled && "ez:opacity-45")} />
                   </NextLink>
@@ -141,13 +141,13 @@ export function OrderList({
                       <span className="ez:text-site-small ez:text-muted">{more > 0 ? `외 ${more}건` : `${o.quantity}개`}</span>
                     )}
                     {canceled ? (
-                      <s className="ez:mt-site-text ez:text-muted">{won(o.total)}</s>
+                      <s className="ez:num ez:mt-site-text ez:text-right ez:text-muted">{won(o.total)}</s>
                     ) : (
-                      <span className="ez:mt-site-text ez:font-normal"><Won amount={o.total} /></span>
+                      <span className="ez:mt-site-text ez:text-right ez:font-normal"><Won amount={o.total} /></span>
                     )}
                   </span>
                   {o.status === "completed" && (
-                    <span className="ez:col-span-2 ez:flex ez:justify-end ez:gap-2 ez:md:col-span-1">
+                    <span className="ez:col-span-2 ez:flex ez:justify-end ez:gap-2">
                       <ButtonLink href={reviewHref} size="sm" variant="outline">
                         {word} 쓰기
                       </ButtonLink>

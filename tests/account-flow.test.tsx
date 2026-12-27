@@ -42,9 +42,9 @@ describe("A1 order list", () => {
     expect(link.className).not.toContain("ez:bg-primary");
   });
 
-  it("aligns the empty state to the start", () => {
+  it("centres the empty state", () => {
     const { container } = render(<OrderList orders={[]} />);
-    expect(container.querySelector('[data-slot="empty-state"]')?.getAttribute("data-align")).toBe("start");
+    expect(container.querySelector('[data-slot="empty-state"]')?.getAttribute("data-align")).toBe("center");
   });
 });
 
@@ -121,10 +121,10 @@ describe("Q2 message column", () => {
 });
 
 describe("A3 inquiry empty state", () => {
-  it("aligns to the start below the button", () => {
+  it("centres the line below the button", () => {
     const { container } = render(<InquiryList inquiries={[]} />);
     const empty = container.querySelector('[data-slot="empty-state"]')!;
-    expect(empty.getAttribute("data-align")).toBe("start");
+    expect(empty.getAttribute("data-align")).toBe("center");
     expect(empty.className).toContain("ez:pt-10");
   });
 });

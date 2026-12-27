@@ -34,7 +34,7 @@ export function ProductCard({
           className="ez:absolute ez:inset-0 ez:aspect-auto ez:h-full"
         />
       </span>
-      <span className="ez:flex ez:flex-col ez:gap-1">
+      <span className="ez:flex ez:flex-1 ez:flex-col ez:gap-1">
         {product.sold_out && (
           <span className={cn(pointTag, "ez:text-muted")}>
             <span aria-hidden="true" className="ez:size-1.25 ez:rounded-full ez:bg-muted" />
@@ -45,7 +45,7 @@ export function ProductCard({
         <span className="ez:flex ez:items-baseline ez:gap-x-2.5">
           <span data-script={scriptOf(product.name)} className="ez:name-2 ez:text-site-lead ez:group-hover:underline ez:underline-offset-4">{product.name}</span>
         </span>
-        <span className="ez:flex ez:items-baseline ez:whitespace-nowrap">
+        <span className="ez:mt-auto ez:flex ez:items-baseline ez:whitespace-nowrap">
           <strong className="ez:text-site-lead ez:font-medium ez:text-fg"><Won amount={product.sale_price} /></strong>
           {sale > 0 && !product.sold_out && (
             <s className="ez:ml-2 ez:text-site-small ez:text-muted">

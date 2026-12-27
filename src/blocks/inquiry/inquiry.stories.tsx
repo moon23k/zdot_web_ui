@@ -57,12 +57,7 @@ function ThreadExample() {
       store="달빛 디저트"
       logo="/sample/p2.jpg"
       messages={messages}
-      header={
-        <InquiryGreeting
-          aiNotice
-          topics={["배송 문의", "상품 문의", "교환 · 환불"]}
-        />
-      }
+      aiNotice
     />
   );
 }
@@ -74,5 +69,7 @@ function LabeledExample() {
 export const List: StoryObj = { render: () => <ListExample /> };
 
 export const Thread: StoryObj = { render: () => <ThreadExample /> };
+
+export const Greeting: StoryObj = { render: () => <InquiryGreeting aiNotice topics={["배송 문의", "상품 문의", "교환 · 환불"]} /> };
 
 export const Labeled: StoryObj = { render: () => <LabeledExample /> };

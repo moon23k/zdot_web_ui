@@ -19,7 +19,6 @@ function DefaultExample() {
       store="온기 인테리어"
       logo="/sample/p2.jpg"
       version={2}
-      number="Q-20261204-0001"
       items={items}
       total={1650000}
       rows={[

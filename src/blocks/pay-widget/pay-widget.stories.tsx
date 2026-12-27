@@ -8,13 +8,13 @@ const meta: Meta<typeof PayWidget> = {
 };
 export default meta;
 
-function MockExample({ buttonAmount, caption }: { buttonAmount?: boolean; caption?: string }) {
+function MockExample({ buttonAmount, protection }: { buttonAmount?: boolean; protection?: "escrow" }) {
   return (
     <div className="ez:max-w-md">
       <PayWidget
         mock
         buttonAmount={buttonAmount}
-        caption={caption}
+        protection={protection}
         request={{
           clientKey: "test_ck",
           orderId: "o1",
@@ -32,4 +32,4 @@ export const Mock: StoryObj = { render: () => <MockExample /> };
 
 export const AmountHidden: StoryObj = { render: () => <MockExample buttonAmount={false} /> };
 
-export const BuyerProtection: StoryObj = { render: () => <MockExample caption="구매안전 서비스(에스크로) 가입 스토어" /> };
+export const BuyerProtection: StoryObj = { render: () => <MockExample protection="escrow" /> };

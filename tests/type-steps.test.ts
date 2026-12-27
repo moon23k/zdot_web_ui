@@ -62,7 +62,6 @@ describe("site type steps own tracking and light weights", () => {
 describe("proportional figures", () => {
   const TABULAR: Record<string, string> = {
     "src/components/quantity/quantity.tsx": "수량 조절기 수량",
-    "src/blocks/product-gallery/product-gallery.tsx": "사진을 넘길 때 바뀌는 순번",
     "src/blocks/review-form/review-form.tsx": "글자 수 카운터",
     "src/sections/shop/b.tsx": "더 보기 진행률",
     "src/sections/shop/c.tsx": "더 보기 진행률",

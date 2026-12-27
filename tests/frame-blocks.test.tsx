@@ -100,7 +100,7 @@ describe("FooterFrame", () => {
   });
 
   it("법정 고지가 없으면 줄 생략", () => {
-    expect(first(<FooterFrame name="로마" />).querySelectorAll("p")).toHaveLength(2);
+    expect(first(<FooterFrame name="로마" />).querySelectorAll("p")).toHaveLength(1);
   });
 });
 

@@ -95,22 +95,18 @@ function metaLine(meta: BrandPage["meta"]): string | null {
   return parts.length ? parts.join(" · ").toUpperCase() : null;
 }
 
-function scenesLabel(name: string): string {
-  return scriptOf(name) === "latin" ? `${name.toUpperCase()} IN ${BRAND_LABEL.scenes}` : BRAND_LABEL.scenes;
-}
-
 function Label({ children }: { children: ReactNode }) {
   return <h2 className="ez:m-0 ez:mb-site-title ez:font-body ez:brand-label ez:font-normal ez:text-fg/60 ez:lg:pt-2">{children}</h2>;
 }
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-2xl ez:px-7 ez:lg:max-w-5xl ez:lg:px-10";
 
-function Section({ id, label, slot, children, bleed }: { id?: string; label: ReactNode; slot: string; children: ReactNode; bleed?: ReactNode }) {
+function Section({ id, label, name, slot, children, bleed }: { id?: string; label?: ReactNode; name?: string; slot: string; children: ReactNode; bleed?: ReactNode }) {
   return (
-    <section id={id} data-slot={slot} className="ez:pt-16 ez:pb-2 ez:lg:pt-24">
+    <section id={id} aria-label={name} data-slot={slot} className="ez:pt-16 ez:pb-2 ez:lg:pt-24">
       <div className={cn(wrap, "ez:lg:grid ez:lg:grid-cols-4 ez:lg:gap-10")}>
-        <Label>{label}</Label>
-        <div className="ez:min-w-0 ez:lg:col-span-3">{children}</div>
+        {label && <Label>{label}</Label>}
+        <div className="ez:min-w-0 ez:lg:col-span-3 ez:lg:col-start-2">{children}</div>
       </div>
       {bleed}
     </section>
@@ -308,7 +304,7 @@ export function BrandLanding({ brand, shopHref = "/shop", legal, heroEdit = null
         </section>
       )}
       {story.length > 0 && (
-        <Section id={BRAND_ID.story} slot="brand-story" label={BRAND_LABEL.story}>
+        <Section id={BRAND_ID.story} slot="brand-story" name={BRAND_LABEL.story}>
           <div className="ez:grid ez:gap-5">
             {story.map((p) => (
               <p key={p} data-script={scriptOf(p)} className="ez:m-0 ez:font-display ez:text-site-item ez:leading-8 ez:font-normal ez:whitespace-pre-line ez:lg:text-site-heading ez:lg:leading-10">
@@ -324,10 +320,7 @@ export function BrandLanding({ brand, shopHref = "/shop", legal, heroEdit = null
         </Section>
       )}
       {brand.scenes.length > 0 && (
-        <section data-slot="brand-scenes" className={cn("ez:pt-16", sceneInHero && "ez:lg:hidden")}>
-          <div className={wrap}>
-            <Label>{scenesLabel(brand.name)}</Label>
-          </div>
+        <section data-slot="brand-scenes" aria-label={BRAND_LABEL.scenes} className={cn("ez:pt-16", sceneInHero && "ez:lg:hidden")}>
           <ul className="ez:m-0 ez:flex ez:list-none ez:snap-x ez:snap-mandatory ez:gap-3 ez:overflow-x-auto ez:scroll-px-7 ez:px-7 ez:py-0 ez:lg:mx-auto ez:lg:max-w-5xl ez:lg:px-10">
             {brand.scenes.map((s) => (
               <li key={s.scene} className="ez:relative ez:h-75 ez:w-62.5 ez:shrink-0 ez:snap-start ez:overflow-hidden ez:rounded-sm ez:lg:h-96 ez:lg:w-80">

@@ -84,17 +84,16 @@ describe("상세 본문 2열", () => {
 });
 
 describe("사진 묶음", () => {
-  it("사진 1장이면 썸네일 줄 · 장수 없이 큰 사진만", () => {
+  it("사진 1장이면 썸네일 줄 없이 큰 사진만", () => {
     const root = render(<ProductGallery images={["/a.jpg"]} name="머그" />).container;
     expect(screen.queryByRole("group")).toBeNull();
-    expect(root.querySelector('[data-slot="gallery-count"]')).toBeNull();
+    expect(root.textContent).toBe("");
   });
 
-  it("여러 장이면 큰 사진 아래 6칸 줄, 고른 사진에만 안쪽 선, 장수는 묶음 아래 한 줄", async () => {
+  it("여러 장이면 큰 사진 아래 6칸 줄, 고른 사진에만 안쪽 선, 장수 글자 없음", async () => {
     const root = render(<ProductGallery images={["/a.jpg", "/b.jpg", "/c.jpg"]} name="머그" />).container;
-    expect(root.querySelector('[data-slot="gallery-count"]')).toHaveTextContent("1 / 3");
     await userEvent.click(screen.getByRole("button", { name: "사진 2" }));
-    expect(root.querySelector('[data-slot="gallery-count"]')).toHaveTextContent("2 / 3");
+    expect(root.textContent).toBe("");
     const picks = root.querySelectorAll('[data-slot="gallery-pick"]');
     expect(picks).toHaveLength(1);
     expect(picks[0].closest("button")).toHaveAttribute("aria-label", "사진 2");
@@ -137,10 +136,10 @@ it("쇼핑몰 c 는 고시 · 배송 펼침을 구매 열에, 상세 탭과 문�
   expect(detail.find((s) => s.kind === "reviews")).toMatchObject({ full: true });
 });
 
-it("판매 예정 상품은 상태 표시와 시작일 비활성 단추만 두고 장바구니 · 바로 구매를 그리지 않는다", () => {
+it("판매 예정 상품은 시작일 비활성 단추만 두고 장바구니 · 바로 구매를 그리지 않는다", () => {
   const product = { id: "p", name: "흰 접시", list_price: 15000, sale_price: 15000, season: "upcoming", available_from: "2026-12-21T15:00:00Z", variants: [{ id: "v", label: null, price: 15000, in_stock: true, arrivals: 0 }] } as unknown as ProductDetail;
   render(<BuyBox product={product} addAction={async () => ({})} />);
-  expect(screen.getByText("판매 예정")).toBeInTheDocument();
+  expect(screen.queryByText("판매 예정")).toBeNull();
   expect(screen.getByRole("button", { name: "12월 22일 판매 시작" })).toBeDisabled();
   expect(screen.queryByRole("button", { name: "장바구니" })).toBeNull();
   expect(screen.queryByText("바로 구매")).toBeNull();

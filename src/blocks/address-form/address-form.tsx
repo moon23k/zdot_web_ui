@@ -94,7 +94,6 @@ export function AddressForm({
             readOnly
             required
             aria-invalid={Boolean(error) || undefined}
-            placeholder="(04524) 서울특별시 중구 세종대로 110"
             onClick={search}
             className="ez:cursor-pointer ez:border-b-0"
           />

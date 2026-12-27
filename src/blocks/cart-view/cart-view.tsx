@@ -186,12 +186,15 @@ export function CartView({
           )}
         </div>
         <div data-card="" className="ez:grid ez:gap-6 ez:rounded-md ez:bg-deep ez:p-8">
-          <h2 className="ez:m-0 ez:text-site-item">결제 예정 금액</h2>
           <SummaryRows
-            rows={[
-              { label: "상품 금액", value: list },
-              ...(list > total ? [{ label: "할인", value: list - total, minus: true }] : []),
-            ]}
+            rows={
+              list > total
+                ? [
+                    { label: "상품 금액", value: list },
+                    { label: "할인", value: list - total, minus: true },
+                  ]
+                : []
+            }
             total={{ label: "합계", value: total }}
           />
           {picked.length && saving ? (

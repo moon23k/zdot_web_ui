@@ -15,7 +15,6 @@ export function EstimateDoc({
   store,
   logo,
   version,
-  number,
   items,
   total,
   rows = [],
@@ -25,7 +24,6 @@ export function EstimateDoc({
   store: string;
   logo?: string | null;
   version: number;
-  number?: string | null;
   items: EstimateDocItem[];
   total: number;
   rows?: EstimateDocRow[];
@@ -44,20 +42,17 @@ export function EstimateDoc({
             <Image src={logo} alt="" fill unoptimized sizes="40px" className="ez:object-contain" />
           </span>
         )}
-        <span className="ez:grid ez:min-w-0 ez:flex-1">
-          <span data-script={scriptOf(store)} className="ez:truncate">{store}</span>
-          {number && <span className="ez:text-site-small ez:text-muted">요청서 번호 {number}</span>}
-        </span>
+        <span data-script={scriptOf(store)} className="ez:min-w-0 ez:flex-1 ez:truncate">{store}</span>
         <span className="ez:grid ez:shrink-0 ez:justify-items-end">
           <h2 className="ez:m-0 ez:text-site-item ez:font-normal">견적서</h2>
           <span className="ez:text-site-small ez:text-muted">{version}차</span>
         </span>
       </header>
       <table className="ez:w-full ez:border-collapse ez:text-site-body">
-        <thead>
+        <thead className="ez:sr-only">
           <tr>
-            <th scope="col" className={cn(cell, "ez:pt-0 ez:pr-4 ez:text-left ez:text-site-small ez:font-normal ez:text-muted")}>항목</th>
-            <th scope="col" className={cn(cell, "ez:pt-0 ez:text-right ez:text-site-small ez:font-normal ez:text-muted")}>금액</th>
+            <th scope="col">항목</th>
+            <th scope="col">금액</th>
           </tr>
         </thead>
         <tbody>

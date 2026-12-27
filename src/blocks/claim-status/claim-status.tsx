@@ -56,18 +56,19 @@ export const WITHDRAWABLE: ClaimStatusName[] = ["requested", "collecting"];
 export function ClaimStatus({ claims, action }: { claims: ClaimView[]; action?: (claim: ClaimView) => ReactNode }) {
   if (!claims.length) return null;
   return (
-    <section data-slot="claim-status" className="ez:mt-8 ez:grid ez:gap-2">
-      <h2 className="ez:m-0 ez:font-body ez:text-site-item ez:font-normal">취소 · 반품 · 교환</h2>
+    <section data-slot="claim-status" aria-label="취소 · 반품 · 교환" className="ez:mt-8">
       <ul className={lineList}>
         {claims.map((c) => {
+          const status = STATUS[c.kind][c.status];
           const closed = CLOSED.includes(c.status);
           const note = c.status === "rejected" ? c.reject_reason : c.approve_note;
           return (
             <li key={c.id} className="ez:grid ez:gap-1 ez:border-0 ez:border-b ez:border-solid ez:border-primary-border ez:py-4">
               <span className="ez:flex ez:items-baseline ez:justify-between ez:gap-3">
-                <strong className={cn("ez:font-medium", closed ? "ez:text-fg" : "ez:text-primary")}>{STATUS[c.kind][c.status]}</strong>
+                <strong className={cn("ez:font-medium", closed ? "ez:text-fg" : "ez:text-primary")}>{status}</strong>
                 <span className="ez:text-site-small ez:text-muted">
-                  {KIND[c.kind]} · {kstMonthDay(c.created_at)}
+                  {!status.startsWith(KIND[c.kind]) && `${KIND[c.kind]} · `}
+                  {kstMonthDay(c.created_at)}
                 </span>
               </span>
               <span className="ez:text-muted">{c.reason}</span>

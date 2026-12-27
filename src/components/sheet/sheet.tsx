@@ -3,7 +3,7 @@
 import { cn } from "../../utils/cn";
 import { OverlayFrame, type OverlayProps } from "../dialog/dialog";
 
-export function Sheet({ tall = false, ...props }: OverlayProps & { tall?: boolean }) {
+export function Sheet({ tall = false, ...props }: Omit<OverlayProps, "warning"> & { tall?: boolean }) {
   return (
     <OverlayFrame
       {...props}

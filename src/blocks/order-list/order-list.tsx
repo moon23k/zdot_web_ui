@@ -7,7 +7,7 @@ import { Photo } from "../../components/photo";
 import type { OrderStatus, Schemas } from "../../types";
 import { cn } from "../../utils/cn";
 import { won, kstDotDate } from "../../utils/format";
-import { focusRing, numeralStep } from "../../utils/styles";
+import { focusRing } from "../../utils/styles";
 import { STATUS_LABEL } from "../order-detail/order-detail";
 import { emptyAction, ReceiptIcon } from "../parts/empty-icons";
 import { lineList } from "../parts/line-item";
@@ -26,63 +26,19 @@ export type OrderRow = {
   fulfillment?: Schemas["Fulfillment"];
 };
 
-const TRACKED = new Set(["ship", "local"]);
-
-const COUNTS: { label: string; statuses: OrderStatus[]; active: boolean }[] = [
-  { label: "결제 완료", statuses: ["paid"], active: true },
-  { label: "상품 준비 중", statuses: ["preparing"], active: true },
-  { label: "배송 중", statuses: ["shipped"], active: true },
-  { label: "배송 완료", statuses: ["delivered", "completed"], active: false },
-];
-
-const tracked = (o: OrderRow) => TRACKED.has(o.fulfillment ?? "ship");
-
 const settled = (status: OrderStatus) => status === "canceled" || status === "completed";
-
-function Counts({ orders }: { orders: OrderRow[] }) {
-  const rows = orders.filter(tracked);
-  return (
-    <dl data-slot="order-counts" className="ez:m-0 ez:grid ez:grid-cols-4 ez:border-0 ez:border-y ez:border-solid ez:border-site-line">
-      {COUNTS.map((c, i) => {
-        const n = rows.filter((o) => c.statuses.includes(o.status)).length;
-        return (
-          <div
-            key={c.label}
-            className={cn(
-              "ez:flex ez:min-w-0 ez:flex-col-reverse ez:justify-end ez:gap-site-text ez:py-5 ez:pl-3 ez:lg:py-6 ez:lg:pl-6",
-              i > 0 && "ez:border-0 ez:border-l ez:border-solid ez:border-site-line",
-            )}
-          >
-            <dt className="ez:text-site-small ez:text-muted">{c.label}</dt>
-            <dd
-              className={cn(
-                numeralStep,
-                "ez:m-0 ez:text-site-heading ez:leading-none",
-                n === 0 ? "ez:text-site-off" : c.active ? "ez:text-primary" : "ez:text-fg",
-              )}
-            >
-              {n}
-            </dd>
-          </div>
-        );
-      })}
-    </dl>
-  );
-}
 
 export function OrderList({
   orders,
   labels = STATUS_LABEL,
   orderHref = (number) => `/orders/${number}`,
   reviewHref = "/me/reviews",
-  counts = false,
   word = "후기",
 }: {
   orders: OrderRow[];
   labels?: Record<OrderStatus, string>;
   orderHref?: (number: string) => string;
   reviewHref?: string;
-  counts?: boolean;
   word?: string;
 }) {
   if (!orders.length) {
@@ -95,8 +51,7 @@ export function OrderList({
     );
   }
   return (
-    <div data-slot="order-list" className="ez:grid ez:gap-10 ez:text-fg ez:lg:gap-12">
-      {counts && orders.some(tracked) && <Counts orders={orders} />}
+    <div data-slot="order-list" className="ez:text-fg">
       <ul className={cn(lineList, "ez:grid ez:gap-5")}>
         {orders.map((o) => {
           const canceled = o.status === "canceled";

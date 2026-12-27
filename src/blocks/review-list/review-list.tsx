@@ -21,11 +21,13 @@ export function ReviewList({
   average,
   items,
   title = "리뷰",
+  heading = true,
 }: {
   count?: number;
   average?: number | null;
   items: ReviewItem[];
   title?: string;
+  heading?: boolean;
 }) {
   const total = Math.max(count, items.length);
   const mean = !total ? null : (average ?? (items.length ? items.reduce((sum, r) => sum + r.rating, 0) / items.length : null));
@@ -33,13 +35,16 @@ export function ReviewList({
     <section data-slot="review-list" id="reviews" aria-label={title} className="ez:mx-[calc(50%-50vw)] ez:bg-surface-alt ez:text-fg">
       <div className="ez:mx-auto ez:grid ez:max-w-wrap ez:gap-10 ez:px-page ez:py-16 ez:lg:grid-cols-[180px_minmax(0,1fr)] ez:lg:gap-6 ez:lg:py-24">
         <div className="ez:flex ez:flex-col ez:items-start ez:gap-site-title">
-          <SectionTitle data-el={undefined}>
-            {title}
-            {total > 0 && <span className={countSup}>{total}</span>}
-          </SectionTitle>
+          {heading && (
+            <SectionTitle data-el={undefined}>
+              {title}
+              {total > 0 && <span className={countSup}>{total}</span>}
+            </SectionTitle>
+          )}
           {mean !== null && (
             <div className="ez:flex ez:items-baseline ez:gap-4">
               <span className={`${figure} ez:text-site-figure-xl`}>{mean.toFixed(1)}</span>
+              {!heading && <span className={countSup}>{total}</span>}
             </div>
           )}
         </div>

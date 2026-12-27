@@ -183,7 +183,8 @@ describe("course rows: length is one class, sessions are counted apart", () => {
     expect(rows.length).toBeGreaterThan(0);
     expect(text).toContain("회차 4회");
     expect(text).not.toContain("소요 4회");
-    expect(text).not.toContain("회차 1회");
+    const single = home(letter, [{ kind: "class_schedule", data: { sessions: [{ ...classSessions[0], count: 1 }] } }]).querySelector('[data-slot="session-row"]')!;
+    expect(single.textContent).not.toMatch(/1회/);
   });
 });
 

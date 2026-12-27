@@ -6,14 +6,20 @@ import { Choice } from "../parts/choice";
 import { iconStroke } from "../../components/icon/icon";
 import { PageTitle } from "../../components/page-title";
 
-export function FormLayout({ title, aside, children }: { title: string; aside?: ReactNode; children: ReactNode }) {
+export function FormLayout({ title, "aria-label": label, children }: { title?: string; "aria-label"?: string; children: ReactNode }) {
   return (
-    <div data-slot="form-layout" className="ez:grid ez:gap-10 ez:pt-4 ez:text-fg ez:lg:grid-cols-[420px_minmax(0,1fr)] ez:lg:items-start ez:lg:gap-24 ez:lg:pt-10">
-      <div className="ez:grid ez:gap-10 ez:lg:sticky ez:lg:top-22">
-        <PageTitle data-el={undefined}>{title}</PageTitle>
-        {aside}
-      </div>
-      <div className="ez:grid ez:min-w-0 ez:gap-10 ez:lg:gap-12">{children}</div>
+    <div
+      data-slot="form-layout"
+      role={label ? "group" : undefined}
+      aria-label={label}
+      className="ez:grid ez:gap-10 ez:pt-4 ez:text-fg ez:lg:grid-cols-[420px_minmax(0,1fr)] ez:lg:items-start ez:lg:gap-24 ez:lg:pt-10"
+    >
+      {title && (
+        <div className="ez:lg:sticky ez:lg:top-22">
+          <PageTitle data-el={undefined}>{title}</PageTitle>
+        </div>
+      )}
+      <div className={cn("ez:grid ez:min-w-0 ez:gap-10 ez:lg:gap-12", !title && "ez:lg:col-start-2")}>{children}</div>
     </div>
   );
 }

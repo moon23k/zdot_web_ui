@@ -23,12 +23,11 @@ describe("coupon ticket", () => {
 });
 
 describe("estimate doc", () => {
-  it("heads the document with logo, store, version and number", () => {
-    const { container, getByRole } = render(<EstimateDoc store="온기" logo="/logo.png" version={2} number="Q-1" items={[{ name: "도배", amount: 1000 }]} total={1000} />);
+  it("heads the document with logo, store and version", () => {
+    const { container, getByRole } = render(<EstimateDoc store="온기" logo="/logo.png" version={2} items={[{ name: "도배", amount: 1000 }]} total={1000} />);
     expect(getByRole("heading", { name: "견적서" })).toBeInTheDocument();
     expect(container.querySelector('[data-slot="estimate-logo"] img')).not.toBeNull();
     expect(container).toHaveTextContent("2차");
-    expect(container).toHaveTextContent("요청서 번호 Q-1");
   });
 });
 

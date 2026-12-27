@@ -16,7 +16,7 @@ describe("A1 order list", () => {
   const orders = [row("paid", "1"), row("canceled", "2"), row("completed", "3")];
 
   it("shows one state line per card instead of the step bar", () => {
-    const { container } = render(<OrderList orders={orders} counts />);
+    const { container } = render(<OrderList orders={orders} />);
     expect(screen.queryByRole("list", { name: "배송 단계" })).toBeNull();
     const states = [...container.querySelectorAll('[data-slot="order-state"]')];
     expect(states.map((s) => s.textContent)).toEqual(["결제 완료", "주문 취소", "구매 확정"]);
@@ -24,15 +24,6 @@ describe("A1 order list", () => {
     expect(states[0].querySelector("span")?.className).toContain("ez:bg-primary");
     expect(states[1].className).toContain("ez:text-muted");
     expect(states[2].querySelector("span")?.className).toContain("ez:bg-site-off");
-  });
-
-  it("draws counts in the body numerals with zero kept off", () => {
-    const { container } = render(<OrderList orders={orders} counts />);
-    const counts = [...container.querySelectorAll('[data-slot="order-counts"] dd')];
-    expect(counts.map((d) => d.textContent)).toEqual(["1", "0", "0", "1"]);
-    expect(counts[0].className).toContain("ez:text-site-heading");
-    expect(counts[0].className).toContain("ez:not-italic");
-    expect(counts[1].className).toContain("ez:text-site-off");
   });
 
   it("keeps the review link secondary", () => {

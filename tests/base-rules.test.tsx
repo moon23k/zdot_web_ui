@@ -183,7 +183,7 @@ describe("R4 corners", () => {
   it("rounds option chips, badges and time slots with the chip radius", () => {
     const { container } = render(
       <>
-        <TimeTiles name="t" value="" onChange={() => {}} items={[{ id: "a", time: "10:00", note: "3자리" }]} />
+        <TimeTiles name="t" value="" onChange={() => {}} items={[{ id: "a", time: "10:00", state: "3자리" }]} />
       </>,
     );
     expect(chip).toContain("ez:rounded-chip");

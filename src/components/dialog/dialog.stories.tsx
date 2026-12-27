@@ -7,7 +7,7 @@ import { Dialog } from "./dialog";
 const meta = {
   title: "Components/Dialog",
   component: Dialog,
-  args: { open: true, title: "주문을 취소할까요?", description: "결제한 금액은 3영업일 안에 돌려드려요.", onOpenChange: () => {} },
+  args: { open: true, title: "주문을 취소할까요?", warning: { reason: "money", text: "결제한 금액은 3영업일 안에 돌려드려요." }, onOpenChange: () => {} },
 } satisfies Meta<typeof Dialog>;
 export default meta;
 

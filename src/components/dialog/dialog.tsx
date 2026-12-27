@@ -5,10 +5,12 @@ import type { ReactNode } from "react";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 
+export type OverlayWarning = { reason: "irreversible" | "money"; text: string };
+
 export type OverlayProps = {
   open: boolean;
   title: string;
-  description?: string;
+  warning?: OverlayWarning;
   onOpenChange: (open: boolean) => void;
   children?: ReactNode;
   closeButton?: boolean;
@@ -20,7 +22,7 @@ export const overlaySurface = "ez:box-border ez:bg-surface ez:text-fg ez:font-bo
 export function OverlayFrame({
   open,
   title,
-  description,
+  warning,
   onOpenChange,
   children,
   closeButton = true,
@@ -34,14 +36,14 @@ export function OverlayFrame({
         <DialogPrimitive.Overlay className="ez:fixed ez:inset-0 ez:z-50 ez:bg-overlay" />
         <DialogPrimitive.Content
           data-slot={slot}
-          {...(description ? {} : { "aria-describedby": undefined })}
+          {...(warning ? {} : { "aria-describedby": undefined })}
           className={cn(overlaySurface, "ez:fixed ez:z-50 ez:grid ez:gap-4 ez:focus:outline-none", className)}
         >
           <div className="ez:flex ez:items-start ez:justify-between ez:gap-3">
             <div className="ez:grid ez:gap-1">
               <DialogPrimitive.Title className="ez:m-0 ez:text-site-item ez:font-normal">{title}</DialogPrimitive.Title>
-              {description && (
-                <DialogPrimitive.Description className="ez:m-0 ez:text-site-small ez:text-muted">{description}</DialogPrimitive.Description>
+              {warning && (
+                <DialogPrimitive.Description className="ez:m-0 ez:text-site-small ez:text-muted">{warning.text}</DialogPrimitive.Description>
               )}
             </div>
             {closeButton && (

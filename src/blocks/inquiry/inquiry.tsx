@@ -117,10 +117,10 @@ export function InquiryList({
   );
 }
 
-function StoreLogo({ src }: { src: string }) {
+function StoreLogo({ src, name }: { src: string; name: string }) {
   return (
     <span data-slot="inquiry-logo" className="ez:relative ez:size-6 ez:shrink-0 ez:overflow-hidden ez:rounded-full ez:border ez:border-solid ez:border-site-line ez:bg-surface">
-      <Image src={src} alt="" fill unoptimized sizes="24px" className="ez:object-contain" />
+      <Image src={src} alt={name} fill unoptimized sizes="24px" className="ez:object-contain" />
     </span>
   );
 }
@@ -128,7 +128,7 @@ function StoreLogo({ src }: { src: string }) {
 export function InquiryThread({
   messages,
   store,
-  header,
+  aiNotice = false,
   footer,
   label,
   logo,
@@ -136,7 +136,7 @@ export function InquiryThread({
   messages: InquiryMessageView[];
   store: string;
   logo?: string | null;
-  header?: ReactNode;
+  aiNotice?: boolean;
   footer?: ReactNode;
   label?: string;
 }) {
@@ -145,7 +145,7 @@ export function InquiryThread({
       data-slot="inquiry-thread"
       className={label ? "ez:grid ez:gap-4 ez:md:grid-cols-[32%_minmax(0,1fr)] ez:md:gap-x-0" : "ez:grid ez:max-w-180 ez:gap-4"}
     >
-      {header}
+      {aiNotice && <InquiryGreeting aiNotice />}
       {label && <span className="ez:text-site-small ez:text-muted ez:md:col-start-1 ez:md:row-start-1">{label}</span>}
       <ol className={cn(lineList, "ez:grid ez:gap-3", label && "ez:md:col-start-2")}>
         {messages.map((m, i) => (
@@ -159,10 +159,11 @@ export function InquiryThread({
             )}
           >
             <span className="ez:flex ez:items-center ez:gap-2 ez:text-site-small ez:text-muted">
-              {m.author !== "customer" && logo && <StoreLogo src={logo} />}
-              <span className="ez:font-normal ez:text-fg">
-                {m.author === "customer" ? "나" : store}
-              </span>
+              {m.author !== "customer" && logo ? (
+                <StoreLogo src={logo} name={store} />
+              ) : (
+                <span className="ez:font-normal ez:text-fg">{m.author === "customer" ? "나" : store}</span>
+              )}
               <span>{kstMonthDayTime(m.created_at)}</span>
             </span>
             <p className="ez:m-0 ez:whitespace-pre-wrap">{m.body}</p>

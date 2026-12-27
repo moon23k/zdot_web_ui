@@ -33,17 +33,25 @@ export type PayRequest = {
   failUrl: string;
 };
 
+type BuyerProtection = "escrow" | "guarantee" | "insurance";
+
+const PROTECTION: Record<BuyerProtection, string> = {
+  escrow: "에스크로",
+  guarantee: "채무지급보증",
+  insurance: "소비자피해보상보험",
+};
+
 export function PayWidget({
   request,
   mock,
   agreement = true,
-  caption = null,
+  protection = null,
   buttonAmount = true,
 }: {
   request: PayRequest;
   mock?: boolean;
   agreement?: boolean;
-  caption?: string | null;
+  protection?: BuyerProtection | null;
   buttonAmount?: boolean;
 }) {
   const widgets = useRef<Widgets | null>(null);
@@ -100,9 +108,9 @@ export function PayWidget({
           가상계좌 테스트 결제
         </Button>
       )}
-      {caption && (
+      {protection && (
         <Status icon="shield" className="ez:justify-self-center">
-          {caption}
+          구매안전 서비스({PROTECTION[protection]}) 가입 스토어
         </Status>
       )}
     </div>

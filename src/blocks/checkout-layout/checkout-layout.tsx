@@ -18,27 +18,29 @@ export function CheckoutLayout({ title, main, aside }: { title?: string; main: R
 
 export function CheckoutSection({
   title,
+  "aria-label": label,
   action,
   children,
   last,
   fold,
 }: {
-  title: string;
+  title?: string;
+  "aria-label"?: string;
   action?: ReactNode;
   children: ReactNode;
   last?: boolean;
   fold?: boolean;
 }) {
-  const heading = (
+  const heading = title && (
     <h2 className="ez:m-0 ez:flex ez:items-baseline ez:gap-x-3.5 ez:text-site-heading">
       {title}
     </h2>
   );
   const body = <div className="ez:grid ez:gap-6 ez:md:grid-cols-2 ez:md:pl-7">{children}</div>;
   const line = cn("ez:border-0 ez:border-solid ez:border-site-line", !last && "ez:border-b ez:pb-10 ez:lg:pb-16");
-  if (fold) {
+  if (fold && title) {
     return (
-      <section data-slot="checkout-section" data-fold="" className={line}>
+      <section data-slot="checkout-section" data-fold="" aria-label={label} className={line}>
         <details className="ez:group">
           <summary className="ez:flex ez:cursor-pointer ez:list-none ez:items-center ez:justify-between ez:gap-3 ez:[&::-webkit-details-marker]:hidden">
             {heading}
@@ -53,11 +55,13 @@ export function CheckoutSection({
     );
   }
   return (
-    <section data-slot="checkout-section" className={cn("ez:grid ez:gap-6", line)}>
-      <div className="ez:flex ez:items-center ez:justify-between ez:gap-3">
-        {heading}
-        {action}
-      </div>
+    <section data-slot="checkout-section" aria-label={label} className={cn("ez:grid ez:gap-6", line)}>
+      {(heading || action) && (
+        <div className="ez:flex ez:items-center ez:justify-between ez:gap-3">
+          {heading}
+          {action}
+        </div>
+      )}
       {body}
     </section>
   );

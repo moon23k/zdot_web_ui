@@ -175,6 +175,7 @@ export function OrderDetail({
   if (partial) rows.push({ label: "결제 금액", value: order.total, strong: true }, { label: "환불 금액", value: refunded, minus: true });
   const steps = STEPS[order.fulfillment ?? "ship"] ?? STEPS.ship;
   const step = steps.findIndex(([status]) => status === currentStep(order));
+  const staged = step >= 0 && order.fulfillment !== "none" && order.fulfillment !== "visit";
   const slotAt = order.items.find((i) => i.slot_starts_at)?.slot_starts_at;
   return (
     <article
@@ -185,14 +186,16 @@ export function OrderDetail({
         <header className="ez:grid ez:gap-site-text">
           <div className="ez:flex ez:items-baseline ez:justify-between ez:gap-3">
             <h1 className="ez:m-0 ez:font-body ez:text-site-body ez:font-normal">{kstDate(order.created_at)} 주문</h1>
-            <span className={cn("ez:text-site-small", partial ? "ez:text-primary" : statusTone(order.status))}>
-              {partial ? "부분 환불" : order.deposit ? "입금 대기" : orderLabel(order, labels)}
-            </span>
+            {(partial || order.deposit || !staged) && (
+              <span className={cn("ez:text-site-small", partial ? "ez:text-primary" : statusTone(order.status))}>
+                {partial ? "부분 환불" : order.deposit ? "입금 대기" : orderLabel(order, labels)}
+              </span>
+            )}
           </div>
           <span className="ez:text-site-small ez:text-muted">주문번호 {order.number}</span>
         </header>
         {order.deposit && <DepositInfo deposit={order.deposit} />}
-        {step >= 0 && order.fulfillment !== "none" && order.fulfillment !== "visit" && (
+        {staged && (
           <ol
             aria-label="배송 단계"
             className="ez:relative ez:m-0 ez:grid ez:list-none ez:p-0"

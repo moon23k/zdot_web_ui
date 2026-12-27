@@ -4,7 +4,7 @@ import { DotLine } from "../../components/dot-line";
 import { Photo } from "../../components/photo";
 import { SectionTitle } from "../../components/section-title";
 import { cn } from "../../utils/cn";
-import { infoRows, pointTag } from "../../utils/styles";
+import { infoRows } from "../../utils/styles";
 import { STAR_PATH } from "../../components/star-row";
 import type { StayBreakdown } from "../../types";
 import { won } from "../../utils/format";
@@ -70,16 +70,10 @@ export function BookingRows({ rows, ruled = false }: { rows: { label: string; va
   );
 }
 
-export function BookingHead({ tag, title, rating, facts }: { tag?: string | null; title: string; rating?: { average: number; count: number; label?: string } | null; facts?: { label: string; value: string }[] }) {
+export function BookingHead({ title, rating, facts }: { title: string; rating?: { average: number; count: number; label?: string } | null; facts?: { label: string; value: string }[] }) {
   return (
     <div data-slot="booking-head" className="ez:grid ez:gap-6">
       <div className="ez:grid ez:gap-3">
-        {tag && (
-          <span className={pointTag}>
-            <span aria-hidden="true" className="ez:size-1.25 ez:rounded-full ez:bg-primary" />
-            {tag}
-          </span>
-        )}
         <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-4">
           <h1 data-script={scriptOf(title)} className="ez:m-0 ez:text-site-page-sm ez:lg:text-site-display-md">{title}</h1>
           {rating && rating.count > 0 && (
@@ -159,7 +153,7 @@ export function CardTotal({ label, value, rows, after }: { label: string; value:
   );
 }
 
-export function TimeTiles({ items, value, onChange, name }: { items: { id: string; time: string; note: string; off?: boolean }[]; value: string; onChange: (id: string) => void; name: string }) {
+export function TimeTiles({ items, value, onChange, name }: { items: { id: string; time: string; state: string; off?: boolean }[]; value: string; onChange: (id: string) => void; name: string }) {
   return (
     <div role="radiogroup" aria-label="시간" className="ez:grid ez:grid-cols-3 ez:gap-2">
       {items.map((t) => (
@@ -174,7 +168,7 @@ export function TimeTiles({ items, value, onChange, name }: { items: { id: strin
         >
           <input type="radio" name={name} value={t.id} checked={value === t.id} disabled={t.off} onChange={() => onChange(t.id)} className="ez:sr-only" />
           <span className={cn("ez:text-site-lead", t.off && "ez:line-through")}>{t.time}</span>
-          <span data-script={scriptOf(t.note)} className="ez:text-site-caption">{t.note}</span>
+          <span data-script={scriptOf(t.state)} className="ez:text-site-caption">{t.state}</span>
         </label>
       ))}
     </div>

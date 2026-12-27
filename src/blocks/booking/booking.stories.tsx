@@ -35,9 +35,9 @@ function ClassExample() {
             value={slot}
             onChange={setSlot}
             items={[
-              { id: "s1", time: "10:00", note: "2자리" },
-              { id: "s2", time: "14:00", note: "5자리" },
-              { id: "s3", time: "16:30", note: "마감", off: true },
+              { id: "s1", time: "10:00", state: "2자리" },
+              { id: "s2", time: "14:00", state: "5자리" },
+              { id: "s3", time: "16:30", state: "마감", off: true },
             ]}
           />
           <CardRow label="인원">

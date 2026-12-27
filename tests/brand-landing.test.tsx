@@ -56,7 +56,7 @@ describe("BrandLanding", () => {
     const visit = container.querySelector('[data-slot="brand-visit"]') as HTMLElement;
     expect(visit).toHaveTextContent("서울 성동구 연무장길 12, 2층");
     expect(visit.querySelector('[data-slot="brand-open"]')).toHaveTextContent(BRAND_LABEL.open);
-    expect(container.querySelector('[data-slot="brand-scenes"]')).toHaveTextContent("LOMA IN EVERYDAY");
+    expect(container.querySelector('[data-slot="brand-scenes"]')).toHaveAttribute("aria-label", BRAND_LABEL.scenes);
   });
 
   it("drops empty sections and keeps the store button", () => {
@@ -98,7 +98,7 @@ describe("BrandHero", () => {
     const hero = container.querySelector('[data-slot="brand-hero"]') as HTMLElement;
     expect(hero).toHaveAttribute("data-hero-tap", "background");
     expect(hero.style.background).toContain("linear-gradient");
-    expect(hero).toHaveTextContent("01 / 03");
+    expect(hero).not.toHaveTextContent("01 / 03");
     expect(hero).toHaveTextContent("매일 새벽 4시 첫 굽기");
     expect(hero.querySelector('[data-hero-tap="line"]')).toHaveAttribute("data-index", "0");
     expect(hero.querySelectorAll('[data-hero-tap="photo"]').length).toBeGreaterThanOrEqual(3);

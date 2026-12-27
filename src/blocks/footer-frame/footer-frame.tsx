@@ -23,9 +23,8 @@ export function FooterFrame({ name, legal, lead, children, variant }: FooterFram
       </div>
       <div className={wrap}>
         <div className={cn(line, "ez:grid ez:gap-x-8 ez:gap-y-site-text ez:border-t ez:pt-4 ez:pb-10 ez:md:pt-8 ez:lg:grid-cols-[1.6fr_4fr]")}>
-          <p data-el="body" data-script={scriptOf(name)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg ez:lg:row-span-2">{name}</p>
+          <p data-el="body" data-script={scriptOf(name)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg">{name}</p>
           {legal && <p data-el="body" data-script={scriptOf(legal)} className="ez:m-0 ez:text-site-small ez:text-muted">{legal}</p>}
-          <p data-el="body" className="ez:m-0 ez:text-site-small ez:text-muted">© {name}. All rights reserved.</p>
         </div>
       </div>
     </footer>

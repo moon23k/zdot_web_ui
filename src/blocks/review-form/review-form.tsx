@@ -7,7 +7,7 @@ import { Photo } from "../../components/photo";
 import { STAR_PATH } from "../../components/star-row";
 import type { FormAction, FormState } from "../../types";
 import { cn } from "../../utils/cn";
-import { fieldset, legend } from "../parts/choice";
+import { fieldset } from "../parts/choice";
 import { form } from "../parts/form";
 import { Notice } from "../parts/notice";
 import { scriptOf } from "../../utils/writing";
@@ -37,7 +37,7 @@ export function ReviewForm({
     if (typed) setBody(typed);
     if (picked) setRating(Number(picked));
   }, []);
-  if (state.ok) return <Notice>{productName} {word} 작성 완료</Notice>;
+  if (state.ok) return <Notice tone="state">{productName} {word} 작성 완료</Notice>;
   return (
     <form ref={box} data-slot="review-form" action={submit} className={form}>
       <input type="hidden" name="order_item_id" value={orderItemId} />
@@ -49,7 +49,7 @@ export function ReviewForm({
         </span>
       </div>
       <fieldset className={fieldset}>
-        <legend className={legend}>별점</legend>
+        <legend className="ez:sr-only">별점</legend>
         <div className="ez:-ml-1 ez:flex">
           {[1, 2, 3, 4, 5].map((n) => (
             <label

@@ -9,7 +9,7 @@ import type { FormAction, FormState, ProductDetail } from "../../types";
 import { StarRow } from "../../components/star-row";
 import { cn } from "../../utils/cn";
 import { discountRate, kstLongDay, won } from "../../utils/format";
-import { chip, pointTag } from "../../utils/styles";
+import { chip } from "../../utils/styles";
 import { Notice } from "../parts/notice";
 import { Status } from "../parts/status";
 import { Won } from "../../components/price";
@@ -59,12 +59,6 @@ export function BuyBox({
     <form data-slot="buy-box" action={add} className="ez:grid ez:gap-6 ez:text-fg">
       <div className="ez:grid ez:gap-3">
         {sample && <span className="ez:text-site-small ez:text-muted">예시</span>}
-        {upcoming && (
-          <span className={pointTag}>
-            <span aria-hidden="true" className="ez:size-1.25 ez:rounded-full ez:bg-primary" />
-            판매 예정
-          </span>
-        )}
         <PageTitle data-el={undefined}>{product.name}</PageTitle>
         {rating && rating.count > 0 && (
           <NextLink href="#reviews" className="ez:flex ez:items-center ez:gap-2 ez:text-site-small ez:text-fg ez:no-underline">

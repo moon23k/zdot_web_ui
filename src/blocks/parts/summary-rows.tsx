@@ -16,7 +16,7 @@ export function SummaryRows({ rows, total, after }: { rows: SummaryRow[]; total?
         </div>
       ))}
       {total && (
-        <div className="ez:mt-4 ez:flex ez:items-baseline ez:justify-between ez:gap-3 ez:border-0 ez:border-t ez:border-solid ez:border-site-field ez:pt-6">
+        <div className={cn("ez:flex ez:items-baseline ez:justify-between ez:gap-3", rows.length > 0 && "ez:mt-4 ez:border-0 ez:border-t ez:border-solid ez:border-site-field ez:pt-6")}>
           <dt className="ez:text-site-lead">{total.label}</dt>
           <dd className="ez:m-0 ez:text-site-title"><Won amount={total.value} /></dd>
         </div>

@@ -100,12 +100,12 @@ describe("Notice", () => {
     render(
       <>
         <Notice tone="error">실패</Notice>
-        <Notice>완료</Notice>
-        <Notice tone="info">안내</Notice>
+        <Notice tone="state">완료</Notice>
+        <Notice tone="money">취소 수수료 3,000원</Notice>
       </>,
     );
     expect(screen.getByRole("alert")).toHaveTextContent("실패");
-    expect(screen.getAllByRole("status").map((n) => n.textContent)).toEqual(["완료", "안내"]);
+    expect(screen.getAllByRole("status").map((n) => n.textContent)).toEqual(["완료", "취소 수수료 3,000원"]);
   });
 
   it("keeps the old import path on the same component", () => {

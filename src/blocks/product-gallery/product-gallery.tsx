@@ -34,11 +34,6 @@ export function ProductGallery({ images, name }: { images: (string | null)[]; na
           ))}
         </div>
       )}
-      {shown.length > 1 && (
-        <p aria-hidden="true" data-slot="gallery-count" className="ez:m-0 ez:text-right ez:text-site-small ez:text-muted ez:tabular-nums">
-          {at + 1} / {shown.length}
-        </p>
-      )}
     </div>
   );
 }

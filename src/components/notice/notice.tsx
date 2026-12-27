@@ -1,18 +1,24 @@
 import type { ReactNode } from "react";
 import { cn } from "../../utils/cn";
 
+const muted = "ez:text-site-small ez:text-muted";
+
 const tones = {
-  muted: "ez:text-site-small ez:text-muted",
   error: "ez:text-site-small ez:text-danger",
-  info: "ez:rounded-sm ez:border ez:border-solid ez:border-primary-border ez:bg-primary-tint ez:px-3 ez:py-site-box ez:text-site-small ez:text-fg",
+  money: muted,
+  irreversible: muted,
+  legal: muted,
+  state: muted,
 };
 
+export type NoticeTone = keyof typeof tones;
+
 export function Notice({
-  tone = "muted",
+  tone,
   className,
   children,
 }: {
-  tone?: keyof typeof tones;
+  tone: NoticeTone;
   className?: string;
   children: ReactNode;
 }) {

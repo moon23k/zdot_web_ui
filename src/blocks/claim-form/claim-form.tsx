@@ -65,7 +65,7 @@ export function ClaimForm({
     };
   }, [key, preview]);
   const label = LABEL[kind];
-  if (state.ok) return <Notice>{state.message ?? `${label} 요청 완료`}</Notice>;
+  if (state.ok) return <Notice tone="state">{state.message ?? `${label} 요청 완료`}</Notice>;
   const unit = (item: OrderItemView) => Math.round(item.paid_amount / item.quantity);
   const refund = key && quote?.key === key ? quote.value : null;
   const row = "ez:py-3";

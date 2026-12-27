@@ -7,12 +7,14 @@ import { Breadcrumbs } from "../../components/breadcrumbs";
 import { Button } from "../../components/button";
 import { ContactLinks } from "../../components/contact-links";
 import { Icon } from "../../components/icon";
+import { IconButtonLink } from "../../components/icon-button";
+import { Link } from "../../components/link";
 import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
-import { focusRing, swipe, textLink } from "../../utils/styles";
+import { focusRing, swipe } from "../../utils/styles";
 import { contactItems } from "../landing/shared";
 import { Bar, BlankButton, BlankPrice, BlankStars, Lines } from "../kit";
 import type { FooterLink } from "../shop/types";
@@ -30,12 +32,6 @@ import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 const bleed = "ez:mx-[calc(50%-50vw)]";
 
 const line = "ez:border-0 ez:border-solid ez:border-site-line";
-
-const link = cn(textLink, "ez:font-normal ez:text-site-body");
-
-const strongLink = cn(textLink, "ez:text-site-body");
-
-const subLink = cn(textLink, "ez:border-site-line ez:font-normal ez:text-site-body ez:text-muted");
 
 const select = cn("ez:m-0 ez:cursor-pointer ez:appearance-none ez:border-0 ez:bg-transparent ez:p-0 ez:font-body", focusRing);
 
@@ -82,12 +78,12 @@ export function Header({ name, logoUrl, nav, links, menu }: StayHeaderProps) {
             <SiteLogo name={name} src={logoUrl} />
           </NextLink>
           <div className="ez:flex ez:items-center ez:justify-end ez:gap-3 ez:whitespace-nowrap ez:lg:gap-5">
-            <NextLink href={links.account.href} aria-label={links.account.label} className={cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-fg ez:no-underline", focusRing)}>
+            <IconButtonLink tone="fg" href={links.account.href} aria-label={links.account.label}>
               <Icon name="user" size="lg" />
-            </NextLink>
-            <NextLink data-twin="bar" href={links.book.href} className={cn(strongLink, focusRing)}>
+            </IconButtonLink>
+            <Link variant="quiet" data-twin="bar" href={links.book.href} className="ez:text-site-body ez:text-fg">
               {links.book.label}
-            </NextLink>
+            </Link>
           </div>
         </FoldRow>
       </div>
@@ -322,13 +318,13 @@ function RoomRow({ v, index, list, dates }: { v: RoomView; index: number; list?:
             </div>
             <div className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-8">
               {v.book && (
-                <NextLink href={v.book} className={cn(strongLink, focusRing)}>
+                <Link variant="quiet" href={v.book} className="ez:text-site-body ez:text-fg">
                   {STAY_TITLE.book}
-                </NextLink>
+                </Link>
               )}
-              <NextLink href={v.href} className={cn(v.book ? subLink : link, focusRing)}>
+              <Link variant="quiet" href={v.href} className={cn("ez:text-site-body", !v.book && "ez:text-fg")}>
                 {STAY_TITLE.view}
-              </NextLink>
+              </Link>
             </div>
           </>
         ) : (
@@ -729,9 +725,9 @@ function Condition({ search }: { search: StayListProps["search"] }) {
           <GuestSelect who="children" className={cn(select, "ez:text-site-body ez:text-fg")} />
         </span>
       </span>
-      <button type="submit" className={cn(textLink, "ez:m-0 ez:ml-3 ez:cursor-pointer ez:bg-transparent ez:px-0 ez:pt-0 ez:font-body ez:text-site-body", focusRing)}>
+      <Button type="submit" variant="ghost" size="sm" className="ez:ml-3">
         {STAY_TITLE.change}
-      </button>
+      </Button>
     </StayForm>
   );
 }

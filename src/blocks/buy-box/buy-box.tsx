@@ -3,6 +3,7 @@
 import NextLink from "next/link";
 import { useActionState, useState, type ReactNode } from "react";
 import { Button, ButtonLink } from "../../components/button";
+import { PageTitle } from "../../components/page-title";
 import { Quantity } from "../../components/quantity";
 import type { FormAction, FormState, ProductDetail } from "../../types";
 import { StarRow } from "../../components/star-row";
@@ -64,7 +65,7 @@ export function BuyBox({
             판매 예정
           </span>
         )}
-        <h1 data-script={scriptOf(product.name)} className="ez:m-0 ez:text-site-page-sm ez:lg:text-site-page">{product.name}</h1>
+        <PageTitle data-el={undefined}>{product.name}</PageTitle>
         {rating && rating.count > 0 && (
           <NextLink href="#reviews" className="ez:flex ez:items-center ez:gap-2 ez:text-site-small ez:text-fg ez:no-underline">
             <StarRow rating={rating.average} />

@@ -5,6 +5,7 @@ import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
+import { IconButtonLink } from "../../components/icon-button";
 import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
 import type { SectionProps } from "../../renderer/registry";
@@ -18,6 +19,7 @@ import { average, CASES_HREF, caseView, includesOf, leadCase, QUOTE_HREF, QUOTE_
 import { StarterForm, starterState } from "./starter";
 import type { QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types";
 import { Won } from "../../components/price";
+import { SectionTitle } from "../../components/section-title";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
 import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
@@ -58,7 +60,7 @@ function pad(i: number) {
 function Head({ title, aside }: { title: string; aside?: ReactNode }) {
   return (
     <div className="ez:flex ez:flex-wrap ez:items-baseline ez:justify-between ez:gap-x-6 ez:gap-y-3 ez:pb-8">
-      <h2 data-el="title" data-script={scriptOf(title)} className={display}>{title}</h2>
+      <SectionTitle size="display" className="ez:font-body ez:text-fg">{title}</SectionTitle>
       {aside}
     </div>
   );
@@ -84,9 +86,9 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
           <NextLink href={links.lookup.href} className={cn("ez:max-md:hidden", muteLink)}>
             {links.lookup.label}
           </NextLink>
-          <NextLink href={links.account.href} aria-label={links.account.label} className={cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:max-lg:hidden", muteLink)}>
+          <IconButtonLink href={links.account.href} aria-label={links.account.label} className="ez:max-lg:hidden">
             <Icon name="user" />
-          </NextLink>
+          </IconButtonLink>
           <ButtonLink data-twin="bar" href={links.request.href} className="ez:h-11 ez:min-h-0 ez:px-5 ez:text-site-body">
             {links.request.label}
           </ButtonLink>
@@ -608,7 +610,7 @@ export function Request({ data }: SectionProps<"quote_starter">) {
         <div aria-hidden="true" className={glowFloor} />
         <div className="ez:relative ez:grid ez:items-center ez:gap-10 ez:p-6 ez:md:p-12 ez:lg:grid-cols-[minmax(0,1fr)_32.5rem] ez:lg:gap-x-18 ez:lg:p-18">
           <div className="ez:min-w-0">
-            <h2 data-el="title" className={cn(display, "ez:lg:text-site-display-sm")}>{QUOTE_TITLE.request}</h2>
+            <SectionTitle size="display" className="ez:font-body ez:text-fg">{QUOTE_TITLE.request}</SectionTitle>
             <ContactRows phone={data.phone} hours={data.hours} blank={state === "blank"} />
           </div>
           <RequestBox data={data} />

@@ -7,6 +7,7 @@ import { Breadcrumbs } from "../../components/breadcrumbs";
 import { Button, ButtonLink } from "../../components/button";
 import { ContactLinks } from "../../components/contact-links";
 import { Icon } from "../../components/icon";
+import { IconButtonLink } from "../../components/icon-button";
 import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
 import type { SectionProps } from "../../renderer/registry";
@@ -22,24 +23,21 @@ import { StayNavLinks } from "./nav";
 import { addOnView, roomNotes, ROOMS_HREF, roomView, sameExtra, STAY_TITLE, stayDates } from "./shared";
 import type { StayFooterProps, StayHeaderProps, StayListProps, StaySearch } from "./types";
 import { Won } from "../../components/price";
+import { SectionTitle } from "../../components/section-title";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
 import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 
-const h2 = "ez:m-0 ez:text-site-section ez:text-fg ez:md:text-site-page";
-
 const hair = "ez:border-0 ez:border-solid ez:border-hairline";
-
-const more = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-x-1.5 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 const sky = "ez:fx-aurora ez:absolute ez:-top-40 ez:left-[calc(50%-50vw)] ez:-z-1 ez:h-285 ez:w-screen";
 
 function Head({ title, aside, href }: { title: string; aside?: ReactNode; href?: string }) {
   return (
     <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-x-6 ez:gap-y-3">
-      <h2 data-el="title" data-script={scriptOf(title)} className={h2}>{title}</h2>
+      <SectionTitle size="display" className="ez:text-fg">{title}</SectionTitle>
       {aside}
       {href && (
         <MoreLink head soft href={href} className="ez:-my-2">
@@ -62,13 +60,13 @@ export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
             <StayNavLinks items={nav} className={cn("ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)} currentClassName="ez:font-medium ez:text-fg" />
           </nav>
           <div className="ez:flex ez:items-center ez:justify-self-end ez:gap-2 ez:lg:gap-3">
-            <NextLink
+            <IconButtonLink
               href={links.account.href}
               aria-label={links.account.label}
-              className={cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}
+              className="ez:text-site-body"
             >
               <Icon name="user" />
-            </NextLink>
+            </IconButtonLink>
             <ButtonLink data-twin="bar" href={links.book.href} className="ez:min-h-10 ez:px-5 ez:text-site-body ez:lg:min-h-11">
               {links.book.label}
             </ButtonLink>
@@ -487,17 +485,16 @@ function RoomRow({ room, search, tone }: { room: Room; search: StaySearch; tone:
             {v.sample && <span>{STAY_TITLE.sample}</span>}
           </p>
         )}
-        <h2 data-el="title" data-script={scriptOf(v.name)} className={cn("ez:m-0 ez:mb-2 ez:text-site-section", full ? "ez:text-muted" : "ez:text-fg")}>{v.name}</h2>
+        <SectionTitle className={cn("ez:mb-2", full ? "ez:text-muted" : "ez:text-fg")}>{v.name}</SectionTitle>
         {times && (
           <p data-el="body" className="ez:m-0 ez:flex ez:items-center ez:gap-2 ez:text-site-body ez:text-muted">
             <Icon name="clock" size="sm" />
             {times}
           </p>
         )}
-        <NextLink href={v.href} className={cn(more, "ez:mt-4 ez:md:mt-auto ez:md:pt-4")}>
+        <MoreLink href={v.href} className="ez:mt-4 ez:self-start ez:md:mt-auto ez:md:pt-4">
           {STAY_TITLE.view}
-          <Icon name="next" size="sm" />
-        </NextLink>
+        </MoreLink>
       </div>
       <div className={cn(hair, "ez:flex ez:min-w-0 ez:flex-col ez:border-t ez:px-2 ez:pt-5 ez:pb-2 ez:md:col-span-2 ez:md:px-0 ez:lg:col-span-1 ez:lg:border-t-0 ez:lg:border-l ez:lg:py-2 ez:lg:pr-2 ez:lg:pl-8")}>
         {v.rates && (
@@ -542,7 +539,7 @@ function RateTable({ rooms, peak }: { rooms: Room[]; peak: boolean }) {
   const heads = [STAY_TITLE.weekday, STAY_TITLE.weekend, ...(peak ? [STAY_TITLE.peak, STAY_TITLE.peakWeekend] : []), ...(extra ? [] : [STAY_TITLE.extra])];
   return (
     <section id="rates" data-slot="stay-rates" className="ez:mt-24 ez:grid ez:scroll-mt-6 ez:gap-site-title">
-      <h2 data-el="title" className={h2}>{STAY_TITLE.rates}</h2>
+      <SectionTitle size="display" className="ez:text-fg">{STAY_TITLE.rates}</SectionTitle>
       <div className="ez:fx-round-lg ez:overflow-hidden ez:bg-surface-alt">
         <div className="ez:overflow-x-auto">
           <table className="ez:w-full ez:border-collapse ez:text-site-body">
@@ -595,7 +592,7 @@ function AddOnList({ items, photo }: { items: StayListProps["addOns"]; photo?: s
   return (
     <section data-slot="stay-add-ons" className={cn("ez:mt-24 ez:grid ez:items-center ez:gap-6", photo && "ez:lg:grid-cols-[5fr_7fr]")}>
       <div className="ez:grid ez:min-w-0 ez:gap-site-title">
-        <h2 data-el="title" className={h2}>{STAY_TITLE.addOns}</h2>
+        <SectionTitle size="display" className="ez:text-fg">{STAY_TITLE.addOns}</SectionTitle>
         <ul className="ez:m-0 ez:list-none ez:p-0">
           {views.map((a, i) => (
             <li key={`${a.name}-${i}`} className={cn(hair, "ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-4 ez:border-t ez:py-4")}>

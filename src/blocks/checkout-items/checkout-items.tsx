@@ -1,10 +1,10 @@
+import { Icon } from "../../components/icon";
 import { Photo } from "../../components/photo";
 import type { CartLineData } from "../../types";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { LineItem, lineList } from "../parts/line-item";
 import { Won } from "../../components/price";
-import { iconStroke } from "../../components/icon/icon";
 
 export type CheckoutLine = Pick<CartLineData, "variant_id" | "name" | "option_label" | "quantity" | "line_total">;
 
@@ -18,20 +18,7 @@ export function CheckoutItems({ lines, imageSrc }: { lines: CheckoutLine[]; imag
           <strong className="ez:font-medium">주문 상품 {lines.length}개</strong>
           <span className="ez:flex ez:items-center ez:gap-x-1.5 ez:whitespace-nowrap">
             <Won amount={lines.reduce((sum, l) => sum + l.line_total, 0)} />
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={iconStroke(16)}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-              className="ez:text-muted ez:transition-transform ez:group-open:rotate-180"
-            >
-              <path d="M6 9l6 6 6-6" />
-            </svg>
+            <Icon name="down" size="sm" className="ez:text-muted ez:transition-transform ez:group-open:rotate-180" />
           </span>
         </span>
         <span className="ez:flex ez:items-center ez:gap-3 ez:group-open:hidden">

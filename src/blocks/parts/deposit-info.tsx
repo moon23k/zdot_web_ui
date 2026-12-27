@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { Icon } from "../../components/icon";
+import { IconButton } from "../../components/icon-button";
 import type { Schemas } from "../../types";
 import { cn } from "../../utils/cn";
 import { kstDueTime } from "../../utils/format";
-import { focusRing, numeralStep } from "../../utils/styles";
+import { numeralStep } from "../../utils/styles";
 import { Won } from "../../components/price";
 
 function useCopy(text: string) {
@@ -28,14 +29,9 @@ export function OrderNumber({ number, className }: { number: string; className?:
       <dt className="ez:text-site-small ez:text-muted">주문번호</dt>
       <dd className={cn(numeralStep, "ez:m-0 ez:flex ez:items-center ez:justify-center ez:gap-1 ez:text-site-heading ez:text-fg")}>
         {number}
-        <button
-          type="button"
-          onClick={copy}
-          aria-label="주문번호 복사"
-          className={cn("ez:-mr-3 ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:border-0 ez:bg-transparent ez:p-0 ez:text-muted ez:cursor-pointer", focusRing)}
-        >
+        <IconButton onClick={copy} aria-label="주문번호 복사" className="ez:-mr-3">
           <Icon name={copied ? "check" : "copy"} />
-        </button>
+        </IconButton>
         <span role="status" className="ez:sr-only">
           {copied ? "복사됨" : ""}
         </span>

@@ -1,12 +1,12 @@
-import NextLink from "next/link";
 import { Icon } from "../../components/icon";
 import type { SectionProps } from "../../renderer/registry";
+import { PhotoCard, PhotoCardBlank } from "../../blocks/photo-card";
 import { ButtonLink } from "../../components/button";
+import { Link } from "../../components/link";
+import { SectionTitle } from "../../components/section-title";
 import { cn } from "../../utils/cn";
-import { countSup, focusRing, textLink } from "../../utils/styles";
 import { Bar, Pairs, Pic, type Row } from "../kit";
 import type { Tile } from "./data";
-import { scriptOf } from "../../utils/writing";
 import { hasCoords, StoreMap } from "../../blocks/store-map";
 
 function GalleryTiles({ items }: { items: (Tile & { count?: number | null })[] }) {
@@ -14,12 +14,7 @@ function GalleryTiles({ items }: { items: (Tile & { count?: number | null })[] }
     return (
       <section data-slot="category-tiles" data-variant="gallery" data-blank="" className="ez:grid ez:grid-cols-2 ez:gap-gutter ez:lg:grid-cols-4">
         {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="ez:grid ez:gap-4">
-            <Pic ratio={0.8} tone={i} />
-            <span className="ez:text-site-heading">
-              <Bar size="short" />
-            </span>
-          </div>
+          <PhotoCardBlank key={i} photo={<Pic ratio={0.8} tone={i} />} />
         ))}
       </section>
     );
@@ -27,16 +22,7 @@ function GalleryTiles({ items }: { items: (Tile & { count?: number | null })[] }
   return (
     <section data-slot="category-tiles" data-variant="gallery" className="ez:grid ez:grid-cols-2 ez:gap-gutter ez:lg:grid-cols-4">
       {items.slice(0, 4).map((t, i) => (
-        <NextLink key={t.title} href={t.href ?? "/products"} className="ez:group ez:grid ez:gap-4 ez:text-fg ez:no-underline">
-          <Pic src={t.image} ratio={0.8} tone={i} />
-          <span className="ez:flex ez:items-center ez:justify-between ez:gap-3">
-            <span className="ez:text-site-heading">
-              {t.title}
-              {t.count ? <span className={countSup}>{t.count}</span> : null}
-            </span>
-            <Icon name="right" className="ez:transition-transform ez:group-hover:translate-x-1" />
-          </span>
-        </NextLink>
+        <PhotoCard key={t.title} href={t.href ?? "/products"} title={t.title} photo={<Pic src={t.image} ratio={0.8} tone={i} />} meta={t.count ? String(t.count) : null} hover="underline" />
       ))}
     </section>
   );
@@ -54,17 +40,9 @@ function Bundle({ items }: { items: (Tile | null)[] }) {
     <div className="ez:grid ez:grid-cols-3 ez:gap-3 ez:rounded-lg ez:border ez:border-solid ez:border-site-line ez:p-5 ez:lg:gap-gutter ez:lg:p-8">
       {items.map((t, i) =>
         t ? (
-          <NextLink key={`${t.title}-${i}`} href={t.href ?? "/products"} className={cn("ez:group ez:grid ez:content-start ez:gap-3 ez:text-fg ez:no-underline", focusRing)}>
-            <Pic src={t.image} alt={t.title} ratio={1} tone={i} />
-            <span data-script={scriptOf(t.title)} className="ez:line-clamp-2 ez:text-site-small ez:group-hover:underline ez:underline-offset-4">{t.title}</span>
-          </NextLink>
+          <PhotoCard key={`${t.title}-${i}`} href={t.href ?? "/products"} title={t.title} photo={<Pic src={t.image} alt={t.title} ratio={1} tone={i} />} hover="underline" />
         ) : (
-          <span key={i} className="ez:grid ez:content-start ez:gap-3">
-            <Pic ratio={1} tone={i} />
-            <span className="ez:text-site-small">
-              <Bar size="short" />
-            </span>
-          </span>
+          <PhotoCardBlank key={i} photo={<Pic ratio={1} tone={i} />} />
         ),
       )}
     </div>
@@ -76,11 +54,11 @@ export function Curation({ data }: SectionProps<"curation">) {
   return (
     <section data-slot="curation" data-blank={items.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       <div className="ez:flex ez:items-end ez:justify-between ez:gap-3">
-        <h2 data-el="title" className="ez:m-0 ez:font-display ez:text-site-section">기획전</h2>
+        <SectionTitle className="ez:font-display">기획전</SectionTitle>
         {items.length > 0 && (
-          <NextLink href="/products" className={cn(textLink, "ez:shrink-0 ez:text-site-small")}>
+          <Link variant="quiet" href="/products" className="ez:shrink-0 ez:text-site-small ez:text-fg">
             전체 보기
-          </NextLink>
+          </Link>
         )}
       </div>
       <Bundle items={items.length ? items.slice(0, 3) : [null, null, null]} />
@@ -119,7 +97,7 @@ function Directions({ address, className }: { address?: string | null; className
 }
 
 function StoreTitle({ children }: { children: string }) {
-  return <h2 data-el="title" className="ez:m-0 ez:font-display ez:text-site-section">{children}</h2>;
+  return <SectionTitle className="ez:font-display">{children}</SectionTitle>;
 }
 
 export function StoreInfo({ data, context }: SectionProps<"store_info">) {

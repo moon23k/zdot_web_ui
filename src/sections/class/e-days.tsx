@@ -1,11 +1,10 @@
 "use client";
 
-import NextLink from "next/link";
 import { useId, type ReactNode } from "react";
-import { buttonVariants } from "../../components/button";
+import { ButtonLink, buttonVariants } from "../../components/button";
 import { Icon } from "../../components/icon";
+import { IconButton } from "../../components/icon-button";
 import { cn } from "../../utils/cn";
-import { focusRing } from "../../utils/styles";
 import type { Session } from "../template/data";
 import { useScheduleDays } from "./days";
 import { CLASS_TITLE, sessionView } from "./shared";
@@ -19,7 +18,7 @@ const insetRing = "ez:outline-none ez:focus-visible:outline-2 ez:focus-visible:-
 
 const price = "ez:text-site-body ez:whitespace-nowrap ez:text-fg";
 
-const pick = cn(buttonVariants({ variant: "outline", size: "sm" }), "ez:border-site-line ez:font-normal ez:lg:w-full");
+const pick = "ez:border-site-line ez:font-normal ez:lg:w-full";
 
 const STATE = { ok: "ez:text-muted", err: "ez:text-site-off" } as const;
 
@@ -76,13 +75,13 @@ function Row({ session }: { session: Session }) {
       </span>
       <span className={cn(price, "ez:pr-6 ez:text-right ez:max-lg:hidden")}><Won value={v.price} /></span>
       {v.full ? (
-        <span aria-hidden="true" className={cn(pick, "ez:cursor-default ez:border-hairline ez:text-site-off")}>
+        <span aria-hidden="true" className={cn(buttonVariants({ variant: "outline", size: "sm" }), pick, "ez:cursor-default ez:border-hairline ez:text-site-off")}>
           {CLASS_TITLE.full}
         </span>
       ) : (
-        <NextLink href={v.href} aria-label={`${v.name} ${v.time} ${CLASS_TITLE.book}`} className={pick}>
+        <ButtonLink variant="outline" size="sm" href={v.href} aria-label={`${v.name} ${v.time} ${CLASS_TITLE.book}`} className={pick}>
           {CLASS_TITLE.book}
-        </NextLink>
+        </ButtonLink>
       )}
     </li>
   );
@@ -105,11 +104,6 @@ export function SessionGroups({ sessions, id, labels = true }: { sessions: Sessi
   );
 }
 
-const arrow = cn(
-  "ez:flex ez:size-10 ez:items-center ez:justify-center ez:border-0 ez:bg-transparent ez:p-0 ez:text-muted ez:cursor-pointer ez:hover:text-fg ez:disabled:cursor-default ez:disabled:text-site-off",
-  focusRing,
-);
-
 export function DayStrip({ sessions, heading, more }: { sessions: Session[]; heading: ReactNode; more: ReactNode }) {
   const { days, selected, groups, select, canPrev, canNext, prev, next } = useScheduleDays(sessions, { span: 7, follow: 0 });
   const id = useId();
@@ -120,12 +114,12 @@ export function DayStrip({ sessions, heading, more }: { sessions: Session[]; hea
         {heading}
         <div className="ez:flex ez:items-center ez:gap-4">
           <span className="ez:flex ez:items-center">
-            <button type="button" onClick={prev} disabled={!canPrev} aria-label="이전 주" className={arrow}>
+            <IconButton onClick={prev} disabled={!canPrev} aria-label="이전 주">
               <Icon name="back" size="sm" />
-            </button>
-            <button type="button" onClick={next} disabled={!canNext} aria-label="다음 주" className={arrow}>
+            </IconButton>
+            <IconButton onClick={next} disabled={!canNext} aria-label="다음 주">
               <Icon name="next" size="sm" />
-            </button>
+            </IconButton>
           </span>
           {more}
         </div>

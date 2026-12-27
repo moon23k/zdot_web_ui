@@ -1,13 +1,16 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { FooterFrame } from "../../blocks/footer-frame";
 import { ProductGrid } from "../../blocks/product-grid";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Breadcrumbs } from "../../components/breadcrumbs";
 import { Icon } from "../../components/icon";
+import { IconButtonLink } from "../../components/icon-button";
 import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
+import { SectionTitle } from "../../components/section-title";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import type { ProductSummary } from "../../types";
@@ -21,14 +24,11 @@ import { SHELF_DEFAULTS, SHELF_RATIO, shelfCols, shelfOf, shelfSizes, shelfView,
 import type { FooterLink, ShopFooterProps, ShopHeaderProps, ShopListProps } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
-import { iconStroke } from "../../components/icon/icon";
 import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 
-const heading = "ez:m-0 ez:font-body ez:text-site-heading ez:text-fg";
-
-const iconLink = cn("ez:relative ez:inline-flex ez:h-11 ez:min-w-11 ez:items-center ez:justify-center ez:gap-1 ez:px-2 ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
+const iconLink = "ez:relative ez:w-auto ez:min-w-11 ez:gap-1 ez:px-2";
 
 const navLink = cn("ez:flex ez:h-full ez:items-center ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
@@ -39,14 +39,6 @@ const cols5 = "ez:grid ez:grid-cols-2 ez:gap-x-4 ez:gap-y-10 ez:md:grid-cols-3 e
 const listGap = "ez:grid ez:gap-x-4 ez:gap-y-10 ez:md:gap-x-5";
 
 const CARD_SIZES = "(max-width: 768px) 50vw, 280px";
-
-function MenuIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={iconStroke(20)} strokeLinecap="round" aria-hidden="true" className="ez:size-5 ez:shrink-0">
-      <path d="M4 7h16M4 12h16M4 17h16" />
-    </svg>
-  );
-}
 
 export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps) {
   return (
@@ -70,16 +62,16 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
           />
         </form>
         <div className="ez:flex ez:items-center ez:justify-end ez:gap-1 ez:lg:gap-2">
-          <NextLink href={links.search} aria-label="검색" className={cn(iconLink, "ez:lg:hidden")}>
+          <IconButtonLink href={links.search} aria-label="검색" className={cn(iconLink, "ez:lg:hidden")}>
             <Icon name="search" size="lg" />
-          </NextLink>
-          <NextLink href={links.account.href} aria-label={links.account.label} className={iconLink}>
+          </IconButtonLink>
+          <IconButtonLink href={links.account.href} aria-label={links.account.label} className={iconLink}>
             <Icon name="user" size="lg" />
-          </NextLink>
-          <NextLink href={links.likes} aria-label="찜" className={iconLink}>
+          </IconButtonLink>
+          <IconButtonLink href={links.likes} aria-label="찜" className={iconLink}>
             <Icon name="heart" size="lg" />
-          </NextLink>
-          <NextLink href={links.cart} aria-label={cartCount ? `장바구니 ${cartCount}` : "장바구니"} className={iconLink}>
+          </IconButtonLink>
+          <IconButtonLink href={links.cart} aria-label={cartCount ? `장바구니 ${cartCount}` : "장바구니"} className={iconLink}>
             <span className="ez:relative ez:inline-flex">
               <Icon name="bag" size="lg" />
               {cartCount ? <span aria-hidden="true" className="ez:absolute ez:-top-0.5 ez:-right-0.5 ez:size-1.75 ez:rounded-full ez:bg-primary" /> : null}
@@ -89,15 +81,15 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
                 {cartCount}
               </span>
             ) : null}
-          </NextLink>
+          </IconButtonLink>
         </div>
       </FoldRow>
       <div className="ez:border-0 ez:border-y ez:border-solid ez:border-site-line ez:max-lg:hidden">
         <nav aria-label="주요 메뉴" className={cn(wrap, "ez:flex ez:h-13 ez:items-center ez:gap-x-9 ez:overflow-hidden ez:whitespace-nowrap")}>
           <span className="ez:flex ez:h-5 ez:shrink-0 ez:items-center ez:border-0 ez:border-r ez:border-solid ez:border-site-line ez:pr-6">
-            <NextLink href={nav.all.href} aria-label={nav.all.label} className={cn("ez:-ml-3 ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
-              <MenuIcon />
-            </NextLink>
+            <IconButtonLink href={nav.all.href} aria-label={nav.all.label} className="ez:-ml-3">
+              <Icon name="menu" />
+            </IconButtonLink>
           </span>
           <span className="ez:flex ez:h-full ez:min-w-0 ez:items-center ez:gap-8">
             <ShopNavLinks items={[nav.fresh, nav.best, ...nav.categories]} className={navLink} currentClassName={navOn} />
@@ -128,9 +120,12 @@ function FooterColumn({ title, items, terms }: { title: string; items: FooterLin
 
 export function Footer({ storeName, phone, hours, legal, shop, guide, account, terms }: ShopFooterProps) {
   return (
-    <footer data-slot="site-footer" data-variant="catalog" className="ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:text-fg">
-      <div className={cn(wrap, "ez:grid ez:grid-cols-2 ez:gap-x-8 ez:pt-12 ez:md:grid-cols-4 ez:md:gap-y-10 ez:md:pb-10 ez:lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]")}>
-        <div className="ez:col-span-2 ez:flex ez:flex-col ez:max-md:pb-4 ez:md:col-span-4 ez:lg:col-span-1">
+    <FooterFrame
+      name={storeName}
+      legal={legal}
+      variant="catalog"
+      lead={
+        <>
           <span className="ez:mb-3 ez:text-site-note ez:font-normal ez:text-fg">고객센터</span>
           {phone && (
             <a href={`tel:${phone}`} className={cn("ez:mb-2 ez:self-start ez:text-site-rank ez:font-normal ez:text-fg ez:no-underline", focusRing)}>
@@ -138,26 +133,20 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
             </a>
           )}
           {hours && <span data-script={scriptOf(hours)} className="ez:text-site-note ez:text-muted">{hours}</span>}
-        </div>
-        <FootFold title="쇼핑">
-          <FooterColumn title="쇼핑" items={shop} />
-        </FootFold>
-        <FootFold title="마이페이지">
-          <FooterColumn title="마이페이지" items={account} />
-        </FootFold>
-        <FootFold title="이용 안내">
-          <FooterColumn title="이용 안내" items={guide} />
-        </FootFold>
-        {terms.length > 0 && <FooterColumn terms title="약관" items={terms} />}
-      </div>
-      <div className={wrap}>
-        <div className="ez:grid ez:gap-x-8 ez:gap-y-site-text ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-6 ez:pb-10 ez:lg:grid-cols-[1.6fr_4fr]">
-          <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg ez:lg:row-span-2">{storeName}</p>
-          <p data-el="body" data-script={scriptOf(legal)} className="ez:m-0 ez:text-site-small ez:text-muted">{legal}</p>
-          <p data-el="body" className="ez:m-0 ez:text-site-small ez:text-muted">© {storeName}. All rights reserved.</p>
-        </div>
-      </div>
-    </footer>
+        </>
+      }
+    >
+      <FootFold title="쇼핑">
+        <FooterColumn title="쇼핑" items={shop} />
+      </FootFold>
+      <FootFold title="마이페이지">
+        <FooterColumn title="마이페이지" items={account} />
+      </FootFold>
+      <FootFold title="이용 안내">
+        <FooterColumn title="이용 안내" items={guide} />
+      </FootFold>
+      {terms.length > 0 && <FooterColumn terms title="약관" items={terms} />}
+    </FooterFrame>
   );
 }
 
@@ -227,7 +216,7 @@ function BlankCard({ tone }: { tone: number }) {
 function Head({ title, href }: { title: string; href?: string }) {
   return (
     <div className="ez:mb-6 ez:flex ez:items-end ez:justify-between ez:gap-3">
-      <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
+      <SectionTitle size="heading" className="ez:font-body ez:text-fg">{title}</SectionTitle>
       {href && (
         <MoreLink head href={href} className="ez:-my-2">
           {SHOP_TITLE.more}

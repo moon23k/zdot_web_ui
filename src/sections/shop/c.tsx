@@ -1,13 +1,15 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { PhotoCard, PhotoCardBlank } from "../../blocks/photo-card";
 import { ProductGrid } from "../../blocks/product-grid";
-import { FoldRow } from "../../blocks/site-header/fold-row";
+import { HeaderFrame } from "../../blocks/header-frame";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
-import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Breadcrumbs } from "../../components/breadcrumbs";
 import { Icon } from "../../components/icon";
+import { IconButtonLink } from "../../components/icon-button";
 import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
+import { SectionTitle } from "../../components/section-title";
 import type { SectionProps } from "../../renderer/registry";
 import type { ProductSummary } from "../../types";
 import { cn } from "../../utils/cn";
@@ -24,12 +26,10 @@ import { scriptOf } from "../../utils/writing";
 
 const CARD_SIZES = "(max-width: 1024px) 50vw, 320px";
 
-const iconLink = cn("ez:relative ez:inline-flex ez:h-10 ez:min-w-10 ez:items-center ez:justify-center ez:gap-x-1.5 ez:text-fg ez:no-underline", focusRing);
-
 function Head({ title, href }: { title: string; href?: string }) {
   return (
     <div className="ez:flex ez:items-center ez:justify-between ez:gap-3">
-      <h2 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:text-site-section ez:text-fg">{title}</h2>
+      <SectionTitle className="ez:text-fg">{title}</SectionTitle>
       {href && (
         <MoreLink head soft href={href} className="ez:-my-2">
           {SHOP_TITLE.more}
@@ -116,29 +116,25 @@ function Row({ slot, title, href, items, shelf, slide }: { slot: string; title: 
 
 export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps) {
   return (
-    <header data-slot="site-header" data-variant="showroom" className="ez:bg-transparent">
-      <FoldRow fit={`${name}|${[nav.all, nav.fresh, nav.best, ...nav.categories].map((n) => n.label).join("|")}`} className="ez:group ez:mx-auto ez:grid ez:min-h-16 ez:max-w-wrap ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-6 ez:px-page ez:lg:min-h-19 ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ez:lg:data-fold:grid-cols-[minmax(0,1fr)_auto] ez:lg:data-fold:gap-y-0 ez:lg:data-fold:py-2">
-        <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:max-w-full ez:justify-self-start ez:text-site-heading ez:text-fg ez:no-underline", focusRing)}>
-          <SiteLogo name={name} src={logoUrl} />
-        </NextLink>
-        <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:justify-center ez:gap-x-6.5 ez:overflow-hidden ez:whitespace-nowrap ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:col-span-full ez:group-data-fold:flex-wrap ez:group-data-fold:justify-start ez:group-data-fold:py-2">
-          <ShopNavLinks
-            items={[nav.all, nav.fresh, nav.best, ...nav.categories]}
-            className={cn("ez:text-site-lead ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}
-            currentClassName="ez:font-medium ez:text-fg"
-          />
-        </nav>
-        <div className="ez:flex ez:items-center ez:justify-self-end ez:gap-1">
-          <NextLink href={links.search} aria-label="검색" className={iconLink}>
+    <HeaderFrame
+      name={name}
+      logoUrl={logoUrl}
+      variant="showroom"
+      fit={`${name}|${[nav.all, nav.fresh, nav.best, ...nav.categories].map((n) => n.label).join("|")}`}
+      navClassName="ez:gap-x-6.5"
+      nav={<ShopNavLinks items={[nav.all, nav.fresh, nav.best, ...nav.categories]} className={cn("ez:text-site-lead ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)} currentClassName="ez:font-medium ez:text-fg" />}
+      actions={
+        <>
+          <IconButtonLink href={links.search} aria-label="검색" tone="fg">
             <Icon name="search" />
-          </NextLink>
-          <NextLink href={links.account.href} aria-label={links.account.label} className={iconLink}>
+          </IconButtonLink>
+          <IconButtonLink href={links.account.href} aria-label={links.account.label} tone="fg">
             <Icon name="user" />
-          </NextLink>
-          <NextLink href={links.likes} aria-label="찜" className={iconLink}>
+          </IconButtonLink>
+          <IconButtonLink href={links.likes} aria-label="찜" tone="fg">
             <Icon name="heart" />
-          </NextLink>
-          <NextLink href={links.cart} aria-label={cartCount ? `장바구니 ${cartCount}` : "장바구니"} className={cn(iconLink, "ez:pl-2")}>
+          </IconButtonLink>
+          <IconButtonLink href={links.cart} aria-label={cartCount ? `장바구니 ${cartCount}` : "장바구니"} tone="fg" className="ez:w-auto ez:min-w-11 ez:gap-x-1.5 ez:pl-2">
             <span className="ez:relative ez:inline-flex">
               <Icon name="bag" />
               {cartCount ? <span aria-hidden="true" className="ez:absolute ez:-top-0.5 ez:-right-1 ez:size-1.75 ez:rounded-full ez:bg-primary" /> : null}
@@ -148,10 +144,10 @@ export function Header({ name, logoUrl, cartCount, nav, links }: ShopHeaderProps
                 {cartCount}
               </span>
             ) : null}
-          </NextLink>
-        </div>
-      </FoldRow>
-    </header>
+          </IconButtonLink>
+        </>
+      }
+    />
   );
 }
 
@@ -340,11 +336,8 @@ export function Categories({ data, context }: SectionProps<"category_tiles">) {
         <Head title={SHOP_TITLE.categories} />
         <div className={cn(gridThree, fillCols(3))}>
           {[0, 1, 2].map((i) => (
-            <div key={i} className={cn("ez:grid ez:content-start", lastOdd(i, 3, 3))}>
-              <Pic ratio={TILE_RATIO} tone={i} />
-              <span className="ez:px-1 ez:pt-4 ez:text-site-item">
-                <Bar size="short" />
-              </span>
+            <div key={i} className={lastOdd(i, 3, 3)}>
+              <PhotoCardBlank photo={<Pic ratio={TILE_RATIO} tone={i} />} inset />
             </div>
           ))}
         </div>
@@ -356,16 +349,16 @@ export function Categories({ data, context }: SectionProps<"category_tiles">) {
       <Head title={SHOP_TITLE.categories} href={PRODUCTS_HREF} />
       <div className={cn(gridThree, fillCols(items.length))}>
         {items.map((t, i) => (
-          <NextLink key={`${t.href}-${i}`} href={t.href} className={cn("ez:group ez:grid ez:min-w-0 ez:grid-cols-1 ez:content-start ez:text-fg ez:no-underline", lastOdd(i, items.length, 3), focusRing)}>
-            <Pic src={t.image} alt={t.title} ratio={TILE_RATIO} tone={i} />
-            <span className="ez:flex ez:items-center ez:justify-between ez:gap-3 ez:px-1 ez:pt-4">
-              <span className="ez:flex ez:min-w-0 ez:items-baseline ez:gap-2">
-                <span data-script={scriptOf(t.title)} className="ez:truncate ez:text-site-item ez:font-normal ez:group-hover:underline ez:underline-offset-4">{t.title}</span>
-                {t.count != null && <span className="ez:text-site-small ez:text-muted">{t.count}</span>}
-              </span>
-              <Icon name="right" size="sm" className="ez:text-muted" />
-            </span>
-          </NextLink>
+          <div key={`${t.href}-${i}`} className={cn("ez:min-w-0", lastOdd(i, items.length, 3))}>
+            <PhotoCard
+              href={t.href}
+              title={t.title}
+              photo={<Pic src={t.image} alt={t.title} ratio={TILE_RATIO} tone={i} />}
+              meta={t.count != null ? String(t.count) : null}
+              hover="underline"
+              inset
+            />
+          </div>
         ))}
       </div>
     </section>
@@ -392,7 +385,7 @@ export function Curation({ data }: SectionProps<"curation">) {
       <Photo src={empty ? null : data.image} alt="" sizes="(max-width: 768px) 100vw, 640px" tone={1} className="ez:aspect-[4/3] ez:h-full ez:rounded-lg ez:md:aspect-auto ez:md:min-h-120" />
       <div data-el="box" className="ez:flex ez:min-w-0 ez:flex-col ez:rounded-lg ez:bg-surface-alt ez:p-5 ez:md:p-9">
         <div className="ez:flex ez:items-center ez:justify-between ez:gap-3">
-          <h2 data-el="title" className="ez:m-0 ez:text-site-section ez:text-fg">{SHOP_TITLE.curation}</h2>
+          <SectionTitle className="ez:text-fg">{SHOP_TITLE.curation}</SectionTitle>
           {!empty && (
             <MoreLink head href={PRODUCTS_HREF} className="ez:-my-2 ez:md:hidden">
               {SHOP_TITLE.more}

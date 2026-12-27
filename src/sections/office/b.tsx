@@ -1,6 +1,8 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
+import { ButtonLink } from "../../components/button";
+import { Link } from "../../components/link";
 import { Icon } from "../../components/icon";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
@@ -48,9 +50,9 @@ function Head({ children, as: Tag = "h2" }: { children: ReactNode; as?: "h2" | "
 
 function Out({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className ?? quiet}>
+    <Link href={href} target="_blank" rel="noopener noreferrer" className={className ?? quiet}>
       {children}
-    </a>
+    </Link>
   );
 }
 
@@ -101,16 +103,10 @@ export function Header({ name, logoUrl, phone, address, nav, links }: OfficeHead
           )}
           {contact && (
             <div className={cn(rule, "ez:border-t ez:pt-4")}>
-              <NextLink
-                href={contact.href}
-                className={cn(
-                  "ez:flex ez:h-12 ez:items-center ez:justify-between ez:border ez:border-solid ez:border-site-edge ez:bg-transparent ez:px-4 ez:text-site-body ez:text-fg ez:no-underline ez:hover:border-site-off",
-                  focusRing,
-                )}
-              >
+              <ButtonLink variant="outline" block href={contact.href} className="ez:justify-between">
                 {LANDING_LABEL.consult}
                 <Icon name="right" size="sm" />
-              </NextLink>
+              </ButtonLink>
             </div>
           )}
           {(phone || address || links.length > 0) && (

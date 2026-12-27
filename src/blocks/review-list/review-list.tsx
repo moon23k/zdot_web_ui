@@ -1,3 +1,4 @@
+import { SectionTitle } from "../../components/section-title";
 import { StarRow } from "../../components/star-row";
 import { kstDate } from "../../utils/format";
 import { countSup, figure } from "../../utils/styles";
@@ -32,10 +33,10 @@ export function ReviewList({
     <section data-slot="review-list" id="reviews" aria-label={title} className="ez:mx-[calc(50%-50vw)] ez:bg-surface-alt ez:text-fg">
       <div className="ez:mx-auto ez:grid ez:max-w-wrap ez:gap-10 ez:px-page ez:py-16 ez:lg:grid-cols-[180px_minmax(0,1fr)] ez:lg:gap-6 ez:lg:py-24">
         <div className="ez:flex ez:flex-col ez:items-start ez:gap-site-title">
-          <h2 className="ez:m-0 ez:text-site-section">
+          <SectionTitle data-el={undefined}>
             {title}
             {total > 0 && <span className={countSup}>{total}</span>}
-          </h2>
+          </SectionTitle>
           {mean !== null && (
             <div className="ez:flex ez:items-baseline ez:gap-4">
               <span className={`${figure} ez:text-site-figure-xl`}>{mean.toFixed(1)}</span>

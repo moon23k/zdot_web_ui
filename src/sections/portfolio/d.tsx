@@ -1,10 +1,11 @@
 import NextLink from "next/link";
+import { SectionTitle } from "../../components/section-title";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { focusRing, swipe } from "../../utils/styles";
 import { Bar, Pic } from "../kit";
 import { caseHref } from "../landing/shared";
-import { AuroraHero, AuroraIntro, AuroraStore, card, glass, heading } from "../place/d-parts";
+import { AuroraHero, AuroraIntro, AuroraStore, card, glass } from "../place/d-parts";
 import { CaseTabs } from "./d-tabs";
 import { PORTFOLIO_ID, PORTFOLIO_TITLE } from "./shared";
 
@@ -20,7 +21,7 @@ export function Hero(props: SectionProps<"hero">) {
 
 export function Cases({ data }: SectionProps<"case_grid">) {
   const cases = data.cases ?? [];
-  const title = <h2 data-el="title" className={heading}>{PORTFOLIO_TITLE.work}</h2>;
+  const title = <SectionTitle size="display" className="ez:font-display ez:text-fg">{PORTFOLIO_TITLE.work}</SectionTitle>;
   return (
     <section data-slot="case-grid" id={PORTFOLIO_ID.work} data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       {cases.length ? (

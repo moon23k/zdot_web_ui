@@ -8,8 +8,10 @@ import { ButtonLink } from "../../components/button";
 import { ContactLinks } from "../../components/contact-links";
 import { EmptyState } from "../../components/empty-state";
 import { Icon } from "../../components/icon";
+import { IconButtonLink } from "../../components/icon-button";
 import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
+import { SectionTitle } from "../../components/section-title";
 import { STAR_PATH } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
@@ -36,18 +38,16 @@ const frame = "ez:overflow-hidden ez:rounded-lg ez:border ez:border-solid";
 
 const panel = "ez:fx-round-md ez:overflow-hidden ez:border ez:border-solid";
 
-const title = "ez:m-0 ez:text-site-section ez:text-fg ez:lg:text-site-page";
-
 const more = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-x-1.5 ez:text-site-small ez:text-site-off ez:no-underline ez:hover:text-fg", focusRing);
 
-const topLink = cn("ez:relative ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
+const topLink = "ez:relative ez:text-site-body";
 
 const price = "ez:text-site-body ez:whitespace-nowrap ez:text-fg";
 
 function Head({ text, aside }: { text: string; aside?: ReactNode }) {
   return (
     <div className="ez:mb-site-title ez:flex ez:flex-wrap ez:items-baseline ez:justify-between ez:gap-x-8 ez:gap-y-3">
-      <h2 data-el="title" data-script={scriptOf(text)} className={title}>{text}</h2>
+      <SectionTitle size="display" className="ez:text-fg">{text}</SectionTitle>
       {aside}
     </div>
   );
@@ -77,15 +77,15 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
           />
         </nav>
         <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-1 ez:lg:pl-6">
-          <NextLink href={links.search} aria-label={CLASS_TITLE.search} className={topLink}>
+          <IconButtonLink href={links.search} aria-label={CLASS_TITLE.search} className={topLink}>
             <Icon name="search" />
-          </NextLink>
-          <NextLink href={links.orders.href} aria-label={links.orders.label} className={topLink}>
+          </IconButtonLink>
+          <IconButtonLink href={links.orders.href} aria-label={links.orders.label} className={topLink}>
             <Icon name="calendar" />
-          </NextLink>
-          <NextLink href={links.account.href} aria-label={links.account.label} className={topLink}>
+          </IconButtonLink>
+          <IconButtonLink href={links.account.href} aria-label={links.account.label} className={topLink}>
             <Icon name="user" />
-          </NextLink>
+          </IconButtonLink>
           <ButtonLink href={SCHEDULE_HREF} size="sm" className="ez:ml-3 ez:max-lg:hidden">
             {CLASS_TITLE.book}
           </ButtonLink>
@@ -299,7 +299,7 @@ export function Schedule({ data }: SectionProps<"class_schedule">) {
   }
   return (
     <section data-slot="class-schedule" id="schedule" data-variant="night" className="ez:scroll-mt-24 ez:text-fg">
-      <DayStrip sessions={sessions} heading={<h2 data-el="title" className={title}>{CLASS_TITLE.schedule}</h2>} more={<More href={SCHEDULE_HREF} label={CLASS_TITLE.scheduleAll} />} />
+      <DayStrip sessions={sessions} heading={<SectionTitle size="display" className="ez:text-fg">{CLASS_TITLE.schedule}</SectionTitle>} more={<More href={SCHEDULE_HREF} label={CLASS_TITLE.scheduleAll} />} />
     </section>
   );
 }
@@ -467,7 +467,7 @@ function Upcoming({ sessions, href }: { sessions: Session[]; href: string }) {
   return (
     <section className="ez:mt-20">
       <div className="ez:mb-5 ez:flex ez:flex-wrap ez:items-baseline ez:justify-between ez:gap-x-8 ez:gap-y-3">
-        <h2 data-el="title" className="ez:m-0 ez:text-site-heading ez:text-fg">{CLASS_TITLE.schedule}</h2>
+        <SectionTitle size="heading" className="ez:text-fg">{CLASS_TITLE.schedule}</SectionTitle>
         <More href={href} label={CLASS_TITLE.scheduleAll} />
       </div>
       <div className="ez:border-0 ez:border-t ez:border-solid ez:border-site-line">

@@ -7,6 +7,7 @@ import { Breadcrumbs } from "../../components/breadcrumbs";
 import { Button, ButtonLink } from "../../components/button";
 import { ContactLinks } from "../../components/contact-links";
 import { Icon } from "../../components/icon";
+import { IconButtonLink } from "../../components/icon-button";
 import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
 import type { SectionProps } from "../../renderer/registry";
@@ -22,6 +23,7 @@ import { StayNavLinks } from "./nav";
 import { addOnView, roomNotes, ROOMS_HREF, roomView, sameExtra, STAY_TITLE, stayDates } from "./shared";
 import type { RoomView, StayFooterProps, StayHeaderProps, StayListProps, StaySearch } from "./types";
 import { Won } from "../../components/price";
+import { SectionTitle } from "../../components/section-title";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
 import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
@@ -45,7 +47,7 @@ const moreLink = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-x-1.5 ez:
 function Head({ title, aside }: { title: string; aside?: ReactNode }) {
   return (
     <div className="ez:flex ez:flex-wrap ez:items-baseline ez:justify-between ez:gap-x-6 ez:gap-y-2 ez:pb-site-title">
-      <h2 data-el="title" data-script={scriptOf(title)} className={display}>{title}</h2>
+      <SectionTitle size="display" className="ez:font-body ez:text-fg">{title}</SectionTitle>
       {aside}
     </div>
   );
@@ -62,9 +64,9 @@ export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
           <StayNavLinks items={nav} className={muteLink} currentClassName="ez:text-fg" />
         </nav>
         <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-3 ez:text-site-body">
-          <NextLink href={links.account.href} aria-label={links.account.label} className={cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center", muteLink)}>
+          <IconButtonLink href={links.account.href} aria-label={links.account.label}>
             <Icon name="user" />
-          </NextLink>
+          </IconButtonLink>
           <ButtonLink data-twin="bar" href={links.book.href} className="ez:h-11 ez:min-h-0 ez:px-5 ez:text-site-body">
             {links.book.label}
           </ButtonLink>
@@ -488,7 +490,7 @@ function RoomRow({ room, search, tone }: { room: Room; search: StaySearch; tone:
             {v.sample && <span>{STAY_TITLE.sample}</span>}
           </p>
         )}
-        <h2 data-el="title" data-script={scriptOf(v.name)} className={cn("ez:m-0 ez:mb-site-text ez:font-body ez:text-site-heading", full ? "ez:text-muted" : "ez:text-fg")}>{v.name}</h2>
+        <SectionTitle size="heading" className={cn("ez:mb-site-text ez:font-body", full ? "ez:text-muted" : "ez:text-fg")}>{v.name}</SectionTitle>
         {stayTimes && (
           <p data-el="body" className="ez:m-0 ez:flex ez:items-center ez:gap-2 ez:text-site-body ez:text-muted">
             <Icon name="clock" size="sm" />

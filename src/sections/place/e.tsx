@@ -1,6 +1,6 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
-import { buttonVariants } from "../../components/button";
+import { ButtonLink } from "../../components/button";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Photo } from "../../components/photo";
@@ -25,6 +25,7 @@ import type { LandingFooterProps, LandingHeaderProps } from "../landing/types";
 import type { MenuGroup, MenuItem, PlaceLink } from "../template/data";
 import { PLACE_ID, PLACE_TITLE } from "./shared";
 import { Won } from "../../components/price";
+import { SectionTitle } from "../../components/section-title";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
 
@@ -34,19 +35,12 @@ export const nightHair = "ez:border-0 ez:border-solid ez:border-hairline";
 
 export const nightWrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:px-page";
 
-export const nightHeading =
-  "ez:m-0 ez:font-display ez:text-site-name ez:text-fg ez:lg:text-site-display-md";
-
 export const nightOut = {
   target: "_blank",
   rel: "noopener noreferrer",
 } as const;
 
 const bleed = "ez:mx-[calc(50%-50vw)]";
-
-export const nightSolid = cn(buttonVariants(), "ez:min-h-12 ez:text-site-body");
-
-export const nightGhost = cn(buttonVariants({ variant: "outline" }), "ez:min-h-12 ez:border-site-line ez:text-site-body ez:hover:border-site-line ez:hover:bg-raised");
 
 const quiet = cn(
   "ez:text-site-off ez:no-underline ez:hover:text-fg",
@@ -71,14 +65,9 @@ export function NightActions({
   return (
     <div data-twin="bar" className={cn("ez:flex ez:flex-wrap ez:gap-x-2.5 ez:gap-y-3", className)}>
       {actions.map((a, i) => (
-        <a
-          key={a.key}
-          href={a.href}
-          {...(a.external ? nightOut : {})}
-          className={i === 0 ? nightSolid : nightGhost}
-        >
+        <ButtonLink key={a.key} variant={i === 0 ? "primary" : "outline"} href={a.href} {...(a.external ? nightOut : {})}>
           {a.label}
-        </a>
+        </ButtonLink>
       ))}
     </div>
   );
@@ -93,7 +82,7 @@ export function NightHead({
 }) {
   return (
     <div className="ez:flex ez:flex-wrap ez:items-baseline ez:justify-between ez:gap-x-8 ez:gap-y-3">
-      <h2 data-el="title" data-script={scriptOf(title)} className={nightHeading}>{title}</h2>
+      <SectionTitle size="display" className="ez:font-display ez:text-fg">{title}</SectionTitle>
       {aside}
     </div>
   );
@@ -174,14 +163,9 @@ export function Header({
               </a>
             )}
             {book && (
-              <a
-                data-twin="bar"
-                href={book.href}
-                {...nightOut}
-                className={cn(nightSolid, "ez:min-h-11 ez:px-5 ez:text-site-small")}
-              >
+              <ButtonLink data-twin="bar" size="sm" href={book.href} {...nightOut}>
                 {bookLabel}
-              </a>
+              </ButtonLink>
             )}
           </div>
         )}

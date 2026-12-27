@@ -1,6 +1,6 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
-import { buttonVariants } from "../../components/button";
+import { ButtonLink } from "../../components/button";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Photo } from "../../components/photo";
@@ -16,14 +16,14 @@ import { bookingLink, contactItems, contactMain, LANDING_LABEL, paragraphs, telH
 import type { LandingFooterProps, LandingHeaderProps } from "../landing/types";
 import type { MenuGroup } from "../template/data";
 import { Won } from "../../components/price";
+import { SectionTitle } from "../../components/section-title";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
+import { Link } from "../../components/link";
 
 export const glass = "ez:fx-glass";
 
 export const hair = "ez:border-0 ez:border-solid ez:border-hairline";
-
-export const heading = "ez:m-0 ez:font-display ez:text-site-page-sm ez:text-fg ez:lg:text-site-display-md";
 
 export const wash = "ez:fx-aurora-wash ez:fx-round-xl ez:p-4 ez:lg:p-10";
 
@@ -33,16 +33,6 @@ export const big = "ez:fx-round-xl ez:overflow-hidden";
 
 const box = "ez:fx-round-md";
 
-const action = "ez:inline-flex ez:max-w-full ez:shrink-0 ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:py-2 ez:text-center ez:break-keep ez:font-medium ez:no-underline";
-
-const tall = "ez:min-h-13 ez:px-7 ez:text-site-body";
-
-const small = "ez:min-h-11 ez:px-5 ez:text-site-body";
-
-const solid = cn(buttonVariants(), action, "ez:fx-press ez:whitespace-normal");
-
-const clear = cn(action, glass, "ez:text-fg ez:hover:bg-surface-alt", focusRing);
-
 const quiet = cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 const out = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -51,16 +41,16 @@ export type Act = { key: string; href: string; label: string; external?: boolean
 
 export function Go({ act, primary, size = "big" }: { act: Act; primary?: boolean; size?: "big" | "small" }) {
   return (
-    <a href={act.href} {...(act.external ? out : {})} className={cn(primary ? solid : clear, size === "big" ? tall : small)}>
+    <ButtonLink variant={primary ? "primary" : "glass"} size={size === "big" ? "md" : "sm"} href={act.href} {...(act.external ? out : {})} className={primary ? "ez:fx-press" : undefined}>
       {act.label}
-    </a>
+    </ButtonLink>
   );
 }
 
 export function Head({ title, aside }: { title: ReactNode; aside?: ReactNode }) {
   return (
     <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-x-6 ez:gap-y-4">
-      <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
+      <SectionTitle size="display" className="ez:font-display ez:text-fg">{title}</SectionTitle>
       {aside}
     </div>
   );
@@ -88,14 +78,14 @@ export function AuroraHeader({ name, logoUrl, phone, nav, links, book }: Landing
           </nav>
           <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:justify-end ez:gap-6 ez:whitespace-nowrap ez:lg:ml-0 ez:lg:group-data-fold:ml-auto">
             {rest.map((l) => (
-              <a key={l.key} href={l.href} {...out} className={cn(quiet, "ez:max-xl:hidden")}>
+              <Link key={l.key} href={l.href} {...out} variant="quiet" className="ez:max-xl:hidden">
                 {l.label}
-              </a>
+              </Link>
             ))}
             {phone && (
-              <a href={telHref(phone)} className={cn(quiet, "ez:max-md:hidden")}>
+              <Link href={telHref(phone)} variant="quiet" className="ez:max-md:hidden">
                 {phone}
-              </a>
+              </Link>
             )}
             {cta && (
               <span data-twin="bar">
@@ -283,9 +273,9 @@ export function AuroraFooter({ storeName, phone, hours, address, legal, business
               <div className="ez:grid ez:content-start ez:text-muted">
                 {address && <span>{address}</span>}
                 {phone && (
-                  <a href={telHref(phone)} className={cn(quiet, "ez:justify-self-start")}>
+                  <Link href={telHref(phone)} variant="quiet" className="ez:justify-self-start">
                     {phone}
-                  </a>
+                  </Link>
                 )}
                 {hours && <span>{`${LANDING_LABEL.hours} ${hours}`}</span>}
               </div>
@@ -295,14 +285,14 @@ export function AuroraFooter({ storeName, phone, hours, address, legal, business
             <FootFold>
             <Column head={LANDING_LABEL.links} quietHead span="ez:md:col-span-2">
               {nav.map((n) => (
-                <NextLink key={n.href} href={n.href} className={cn(quiet, "ez:justify-self-start")}>
+                <Link key={n.href} href={n.href} variant="quiet" className="ez:justify-self-start">
                   {n.label}
-                </NextLink>
+                </Link>
               ))}
               {links.map((l) => (
-                <a key={l.key} href={l.href} {...out} className={cn(quiet, "ez:justify-self-start")}>
+                <Link key={l.key} href={l.href} {...out} variant="quiet" className="ez:justify-self-start">
                   {l.label}
-                </a>
+                </Link>
               ))}
             </Column>
             </FootFold>
@@ -310,9 +300,9 @@ export function AuroraFooter({ storeName, phone, hours, address, legal, business
           {terms.length > 0 && (
             <Column head={LANDING_LABEL.terms} quietHead flow span="ez:md:col-span-2">
               {terms.map((t) => (
-                <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn(quiet, "ez:justify-self-start", t.strong && "ez:text-fg")}>
+                <Link key={t.href} href={t.href} {...linkTarget(t)} variant="quiet" className={cn("ez:justify-self-start", t.strong && "ez:text-fg")}>
                   {t.label}
-                </NextLink>
+                </Link>
               ))}
             </Column>
           )}

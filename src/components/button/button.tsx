@@ -36,7 +36,7 @@ export const buttonVariants = cva(
       block: { true: "ez:w-full" },
       icon: { true: "ez:aspect-square ez:px-0" },
     },
-    compoundVariants: [{ variant: "glass", size: "md", class: "ez:h-12 ez:gap-2 ez:text-site-body ez:lg:h-13" }],
+    compoundVariants: [{ variant: "glass", size: "md", class: "ez:min-h-12 ez:gap-2 ez:text-site-body ez:lg:min-h-13" }],
     defaultVariants: { variant: "primary", size: "md" },
   },
 );

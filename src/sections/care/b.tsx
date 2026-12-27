@@ -1,6 +1,7 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
-import { buttonVariants } from "../../components/button";
+import { ButtonLink } from "../../components/button";
+import { Link } from "../../components/link";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Icon } from "../../components/icon";
 import { Photo } from "../../components/photo";
@@ -41,13 +42,6 @@ const small = "ez:m-0 ez:text-site-small ez:text-muted";
 
 const quiet = cn("ez:text-fg ez:no-underline ez:underline-offset-4 ez:hover:underline", focusRing);
 
-const outline = cn(
-  "ez:inline-flex ez:h-11 ez:items-center ez:justify-center ez:whitespace-nowrap ez:border ez:border-solid ez:border-site-edge ez:px-6 ez:font-display ez:text-site-note ez:text-fg ez:no-underline ez:hover:border-site-off",
-  focusRing,
-);
-
-const solid = cn(buttonVariants(), "ez:min-h-12 ez:px-6 ez:text-site-note");
-
 const out = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const RATIO = { hero: 4 / 3, item: 1, visit: 4 / 5 } as const;
@@ -67,15 +61,15 @@ function Book({ links, phone, className }: { links: PlaceLink[]; phone?: string 
   const book = bookingLink(links);
   if (book)
     return (
-      <a data-twin="bar" href={book.href} {...out} className={cn(solid, className)}>
+      <ButtonLink data-twin="bar" href={book.href} {...out} className={className}>
         {CARE_TITLE.book}
-      </a>
+      </ButtonLink>
     );
   if (phone)
     return (
-      <a data-twin="bar" href={telHref(phone)} className={cn(solid, className)}>
+      <ButtonLink data-twin="bar" href={telHref(phone)} className={className}>
         {CARE_TITLE.call}
-      </a>
+      </ButtonLink>
     );
   return null;
 }
@@ -93,9 +87,9 @@ export function Header({ name: storeName, logoUrl, phone, nav, links }: CareHead
             <CareNavLinks items={nav} className={cn("ez:whitespace-nowrap", quiet)} />
           </nav>
           {book ? (
-            <a data-twin="bar" href={book.href} {...out} className={outline}>
+            <ButtonLink data-twin="bar" variant="outline" size="sm" href={book.href} {...out}>
               {CARE_TITLE.book}
-            </a>
+            </ButtonLink>
           ) : (
             phone && (
               <a data-twin="bar" href={telHref(phone)} className={cn("ez:inline-flex ez:items-center ez:whitespace-nowrap ez:text-site-small", quiet)}>
@@ -152,9 +146,9 @@ export function Footer({ storeName, phone, hours, address, business, links, term
           {terms.length > 0 && (
             <nav aria-label={CARE_TITLE.terms} className="ez:flex ez:flex-wrap ez:gap-x-4 ez:gap-y-1 ez:text-site-small">
               {terms.map((t) => (
-                <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", t.strong && "ez:font-medium ez:text-fg", focusRing)}>
+                <Link key={t.href} href={t.href} {...linkTarget(t)} variant="quiet" className={t.strong ? "ez:font-medium ez:text-fg" : undefined}>
                   {t.label}
-                </NextLink>
+                </Link>
               ))}
             </nav>
           )}

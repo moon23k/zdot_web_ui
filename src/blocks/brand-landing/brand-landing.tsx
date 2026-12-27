@@ -1,7 +1,7 @@
 import Image from "next/image";
 import NextLink from "next/link";
 import type { ReactNode } from "react";
-import { buttonVariants } from "../../components/button";
+import { ButtonLink } from "../../components/button";
 import { Icon, type IconName } from "../../components/icon";
 import { Photo } from "../../components/photo";
 import { Won } from "../../components/price";
@@ -134,14 +134,10 @@ function Logo({ name, src, className }: { name: string; src: string | null; clas
 
 function ShopLink({ href, className }: { href: string; className?: string }) {
   return (
-    <NextLink
-      href={href}
-      data-slot="brand-shop"
-      className={cn(buttonVariants(), "ez:text-site-body", className)}
-    >
+    <ButtonLink href={href} data-slot="brand-shop" className={className}>
       {BRAND_LABEL.shop}
       <Icon name="right" size="sm" />
-    </NextLink>
+    </ButtonLink>
   );
 }
 
@@ -304,7 +300,7 @@ export function BrandLanding({ brand, shopHref = "/shop", legal, heroEdit = null
             )}
             <Contacts items={contacts} className="ez:mt-8 ez:lg:hidden" />
             <div className="ez:mt-10 ez:hidden ez:items-center ez:gap-3 ez:lg:flex">
-              <ShopLink href={shopHref} className="ez:min-h-13" />
+              <ShopLink href={shopHref} />
               <ShareButton url={brand.share.url} title={brand.name} text={tagline} className="ez:size-13" />
             </div>
           </div>
@@ -348,7 +344,7 @@ export function BrandLanding({ brand, shopHref = "/shop", legal, heroEdit = null
       )}
       {legal ? <BrandFooter {...legalOf(legal)} className={cn(wrap, "ez:pt-16 ez:pb-8 ez:lg:pt-24 ez:lg:pb-12")} /> : <div className="ez:h-14 ez:lg:h-24" />}
       <div data-slot="brand-bar" className="ez:sticky ez:bottom-0 ez:z-10 ez:mt-auto ez:flex ez:gap-x-2.5 ez:bg-linear-to-t ez:from-surface ez:from-70% ez:to-transparent ez:px-4 ez:pt-3 ez:pb-[max(1.5rem,env(safe-area-inset-bottom))] ez:lg:hidden">
-        <ShopLink href={shopHref} className="ez:min-h-13.5 ez:flex-1" />
+        <ShopLink href={shopHref} className="ez:flex-1" />
         <ShareButton url={brand.share.url} title={brand.name} text={tagline} className="ez:size-13.5" />
       </div>
     </ScopedRoot>

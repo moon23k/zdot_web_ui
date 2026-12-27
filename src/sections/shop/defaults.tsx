@@ -5,13 +5,14 @@ import { won } from "../../utils/format";
 import { Bar, BlankPrice, Pic } from "../kit";
 import { BEST_HREF, SHOP_TITLE } from "./shared";
 import { Won } from "../../components/price";
+import { SectionTitle } from "../../components/section-title";
 
 export function BestGrid({ data, grid }: SectionProps<"best_grid">) {
   const items = data.items ?? [];
   if (!items.length) {
     return (
       <section data-slot="best-grid" data-blank="" className="ez:grid ez:gap-site-title ez:text-fg">
-        <h2 data-el="title" className="ez:m-0 ez:text-site-section">{SHOP_TITLE.best}</h2>
+        <SectionTitle>{SHOP_TITLE.best}</SectionTitle>
         <div className="ez:grid ez:grid-cols-2 ez:gap-gutter ez:md:grid-cols-4">
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className="ez:grid ez:gap-2">
@@ -27,7 +28,7 @@ export function BestGrid({ data, grid }: SectionProps<"best_grid">) {
   return (
     <section data-slot="best-grid" className="ez:grid ez:gap-site-title ez:text-fg">
       <div className="ez:flex ez:items-end ez:justify-between ez:gap-3">
-        <h2 data-el="title" className="ez:m-0 ez:text-site-section">{SHOP_TITLE.best}</h2>
+        <SectionTitle>{SHOP_TITLE.best}</SectionTitle>
         <NextLink href={BEST_HREF} className="ez:shrink-0 ez:text-site-small ez:text-fg">
           {SHOP_TITLE.more}
         </NextLink>

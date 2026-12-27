@@ -3,6 +3,7 @@
 import NextLink from "next/link";
 import { useId } from "react";
 import { Icon } from "../../components/icon";
+import { IconButton } from "../../components/icon-button";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { Bar, BlankPrice } from "../kit";
@@ -120,20 +121,15 @@ export function SessionGroups({ sessions, labels = true, id }: { sessions: Sessi
   );
 }
 
-const navButton = cn(
-  "ez:flex ez:h-10 ez:items-center ez:justify-center ez:border-0 ez:bg-transparent ez:p-0 ez:text-muted ez:cursor-pointer ez:hover:text-fg ez:disabled:cursor-default ez:disabled:text-off-ink",
-  insetRing,
-);
-
 export function DayBoard({ sessions }: { sessions: Session[] }) {
   const { days, selected, groups, select, canPrev, canNext, prev, next } = useScheduleDays(sessions, { span: 7, follow: 0 });
   const id = useId();
   return (
     <div>
       <div className="ez:grid ez:grid-cols-[1.75rem_minmax(0,1fr)_1.75rem] ez:items-center ez:gap-1 ez:md:grid-cols-[2.5rem_minmax(0,1fr)_2.5rem]">
-        <button type="button" onClick={prev} disabled={!canPrev} aria-label="이전 주" className={navButton}>
+        <IconButton onClick={prev} disabled={!canPrev} aria-label="이전 주" className="ez:w-full">
           <Icon name="back" size="sm" />
-        </button>
+        </IconButton>
         <div role="group" aria-label="날짜" className="ez:grid ez:grid-cols-7 ez:gap-1 ez:md:gap-2">
           {days.map((d) => {
             const on = d.ymd === selected;
@@ -163,9 +159,9 @@ export function DayBoard({ sessions }: { sessions: Session[] }) {
             );
           })}
         </div>
-        <button type="button" onClick={next} disabled={!canNext} aria-label="다음 주" className={navButton}>
+        <IconButton onClick={next} disabled={!canNext} aria-label="다음 주" className="ez:w-full">
           <Icon name="next" size="sm" />
-        </button>
+        </IconButton>
       </div>
       <div className="ez:mt-3 ez:md:mt-5">
         <SessionGroups id={id} sessions={groups.flatMap((g) => g.sessions)} labels={selected === null} />

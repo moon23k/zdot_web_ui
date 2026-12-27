@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Icon } from "../../components/icon";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
+import { Link } from "../../components/link";
 import { ContactLinks } from "../../components/contact-links";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { contactItems, contactMain } from "../landing/shared";
@@ -22,12 +23,13 @@ import {
 } from "./shared";
 import type { PlaceFooterProps, PlaceHeaderProps } from "./types";
 import { Won } from "../../components/price";
+import { SectionTitle } from "../../components/section-title";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
 
-const line = "ez:border-0 ez:border-solid ez:border-site-line";
-
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:px-page";
+
+const line = "ez:border-0 ez:border-solid ez:border-site-line";
 
 const logo =
   "ez:font-display ez:font-normal ez:uppercase ez:text-fg";
@@ -83,7 +85,7 @@ function OutLink({
   children: ReactNode;
 }) {
   return (
-    <a
+    <Link
       data-script={scriptOf(children)}
       href={href}
       target="_blank"
@@ -91,7 +93,7 @@ function OutLink({
       className={className ?? quiet}
     >
       {children}
-    </a>
+    </Link>
   );
 }
 
@@ -244,18 +246,9 @@ export function Footer({
               className="ez:flex ez:flex-wrap ez:gap-x-4 ez:gap-y-1"
             >
               {terms.map((t) => (
-                <NextLink
-                  key={t.href}
-                  href={t.href}
-                  {...linkTarget(t)}
-                  className={cn(
-                    "ez:text-muted ez:no-underline ez:hover:text-fg",
-                    t.strong && "ez:font-medium ez:text-fg",
-                    focusRing
-                  )}
-                >
+                <Link key={t.href} variant="quiet" href={t.href} {...linkTarget(t)} className={t.strong ? "ez:font-medium ez:text-fg" : undefined}>
                   {t.label}
-                </NextLink>
+                </Link>
               ))}
             </nav>
           )}
@@ -306,7 +299,7 @@ export function Intro({ data }: SectionProps<"intro">) {
       data-blank={text.length ? undefined : ""}
       className="ez:text-fg"
     >
-      <Pair head={<h2 data-el="title" className={name}>{PLACE_TITLE.intro}</h2>}>
+      <Pair head={<SectionTitle size="heading" className="ez:font-display ez:text-fg">{PLACE_TITLE.intro}</SectionTitle>}>
         <div className="ez:grid ez:gap-5">
           {text.length ? (
             text.map((p, i) => (
@@ -431,7 +424,7 @@ export function Menu({ data }: SectionProps<"menu">) {
       className="ez:grid ez:min-w-0 ez:gap-10 ez:text-fg ez:lg:gap-16"
     >
       <Pic src={data.image} ratio={RATIO.unit} tone={1} />
-      <Pair head={<h2 data-el="title" className={name}>{PLACE_TITLE.menu}</h2>}>
+      <Pair head={<SectionTitle size="heading" className="ez:font-display ez:text-fg">{PLACE_TITLE.menu}</SectionTitle>}>
         {empty ? <BlankSignature /> : <Signature items={signature(items)} />}
       </Pair>
       <Pair
@@ -465,7 +458,7 @@ export function Location({ data }: SectionProps<"location">) {
       className="ez:grid ez:gap-10 ez:text-fg ez:lg:gap-16"
     >
       <Pic src={data.image} ratio={RATIO.unit} tone={2} />
-      <Pair head={<h2 data-el="title" className={name}>{PLACE_TITLE.location}</h2>}>
+      <Pair head={<SectionTitle size="heading" className="ez:font-display ez:text-fg">{PLACE_TITLE.location}</SectionTitle>}>
         <dl className="ez:m-0 ez:grid ez:md:gap-8">
           <VisitRow term={PLACE_TITLE.address}>
             {data.address ?? <Bar size="long" />}

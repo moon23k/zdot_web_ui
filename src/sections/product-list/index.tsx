@@ -1,7 +1,8 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { ButtonLink } from "../../components/button";
-import { countSup, focusRing, numeralStep, textLink, textTab, textTabOn } from "../../utils/styles";
+import { Link } from "../../components/link";
+import { countSup, focusRing, numeralStep, textTab, textTabOn } from "../../utils/styles";
 import { cn } from "../../utils/cn";
 import { discountRate } from "../../utils/format";
 import { ProductGrid } from "../../blocks/product-grid";
@@ -11,6 +12,7 @@ import type { ProductSummary } from "../../types";
 import { Bar, BlankPrice, Card, Cols, Pic, Title } from "../kit";
 import { pcCols } from "../../utils/styles";
 import { Won } from "../../components/price";
+import { SectionTitle } from "../../components/section-title";
 import { scriptOf } from "../../utils/writing";
 
 const SHOWN = 8;
@@ -38,10 +40,10 @@ function cols(grid: GridSpec | undefined, count: number): string {
 function Head({ title, count, aside }: { title: string; count?: number; aside?: ReactNode }) {
   return (
     <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-3">
-      <h2 data-el="title" className="ez:m-0 ez:font-display ez:text-site-section">
+      <SectionTitle className="ez:font-display">
         {title}
         {count ? <span className={countSup}>{count}</span> : null}
-      </h2>
+      </SectionTitle>
       {aside}
     </div>
   );
@@ -135,9 +137,9 @@ function BlankGrid({ title, grid }: { title: string; grid?: GridSpec }) {
 
 function AllLink() {
   return (
-    <NextLink href="/products" className={cn(textLink, "ez:shrink-0 ez:text-site-small")}>
+    <Link variant="quiet" href="/products" className="ez:shrink-0 ez:text-site-small ez:text-fg">
       전체 보기
-    </NextLink>
+    </Link>
   );
 }
 
@@ -153,7 +155,7 @@ export function ProductList({ context, grid, variant }: SectionProps<"product_gr
     return (
       <section data-slot="product-grid" data-variant="gallery" className="ez:grid ez:gap-site-title ez:text-fg">
         <div className="ez:flex ez:items-end ez:justify-between ez:gap-3">
-          <h2 data-el="title" className="ez:m-0 ez:text-site-section">신상품</h2>
+          <SectionTitle>신상품</SectionTitle>
           <AllLink />
         </div>
         <ProductGrid products={products.slice(0, SHOWN)} eager={4} grid={grid} />

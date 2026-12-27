@@ -1,14 +1,15 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
-import { FoldRow } from "../../blocks/site-header/fold-row";
+import { HeaderFrame } from "../../blocks/header-frame";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
-import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Breadcrumbs } from "../../components/breadcrumbs";
 import { Button } from "../../components/button";
 import { ContactLinks } from "../../components/contact-links";
 import { Icon } from "../../components/icon";
+import { IconButtonLink } from "../../components/icon-button";
 import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
+import { SectionTitle } from "../../components/section-title";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
@@ -32,20 +33,16 @@ import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 const CARD_SIZES = "(max-width: 1024px) 50vw, 320px";
 const CARD_SIZES_WIDE = "(max-width: 1024px) 50vw, 640px";
 
-const iconLink = cn("ez:relative ez:inline-flex ez:h-10 ez:min-w-10 ez:items-center ez:justify-center ez:text-fg ez:no-underline", focusRing);
-
 const action = cn(
   "ez:inline-flex ez:h-11.5 ez:cursor-pointer ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:border-0 ez:px-6 ez:font-body ez:text-site-lead ez:font-medium ez:whitespace-nowrap ez:text-fg ez:no-underline",
   focusRing,
 );
 
-const sectionTitle = "ez:m-0 ez:text-site-section ez:text-fg";
-
 function Head({ title, aside, href }: { title: string; aside?: ReactNode; href?: string }) {
   return (
     <div className="ez:flex ez:items-center ez:justify-between ez:gap-3">
       <div className="ez:flex ez:min-w-0 ez:items-center ez:gap-4">
-        <h2 data-el="title" data-script={scriptOf(title)} className={sectionTitle}>{title}</h2>
+        <SectionTitle className="ez:text-fg">{title}</SectionTitle>
         {aside}
       </div>
       {href && (
@@ -59,24 +56,24 @@ function Head({ title, aside, href }: { title: string; aside?: ReactNode; href?:
 
 export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
   return (
-    <header data-slot="site-header" data-variant="showroom" className="ez:bg-transparent">
-      <FoldRow fit={`${name}|${nav.map((n) => n.label).join("|")}`} className="ez:group ez:mx-auto ez:grid ez:min-h-16 ez:max-w-wrap ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-6 ez:px-page ez:lg:min-h-19 ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ez:lg:data-fold:grid-cols-[minmax(0,1fr)_auto] ez:lg:data-fold:gap-y-0 ez:lg:data-fold:py-2">
-        <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:max-w-full ez:justify-self-start ez:text-site-heading ez:text-fg ez:no-underline", focusRing)}>
-          <SiteLogo name={name} src={logoUrl} />
-        </NextLink>
-        <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:justify-center ez:gap-x-6.5 ez:overflow-hidden ez:whitespace-nowrap ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:col-span-full ez:group-data-fold:flex-wrap ez:group-data-fold:justify-start ez:group-data-fold:py-2">
-          <StayNavLinks items={nav} className={cn("ez:text-site-lead ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)} currentClassName="ez:font-medium ez:text-fg" />
-        </nav>
-        <div className="ez:flex ez:items-center ez:justify-self-end ez:gap-1">
-          <NextLink href={links.account.href} aria-label={links.account.label} className={iconLink}>
+    <HeaderFrame
+      name={name}
+      logoUrl={logoUrl}
+      variant="showroom"
+      fit={`${name}|${nav.map((n) => n.label).join("|")}`}
+      navClassName="ez:gap-x-6.5"
+      nav={<StayNavLinks items={nav} className={cn("ez:text-site-lead ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)} currentClassName="ez:font-medium ez:text-fg" />}
+      actions={
+        <>
+          <IconButtonLink href={links.account.href} aria-label={links.account.label} tone="fg">
             <Icon name="user" />
-          </NextLink>
+          </IconButtonLink>
           <NextLink data-twin="bar" href={links.book.href} className={cn(action, "ez:ml-2.5 ez:h-10 ez:bg-surface-alt ez:px-5")}>
             {links.book.label}
           </NextLink>
-        </div>
-      </FoldRow>
-    </header>
+        </>
+      }
+    />
   );
 }
 
@@ -446,7 +443,7 @@ export function AddOns({ data }: SectionProps<"add_ons">) {
     <section data-slot="add-ons" id="add-ons" data-blank={empty ? "" : undefined} className="ez:grid ez:grid-cols-1 ez:gap-3 ez:text-fg ez:md:grid-cols-2 ez:md:gap-4">
       <Photo src={empty ? null : data.image} alt="" sizes="(max-width: 768px) 100vw, 640px" tone={1} className="ez:aspect-[4/3] ez:h-full ez:rounded-lg ez:md:aspect-auto ez:md:min-h-120" />
       <div data-el="box" className="ez:flex ez:min-w-0 ez:flex-col ez:rounded-lg ez:bg-surface-alt ez:p-5 ez:md:p-9">
-        <h2 data-el="title" className={cn(sectionTitle, "ez:px-1")}>{STAY_TITLE.addOns}</h2>
+        <SectionTitle className="ez:px-1 ez:text-fg">{STAY_TITLE.addOns}</SectionTitle>
         <ul className="ez:m-0 ez:mt-6 ez:grid ez:list-none ez:p-0 ez:px-1">
           {empty
             ? [0, 1, 2].map((i) => (
@@ -738,7 +735,7 @@ function AddOnTile({ items, photo }: { items: AddOnView[]; photo?: string | null
     <section data-slot="stay-add-ons" className="ez:grid ez:gap-3 ez:text-fg ez:md:col-span-2 ez:lg:relative ez:lg:flex ez:lg:min-h-120 ez:lg:items-end ez:lg:p-6">
       <Photo src={photo} alt="" sizes="(max-width: 1024px) 100vw, 1280px" tone={2} className="ez:aspect-[16/9] ez:rounded-md ez:lg:absolute ez:lg:inset-0 ez:lg:aspect-auto ez:lg:h-full" />
       <div className="ez:relative ez:grid ez:gap-site-title ez:rounded-md ez:bg-surface-alt ez:p-6 ez:md:p-7 ez:lg:w-110 ez:lg:bg-surface">
-        <h2 data-el="title" className="ez:m-0 ez:text-site-heading ez:text-fg">{STAY_TITLE.addOns}</h2>
+        <SectionTitle size="heading" className="ez:text-fg">{STAY_TITLE.addOns}</SectionTitle>
         <ul className="ez:m-0 ez:grid ez:list-none ez:gap-2 ez:p-0">
           {items.map((a, i) => (
             <li key={`${a.name}-${i}`} className="ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-4 ez:rounded-sm ez:bg-surface ez:px-4.5 ez:py-3 ez:lg:bg-surface-alt">
@@ -760,7 +757,7 @@ function Rates({ rooms, peak }: { rooms: Room[]; peak: boolean }) {
   const heads = [STAY_TITLE.weekday, STAY_TITLE.weekend, ...(peak ? [STAY_TITLE.peak, STAY_TITLE.peakWeekend] : []), STAY_TITLE.extra];
   return (
     <section id="rates" className="ez:mt-24 ez:grid ez:gap-site-title ez:text-fg">
-      <h2 data-el="title" className={sectionTitle}>{STAY_TITLE.rates}</h2>
+      <SectionTitle className="ez:text-fg">{STAY_TITLE.rates}</SectionTitle>
       <div className="ez:overflow-x-auto ez:rounded-lg ez:bg-surface-alt ez:px-3 ez:pb-2">
         <table className="ez:w-full ez:min-w-180 ez:border-separate ez:border-spacing-x-0 ez:border-spacing-y-1.5">
           <thead>

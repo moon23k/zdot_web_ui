@@ -1,10 +1,11 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { PhotoCard, PhotoCardBlank } from "../../blocks/photo-card";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { hasCoords, StoreMap } from "../../blocks/store-map";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
-import { focusRing, textLink } from "../../utils/styles";
+import { focusRing } from "../../utils/styles";
 import { Bar, Lines, Pic } from "../kit";
 import type { PlaceLink, TemplateSectionData } from "../template/data";
 import { LandingNavLinks } from "./nav";
@@ -12,14 +13,12 @@ import { businessLine } from "../quote/shared";
 import { caseHref, LANDING_LABEL, menuItems, paragraphs, telHref } from "./shared";
 import type { LandingFooterProps, LandingHeaderProps } from "./types";
 import { Won } from "../../components/price";
+import { SectionTitle } from "../../components/section-title";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
+import { Link } from "../../components/link";
 
 const rule = "ez:border-0 ez:border-solid ez:border-site-line";
-
-const heading = "ez:m-0 ez:font-display ez:text-site-section ez:text-fg";
-
-const link = cn(textLink, focusRing);
 
 export function OutLinks({ links, className }: { links: PlaceLink[]; className?: string }) {
   if (!links.length) return null;
@@ -27,9 +26,9 @@ export function OutLinks({ links, className }: { links: PlaceLink[]; className?:
     <ul className={cn("ez:m-0 ez:flex ez:list-none ez:flex-wrap ez:gap-x-6 ez:gap-y-2 ez:p-0", className)}>
       {links.map((l) => (
         <li key={l.key}>
-          <a href={l.href} target="_blank" rel="noopener noreferrer" className={link}>
+          <Link href={l.href} target="_blank" rel="noopener noreferrer" className="ez:text-fg ez:no-underline">
             {l.label}
-          </a>
+          </Link>
         </li>
       ))}
     </ul>
@@ -79,9 +78,9 @@ export function VisitActions({ data }: { data: Visit }) {
   return (
     <div className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2">
       {data.href && (
-        <a href={data.href} target="_blank" rel="noopener noreferrer" className={link}>
+        <Link href={data.href} target="_blank" rel="noopener noreferrer" className="ez:text-fg ez:no-underline">
           {LANDING_LABEL.directions}
-        </a>
+        </Link>
       )}
       <OutLinks links={links} />
     </div>
@@ -125,9 +124,9 @@ export function StandInFooter({ storeName, phone, hours, address, business, link
         {business.length > 0 && <p data-el="body" className="ez:m-0 ez:text-muted">{businessLine(business)}</p>}
         <nav aria-label={LANDING_LABEL.terms} className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2">
           {terms.map((t) => (
-            <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", t.strong && "ez:font-medium ez:text-fg", focusRing)}>
+            <Link key={t.href} variant="quiet" href={t.href} {...linkTarget(t)} className={t.strong ? "ez:font-medium ez:text-fg" : undefined}>
               {t.label}
-            </NextLink>
+            </Link>
           ))}
         </nav>
       </div>
@@ -156,7 +155,7 @@ export function IntroBlock({ data, title, id }: SectionProps<"intro"> & { title:
   return (
     <section data-slot="intro" id={id} data-blank={body.length ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg ez:lg:grid-cols-2 ez:lg:gap-gutter">
       <div className="ez:grid ez:content-start ez:gap-6">
-        <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
+        <SectionTitle className="ez:font-display ez:text-fg">{title}</SectionTitle>
         <div className="ez:grid ez:max-w-prose ez:gap-4">
           {body.length ? (
             body.map((p, i) => (
@@ -182,7 +181,7 @@ export function MenuBlock({ data, title, id }: SectionProps<"menu"> & { title: s
   const empty = !menuItems(groups).length;
   return (
     <section data-slot="menu" id={id} data-blank={empty ? "" : undefined} className="ez:grid ez:gap-8 ez:text-fg">
-      <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
+      <SectionTitle className="ez:font-display ez:text-fg">{title}</SectionTitle>
       {empty ? (
         <dl className={cn(rule, "ez:m-0 ez:border-t")}>
           {[0, 1, 2].map((i) => (
@@ -221,7 +220,7 @@ export function StoreBlock({ data, title, id }: SectionProps<"store_info"> & { t
   return (
     <section data-slot="store-info" id={id} data-blank={data.address ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg ez:lg:grid-cols-2 ez:lg:gap-gutter">
       <div className="ez:grid ez:content-start ez:gap-6">
-        <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
+        <SectionTitle className="ez:font-display ez:text-fg">{title}</SectionTitle>
         <InfoList rows={visitRows(data)} />
         {data.company && data.company.length > 0 && <InfoList rows={data.company} />}
         <VisitActions data={data} />
@@ -234,7 +233,7 @@ export function StoreBlock({ data, title, id }: SectionProps<"store_info"> & { t
 export function LocationBlock({ data, context, title, id }: SectionProps<"location"> & { title: string; id: string }) {
   return (
     <section data-slot="location" id={id} data-blank={data.address ? undefined : ""} className="ez:grid ez:gap-6 ez:text-fg">
-      <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
+      <SectionTitle className="ez:font-display ez:text-fg">{title}</SectionTitle>
       {data.address && hasCoords(data) && <StoreMap address={data.address} lat={data.lat} lng={data.lng} name={context.storeName} logo={context.logo} href={data.href} className="ez:rounded-md" />}
       <InfoList rows={visitRows(data)} />
       <VisitActions data={data} />
@@ -242,27 +241,21 @@ export function LocationBlock({ data, context, title, id }: SectionProps<"locati
   );
 }
 
-
 export function CasesBlock({ data, title, id }: SectionProps<"case_grid"> & { title: string; id: string }) {
   const cases = data.cases ?? [];
   return (
     <section data-slot="case-grid" id={id} data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-8 ez:text-fg">
-      <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
+      <SectionTitle className="ez:font-display ez:text-fg">{title}</SectionTitle>
       <ul className="ez:m-0 ez:grid ez:list-none ez:gap-x-gutter ez:gap-y-10 ez:p-0 ez:md:grid-cols-2 ez:lg:grid-cols-3">
         {cases.length
           ? cases.map((c) => (
               <li key={c.id}>
-                <NextLink href={caseHref(c.id)} className={cn("ez:grid ez:gap-3 ez:text-fg ez:no-underline", focusRing)}>
-                  <Pic src={c.image} ratio={1.5} />
-                  <span data-script={scriptOf(c.title)} className="ez:text-site-item">{c.title}</span>
-                  {c.category && <span data-script={scriptOf(c.category)} className="ez:text-site-note ez:text-muted">{c.category}</span>}
-                </NextLink>
+                <PhotoCard title={c.title} photo={<Pic src={c.image} ratio={1.5} />} href={caseHref(c.id)} meta={c.category} />
               </li>
             ))
           : [0, 1, 2].map((i) => (
-              <li key={i} className="ez:grid ez:gap-3">
-                <Pic ratio={1.5} />
-                <Bar size="long" />
+              <li key={i}>
+                <PhotoCardBlank photo={<Pic ratio={1.5} />} />
               </li>
             ))}
       </ul>

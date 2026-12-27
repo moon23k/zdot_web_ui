@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "../../utils/cn";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
-import { iconStroke } from "../../components/icon/icon";
+import { Icon } from "../../components/icon";
 
 export function CheckoutLayout({ title, main, aside }: { title?: string; main: ReactNode; aside: ReactNode }) {
   return (
@@ -44,18 +44,7 @@ export function CheckoutSection({
             {heading}
             <span className="ez:flex ez:items-center ez:gap-3">
               {action}
-              <svg
-                viewBox="0 0 16 16"
-                width="16"
-                height="16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={iconStroke(16, 16)}
-                aria-hidden="true"
-                className="ez:text-muted ez:transition-transform ez:group-open:rotate-180"
-              >
-                <path d="M4 6l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <Icon name="down" size="sm" className="ez:text-muted ez:transition-transform ez:group-open:rotate-180" />
             </span>
           </summary>
           <div className="ez:pt-6">{body}</div>

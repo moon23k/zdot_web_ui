@@ -22,6 +22,7 @@ import {
 } from "./shared";
 import type { PlaceFooterProps, PlaceHeaderProps } from "./types";
 import { Won } from "../../components/price";
+import { SectionTitle } from "../../components/section-title";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
 import { menuSplit, MenuPhotos, type MenuPhotoLook } from "../landing/menu-photos";
@@ -32,13 +33,8 @@ const bleed = "ez:mx-[calc(50%-50vw)]";
 
 const grid = "ez:grid ez:gap-y-10 ez:lg:grid-cols-12 ez:lg:gap-x-gutter";
 
-const display =
-  "ez:m-0 ez:font-display ez:text-site-name ez:font-medium ez:text-fg ez:lg:text-site-display-md";
-
 const title =
   "ez:m-0 ez:font-display ez:text-site-heading ez:font-medium ez:text-fg ez:lg:text-site-title";
-
-const quiet = cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 const out = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -48,9 +44,9 @@ function LinkList({ links }: { links: PlaceLink[] }) {
     <ul className="ez:m-0 ez:grid ez:list-none ez:content-start ez:gap-1 ez:p-0">
       {links.map((l) => (
         <li key={l.key}>
-          <a href={l.href} {...out} className={quiet}>
+          <Link href={l.href} {...out} variant="quiet">
             {l.label}
-          </a>
+          </Link>
         </li>
       ))}
     </ul>
@@ -322,7 +318,7 @@ export function Menu({ data }: SectionProps<"menu">) {
       data-blank={empty ? "" : undefined}
       className="ez:grid ez:gap-12 ez:text-fg ez:lg:gap-16"
     >
-      <h2 data-el="title" className={display}>{PLACE_TITLE.menu}</h2>
+      <SectionTitle size="display" className="ez:font-display ez:font-medium ez:text-fg">{PLACE_TITLE.menu}</SectionTitle>
       <MenuPhotos items={pictured} look={menuLook} />
       {shown.length > 0 && (
         <div className="ez:grid ez:gap-x-gutter ez:gap-y-16 ez:md:grid-cols-2 ez:lg:grid-cols-3">
@@ -364,7 +360,7 @@ export function Store({ data, context }: SectionProps<"store_info">) {
       data-blank={blank ? "" : undefined}
       className="ez:grid ez:gap-12 ez:text-fg"
     >
-      <h2 data-el="title" className={display}>{PLACE_TITLE.store}</h2>
+      <SectionTitle size="display" className="ez:font-display ez:font-medium ez:text-fg">{PLACE_TITLE.store}</SectionTitle>
       <article className={cn(rule, grid, "ez:max-md:gap-y-6 ez:border-y ez:py-8 ez:md:py-12")}>
         <div className="ez:min-w-0 ez:lg:col-span-6">
           <Pic src={data.image} ratio={1.5} tone={3} />
@@ -451,12 +447,13 @@ export function Footer({
           {(phone || contact.length > 0) && (
             <div className="ez:grid ez:content-start ez:gap-1 ez:text-muted ez:md:col-span-3 ez:md:col-start-10">
               {phone && (
-                <a
+                <Link
                   href={telHref(phone)}
-                  className={cn(quiet, "ez:justify-self-start")}
+                  variant="quiet"
+                  className="ez:justify-self-start"
                 >
                   {phone}
-                </a>
+                </Link>
               )}
               {contact.map((c) => (
                 <span key={c}>{c}</span>
@@ -476,14 +473,15 @@ export function Footer({
             className="ez:flex ez:flex-wrap ez:gap-x-4 ez:gap-y-1 ez:md:gap-x-6 ez:md:gap-y-2"
           >
             {terms.map((t) => (
-              <NextLink
+              <Link
                 key={t.href}
                 href={t.href}
                 {...linkTarget(t)}
-                className={cn(quiet, t.strong && "ez:font-medium ez:text-fg")}
+                variant="quiet"
+                className={t.strong ? "ez:font-medium ez:text-fg" : undefined}
               >
                 {t.label}
-              </NextLink>
+              </Link>
             ))}
           </nav>
         </div>

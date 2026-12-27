@@ -1,13 +1,16 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { FooterFrame } from "../../blocks/footer-frame";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Breadcrumbs } from "../../components/breadcrumbs";
-import { Button } from "../../components/button";
+import { Button, ButtonLink } from "../../components/button";
 import { ContactLinks } from "../../components/contact-links";
 import { Icon, type IconName } from "../../components/icon";
+import { IconButtonLink } from "../../components/icon-button";
 import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
+import { SectionTitle } from "../../components/section-title";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
@@ -30,22 +33,13 @@ import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 
-const heading = "ez:m-0 ez:font-body ez:text-site-heading ez:text-fg";
-
 const line = "ez:border-0 ez:border-solid ez:border-site-line";
 
 const tlink = "ez:inline-flex ez:self-start ez:border-0 ez:border-b ez:border-solid ez:border-site-edge ez:pb-1 ez:text-site-lead ez:text-muted";
 
-const moreLink = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-x-0.5 ez:text-site-note ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
-
 const navLink = cn("ez:flex ez:h-full ez:items-center ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 const navOn = "ez:font-medium ez:text-fg";
-
-const soft = cn(
-  "ez:inline-flex ez:items-center ez:justify-center ez:rounded-sm ez:border ez:border-solid ez:border-site-edge ez:bg-transparent ez:font-body ez:text-site-body ez:font-medium ez:text-fg ez:no-underline ez:hover:border-muted",
-  focusRing,
-);
 
 const cols4 = "ez:grid ez:grid-cols-2 ez:gap-x-4 ez:gap-y-10 ez:md:grid-cols-3 ez:md:gap-x-5 ez:lg:grid-cols-4";
 const colsFew = "ez:grid ez:gap-x-4 ez:gap-y-10 ez:md:gap-x-5";
@@ -66,16 +60,12 @@ export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
           <SiteLogo name={name} src={logoUrl} />
         </NextLink>
         <div className="ez:flex ez:items-center ez:justify-end ez:gap-2 ez:lg:gap-3">
-          <NextLink
-            href={links.account.href}
-            aria-label={links.account.label}
-            className={cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}
-          >
+          <IconButtonLink href={links.account.href} aria-label={links.account.label} className="ez:text-site-body">
             <Icon name="user" size="lg" />
-          </NextLink>
-          <NextLink data-twin="bar" href={links.book.href} className={cn(soft, "ez:h-10 ez:px-5")}>
+          </IconButtonLink>
+          <ButtonLink data-twin="bar" href={links.book.href} variant="outline" size="sm">
             {links.book.label}
-          </NextLink>
+          </ButtonLink>
         </div>
       </div>
       <div className={cn(line, "ez:border-y ez:max-lg:hidden")}>
@@ -107,9 +97,12 @@ function FooterColumn({ title, items, className }: { title: string; items: Foote
 
 export function Footer({ storeName, phone, hours, legal, stay, guide, account, terms }: StayFooterProps) {
   return (
-    <footer data-slot="site-footer" data-variant="catalog" className={cn(line, "ez:border-t ez:text-fg")}>
-      <div className={cn(wrap, "ez:grid ez:grid-cols-2 ez:gap-x-8 ez:pt-12 ez:md:gap-y-10 ez:md:pb-10 ez:md:grid-cols-4 ez:lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]")}>
-        <div className="ez:col-span-2 ez:flex ez:flex-col ez:max-md:pb-4 ez:md:col-span-4 ez:lg:col-span-1">
+    <FooterFrame
+      name={storeName}
+      legal={legal}
+      variant="catalog"
+      lead={
+        <>
           <span className="ez:mb-3 ez:text-site-note ez:font-normal ez:text-fg">{STAY_TITLE.center}</span>
           {phone && (
             <a href={`tel:${phone}`} className={cn("ez:mb-2 ez:self-start ez:text-site-rank ez:font-normal ez:text-fg ez:no-underline", focusRing)}>
@@ -117,26 +110,20 @@ export function Footer({ storeName, phone, hours, legal, stay, guide, account, t
             </a>
           )}
           {hours && <span data-script={scriptOf(hours)} className="ez:text-site-note ez:text-muted">{hours}</span>}
-        </div>
-        <FootFold title={STAY_TITLE.bookingGuide}>
-          <FooterColumn title={STAY_TITLE.bookingGuide} items={stay} />
-        </FootFold>
-        <FootFold title={STAY_TITLE.account}>
-          <FooterColumn title={STAY_TITLE.account} items={account} />
-        </FootFold>
-        <FootFold title={STAY_TITLE.support}>
-          <FooterColumn title={STAY_TITLE.support} items={guide} />
-        </FootFold>
-        {terms.length > 0 && <FooterColumn title={STAY_TITLE.terms} items={terms} className={cn(line, "ez:max-md:col-span-full ez:max-md:flex-row ez:max-md:flex-wrap ez:max-md:gap-x-4 ez:max-md:gap-y-1 ez:max-md:border-t ez:max-md:py-3")} />}
-      </div>
-      <div className={wrap}>
-        <div className={cn(line, "ez:grid ez:gap-x-8 ez:gap-y-site-text ez:border-t ez:pt-4 ez:pb-10 ez:md:pt-8 ez:lg:grid-cols-[1.6fr_4fr]")}>
-          <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg ez:lg:row-span-2">{storeName}</p>
-          <p data-el="body" data-script={scriptOf(legal)} className="ez:m-0 ez:text-site-small ez:text-muted">{legal}</p>
-          <p data-el="body" className="ez:m-0 ez:text-site-small ez:text-muted">© {storeName}. All rights reserved.</p>
-        </div>
-      </div>
-    </footer>
+        </>
+      }
+    >
+      <FootFold title={STAY_TITLE.bookingGuide}>
+        <FooterColumn title={STAY_TITLE.bookingGuide} items={stay} />
+      </FootFold>
+      <FootFold title={STAY_TITLE.account}>
+        <FooterColumn title={STAY_TITLE.account} items={account} />
+      </FootFold>
+      <FootFold title={STAY_TITLE.support}>
+        <FooterColumn title={STAY_TITLE.support} items={guide} />
+      </FootFold>
+      {terms.length > 0 && <FooterColumn title={STAY_TITLE.terms} items={terms} className={cn(line, "ez:max-md:col-span-full ez:max-md:flex-row ez:max-md:flex-wrap ez:max-md:gap-x-4 ez:max-md:gap-y-1 ez:max-md:border-t ez:max-md:py-3")} />}
+    </FooterFrame>
   );
 }
 
@@ -144,7 +131,7 @@ function Head({ title, href, aside }: { title: string; href?: string; aside?: Re
   return (
     <div className="ez:mb-6 ez:flex ez:items-center ez:justify-between ez:gap-3">
       <div className="ez:flex ez:min-w-0 ez:flex-wrap ez:items-baseline ez:gap-x-3.5 ez:gap-y-1">
-        <h2 data-el="title" data-script={scriptOf(title)} className={heading}>{title}</h2>
+        <SectionTitle size="heading" className="ez:font-body ez:text-fg">{title}</SectionTitle>
         {aside}
       </div>
       {href && (
@@ -697,17 +684,16 @@ function RoomRow({ room, search, tone }: { room: Room; search: StaySearch; tone:
             {v.sample && <span>{STAY_TITLE.sample}</span>}
           </p>
         )}
-        <h2 data-el="title" data-script={scriptOf(v.name)} className={cn("ez:m-0 ez:mb-site-text ez:font-body ez:text-site-heading", full ? "ez:text-muted" : "ez:text-fg")}>{v.name}</h2>
+        <SectionTitle size="heading" className={cn("ez:mb-site-text ez:font-body", full ? "ez:text-muted" : "ez:text-fg")}>{v.name}</SectionTitle>
         {stayTimes && (
           <p data-el="body" className="ez:m-0 ez:flex ez:items-center ez:gap-2 ez:text-site-body ez:text-muted">
             <Icon name="clock" size="sm" />
             {stayTimes}
           </p>
         )}
-        <NextLink href={v.href} className={cn(moreLink, "ez:mt-4 ez:md:mt-auto ez:md:pt-4")}>
+        <MoreLink href={v.href} className="ez:mt-4 ez:self-start ez:md:mt-auto ez:md:pt-4">
           {STAY_TITLE.view}
-          <Icon name="next" size="sm" />
-        </NextLink>
+        </MoreLink>
       </div>
       <div className={cn(line, "ez:flex ez:min-w-0 ez:flex-col ez:border-t ez:pt-5 ez:md:col-span-2 ez:lg:col-span-1 ez:lg:border-t-0 ez:lg:border-l ez:lg:pt-0 ez:lg:pl-10")}>
         {v.rates && (
@@ -736,9 +722,9 @@ function RoomRow({ room, search, tone }: { room: Room; search: StaySearch; tone:
           {note && <p data-el="body" data-script={scriptOf(note)} className="ez:m-0 ez:text-site-small ez:text-muted">{note}</p>}
         </div>
         {v.book && (
-          <NextLink href={v.book} className={cn(soft, "ez:mt-6 ez:h-12 ez:w-full ez:lg:mt-auto")}>
+          <ButtonLink href={v.book} variant="outline" block className="ez:mt-6 ez:lg:mt-auto">
             {STAY_TITLE.book}
-          </NextLink>
+          </ButtonLink>
         )}
       </div>
     </article>

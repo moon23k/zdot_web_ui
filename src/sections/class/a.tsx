@@ -7,12 +7,14 @@ import { Breadcrumbs } from "../../components/breadcrumbs";
 import { ContactLinks } from "../../components/contact-links";
 import { EmptyState } from "../../components/empty-state";
 import { Icon } from "../../components/icon";
+import { IconButtonLink } from "../../components/icon-button";
+import { Link } from "../../components/link";
 import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
-import { focusRing, textLink } from "../../utils/styles";
+import { focusRing } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
 import { contactItems } from "../landing/shared";
 import { lastOdd, linkTarget, ROW_ITEM } from "../shop/shared";
@@ -28,8 +30,6 @@ import { scriptOf } from "../../utils/writing";
 const bleed = "ez:mx-[calc(50%-50vw)]";
 
 const line = "ez:border-0 ez:border-solid ez:border-site-line";
-
-const link = cn(textLink, "ez:font-normal ez:text-site-body");
 
 const body = "ez:mt-site-title";
 
@@ -132,9 +132,9 @@ function SessionRow({ s }: { s: Session }) {
         <span className="ez:text-right"><Won value={v.price} /></span>
         <span className="ez:text-right">
           {!v.full && (
-            <NextLink href={v.href} aria-label={`${v.name} ${v.date} ${v.time} ${CLASS_TITLE.book}`} className={cn(link, focusRing)}>
+            <Link variant="quiet" href={v.href} aria-label={`${v.name} ${v.date} ${v.time} ${CLASS_TITLE.book}`} className="ez:text-site-body ez:text-fg">
               {CLASS_TITLE.book}
-            </NextLink>
+            </Link>
           )}
         </span>
       </span>
@@ -196,12 +196,12 @@ export function Header({ name, logoUrl, nav, links, menu }: ClassHeaderProps) {
             <SiteLogo name={name} src={logoUrl} />
           </NextLink>
           <div className="ez:flex ez:items-center ez:justify-end ez:gap-1 ez:whitespace-nowrap">
-            <NextLink href={links.orders.href} aria-label={links.orders.label} className={cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-fg ez:no-underline", focusRing)}>
+            <IconButtonLink tone="fg" href={links.orders.href} aria-label={links.orders.label}>
               <Icon name="calendar" size="lg" />
-            </NextLink>
-            <NextLink href={links.account.href} aria-label={links.account.label} className={cn("ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-fg ez:no-underline", focusRing)}>
+            </IconButtonLink>
+            <IconButtonLink tone="fg" href={links.account.href} aria-label={links.account.label}>
               <Icon name="user" size="lg" />
-            </NextLink>
+            </IconButtonLink>
           </div>
         </FoldRow>
       </div>
@@ -310,9 +310,9 @@ export function Schedule({ data }: SectionProps<"class_schedule">) {
       </div>
       {sessions.length > 0 && (
         <div className="ez:mt-12 ez:flex ez:justify-center ez:lg:mt-16">
-          <NextLink href={SCHEDULE_HREF} className={cn(link, focusRing)}>
+          <Link variant="quiet" href={SCHEDULE_HREF} className="ez:text-site-body ez:text-fg">
             {CLASS_TITLE.scheduleAll}
-          </NextLink>
+          </Link>
         </div>
       )}
     </section>
@@ -526,9 +526,9 @@ export function List({ view, title, count, crumbs, tabs, sorts, classes, session
         )}
       </div>
       <div className="ez:mt-12 ez:flex ez:justify-center ez:lg:mt-16">
-        <NextLink href={schedule ? links.classes : links.schedule} className={cn(link, focusRing)}>
+        <Link variant="quiet" href={schedule ? links.classes : links.schedule} className="ez:text-site-body ez:text-fg">
           {schedule ? CLASS_TITLE.all : CLASS_TITLE.scheduleAll}
-        </NextLink>
+        </Link>
       </div>
     </div>
   );

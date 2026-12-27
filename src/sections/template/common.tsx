@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ReviewCard } from "../../blocks/review-card";
 import { hasCoords, StoreMap } from "../../blocks/store-map";
 import { ButtonLink } from "../../components/button";
+import { SectionTitle } from "../../components/section-title";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { countSup, numeral } from "../../utils/styles";
@@ -37,10 +38,10 @@ function GalleryReviews({
 }) {
   return (
     <section data-slot={slot} data-variant="gallery" id="reviews" data-blank={items.length ? undefined : ""} className="ez:grid ez:gap-2 ez:text-fg">
-      <h2 data-el="title" className="ez:m-0 ez:text-site-section">
+      <SectionTitle>
         {title}
         {count ? <span className={countSup}>{count}</span> : null}
-      </h2>
+      </SectionTitle>
       <div className="ez:grid ez:gap-x-12 ez:md:grid-cols-3">
         {(items.length ? items.slice(0, 3) : [null, null, null]).map((r, i) => {
           const product = r?.product ? products.find((p) => p.id === r.product) : undefined;
@@ -97,7 +98,7 @@ export function ProcessSteps({ data }: SectionProps<"process_steps">) {
   const steps = data.steps ?? [];
   return (
     <section data-slot="process-steps" data-variant="gallery" id="process" data-blank={steps.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
-      <h2 data-el="title" className="ez:m-0 ez:text-site-section">진행 과정</h2>
+      <SectionTitle>진행 과정</SectionTitle>
       <ol className="ez:m-0 ez:grid ez:list-none ez:gap-8 ez:p-0 ez:md:auto-cols-fr ez:md:grid-flow-col ez:md:gap-6">
         {(steps.length ? steps : ["", "", "", ""]).map((s, i) => (
           <li key={`${s}-${i}`} className="ez:grid ez:gap-5">

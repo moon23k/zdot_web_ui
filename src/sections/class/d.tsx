@@ -1,15 +1,17 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "../../components/breadcrumbs";
-import { buttonVariants } from "../../components/button";
+import { ButtonLink } from "../../components/button";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { ContactLinks } from "../../components/contact-links";
 import { EmptyState } from "../../components/empty-state";
 import { Icon } from "../../components/icon";
+import { IconButtonLink } from "../../components/icon-button";
 import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
+import { SectionTitle } from "../../components/section-title";
 import { STAR_PATH } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
@@ -34,18 +36,9 @@ const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 
 const sectionTitle = "ez:m-0 ez:text-site-section ez:text-fg ez:lg:text-site-display-md";
 
-const button = "ez:inline-flex ez:shrink-0 ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:text-site-body ez:font-medium ez:whitespace-nowrap ez:no-underline";
+const primaryButton = "ez:fx-press ez:min-h-12 ez:shrink-0 ez:text-site-body ez:lg:min-h-13";
 
-const primaryButton = cn(buttonVariants(), "ez:fx-press ez:min-h-12 ez:shrink-0 ez:text-site-body ez:lg:min-h-13");
-
-const glassButton = cn("ez:fx-glass ez:h-12 ez:px-7 ez:text-fg ez:lg:h-13", button, focusRing);
-
-const headerButton = cn(buttonVariants(), "ez:fx-press ez:min-h-11 ez:shrink-0 ez:px-5 ez:text-site-body ez:max-lg:hidden");
-
-const moreLink = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-x-1.5 ez:text-site-body ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
-
-
-const iconLink = cn("ez:relative ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-fg ez:no-underline", focusRing);
+const headerButton = "ez:fx-press ez:min-h-11 ez:shrink-0 ez:px-5 ez:text-site-body ez:max-lg:hidden";
 
 const hair = "ez:border-0 ez:border-solid ez:border-hairline";
 
@@ -58,7 +51,7 @@ function when(v: SessionView): string {
 function Head({ title, aside }: { title: string; aside?: ReactNode }) {
   return (
     <div className="ez:mb-site-title ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-x-6 ez:gap-y-3">
-      <h2 data-el="title" data-script={scriptOf(title)} className={sectionTitle}>{title}</h2>
+      <SectionTitle size="display" className="ez:text-fg">{title}</SectionTitle>
       {aside}
     </div>
   );
@@ -66,10 +59,7 @@ function Head({ title, aside }: { title: string; aside?: ReactNode }) {
 
 function More({ href, label }: { href: string; label: string }) {
   return (
-    <NextLink href={href} className={moreLink}>
-      {label}
-      <Icon name="right" size="sm" />
-    </NextLink>
+    <MoreLink href={href}>{label}</MoreLink>
   );
 }
 
@@ -89,18 +79,18 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
             />
           </nav>
           <div className="ez:flex ez:items-center ez:justify-self-end ez:gap-x-0.5 ez:lg:gap-1">
-            <NextLink href={links.search} aria-label={CLASS_TITLE.search} className={iconLink}>
+            <IconButtonLink tone="fg" href={links.search} aria-label={CLASS_TITLE.search} className="ez:relative">
               <Icon name="search" />
-            </NextLink>
-            <NextLink href={links.orders.href} aria-label={links.orders.label} className={iconLink}>
+            </IconButtonLink>
+            <IconButtonLink tone="fg" href={links.orders.href} aria-label={links.orders.label} className="ez:relative">
               <Icon name="calendar" />
-            </NextLink>
-            <NextLink href={links.account.href} aria-label={links.account.label} className={iconLink}>
+            </IconButtonLink>
+            <IconButtonLink tone="fg" href={links.account.href} aria-label={links.account.label} className="ez:relative">
               <Icon name="user" />
-            </NextLink>
-            <NextLink href={SCHEDULE_HREF} className={cn(headerButton, "ez:lg:ml-4")}>
+            </IconButtonLink>
+            <ButtonLink href={SCHEDULE_HREF} className={cn(headerButton, "ez:lg:ml-4")}>
               {CLASS_TITLE.book}
-            </NextLink>
+            </ButtonLink>
           </div>
         </FoldRow>
       </div>
@@ -258,12 +248,12 @@ export function Hero({ data, context }: SectionProps<"hero">) {
             </span>
           ) : (
             <>
-              <NextLink href={CLASSES_HREF} className={primaryButton}>
+              <ButtonLink href={CLASSES_HREF} className={primaryButton}>
                 {CLASS_TITLE.view}
-              </NextLink>
-              <NextLink href={SCHEDULE_HREF} className={glassButton}>
+              </ButtonLink>
+              <ButtonLink variant="glass" href={SCHEDULE_HREF} className="ez:shrink-0">
                 {CLASS_TITLE.scheduleShort}
-              </NextLink>
+              </ButtonLink>
             </>
           )}
         </div>
@@ -524,10 +514,10 @@ export function List({ view, title, count, crumbs, tabs, sorts, classes, session
         )}
       </div>
       <div className="ez:mt-12 ez:flex ez:justify-center">
-        <NextLink href={schedule ? links.classes : links.schedule} className={glassButton}>
+        <ButtonLink variant="glass" href={schedule ? links.classes : links.schedule} className="ez:shrink-0">
           {schedule ? CLASS_TITLE.all : CLASS_TITLE.scheduleAll}
           <Icon name="right" size="sm" />
-        </NextLink>
+        </ButtonLink>
       </div>
     </div>
   );

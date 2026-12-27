@@ -1,8 +1,8 @@
-import NextLink from "next/link";
+import { PhotoCard, PhotoCardBlank } from "../../blocks/photo-card";
 import { homeHref } from "../../utils/home";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
-import { focusRing, swipe } from "../../utils/styles";
+import { swipe } from "../../utils/styles";
 import { Bar, Pic } from "../kit";
 import { visitRows } from "../landing/parts";
 import { caseHref, LANDING_LABEL, menuItems } from "../landing/shared";
@@ -79,21 +79,13 @@ export function Cases({ data }: SectionProps<"case_grid">) {
         {shown.map((c, i) => {
           if (!c)
             return (
-              <li key={i} className="ez:grid ez:min-w-0 ez:content-start">
-                <Pic ratio={4 / 3} tone={i} className={photoCard} />
-                <span className="ez:px-1.5 ez:pt-4 ez:text-site-item">
-                  <Bar size="long" />
-                </span>
+              <li key={i} className="ez:min-w-0">
+                <PhotoCardBlank inset photo={<Pic ratio={4 / 3} tone={i} className={photoCard} />} />
               </li>
             );
-          const line = caseLine(c);
           return (
             <li key={c.id} className="ez:min-w-0">
-              <NextLink href={caseHref(c.id)} className={cn("ez:group ez:grid ez:content-start ez:text-fg ez:no-underline", focusRing)}>
-                <Pic src={c.image} ratio={4 / 3} tone={i} className={photoCard} />
-                <span data-script={scriptOf(c.title)} className="ez:name-2 ez:px-1.5 ez:pt-4 ez:text-site-item ez:font-normal ez:group-hover:text-muted">{c.title}</span>
-                {line && <span data-script={scriptOf(line)} className="ez:px-1.5 ez:pt-1 ez:text-site-body ez:text-muted">{line}</span>}
-              </NextLink>
+              <PhotoCard title={c.title} photo={<Pic src={c.image} ratio={4 / 3} tone={i} className={photoCard} />} href={caseHref(c.id)} meta={caseLine(c)} hover="muted" inset />
             </li>
           );
         })}

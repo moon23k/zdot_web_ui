@@ -18,6 +18,7 @@ import { Link } from "../../components/link";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
+import { ButtonLink } from "../../components/button";
 
 const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 
@@ -31,23 +32,13 @@ const title = "ez:m-0 ez:font-display ez:text-site-heading ez:text-fg ez:lg:text
 
 const label = "ez:text-site-small ez:text-muted";
 
-const quiet = cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
-
 const out = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 function Box({ href, external, children }: { href: string; external?: boolean; children: ReactNode }) {
   return (
-    <a
-      href={href}
-      {...(external ? out : {})}
-      className={cn(
-        rule,
-        "ez:inline-flex ez:h-10 ez:shrink-0 ez:items-center ez:gap-3 ez:border ez:px-5 ez:text-site-small ez:text-fg ez:no-underline ez:hover:text-muted",
-        focusRing,
-      )}
-    >
+    <ButtonLink variant="outline" size="sm" href={href} {...(external ? out : {})}>
       {children}
-    </a>
+    </ButtonLink>
   );
 }
 
@@ -359,9 +350,9 @@ export function Footer({ storeName, phone, hours, address, legal, nav, links, te
                 <ul className="ez:m-0 ez:grid ez:list-none ez:gap-1 ez:p-0">
                   {links.map((l) => (
                     <li key={l.key}>
-                      <a href={l.href} {...out} className={quiet}>
+                      <Link href={l.href} {...out} variant="quiet">
                         {l.label}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -372,9 +363,9 @@ export function Footer({ storeName, phone, hours, address, legal, nav, links, te
           {(phone || contact.length > 0) && (
             <div className="ez:grid ez:content-start ez:gap-1 ez:text-muted ez:md:col-span-3 ez:md:col-start-10">
               {phone && (
-                <a href={telHref(phone)} className={cn(quiet, "ez:justify-self-start")}>
+                <Link href={telHref(phone)} variant="quiet" className="ez:justify-self-start">
                   {phone}
-                </a>
+                </Link>
               )}
               {contact.map((c) => (
                 <span key={c}>{c}</span>
@@ -386,9 +377,9 @@ export function Footer({ storeName, phone, hours, address, legal, nav, links, te
           <p data-el="body" className="ez:m-0 ez:max-w-225 ez:leading-relaxed">{legal}</p>
           <nav aria-label={CARE_TITLE.terms} className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2">
             {terms.map((t) => (
-              <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn(quiet, t.strong && "ez:font-medium ez:text-fg")}>
+              <Link key={t.href} href={t.href} {...linkTarget(t)} variant="quiet" className={t.strong ? "ez:font-medium ez:text-fg" : undefined}>
                 {t.label}
-              </NextLink>
+              </Link>
             ))}
           </nav>
         </div>

@@ -1,5 +1,7 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { Icon } from "../../components/icon";
+import { IconButton } from "../../components/icon-button";
 import { Photo } from "../../components/photo";
 import { Quantity } from "../../components/quantity";
 import type { CartLineData as Line } from "../../types";
@@ -10,7 +12,6 @@ import { Notice } from "../parts/notice";
 import { Status } from "../parts/status";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
-import { iconStroke } from "../../components/icon/icon";
 
 const MAX = 99;
 
@@ -59,16 +60,9 @@ export function CartLine({
           >
             {line.name}
           </NextLink>
-          <button
-            type="button"
-            onClick={onRemove}
-            aria-label={`${line.name} 삭제`}
-            className={cn("ez:-my-3 ez:-mr-3.5 ez:flex ez:size-11 ez:items-center ez:justify-center ez:border-0 ez:bg-transparent ez:p-0 ez:text-muted ez:cursor-pointer", focusRing)}
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={iconStroke(16)} strokeLinecap="round" aria-hidden="true">
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          </button>
+          <IconButton onClick={onRemove} aria-label={`${line.name} 삭제`} className="ez:-my-3 ez:-mr-3.5">
+            <Icon name="x" size="sm" />
+          </IconButton>
         </div>
         <div className="ez:mt-site-text ez:flex ez:items-baseline ez:justify-between ez:gap-2 ez:text-site-small ez:whitespace-nowrap">
           {!line.sellable ? (

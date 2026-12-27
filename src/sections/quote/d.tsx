@@ -19,20 +19,14 @@ import { average, CASES_HREF, caseView, includesOf, leadCase, QUOTE_HREF, QUOTE_
 import { OPTION_GRID, OptionCell, StarterForm, starterState } from "./starter";
 import type { QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types";
 import { Won } from "../../components/price";
+import { SectionTitle } from "../../components/section-title";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
 import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 
-const h2 = "ez:m-0 ez:text-site-section ez:text-fg ez:md:text-site-page";
-
 const hair = "ez:border-0 ez:border-solid ez:border-hairline";
-
-const glassLink = cn(
-  "ez:fx-glass ez:inline-flex ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:font-body ez:text-site-body ez:font-medium ez:whitespace-nowrap ez:text-fg ez:no-underline",
-  focusRing,
-);
 
 const big = "ez:fx-press ez:min-h-13 ez:px-7 ez:text-site-body";
 
@@ -54,7 +48,7 @@ function tel(phone: string) {
 function Head({ title, aside }: { title: string; aside?: ReactNode }) {
   return (
     <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-x-6 ez:gap-y-3">
-      <h2 data-el="title" data-script={scriptOf(title)} className={h2}>{title}</h2>
+      <SectionTitle size="display" className="ez:text-fg">{title}</SectionTitle>
       {aside}
     </div>
   );
@@ -82,7 +76,7 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
           </nav>
           <div className="ez:flex ez:items-center ez:justify-self-end ez:gap-3 ez:text-site-body ez:lg:gap-6">
             {phone && (
-              <a data-twin="bar" href={tel(phone)} className={cn("ez:inline-flex ez:h-10 ez:min-w-10 ez:items-center ez:justify-center ez:num ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
+              <a data-twin="bar" href={tel(phone)} className={cn("ez:inline-flex ez:h-11 ez:min-w-11 ez:items-center ez:justify-center ez:num ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)}>
                 <Icon name="phone" size="sm" className="ez:sm:hidden" />
                 <span className="ez:max-sm:sr-only">{phone}</span>
               </a>
@@ -166,9 +160,9 @@ export function Hero({ data, context }: SectionProps<"hero">) {
             <ButtonLink href={QUOTE_HREF} className={big}>
               {QUOTE_TITLE.request}
             </ButtonLink>
-            <NextLink href={CASES_HREF} className={cn(glassLink, "ez:min-h-13 ez:px-7")}>
+            <ButtonLink variant="glass" href={CASES_HREF} className="ez:min-h-13">
               {QUOTE_TITLE.cases}
-            </NextLink>
+            </ButtonLink>
           </div>
         )}
       </div>

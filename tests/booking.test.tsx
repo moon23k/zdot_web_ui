@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
-import { describe, expect, it } from "vitest";
-import { BookingFrame, CardPrice, CardTotal, OrderSummary, Quantity, stayCharges, won, type StayBreakdown } from "../src";
+import { describe, expect, it, vi } from "vitest";
+import { BookingFrame, BookingRows, CardPrice, CardTotal, OrderSummary, Quantity, stayCharges, won, type StayBreakdown } from "../src";
 
 function Harness() {
   const [qty, setQty] = useState(1);
@@ -98,5 +98,17 @@ describe("숙박 요금 내역", () => {
     render(<OrderSummary quote={quote} />);
     expect(screen.getByText("상품 금액").nextElementSibling).toHaveTextContent("20,000원");
     expect(screen.queryByText("현장 결제")).toBeNull();
+  });
+});
+
+describe("BookingRows", () => {
+  it("이름이 같은 줄도 경고 없이 모두 그린다", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(<BookingRows rows={[{ label: "추가 옵션", value: "조식" }, { label: "추가 옵션", value: "주차" }]} />);
+    expect(screen.getAllByRole("row")).toHaveLength(2);
+    expect(screen.getByText("조식")).toBeInTheDocument();
+    expect(screen.getByText("주차")).toBeInTheDocument();
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
   });
 });

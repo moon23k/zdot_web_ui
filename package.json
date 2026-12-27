@@ -19,6 +19,9 @@
     "./tokens.css": {
       "default": "./dist/tokens.css"
     },
+    "./tailwind.css": {
+      "default": "./dist/styles/tailwind.css"
+    },
     "./manifest.json": "./manifest.json"
   },
   "files": [
@@ -29,7 +32,7 @@
     "build": "npm run manifest && tsdown --out-dir .dist-next && OUT=.dist-next npm run build:css && OUT=.dist-next tsx scripts/check-dist.ts && node scripts/swap-dist.mjs",
     "typecheck": "tsc --noEmit",
     "manifest": "tsx scripts/build-manifest.ts",
-    "build:css": "tailwindcss -i src/styles/index.css -o ${OUT:-dist}/styles.css --minify && cat src/styles/system.css src/styles/semantic.css src/styles/console.css > ${OUT:-dist}/tokens.css",
+    "build:css": "tailwindcss -i src/styles/index.css -o ${OUT:-dist}/styles.css --minify && cat src/styles/system.css src/styles/semantic.css src/styles/console.css > ${OUT:-dist}/tokens.css && mkdir -p ${OUT:-dist}/styles && cp src/styles/*.css ${OUT:-dist}/styles",
     "dev": "npm run dev:css & tsdown --watch --no-clean",
     "dev:css": "tailwindcss -i src/styles/index.css -o dist/styles.css --watch=always",
     "test": "vitest run",

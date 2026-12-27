@@ -8,6 +8,7 @@ import { countSup, focusRing, numeral } from "../../utils/styles";
 import { Bar, BlankButton, BlankPrice, Pic, seatText } from "../kit";
 import type { ClassCard, Session, Tile } from "./data";
 import { Won } from "../../components/price";
+import { SectionTitle } from "../../components/section-title";
 import { scriptOf } from "../../utils/writing";
 
 export function SessionStatus({ session }: { session: Session }) {
@@ -47,10 +48,10 @@ export function SessionList({ sessions }: { sessions: Session[] }) {
 
 function Heading({ children, count }: { children: ReactNode; count?: number }) {
   return (
-    <h2 data-el="title" data-script={scriptOf(children)} className="ez:m-0 ez:text-site-section">
+    <SectionTitle data-script={scriptOf(children)}>
       {children}
       {count ? <span className={countSup}>{count}</span> : null}
-    </h2>
+    </SectionTitle>
   );
 }
 
@@ -148,7 +149,7 @@ export function ClassSchedule({ data, variant }: SectionProps<"class_schedule">)
   if (variant === "gallery") {
     return (
       <section data-slot="class-schedule" data-variant="gallery" id="schedule" data-blank={sessions.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
-        <h2 data-el="title" className="ez:m-0 ez:text-site-section">수업 일정</h2>
+        <SectionTitle>수업 일정</SectionTitle>
         <ul className="ez:m-0 ez:list-none ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:p-0">
           {(sessions.length ? sessions : [null, null, null]).map((s, i) => (
             <GalleryRow key={s?.id ?? i} s={s} i={i} />
@@ -208,10 +209,10 @@ export function ClassList({ data, variant }: SectionProps<"class_list">) {
   if (variant === "gallery") {
     return (
       <section data-slot="class-list" data-variant="gallery" id="classes" data-blank={classes.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
-        <h2 data-el="title" className="ez:m-0 ez:text-site-section">
+        <SectionTitle>
           클래스
           {classes.length > 0 && <span className={countSup}>{classes.length}</span>}
-        </h2>
+        </SectionTitle>
         <div className="ez:grid ez:gap-x-gutter ez:gap-y-10 ez:md:grid-cols-3 ez:lg:gap-y-12">
           {(classes.length ? classes : [null, null, null]).map((c, i) => {
             const body = (

@@ -5,13 +5,15 @@ import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Breadcrumbs } from "../../components/breadcrumbs";
 import { Icon } from "../../components/icon";
+import { IconButtonLink } from "../../components/icon-button";
+import { Link } from "../../components/link";
 import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import type { ProductSummary } from "../../types";
 import { cn } from "../../utils/cn";
-import { focusRing, textLink } from "../../utils/styles";
+import { focusRing } from "../../utils/styles";
 import { Bar, BlankPrice, BlankStars, Lines } from "../kit";
 import type { Tile } from "../template/data";
 import { ShopNavLinks } from "./nav";
@@ -22,10 +24,6 @@ import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 
 const bleed = "ez:mx-[calc(50%-50vw)]";
-
-const link = cn(textLink, "ez:font-normal ez:text-site-body");
-
-const iconLink = cn("ez:relative ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:text-fg ez:no-underline", focusRing);
 
 function Head({ title, href }: { title: string; href?: string }) {
   return (
@@ -168,16 +166,16 @@ export function Header({ name, logoUrl, cartCount, nav, links, menu }: ShopHeade
             <SiteLogo name={name} src={logoUrl} />
           </NextLink>
           <div className="ez:flex ez:items-center ez:justify-end">
-            <NextLink href={links.search} aria-label="검색" className={iconLink}>
+            <IconButtonLink tone="fg" href={links.search} aria-label="검색" className="ez:relative">
               <Icon name="search" size="lg" />
-            </NextLink>
-            <NextLink href={links.account.href} aria-label={links.account.label} className={iconLink}>
+            </IconButtonLink>
+            <IconButtonLink tone="fg" href={links.account.href} aria-label={links.account.label} className="ez:relative">
               <Icon name="user" size="lg" />
-            </NextLink>
-            <NextLink href={links.likes} aria-label="찜" className={iconLink}>
+            </IconButtonLink>
+            <IconButtonLink tone="fg" href={links.likes} aria-label="찜" className="ez:relative">
               <Icon name="heart" size="lg" />
-            </NextLink>
-            <NextLink href={links.cart} aria-label={cartCount ? `장바구니 ${cartCount}` : "장바구니"} className={cn(iconLink, "ez:w-auto ez:min-w-11 ez:gap-x-1.5")}>
+            </IconButtonLink>
+            <IconButtonLink tone="fg" href={links.cart} aria-label={cartCount ? `장바구니 ${cartCount}` : "장바구니"} className="ez:relative ez:w-auto ez:min-w-11 ez:gap-x-1.5">
               <span className="ez:relative ez:inline-flex">
                 <Icon name="bag" size="lg" />
                 {cartCount ? <span aria-hidden="true" className="ez:absolute ez:-top-0.5 ez:-right-0.5 ez:size-1.75 ez:rounded-full ez:bg-primary" /> : null}
@@ -187,7 +185,7 @@ export function Header({ name, logoUrl, cartCount, nav, links, menu }: ShopHeade
                   {cartCount}
                 </span>
               ) : null}
-            </NextLink>
+            </IconButtonLink>
           </div>
         </div>
       </div>
@@ -294,9 +292,9 @@ export function Story({ data, context }: SectionProps<"testimonial">) {
           </div>
         )}
         {product && (
-          <NextLink data-script={scriptOf(product.name)} href={`/products/${product.id}`} className={cn(link, focusRing, "ez:mt-2")}>
+          <Link variant="quiet" data-script={scriptOf(product.name)} href={`/products/${product.id}`} className="ez:mt-2 ez:text-site-body ez:text-fg">
             {product.name}
-          </NextLink>
+          </Link>
         )}
       </div>
     </section>
@@ -476,9 +474,9 @@ export function List({ title, count, crumbs, tabs, sorts, products, more, search
       </div>
       {more && (
         <div className="ez:mt-12 ez:flex ez:justify-center ez:lg:mt-16">
-          <NextLink href={more} className={cn(link, focusRing)}>
+          <Link variant="quiet" href={more} className="ez:text-site-body ez:text-fg">
             더 보기
-          </NextLink>
+          </Link>
         </div>
       )}
     </div>

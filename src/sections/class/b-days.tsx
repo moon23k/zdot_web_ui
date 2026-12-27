@@ -1,10 +1,10 @@
 "use client";
 
-import NextLink from "next/link";
 import { useId } from "react";
+import { ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
+import { IconButton } from "../../components/icon-button";
 import { cn } from "../../utils/cn";
-import { focusRing } from "../../utils/styles";
 import type { Session } from "../template/data";
 import { useScheduleDays } from "./days";
 import { CLASS_TITLE, sessionView } from "./shared";
@@ -15,11 +15,6 @@ import { scriptOf } from "../../utils/writing";
 const WEEK = "일월화수목금토";
 
 const insetRing = "ez:outline-none ez:focus-visible:outline-2 ez:focus-visible:-outline-offset-2 ez:focus-visible:outline-primary";
-
-const soft = cn(
-  "ez:inline-flex ez:h-10 ez:items-center ez:justify-center ez:rounded-sm ez:border ez:border-solid ez:border-site-edge ez:bg-transparent ez:px-4 ez:font-body ez:text-site-note ez:font-medium ez:whitespace-nowrap ez:text-fg ez:no-underline ez:hover:border-muted",
-  focusRing,
-);
 
 const price = "ez:text-site-figure ez:font-normal ez:text-fg";
 
@@ -69,9 +64,9 @@ function Row({ session }: { session: Session }) {
       {v.full ? (
         <span aria-hidden="true" />
       ) : (
-        <NextLink href={v.href} aria-label={`${v.name} ${v.time} ${CLASS_TITLE.book}`} className={cn(soft, "ez:lg:w-full")}>
+        <ButtonLink href={v.href} variant="outline" size="sm" aria-label={`${v.name} ${v.time} ${CLASS_TITLE.book}`} className="ez:lg:w-full">
           {CLASS_TITLE.book}
-        </NextLink>
+        </ButtonLink>
       )}
     </li>
   );
@@ -94,11 +89,6 @@ export function SessionGroups({ sessions, id }: { sessions: Session[]; id?: stri
   );
 }
 
-const navButton = cn(
-  "ez:flex ez:items-center ez:justify-center ez:border-0 ez:bg-transparent ez:p-0 ez:text-muted ez:cursor-pointer ez:hover:text-fg ez:disabled:cursor-default ez:disabled:text-off-ink",
-  insetRing,
-);
-
 export function DayStrip({ sessions }: { sessions: Session[] }) {
   const { days, selected, groups, select, canPrev, canNext, prev, next } = useScheduleDays(sessions, { span: 7, follow: 2 });
   const id = useId();
@@ -106,9 +96,9 @@ export function DayStrip({ sessions }: { sessions: Session[] }) {
   return (
     <div className="ez:grid">
       <div className="ez:grid ez:grid-cols-[2.5rem_minmax(0,1fr)_2.5rem] ez:overflow-hidden ez:rounded-md ez:border ez:border-solid ez:border-site-line">
-        <button type="button" onClick={prev} disabled={!canPrev} aria-label="이전 주" className={navButton}>
+        <IconButton onClick={prev} disabled={!canPrev} aria-label="이전 주" className="ez:h-auto ez:w-full ez:focus-visible:-outline-offset-2">
           <Icon name="back" size="sm" />
-        </button>
+        </IconButton>
         <div role="group" aria-label="날짜" className="ez:grid ez:grid-cols-7 ez:border-0 ez:border-x ez:border-solid ez:border-site-line">
           {days.map((d, i) => {
             const on = d.ymd === selected;
@@ -145,9 +135,9 @@ export function DayStrip({ sessions }: { sessions: Session[] }) {
             );
           })}
         </div>
-        <button type="button" onClick={next} disabled={!canNext} aria-label="다음 주" className={navButton}>
+        <IconButton onClick={next} disabled={!canNext} aria-label="다음 주" className="ez:h-auto ez:w-full ez:focus-visible:-outline-offset-2">
           <Icon name="next" size="sm" />
-        </button>
+        </IconButton>
       </div>
       <SessionGroups sessions={shown} id={id} />
     </div>

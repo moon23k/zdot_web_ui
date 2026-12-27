@@ -1,4 +1,5 @@
 import NextLink from "next/link";
+import { PhotoCard } from "../../blocks/photo-card";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import type { ReactNode } from "react";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
@@ -6,6 +7,7 @@ import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { MoreLink } from "../../components/more-link";
+import { SectionTitle } from "../../components/section-title";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import type { ProductSummary } from "../../types";
@@ -28,8 +30,6 @@ const soft =
   "ez:inline-flex ez:items-center ez:justify-center ez:gap-2 ez:rounded-button ez:border ez:border-solid ez:border-site-edge ez:font-medium ez:text-fg ez:no-underline ez:cursor-pointer";
 
 const wide = "ez:min-h-13.5 ez:w-full ez:px-5 ez:text-site-item ez:font-medium";
-
-const h2 = "ez:m-0 ez:text-site-section ez:text-fg ez:md:text-site-figure-lg";
 
 const MD_COLS: Record<number, string> = {
   1: "ez:md:grid-cols-1",
@@ -57,7 +57,7 @@ function Head({ title, aside, more }: { title: string; aside?: ReactNode; more?:
   return (
     <div className="ez:flex ez:flex-wrap ez:items-center ez:justify-between ez:gap-4">
       <div className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-5 ez:gap-y-2">
-        <h2 data-el="title" data-script={scriptOf(title)} className={h2}>{title}</h2>
+        <SectionTitle size="display" className="ez:text-fg">{title}</SectionTitle>
         {aside}
       </div>
       {more && (
@@ -308,7 +308,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
         </figure>
       </div>
       <div className={cn(rule, "ez:self-start ez:rounded-lg ez:border ez:bg-surface ez:px-5 ez:pt-6 ez:pb-6 ez:sm:px-7.5")}>
-        <h2 data-el="title" className="ez:m-0 ez:mb-site-title ez:text-site-heading ez:text-fg">{QUOTE_TITLE.request}</h2>
+        <SectionTitle size="heading" className="ez:mb-site-title ez:text-fg">{QUOTE_TITLE.request}</SectionTitle>
         <StarterBody data={blank ? {} : (data.request ?? {})} contact={!blank} />
       </div>
     </section>
@@ -457,13 +457,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
 
 function CaseTile({ c }: { c: Case }) {
   const view = caseView(c);
-  return (
-    <NextLink data-slot="case-item" href={view.href} className={cn("ez:grid ez:min-w-0 ez:content-start ez:text-fg ez:no-underline", focusRing)}>
-      <Pic src={view.image} alt="" ratio={4 / 3} />
-      <span data-script={scriptOf(view.title)} className="ez:name-2 ez:mt-4 ez:text-site-item ez:font-normal ez:text-fg">{view.title}</span>
-      {view.line && <span data-script={scriptOf(view.line)} className="ez:mt-1 ez:text-site-body ez:text-muted">{view.line}</span>}
-    </NextLink>
-  );
+  return <PhotoCard slot="case-item" title={view.title} href={view.href} photo={<Pic src={view.image} alt="" ratio={4 / 3} />} meta={view.line} />;
 }
 
 function BlankTile() {
@@ -730,17 +724,15 @@ export function Footer({ storeName, phone, hours, business, nav, guide, account,
 function ListItem({ c }: { c: Case }) {
   const view = caseView(c);
   return (
-    <NextLink data-slot="case-item" href={view.href} className={cn("ez:grid ez:min-w-0 ez:content-start ez:text-fg ez:no-underline", focusRing)}>
-      <Pic src={view.image} alt="" ratio={4 / 3} />
-      <span data-script={scriptOf(view.title)} className="ez:name-2 ez:mt-4 ez:text-site-item ez:font-normal ez:text-fg">{view.title}</span>
-      {view.line && <span data-script={scriptOf(view.line)} className="ez:name-2 ez:mt-1 ez:text-site-body ez:text-muted">{view.line}</span>}
-      {view.scope && (
-        <span className={cn(rule, "ez:mt-3 ez:flex ez:flex-wrap ez:gap-x-2.5 ez:border-t ez:pt-3 ez:text-site-note")}>
-          <span className="ez:shrink-0 ez:text-muted">{QUOTE_TITLE.scope}</span>
-          <span className="ez:min-w-0 ez:break-keep ez:text-fg">{view.scope}</span>
-        </span>
-      )}
-    </NextLink>
+    <PhotoCard
+      slot="case-item"
+      title={view.title}
+      href={view.href}
+      photo={<Pic src={view.image} alt="" ratio={4 / 3} />}
+      meta={view.line}
+      metaLines={2}
+      row={view.scope ? { label: QUOTE_TITLE.scope, value: view.scope } : null}
+    />
   );
 }
 

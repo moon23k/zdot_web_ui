@@ -1,6 +1,6 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
-import { buttonVariants } from "../../components/button";
+import { ButtonLink } from "../../components/button";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Icon } from "../../components/icon";
@@ -20,8 +20,10 @@ import { businessLine } from "../quote/shared";
 import { CARE_ID, CARE_TITLE } from "./shared";
 import type { CareFooterProps, CareHeaderProps } from "./types";
 import { Won } from "../../components/price";
+import { SectionTitle } from "../../components/section-title";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
+import { Link } from "../../components/link";
 
 const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 
@@ -29,19 +31,7 @@ const edge = "ez:border-0 ez:border-solid ez:border-site-edge";
 
 const grid = "ez:grid ez:text-fg ez:lg:grid-cols-12 ez:lg:gap-x-gutter";
 
-const h2 = "ez:m-0 ez:font-display ez:text-site-heading ez:text-fg";
-
-const head = "ez:lg:col-span-2 ez:lg:col-start-1";
-
 const body = "ez:min-w-0 ez:lg:col-span-9 ez:lg:col-start-3";
-
-const button = cn(
-  edge,
-  "ez:inline-flex ez:h-10 ez:items-center ez:justify-center ez:rounded-button ez:border ez:px-5 ez:text-site-small ez:font-medium ez:whitespace-nowrap ez:text-fg ez:no-underline ez:hover:bg-surface-alt",
-  focusRing,
-);
-
-const solid = cn(buttonVariants({ size: "sm" }), "ez:min-h-10 ez:px-5");
 
 const quiet = cn("ez:text-fg ez:no-underline ez:hover:underline ez:underline-offset-4", focusRing);
 
@@ -57,14 +47,14 @@ function Actions({ phone, links, className }: { phone: string | null; links: Pla
   return (
     <div data-twin="bar" className={cn("ez:flex ez:flex-wrap ez:items-center ez:gap-2", className)}>
       {phone && (
-        <a href={telHref(phone)} className={booking ? button : solid}>
+        <ButtonLink variant={booking ? "outline" : "primary"} size="sm" href={telHref(phone)}>
           {CARE_TITLE.call}
-        </a>
+        </ButtonLink>
       )}
       {booking && (
-        <a href={booking.href} target="_blank" rel="noopener noreferrer" className={solid}>
+        <ButtonLink size="sm" href={booking.href} target="_blank" rel="noopener noreferrer">
           {CARE_TITLE.book}
-        </a>
+        </ButtonLink>
       )}
     </div>
   );
@@ -88,7 +78,6 @@ export function Header({ name, logoUrl, phone, nav, links }: CareHeaderProps) {
 
 export function Footer({ storeName, phone, hours, address, legal, business, nav, links, terms }: CareFooterProps) {
   const line = business.length ? businessLine(business) : legal;
-  const muted = cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
   return (
     <footer data-slot="site-footer" data-variant="showroom" className="ez:text-site-small ez:text-muted">
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-16 ez:pb-12">
@@ -105,18 +94,18 @@ export function Footer({ storeName, phone, hours, address, legal, business, nav,
             <div className="ez:grid ez:min-w-0 ez:content-start ez:justify-items-start ez:gap-2 ez:leading-relaxed ez:lg:col-span-3 ez:lg:col-start-7">
               {address && <span className="ez:break-words">{address}</span>}
               {phone && (
-                <a href={telHref(phone)} className={muted}>
+                <Link href={telHref(phone)} variant="quiet">
                   {phone}
-                </a>
+                </Link>
               )}
               {hours && <span>{`${CARE_TITLE.hours} ${hours}`}</span>}
               {links.length > 0 && (
                 <ul aria-label={CARE_TITLE.links} className="ez:m-0 ez:hidden ez:md:flex ez:list-none ez:flex-wrap ez:gap-x-6 ez:gap-y-2 ez:p-0">
                   {links.map((l) => (
                     <li key={l.key}>
-                      <a href={l.href} target="_blank" rel="noopener noreferrer" className={muted}>
+                      <Link href={l.href} target="_blank" rel="noopener noreferrer" variant="quiet">
                         {l.label}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -125,9 +114,9 @@ export function Footer({ storeName, phone, hours, address, legal, business, nav,
           )}
           <nav aria-label={CARE_TITLE.terms} className="ez:flex ez:flex-wrap ez:content-start ez:gap-x-4 ez:gap-y-1 ez:md:grid ez:md:justify-items-start ez:md:gap-2 ez:lg:col-span-2 ez:lg:col-start-11">
             {terms.map((t) => (
-              <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn(muted, t.strong && "ez:font-medium ez:text-fg")}>
+              <Link key={t.href} href={t.href} {...linkTarget(t)} variant="quiet" className={t.strong ? "ez:font-medium ez:text-fg" : undefined}>
                 {t.label}
-              </NextLink>
+              </Link>
             ))}
           </nav>
         </div>
@@ -215,7 +204,7 @@ export function Intro({ data }: SectionProps<"intro">) {
     >
       <Photo src={left} alt="" tone={1} className="ez:aspect-[3/4] ez:lg:col-span-3 ez:lg:col-start-1" />
       <div className="ez:order-first ez:col-span-2 ez:grid ez:content-start ez:justify-items-center ez:gap-10 ez:text-center ez:lg:order-none ez:lg:col-span-6 ez:lg:col-start-4 ez:lg:self-center">
-        <h2 data-el="title" className={h2}>{CARE_TITLE.intro}</h2>
+        <SectionTitle size="heading" className="ez:font-display ez:text-fg">{CARE_TITLE.intro}</SectionTitle>
         <div className="ez:grid ez:w-full ez:max-w-prose ez:justify-items-center ez:gap-6">
           {text.length ? (
             text.map((p, i) => (
@@ -259,7 +248,7 @@ export function Menu({ data }: SectionProps<"menu">) {
   const name = (wide: boolean) => cn("ez:min-w-0 ez:text-site-item ez:text-fg", wide ? "ez:md:col-span-6" : "ez:md:col-span-3");
   return (
     <section data-slot="menu" data-variant="showroom" id={CARE_ID.menu} data-blank={all.length ? undefined : ""} className={cn(grid, "ez:gap-y-8")}>
-      <h2 data-el="title" className={cn(h2, head)}>{CARE_TITLE.prices}</h2>
+      <SectionTitle size="heading" className="ez:font-display ez:text-fg ez:lg:col-span-2 ez:lg:col-start-1">{CARE_TITLE.prices}</SectionTitle>
       {pictured.length > 0 && (
         <div className={body}>
           <MenuPhotos items={pictured} look={menuLook} />
@@ -300,7 +289,7 @@ export function Location({ data }: SectionProps<"location">) {
   const href = address ? data.href : null;
   return (
     <section data-slot="location" data-variant="showroom" id={CARE_ID.location} data-blank={address ? undefined : ""} className={cn(grid, "ez:gap-y-8")}>
-      <h2 data-el="title" className={cn(h2, head)}>{CARE_TITLE.location}</h2>
+      <SectionTitle size="heading" className="ez:font-display ez:text-fg ez:lg:col-span-2 ez:lg:col-start-1">{CARE_TITLE.location}</SectionTitle>
       <Photo src={data.image} alt="" tone={3} className="ez:aspect-[4/3] ez:lg:col-span-3 ez:lg:col-start-3 ez:lg:aspect-[19/25]" />
       <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-4 ez:md:gap-10 ez:lg:col-span-5 ez:lg:col-start-7">
         <dl className="ez:m-0 ez:grid ez:md:gap-8">
@@ -328,7 +317,7 @@ export function Faq({ context }: SectionProps<"faq">) {
   const faqs = context.faqs;
   return (
     <section data-slot="faq" data-variant="showroom" id={CARE_ID.faq} data-blank={faqs.length ? undefined : ""} className={cn(grid, "ez:gap-y-8")}>
-      <h2 data-el="title" className={cn(h2, head)}>{CARE_TITLE.faq}</h2>
+      <SectionTitle size="heading" className="ez:font-display ez:text-fg ez:lg:col-span-2 ez:lg:col-start-1">{CARE_TITLE.faq}</SectionTitle>
       <div className={cn(rule, body, "ez:border-t")}>
         {faqs.length
           ? faqs.map((f, i) => (

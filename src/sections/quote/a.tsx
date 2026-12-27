@@ -5,6 +5,7 @@ import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { MoreLink } from "../../components/more-link";
+import { SectionTitle } from "../../components/section-title";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
@@ -509,7 +510,7 @@ function RequestBox({ data, storeName, compact }: { data: QuoteStarter; storeNam
     >
       <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-12 ez:lg:gap-16">
         <div className="ez:grid">
-          <h2 data-el="title" className={cn("ez:m-0 ez:font-display ez:font-normal ez:text-fg", big)}>{QUOTE_TITLE.request}</h2>
+          <SectionTitle size="display" className="ez:font-display ez:font-normal ez:text-fg">{QUOTE_TITLE.request}</SectionTitle>
           {storeName && <p data-el="body" data-script={scriptOf(storeName)} className={cn("ez:m-0 ez:font-display ez:font-normal ez:text-muted", big)}>{storeName}</p>}
         </div>
         {!blank && <Contact phone={data.phone} hours={data.hours} />}

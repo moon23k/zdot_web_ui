@@ -1,6 +1,7 @@
 import NextLink from "next/link";
 import { Children, type ReactNode } from "react";
 import { Photo } from "../../components/photo";
+import { SectionTitle } from "../../components/section-title";
 import { cn } from "../../utils/cn";
 import { focusRing, infoRows, pcCols, textTab, textTabOn } from "../../utils/styles";
 import { scriptOf } from "../../utils/writing";
@@ -14,7 +15,7 @@ export const line = "ez:border-solid ez:border-primary-border ez:[border-width:v
 export function Title({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
   return (
     <div className="ez:flex ez:items-baseline ez:justify-between ez:gap-3">
-      <h2 data-el="title" data-script={scriptOf(children)} className="ez:m-0 ez:font-display ez:text-site-section">{children}</h2>
+      <SectionTitle className="ez:font-display">{children}</SectionTitle>
       {aside}
     </div>
   );
@@ -23,7 +24,7 @@ export function Title({ children, aside }: { children: ReactNode; aside?: ReactN
 export function Split({ slot, id, title, children, blank }: { slot: string; id?: string; title: ReactNode; children: ReactNode; blank?: boolean }) {
   return (
     <section data-slot={slot} data-variant="gallery" id={id} data-blank={blank ? "" : undefined} className="ez:grid ez:gap-x-6 ez:gap-y-site-title ez:text-fg ez:lg:grid-cols-[4fr_8fr]">
-      <h2 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:text-site-section">{title}</h2>
+      <SectionTitle>{title}</SectionTitle>
       <div className="ez:min-w-0">{children}</div>
     </section>
   );

@@ -4,6 +4,7 @@ import { Checkbox as CheckboxPrimitive } from "radix-ui";
 import { startTransition, useMemo, useOptimistic, useRef, useState, useTransition } from "react";
 import { Button, ButtonLink } from "../../components/button";
 import { EmptyState } from "../../components/empty-state";
+import { Icon } from "../../components/icon";
 import type { CartLineData as Line } from "../../types";
 import { attempt, formOf, type DataAction } from "../../utils/attempt";
 import { cn } from "../../utils/cn";
@@ -12,7 +13,6 @@ import { CartLine } from "../cart-line";
 import { emptyAction } from "../parts/empty-icons";
 import { lineList } from "../parts/line-item";
 import { SummaryRows } from "../parts/summary-rows";
-import { iconStroke } from "../../components/icon/icon";
 
 const boxClass = cn(
   "ez:size-5 ez:shrink-0 ez:box-border ez:p-0 ez:rounded-[min(var(--ezd-button-radius),6px)] ez:border ez:border-solid ez:border-muted ez:bg-surface ez:text-primary ez:cursor-pointer",
@@ -32,9 +32,7 @@ function Box(props: { checked: boolean; disabled?: boolean; onChange?: (v: boole
       className={boxClass}
     >
       <CheckboxPrimitive.Indicator className="ez:flex ez:items-center ez:justify-center">
-        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth={iconStroke(14, 16)} aria-hidden="true">
-          <path d="M3.5 8.5l3 3 6-7" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <Icon name="check" size="sm" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );

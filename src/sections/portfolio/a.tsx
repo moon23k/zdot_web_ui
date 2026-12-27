@@ -17,6 +17,7 @@ import { PORTFOLIO_ID, PORTFOLIO_TITLE } from "./shared";
 import type { PortfolioFooterProps, PortfolioHeaderProps } from "./types";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
+import { Link } from "../../components/link";
 
 const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 
@@ -35,8 +36,6 @@ const name = "ez:m-0 ez:font-display ez:text-site-item ez:font-normal ez:leading
 const desc = "ez:m-0 ez:text-site-small ez:font-normal ez:text-fg";
 
 const meta = "ez:m-0 ez:text-site-small ez:font-normal ez:text-muted";
-
-const quiet = cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 const plain = cn("ez:text-fg ez:no-underline ez:hover:text-muted", focusRing);
 
@@ -57,9 +56,9 @@ export function Header({ name: storeName, logoUrl, nav, links }: PortfolioHeader
           <nav aria-label="주요 메뉴" className="ez:ml-auto ez:flex ez:shrink-0 ez:group-data-fold:ml-0 ez:group-data-fold:w-full ez:items-center ez:gap-5 ez:whitespace-nowrap ez:text-site-small ez:font-normal ez:md:gap-8">
             <PortfolioNavLinks items={nav} className={cn(plain, "ez:py-2")} />
             {links.map((l) => (
-              <a key={l.key} href={l.href} {...out} className={cn(quiet, "ez:py-2 ez:max-md:hidden")}>
+              <Link key={l.key} href={l.href} {...out} variant="quiet" className="ez:py-2 ez:max-md:hidden">
                 {l.label}
-              </a>
+              </Link>
             ))}
           </nav>
         )}
@@ -240,9 +239,9 @@ export function Footer({ phone, hours, address, legal, links, terms }: Portfolio
           <p data-el="body" className="ez:m-0 ez:max-w-225 ez:leading-relaxed">{legal}</p>
           <nav aria-label={LANDING_LABEL.terms} className="ez:flex ez:flex-wrap ez:gap-x-4 ez:gap-y-1 ez:md:gap-x-6 ez:md:gap-y-2">
             {terms.map((t) => (
-              <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn(quiet, t.strong && "ez:text-fg")}>
+              <Link key={t.href} href={t.href} {...linkTarget(t)} variant="quiet" className={t.strong ? "ez:text-fg" : undefined}>
                 {t.label}
-              </NextLink>
+              </Link>
             ))}
           </nav>
         </div>

@@ -60,7 +60,7 @@ describe("glass button", () => {
   it("uses the glass face with one border colour and one text size", () => {
     render(<Button variant="glass">더 보기</Button>);
     const button = screen.getByRole("button");
-    expect(button).toHaveClass("ez:fx-glass", "ez:border-glass-edge", "ez:h-12", "ez:lg:h-13", "ez:text-site-body", "ez:text-fg");
+    expect(button).toHaveClass("ez:fx-glass", "ez:border-glass-edge", "ez:min-h-12", "ez:lg:min-h-13", "ez:text-site-body", "ez:text-fg");
     expect(button).not.toHaveClass("ez:border-transparent");
     expect(button).not.toHaveClass("ez:text-site-lead");
   });

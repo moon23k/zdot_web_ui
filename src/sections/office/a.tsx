@@ -1,6 +1,6 @@
 import NextLink from "next/link";
-import { FoldRow } from "../../blocks/site-header/fold-row";
-import { SiteLogo } from "../../blocks/site-header/site-logo";
+import { HeaderFrame } from "../../blocks/header-frame";
+import { ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { Photo } from "../../components/photo";
 import type { SectionProps } from "../../renderer/registry";
@@ -8,6 +8,7 @@ import { cn } from "../../utils/cn";
 import { focusRing, swipe } from "../../utils/styles";
 import { Bar, Pic } from "../kit";
 import { ContactLinks } from "../../components/contact-links";
+import { SectionTitle } from "../../components/section-title";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { bookingLink, caseHref, contactItems, LANDING_LABEL, telHref } from "../landing/shared";
 import type { PlaceLink } from "../template/data";
@@ -18,6 +19,7 @@ import type { OfficeFooterProps, OfficeHeaderProps } from "./types";
 import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
 import { mapHref } from "../class/shared";
+import { Link } from "../../components/link";
 
 const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 
@@ -28,52 +30,38 @@ const out = { target: "_blank", rel: "noopener noreferrer" } as const;
 const statement =
   "ez:m-0 ez:font-display ez:text-site-section ez:text-balance ez:text-fg ez:lg:text-site-name";
 
-const quiet = cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
-
-const outline = cn(
-  "ez:inline-flex ez:h-10 ez:shrink-0 ez:items-center ez:justify-center ez:whitespace-nowrap ez:rounded-button ez:border ez:border-solid ez:border-site-edge ez:px-5 ez:text-site-small ez:font-medium ez:text-fg ez:no-underline ez:hover:bg-surface-alt",
-  focusRing,
-);
-
 function Consult({ phone, links }: { phone: string | null; links: PlaceLink[] }) {
   const book = bookingLink(links);
   if (book)
     return (
-      <a href={book.href} {...out} className={outline}>
+      <ButtonLink variant="outline" size="sm" href={book.href} {...out}>
         {LANDING_LABEL.consult}
-      </a>
+      </ButtonLink>
     );
   if (phone)
     return (
-      <a href={telHref(phone)} className={outline}>
+      <ButtonLink variant="outline" size="sm" href={telHref(phone)}>
         {LANDING_LABEL.consult}
-      </a>
+      </ButtonLink>
     );
   return null;
 }
 
 export function Header({ name, logoUrl, phone, nav, links }: OfficeHeaderProps) {
   return (
-    <header data-slot="site-header" className="ez:bg-surface">
-      <FoldRow fit={`${name}|${phone ?? ""}|${nav.map((n) => n.label).join("|")}`} className="ez:group ez:mx-auto ez:flex ez:min-h-16 ez:max-w-wrap ez:items-center ez:gap-8 ez:px-page ez:lg:grid ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ez:lg:data-fold:flex ez:lg:data-fold:flex-wrap ez:lg:data-fold:gap-y-0 ez:lg:data-fold:py-2">
-        <NextLink
-          data-script={scriptOf(name)}
-          href="/"
-          className={cn(
-            "ez:min-w-0 ez:justify-self-start ez:font-display ez:text-site-heading ez:leading-none ez:text-fg ez:no-underline",
-            focusRing,
-          )}
-        >
-          <SiteLogo name={name} src={logoUrl} />
-        </NextLink>
-        <nav aria-label="주요 메뉴" className="ez:flex ez:gap-12 ez:whitespace-nowrap ez:text-site-body ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:w-full ez:group-data-fold:flex-wrap ez:group-data-fold:gap-y-2 ez:group-data-fold:py-2">
-          <OfficeNavLinks items={nav} className={cn("ez:py-2 ez:text-fg ez:no-underline ez:hover:text-muted", focusRing)} />
-        </nav>
-        <div data-twin="bar" className="ez:ml-auto ez:flex ez:justify-self-end ez:lg:ml-0 ez:group-data-fold:ml-auto">
+    <HeaderFrame
+      name={name}
+      logoUrl={logoUrl}
+      fit={`${name}|${phone ?? ""}|${nav.map((n) => n.label).join("|")}`}
+      ground="surface"
+      navClassName="ez:gap-12 ez:text-site-body"
+      nav={<OfficeNavLinks items={nav} className={cn("ez:py-2 ez:text-fg ez:no-underline ez:hover:text-muted", focusRing)} />}
+      actions={
+        <div data-twin="bar" className="ez:flex">
           <Consult phone={phone} links={links} />
         </div>
-      </FoldRow>
-    </header>
+      }
+    />
   );
 }
 
@@ -127,7 +115,7 @@ export function Cases({ data }: SectionProps<"case_grid">) {
   const caption = "ez:flex ez:items-center ez:justify-between ez:gap-4 ez:pt-6";
   return (
     <section data-slot="case-grid" id={OFFICE_ID.cases} data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-12 ez:text-fg">
-      <h2 data-el="title" className={cn(statement, "ez:text-center")}>{OFFICE_TITLE.cases}</h2>
+      <SectionTitle className="ez:font-display ez:text-balance ez:text-fg ez:text-center">{OFFICE_TITLE.cases}</SectionTitle>
       <ul className={cn("ez:m-0 ez:grid ez:list-none ez:gap-x-gutter ez:gap-y-12 ez:p-0 ez:md:grid-cols-2 ez:lg:grid-cols-3 ez:max-md:*:w-71", swipe)}>
         {cases.length
           ? cases.map((c, i) => {
@@ -168,7 +156,7 @@ export function Faq({ context }: SectionProps<"faq">) {
   const row = "ez:flex ez:min-h-18 ez:items-center ez:justify-between ez:gap-6 ez:py-6";
   return (
     <section data-slot="faq" id={OFFICE_ID.faq} data-blank={faqs.length ? undefined : ""} className="ez:grid ez:gap-12 ez:text-fg">
-      <h2 data-el="title" className={cn(statement, "ez:text-center")}>{OFFICE_TITLE.faq}</h2>
+      <SectionTitle className="ez:font-display ez:text-balance ez:text-fg ez:text-center">{OFFICE_TITLE.faq}</SectionTitle>
       <div className={cn(rule, "ez:mx-auto ez:w-full ez:max-w-165 ez:border-t")}>
         {faqs.length
           ? faqs.map((f) => (
@@ -202,9 +190,9 @@ export function Footer({ storeName, phone, hours, address, business, nav, links,
             <ul className="ez:m-0 ez:max-md:hidden ez:flex ez:list-none ez:flex-wrap ez:gap-x-6 ez:gap-y-2 ez:p-0 ez:text-site-small">
               {links.map((l) => (
                 <li key={l.key}>
-                  <a href={l.href} {...out} className={quiet}>
+                  <Link href={l.href} {...out} variant="quiet">
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -245,9 +233,9 @@ export function Footer({ storeName, phone, hours, address, business, nav, links,
         <div className={cn(rule, "ez:grid ez:gap-6 ez:border-t ez:pt-8 ez:text-site-small ez:text-muted ez:md:col-span-12 ez:md:mt-6 ez:lg:col-span-8 ez:lg:col-start-3")}>
           <nav aria-label={OFFICE_TITLE.terms} className="ez:flex ez:flex-wrap ez:gap-x-4 ez:gap-y-1 ez:md:gap-x-6 ez:md:gap-y-2">
             {terms.map((t) => (
-              <NextLink key={t.href} href={t.href} {...linkTarget(t)} className={cn(quiet, t.strong && "ez:font-medium ez:text-fg")}>
+              <Link key={t.href} href={t.href} {...linkTarget(t)} variant="quiet" className={t.strong ? "ez:font-medium ez:text-fg" : undefined}>
                 {t.label}
-              </NextLink>
+              </Link>
             ))}
           </nav>
           {business.length > 0 && <p data-el="body" className="ez:m-0 ez:leading-relaxed">{businessLine(business)}</p>}

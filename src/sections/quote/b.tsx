@@ -5,6 +5,7 @@ import { Button, ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { Link } from "../../components/link";
 import { MoreLink } from "../../components/more-link";
+import { SectionTitle } from "../../components/section-title";
 import { StarRow } from "../../components/star-row";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { FoldRow } from "../../blocks/site-header/fold-row";
@@ -59,7 +60,7 @@ function Doc({ slot, id, title, blank, more, children }: { slot: string; id: str
       <div className="ez:grid ez:content-start ez:gap-site-text ez:lg:pr-10">
         <span aria-hidden="true" className="ez:text-site-small ez:text-muted ez:before:content-[counter(quote-doc,decimal-leading-zero)]" />
         <div className="ez:flex ez:items-center ez:justify-between ez:gap-4">
-          <h2 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-section ez:text-fg">{title}</h2>
+          <SectionTitle className="ez:font-display ez:text-fg">{title}</SectionTitle>
           {more}
         </div>
       </div>

@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { SectionTitle } from "../../components/section-title";
 import { cn } from "../../utils/cn";
 
 export type DetailFont = "gothic" | "serif" | "display" | "hand";
@@ -139,9 +140,9 @@ function SplitTexts({ layers, last = false }: { layers: DetailLayer[]; last?: bo
   return (
     <div data-slot="detail-split" className={cn(SPLIT, "ez:pt-6", !last && "ez:pb-6")}>
       {head ? (
-        <h2 data-slot="detail-split-head" className="ez:m-0 ez:whitespace-pre-line ez:text-site-heading ez:text-fg">
+        <SectionTitle data-el={undefined} size="heading" data-slot="detail-split-head" className="ez:whitespace-pre-line ez:text-fg">
           {head.text}
-        </h2>
+        </SectionTitle>
       ) : (
         <div className="ez:max-md:hidden" />
       )}

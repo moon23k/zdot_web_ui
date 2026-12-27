@@ -5,7 +5,7 @@ import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 
 const iconButtonVariants = cva(
-  ["ez:inline-flex ez:size-11 ez:shrink-0 ez:items-center ez:justify-center ez:rounded-sm ez:no-underline", focusRing],
+  ["ez:inline-flex ez:size-11 ez:items-center ez:justify-center ez:no-underline", focusRing],
   {
     variants: {
       tone: {

@@ -66,6 +66,16 @@ describe("HeaderFrame", () => {
     for (const root of [shop, stay, lesson]) expect(shell(root, holes)).toBe(mine("로마"));
   });
 
+  it("shop · stay c 머리 아이콘 누르는 영역 44px", () => {
+    const account = link("로그인", "/login");
+    const shop = first(<ShopHeader name="로마" cartCount={2} categories={[]} nav={{ all: link("전체", "/products"), fresh: link("신상품", "/products?sort=recent"), best: link("베스트", "/products?sort=popular"), categories: [] }} links={{ search: "/search", account, likes: "/likes", cart: "/cart" }} />);
+    const stay = first(<StayHeader name="로마" nav={[]} links={{ account, book: link("예약", "/rooms") }} />);
+    const icons = [shop, stay].map((root) => [...root.querySelectorAll('[data-slot="icon-button"]')]);
+    expect(icons.map((list) => list.length)).toEqual([4, 1]);
+    for (const icon of icons.flat()) expect(icon).toHaveClass("ez:size-11");
+    expect(shop.querySelector('a[aria-label="장바구니 2"]')).toHaveClass("ez:w-auto", "ez:min-w-11");
+  });
+
   it("바탕 · 선 · 높이 선택", () => {
     const root = first(<HeaderFrame name="로마" nav={null} ground="surface" line height="lg" />);
     expect(root).toHaveClass("ez:bg-surface", "ez:border-b", "ez:border-site-line");

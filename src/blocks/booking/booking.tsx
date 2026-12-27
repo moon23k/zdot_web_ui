@@ -2,6 +2,7 @@ import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { DotLine } from "../../components/dot-line";
 import { Photo } from "../../components/photo";
+import { SectionTitle } from "../../components/section-title";
 import { cn } from "../../utils/cn";
 import { infoRows, pointTag } from "../../utils/styles";
 import { STAR_PATH } from "../../components/star-row";
@@ -56,8 +57,8 @@ export function BookingRows({ rows, ruled = false }: { rows: { label: string; va
   return (
     <table data-slot="booking-rows" className={infoRows.table}>
       <tbody>
-        {rows.map((r) => (
-          <tr key={r.label} className={cn("ez:border-0 ez:border-b ez:border-solid ez:border-site-line", ruled && "ez:first:border-t")}>
+        {rows.map((r, i) => (
+          <tr key={`${i}-${r.label}`} className={cn("ez:border-0 ez:border-b ez:border-solid ez:border-site-line", ruled && "ez:first:border-t")}>
             <th scope="row" className={infoRows.label}>
               {r.label}
             </th>
@@ -183,7 +184,7 @@ export function TimeTiles({ items, value, onChange, name }: { items: { id: strin
 export function SectionSplit({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="ez:grid ez:gap-5 ez:text-fg">
-      <h2 data-script={scriptOf(title)} className="ez:m-0 ez:text-site-heading">{title}</h2>
+      <SectionTitle data-el={undefined} size="heading">{title}</SectionTitle>
       <div className="ez:min-w-0">{children}</div>
     </section>
   );
@@ -194,7 +195,7 @@ export function RoomShelf({ title, rooms }: { title: string; rooms: { id: string
   return (
     <section data-slot="room-shelf" className="ez:mx-[calc(50%-50vw)] ez:bg-surface-alt ez:text-fg">
       <div className="ez:mx-auto ez:grid ez:max-w-wrap ez:gap-8 ez:px-page ez:py-16 ez:lg:py-24">
-        <h2 data-script={scriptOf(title)} className="ez:m-0 ez:text-site-section">{title}</h2>
+        <SectionTitle data-el={undefined}>{title}</SectionTitle>
         <div className="ez:grid ez:gap-gutter ez:md:grid-cols-2">
           {rooms.slice(0, 2).map((r, i) => (
             <NextLink key={r.id} href={`/products/${r.id}`} className="ez:grid ez:gap-4 ez:text-fg ez:no-underline">

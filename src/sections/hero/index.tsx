@@ -1,10 +1,10 @@
 import NextLink from "next/link";
 import { ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
+import { Link } from "../../components/link";
 import { Photo } from "../../components/photo";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
-import { textLink } from "../../utils/styles";
 import { Bar, BlankButton } from "../kit";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
@@ -61,9 +61,9 @@ export function Hero({ data, context, variant }: SectionProps<"hero">) {
               </ButtonLink>
             )}
             {!blank && (
-              <NextLink href="/classes" className={textLink}>
+              <Link href="/classes" className="ez:text-fg ez:no-underline">
                 전체 클래스
-              </NextLink>
+              </Link>
             )}
           </div>
           {facts.length > 0 && (
@@ -136,9 +136,9 @@ export function Hero({ data, context, variant }: SectionProps<"hero">) {
           <div className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-7 ez:gap-y-6">
             {go()}
             {href !== "/products" && (
-              <NextLink href="/products" className={textLink}>
+              <Link href="/products" className="ez:text-fg ez:no-underline">
                 전체 상품
-              </NextLink>
+              </Link>
             )}
           </div>
         </div>

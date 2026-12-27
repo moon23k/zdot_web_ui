@@ -2,15 +2,15 @@ import type { ReactNode } from "react";
 import { buttonVariants } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { cn } from "../../utils/cn";
-import { scriptOf } from "../../utils/writing";
 import { Choice } from "../parts/choice";
 import { iconStroke } from "../../components/icon/icon";
+import { PageTitle } from "../../components/page-title";
 
 export function FormLayout({ title, aside, children }: { title: string; aside?: ReactNode; children: ReactNode }) {
   return (
     <div data-slot="form-layout" className="ez:grid ez:gap-10 ez:pt-4 ez:text-fg ez:lg:grid-cols-[420px_minmax(0,1fr)] ez:lg:items-start ez:lg:gap-24 ez:lg:pt-10">
       <div className="ez:grid ez:gap-10 ez:lg:sticky ez:lg:top-22">
-        <h1 data-script={scriptOf(title)} className="ez:m-0 ez:text-site-page-sm ez:lg:text-site-page">{title}</h1>
+        <PageTitle data-el={undefined}>{title}</PageTitle>
         {aside}
       </div>
       <div className="ez:grid ez:min-w-0 ez:gap-10 ez:lg:gap-12">{children}</div>

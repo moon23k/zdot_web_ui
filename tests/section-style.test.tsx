@@ -109,7 +109,7 @@ describe("SiteRenderer section marks", () => {
       const sections = showroom.home.map((slot) => ({ kind: slot.kind, data: {} }));
       const { container, unmount } = render(<SiteRenderer page={{ sections, arranged: true }} context={context} template={showroom} />);
       const hero = container.querySelector<HTMLElement>('[data-section="hero"]');
-      expect(hero?.querySelectorAll('[data-el="box"]').length).toBe(1);
+      expect(hero?.querySelectorAll('[data-el="box"]').length).toBe(main === "class" ? 0 : 1);
       for (const section of container.querySelectorAll<HTMLElement>("[data-section]")) {
         expect(section.querySelectorAll('[data-el="box"]').length).toBeLessThanOrEqual(1);
       }

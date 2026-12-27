@@ -7,7 +7,7 @@ import { Link } from "../../components/link";
 import { ContactLinks } from "../../components/contact-links";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { contactItems, contactMain } from "../landing/shared";
-import { menuRow, menuRowText, menuThumb } from "../landing/menu-photos";
+import { menuRow, menuRowText, menuSplit, menuThumb } from "../landing/menu-photos";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
@@ -42,9 +42,6 @@ const item = "ez:m-0 ez:text-site-item ez:font-normal ez:text-fg";
 const body =
   "ez:m-0 ez:text-site-small ez:leading-relaxed ez:text-fg";
 
-const label =
-  "ez:m-0 ez:text-site-small ez:font-normal ez:text-muted";
-
 const quiet = cn(
   "ez:text-fg ez:no-underline ez:underline-offset-4 ez:hover:underline",
   focusRing
@@ -57,15 +54,17 @@ function Pair({
   children,
   className,
 }: {
-  head: ReactNode;
+  head?: ReactNode;
   children?: ReactNode;
   className?: string;
 }) {
   return (
     <div className={cn("ez:grid ez:gap-6 ez:md:grid-cols-12", className)}>
-      <div className="ez:min-w-0 ez:md:col-span-4 ez:lg:col-span-3 ez:lg:col-start-3">
-        {head}
-      </div>
+      {head && (
+        <div className="ez:min-w-0 ez:md:col-span-4 ez:lg:col-span-3 ez:lg:col-start-3">
+          {head}
+        </div>
+      )}
       {children ? (
         <div className="ez:min-w-0 ez:md:col-span-8 ez:md:col-start-5 ez:lg:col-span-6 ez:lg:col-start-6">
           {children}
@@ -184,11 +183,7 @@ export function Footer({
   links,
   terms,
 }: PlaceFooterProps) {
-  const contact = [
-    address,
-    phone,
-    hours && `${PLACE_TITLE.hours} ${hours}`,
-  ].filter((v): v is string => Boolean(v));
+  const contact = [address, phone, hours].filter((v): v is string => Boolean(v));
   const small =
     "ez:m-0 ez:flex ez:list-none ez:flex-wrap ez:gap-x-4 ez:gap-y-1 ez:p-0 ez:text-site-small ez:leading-relaxed";
   return (
@@ -319,27 +314,17 @@ export function Intro({ data }: SectionProps<"intro">) {
   );
 }
 
-function signature(items: MenuItem[]): MenuItem[] {
-  return [
-    ...items.filter((i) => i.image),
-    ...items.filter((i) => !i.image),
-  ].slice(0, 4);
-}
-
 function Signature({ items }: { items: MenuItem[] }) {
-  const photos = items.some((i) => i.image);
   return (
-    <ul className={cn("ez:m-0 ez:grid ez:list-none ez:gap-x-6 ez:p-0 ez:md:grid-cols-2", photos ? "ez:md:gap-y-12" : "ez:gap-y-12")}>
+    <ul className="ez:m-0 ez:grid ez:list-none ez:gap-x-6 ez:p-0 ez:md:grid-cols-2 ez:md:gap-y-12">
       {items.map((m, i) => (
-        <li key={m.id} className={cn("ez:grid ez:min-w-0 ez:content-start", photos && menuRow)}>
-          {photos && (
-            <div className={cn("ez:md:mb-5", menuThumb)}>
-              <Pic src={m.image} ratio={RATIO.item} tone={i} />
-            </div>
-          )}
-          <div className={cn("ez:grid", photos && menuRowText)}>
-            <h3 data-script={scriptOf(m.name)} className={cn(item, photos && "ez:name-2 ez:max-md:min-h-0 ez:max-md:text-site-body")}>{m.name}</h3>
-            <p data-el="body" className={cn(body, "ez:mt-4", photos && "ez:max-md:mt-0 ez:max-md:shrink-0 ez:max-md:text-site-body")}><Won value={m.price} /></p>
+        <li key={m.id} className={cn("ez:grid ez:min-w-0 ez:content-start", menuRow)}>
+          <div className={cn("ez:md:mb-5", menuThumb)}>
+            <Pic src={m.image} ratio={RATIO.item} tone={i} />
+          </div>
+          <div className={cn("ez:grid", menuRowText)}>
+            <h3 data-script={scriptOf(m.name)} className={cn(item, "ez:name-2 ez:max-md:min-h-0 ez:max-md:text-site-body")}>{m.name}</h3>
+            <p data-el="body" className={cn(body, "ez:mt-4 ez:max-md:mt-0 ez:max-md:shrink-0 ez:max-md:text-site-body")}><Won value={m.price} /></p>
           </div>
         </li>
       ))}
@@ -355,7 +340,7 @@ function FullMenu({ groups }: { groups: MenuGroup[] }) {
           key={g.id ?? "all"}
           className="ez:grid ez:min-w-0 ez:content-start ez:gap-4"
         >
-          {g.name && <h4 data-script={scriptOf(g.name)} className={item}>{g.name}</h4>}
+          {g.name && <h3 data-script={scriptOf(g.name)} className={item}>{g.name}</h3>}
           <dl className="ez:m-0 ez:grid ez:gap-2">
             {g.items.map((m) => (
               <div
@@ -414,8 +399,8 @@ function BlankList() {
 
 export function Menu({ data }: SectionProps<"menu">) {
   const groups = (data.groups ?? []).filter((g) => g.items.length);
-  const items = menuItems(groups);
-  const empty = !items.length;
+  const empty = !menuItems(groups).length;
+  const { pictured, listed } = menuSplit(groups);
   return (
     <section
       data-slot="menu"
@@ -425,25 +410,20 @@ export function Menu({ data }: SectionProps<"menu">) {
     >
       <Pic src={data.image} ratio={RATIO.unit} tone={1} />
       <Pair head={<SectionTitle size="heading" className="ez:font-display ez:text-fg">{PLACE_TITLE.menu}</SectionTitle>}>
-        {empty ? <BlankSignature /> : <Signature items={signature(items)} />}
+        {empty ? <BlankSignature /> : pictured.length ? <Signature items={pictured} /> : <FullMenu groups={listed} />}
       </Pair>
-      <Pair
-        head={
-          <h3 className={label}>{`${PLACE_TITLE.all} ${PLACE_TITLE.menu}`}</h3>
-        }
-        className="ez:mt-6 ez:lg:mt-16"
-      >
-        {empty ? <BlankList /> : <FullMenu groups={groups} />}
-      </Pair>
+      {(empty || (pictured.length > 0 && listed.length > 0)) && (
+        <Pair>{empty ? <BlankList /> : <FullMenu groups={listed} />}</Pair>
+      )}
     </section>
   );
 }
 
-function VisitRow({ term, children }: { term: string; children: ReactNode }) {
+function VisitRow({ term, quiet: hidden, children }: { term: string; quiet?: boolean; children: ReactNode }) {
   return (
     <div className="ez:grid ez:max-md:grid-cols-[4.5rem_minmax(0,1fr)] ez:max-md:items-baseline ez:max-md:gap-x-3 ez:max-md:py-3 ez:md:gap-3">
-      <dt data-script={scriptOf(term)} className={cn(item, "ez:max-md:text-site-small ez:max-md:text-muted")}>{term}</dt>
-      <dd data-script={scriptOf(children)} className={body}>{children}</dd>
+      <dt data-script={scriptOf(term)} className={hidden ? "ez:sr-only" : cn(item, "ez:max-md:text-site-small ez:max-md:text-muted")}>{term}</dt>
+      <dd data-script={scriptOf(children)} className={cn(body, hidden && "ez:col-span-full")}>{children}</dd>
     </div>
   );
 }
@@ -460,18 +440,9 @@ export function Location({ data }: SectionProps<"location">) {
       <Pic src={data.image} ratio={RATIO.unit} tone={2} />
       <Pair head={<SectionTitle size="heading" className="ez:font-display ez:text-fg">{PLACE_TITLE.location}</SectionTitle>}>
         <dl className="ez:m-0 ez:grid ez:md:gap-8">
-          <VisitRow term={PLACE_TITLE.address}>
+          <VisitRow term={PLACE_TITLE.address} quiet>
             {data.address ?? <Bar size="long" />}
           </VisitRow>
-          {(data.phone || blank) && (
-            <VisitRow term={PLACE_TITLE.phone}>
-              {data.phone ? (
-                <span>{data.phone}</span>
-              ) : (
-                <Bar size="short" />
-              )}
-            </VisitRow>
-          )}
           {(data.hours || blank) && (
             <VisitRow term={PLACE_TITLE.hours}>
               {data.hours ? (

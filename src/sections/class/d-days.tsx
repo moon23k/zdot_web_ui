@@ -55,9 +55,7 @@ function SessionRow({ session }: { session: Session }) {
         <State v={v} />
       </span>
       <span className="ez:pr-6 ez:text-right ez:text-site-body ez:text-fg ez:max-lg:hidden"><Won value={v.price} /></span>
-      {v.full ? (
-        <span className={cn(slot, "ez:bg-surface ez:text-site-off")}>{CLASS_TITLE.full}</span>
-      ) : (
+      {!v.full && (
         <NextLink href={v.href} aria-label={`${v.name} ${v.time} ${CLASS_TITLE.book}`} className={cn(slot, "ez:bg-surface-alt ez:text-fg ez:hover:bg-surface", focusRing)}>
           {CLASS_TITLE.book}
         </NextLink>

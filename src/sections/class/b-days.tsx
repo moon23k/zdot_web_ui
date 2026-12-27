@@ -40,7 +40,7 @@ function Seats({ v }: { v: SessionView }) {
 
 function Row({ session }: { session: Session }) {
   const v = sessionView(session);
-  const spec = [v.kind, v.length && `${CLASS_TITLE.length} ${v.length}`, v.count].filter(Boolean).join(" · ");
+  const spec = [v.kind, v.length, v.count].filter(Boolean).join(" · ");
   const dim = v.full && "ez:opacity-45";
   return (
     <li
@@ -128,9 +128,11 @@ export function DayStrip({ sessions }: { sessions: Session[] }) {
                 >
                   {d.date}
                 </span>
-                <span aria-hidden="true" className="ez:text-site-small ez:text-muted">
-                  {d.count || "–"}
-                </span>
+                {d.count > 0 && (
+                  <span aria-hidden="true" className="ez:text-site-small ez:text-muted">
+                    {d.count}
+                  </span>
+                )}
               </button>
             );
           })}

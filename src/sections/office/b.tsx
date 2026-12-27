@@ -68,7 +68,7 @@ function LinkRow({ links, className }: { links: PlaceLink[]; className?: string 
   );
 }
 
-export function Header({ name, logoUrl, phone, address, nav, links }: OfficeHeaderProps) {
+export function Header({ name, logoUrl, phone, nav, links }: OfficeHeaderProps) {
   const contact = nav.find((n) => n.href === `/#${OFFICE_ID.company}`);
   return (
     <header data-slot="site-header" data-variant="catalog" className={cn("ez:text-fg", HOME.header)}>
@@ -108,17 +108,6 @@ export function Header({ name, logoUrl, phone, address, nav, links }: OfficeHead
               </ButtonLink>
             </div>
           )}
-          {(phone || address || links.length > 0) && (
-            <div className="ez:mt-auto ez:grid ez:gap-1 ez:pt-8 ez:text-site-small">
-              {address && <p data-el="body" className="ez:m-0 ez:text-muted">{address}</p>}
-              {phone && (
-                <a href={telHref(phone)} className={cn("ez:justify-self-start", quiet)}>
-                  {phone}
-                </a>
-              )}
-              <LinkRow links={links} />
-            </div>
-          )}
         </aside>
       </div>
     </header>
@@ -126,7 +115,7 @@ export function Header({ name, logoUrl, phone, address, nav, links }: OfficeHead
 }
 
 export function Footer({ phone, hours, address, business, links, terms }: OfficeFooterProps) {
-  const contact = [address, phone, hours && `${OFFICE_TITLE.hours} ${hours}`].filter((v): v is string => Boolean(v));
+  const contact = [address, phone, hours].filter((v): v is string => Boolean(v));
   const line = "ez:m-0 ez:flex ez:list-none ez:flex-wrap ez:gap-x-4 ez:gap-y-1 ez:p-0";
   return (
     <footer data-slot="site-footer" data-variant="catalog" className="ez:text-fg">
@@ -219,11 +208,9 @@ export function Intro({ data }: SectionProps<"intro">) {
 
 const serviceRow = cn(row, "ez:grid ez:grid-cols-4 ez:items-start ez:gap-x-gutter ez:gap-y-2 ez:border-b ez:py-8 ez:first:pt-0 ez:md:grid-cols-8 ez:lg:py-12");
 
-const serviceNo = "ez:text-site-page-sm ez:md:text-site-page";
+const serviceName = "ez:col-span-full ez:m-0 ez:md:col-span-4 ez:text-site-heading";
 
-const serviceName = "ez:col-span-3 ez:m-0 ez:text-site-heading";
-
-const servicePrice = "ez:col-span-3 ez:col-start-2 ez:m-0 ez:md:col-span-4 ez:md:col-start-5 ez:md:row-start-1";
+const servicePrice = "ez:col-span-full ez:m-0 ez:md:col-span-4 ez:md:col-start-5 ez:md:row-start-1";
 
 export function Services({ data }: SectionProps<"menu">) {
   const items = menuItems((data.groups ?? []).filter((g) => g.items.length));
@@ -232,16 +219,14 @@ export function Services({ data }: SectionProps<"menu">) {
       <Head>{OFFICE_TITLE.services}</Head>
       <ul className="ez:m-0 ez:list-none ez:p-0">
         {items.length
-          ? items.map((m, i) => (
+          ? items.map((m) => (
               <li key={m.id} className={serviceRow}>
-                <span className={serviceNo}>{String(i + 1).padStart(2, "0")}</span>
                 <h3 data-script={scriptOf(m.name)} className={serviceName}>{m.name}</h3>
                 {m.price && <p data-el="body" className={servicePrice}><Won value={m.price} /></p>}
               </li>
             ))
           : [0, 1, 2].map((i) => (
               <li key={i} aria-hidden="true" className={serviceRow}>
-                <Bar size="short" className={serviceNo} />
                 <span className={serviceName}>
                   <Bar />
                 </span>

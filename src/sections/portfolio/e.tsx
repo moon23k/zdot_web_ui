@@ -1,19 +1,18 @@
 import NextLink from "next/link";
-import { homeHref } from "../../utils/home";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { Bar, Pic } from "../kit";
 import { caseHref, LANDING_LABEL } from "../landing/shared";
-import { NightAbout, NightBox, NightHead, NightHero, nightRule, NightVisit } from "../place/e";
-import { caseView, CASES_HREF, QUOTE_TITLE } from "../quote/shared";
+import { NightAbout, NightHead, NightHero, nightRule, NightVisit } from "../place/e";
+import { CASES_HREF, QUOTE_TITLE } from "../quote/shared";
 import type { Case } from "../template/data";
 import { PORTFOLIO_ID, PORTFOLIO_TITLE } from "./shared";
 import { scriptOf } from "../../utils/writing";
 
 export { Footer, Header } from "../place/e";
 
-const row = "ez:grid ez:grid-cols-[2rem_minmax(0,1fr)_6rem] ez:items-center ez:gap-x-4 ez:py-4 ez:md:h-37 ez:md:grid-cols-[5.5rem_minmax(0,1fr)_12rem_7rem_12.5rem] ez:md:gap-x-6 ez:md:py-0";
+const row = "ez:grid ez:grid-cols-[minmax(0,1fr)_6rem] ez:items-center ez:gap-x-4 ez:py-4 ez:md:h-37 ez:md:grid-cols-[minmax(0,1fr)_12rem_7rem_12.5rem] ez:md:gap-x-6 ez:md:py-0";
 
 const thumb = "ez:overflow-hidden ez:rounded-md ez:border ez:border-solid ez:border-hairline ez:bg-surface-alt";
 
@@ -22,15 +21,7 @@ function meta(c: Case): string {
 }
 
 export function Hero(props: SectionProps<"hero">) {
-  const lead = props.data.cases?.[0] ?? null;
-  const view = lead ? caseView(lead) : null;
-  return (
-    <NightHero
-      {...props}
-      jump={{ key: "work", label: PORTFOLIO_TITLE.work, href: homeHref(`/#${PORTFOLIO_ID.work}`, props.context.home) }}
-      box={view ? <NightBox title={view.title} rows={view.facts} href={caseHref(view.id)} /> : null}
-    />
-  );
+  return <NightHero {...props} />;
 }
 
 function Tabs({ cases }: { cases: Case[] }) {
@@ -57,7 +48,6 @@ function Item({ item, index }: { item: Case; index: number }) {
   return (
     <li className={cn(nightRule, "ez:border-t", first && "ez:bg-[linear-gradient(90deg,transparent,color-mix(in_oklab,var(--ezd-select)_22%,transparent)_30%,transparent)]")}>
       <NextLink href={caseHref(item.id)} className={cn(row, "ez:group ez:text-site-off ez:no-underline", focusRing)}>
-        <span className="ez:text-site-note">{String(index + 1).padStart(2, "0")}</span>
         <span className="ez:grid ez:min-w-0 ez:gap-1">
           <span className={cn("ez:flex ez:min-w-0 ez:items-center ez:gap-4 ez:font-display ez:text-site-heading ez:md:text-site-title", first ? "ez:text-fg" : "ez:text-fg/55 ez:group-hover:text-fg")}>
             {first && <span aria-hidden="true" className="ez:fx-glow ez:size-2 ez:shrink-0 ez:rounded-full ez:bg-primary" />}
@@ -78,7 +68,6 @@ function Item({ item, index }: { item: Case; index: number }) {
 function Blank({ index }: { index: number }) {
   return (
     <li className={cn(nightRule, row, "ez:border-t")}>
-      <span className="ez:text-site-note ez:text-site-off">{String(index + 1).padStart(2, "0")}</span>
       <span className="ez:text-site-heading ez:md:text-site-title">
         <Bar size="long" />
       </span>

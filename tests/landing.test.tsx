@@ -121,10 +121,10 @@ describe("landing data", () => {
   });
 
   it("hugs the header with the full width first photo on landing designs only", () => {
-    for (const [main, letter] of [["place", "a"], ["portfolio", "a"], ["office", "a"]] as const) {
+    for (const [main, letter] of [["portfolio", "a"], ["office", "a"]] as const) {
       expect(home(main, letter).root.firstElementChild?.firstElementChild).toHaveAttribute("data-flush");
     }
-    for (const [main, letter] of [["shop", "a"], ["stay", "a"], ["class", "a"], ["quote", "a"]] as const) {
+    for (const [main, letter] of [["place", "a"], ["shop", "a"], ["stay", "a"], ["class", "a"], ["quote", "a"]] as const) {
       expect(home(main, letter).root.querySelector("[data-flush]")).toBeNull();
     }
   });

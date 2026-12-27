@@ -2,7 +2,6 @@ import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { HeaderFrame } from "../../blocks/header-frame";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
-import { Breadcrumbs } from "../../components/breadcrumbs";
 import { Button } from "../../components/button";
 import { ContactLinks } from "../../components/contact-links";
 import { Icon } from "../../components/icon";
@@ -80,7 +79,7 @@ export function Header({ name, logoUrl, nav, links }: StayHeaderProps) {
 function FooterColumn({ title, items, terms, className }: { title: string; items: FooterLink[]; terms?: boolean; className?: string }) {
   return (
     <nav aria-label={title} className={cn("ez:grid ez:content-start ez:gap-4", className)}>
-      <span data-script={scriptOf(title)} className="ez:text-site-small ez:font-normal ez:text-muted ez:max-md:hidden">{title}</span>
+      {!terms && <span data-script={scriptOf(title)} className="ez:text-site-small ez:font-normal ez:text-muted ez:max-md:hidden">{title}</span>}
       <ul className={cn("ez:m-0 ez:grid ez:list-none ez:gap-3 ez:p-0 ez:text-site-lead ez:max-md:text-site-small", terms && "ez:max-md:flex ez:max-md:flex-wrap ez:max-md:gap-x-4 ez:max-md:gap-y-1")}>
         {items.map((l) => (
           <li key={l.href}>
@@ -94,24 +93,19 @@ function FooterColumn({ title, items, terms, className }: { title: string; items
   );
 }
 
-export function Footer({ storeName, phone, hours, legal, stay, guide, account, terms }: StayFooterProps) {
+export function Footer({ phone, hours, legal, stay, guide, account, terms }: StayFooterProps) {
   return (
     <footer data-slot="site-footer" data-variant="showroom">
       <div className="ez:rounded-t-lg ez:bg-surface-alt ez:text-fg">
         <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-12 ez:pb-10 ez:md:pt-16 ez:md:pb-12">
           <div className="ez:grid ez:grid-cols-2 ez:gap-x-8 ez:md:grid-cols-3 ez:md:gap-y-10 ez:lg:grid-cols-[4fr_3fr_3fr_3fr_3fr]">
-            <div className="ez:col-span-2 ez:grid ez:content-start ez:gap-4 ez:max-md:pb-4 ez:md:col-span-3 ez:lg:col-span-1">
-              <span className="ez:text-site-small ez:font-normal ez:text-muted">{STAY_TITLE.center}</span>
-              {(phone || hours) && (
-                <div className="ez:grid ez:gap-site-text">
-                  {phone && (
-                    <a href={`tel:${phone}`} className={cn("ez:justify-self-start ez:text-site-section ez:text-fg ez:no-underline", focusRing)}>
-                      {phone}
-                    </a>
-                  )}
-                  {hours && <span data-script={scriptOf(hours)} className="ez:text-site-lead ez:text-muted">{hours}</span>}
-                </div>
+            <div className={cn("ez:col-span-2 ez:grid ez:content-start ez:gap-site-text ez:max-md:pb-4 ez:md:col-span-3 ez:lg:col-span-1", !phone && !hours && "ez:max-lg:hidden")}>
+              {phone && (
+                <a href={`tel:${phone}`} className={cn("ez:justify-self-start ez:text-site-section ez:text-fg ez:no-underline", focusRing)}>
+                  {phone}
+                </a>
               )}
+              {hours && <span data-script={scriptOf(hours)} className="ez:text-site-lead ez:text-muted">{hours}</span>}
             </div>
             <FootFold title={STAY_TITLE.rooms}>
               <FooterColumn title={STAY_TITLE.rooms} items={stay} />
@@ -124,17 +118,7 @@ export function Footer({ storeName, phone, hours, legal, stay, guide, account, t
             </FootFold>
             {terms.length > 0 && <FooterColumn terms title={STAY_TITLE.terms} items={terms} className="ez:max-md:col-span-full ez:max-md:border-0 ez:max-md:border-t ez:max-md:border-solid ez:max-md:border-site-line ez:max-md:py-3" />}
           </div>
-          <div className="ez:mt-6 ez:flex ez:flex-col ez:gap-3 ez:text-site-small ez:leading-relaxed ez:text-muted ez:md:mt-16 ez:md:flex-row ez:md:justify-between ez:md:gap-10">
-            <p data-el="body" className="ez:m-0">{legal}</p>
-            <p data-el="body" className="ez:m-0 ez:shrink-0">© {storeName}</p>
-          </div>
-          <p data-el="body"
-            data-script={scriptOf(storeName)}
-            aria-hidden="true"
-            className="ez:m-0 ez:mt-10 ez:truncate ez:text-center ez:text-site-name ez:text-site-faint ez:md:mt-12 ez:md:text-site-display-lg ez:lg:text-site-hero"
-          >
-            {storeName}
-          </p>
+          <p data-el="body" className="ez:m-0 ez:mt-6 ez:text-site-small ez:leading-relaxed ez:text-muted ez:md:mt-16">{legal}</p>
         </div>
       </div>
     </footer>
@@ -241,10 +225,6 @@ function HeroRoom({ room }: { room: Room }) {
         {r.guests && <span className="ez:mt-1 ez:text-site-small ez:text-muted">{r.guests}</span>}
         <span className={cn("ez:mt-3 ez:text-site-item", out && "ez:text-muted")}><Won value={r.from} /></span>
         {roomNotes(r).length > 0 && <span data-script={scriptOf(roomNotes(r).join("\u00a0· "))} className="ez:mt-1 ez:text-site-small ez:text-muted">{roomNotes(r).join("\u00a0· ")}</span>}
-        <span className="ez:mt-auto ez:inline-flex ez:items-center ez:gap-2 ez:pt-4 ez:text-site-lead ez:font-normal">
-          {STAY_TITLE.view}
-          <Icon name="right" size="sm" />
-        </span>
       </span>
     </NextLink>
   );
@@ -265,7 +245,7 @@ function BlankHeroRoom() {
   );
 }
 
-export function Hero({ data, context }: SectionProps<"hero">) {
+export function Hero({ data }: SectionProps<"hero">) {
   const title = data.title?.trim() || null;
   const sub = title ? data.sub?.trim() || null : null;
   const image = data.image ?? data.images?.[0] ?? null;
@@ -293,25 +273,16 @@ export function Hero({ data, context }: SectionProps<"hero">) {
         )}
       </div>
       <div data-el="box" className={cn("ez:flex ez:min-h-0 ez:min-w-0 ez:flex-col ez:gap-6 ez:rounded-lg ez:bg-surface-alt ez:p-6 ez:md:px-8 ez:md:py-8", !side && "ez:md:col-span-2 ez:lg:col-span-1 ez:lg:row-span-2")}>
-        <div className="ez:grid ez:gap-3">
-          {context.storeName ? (
-            <p data-el="body" data-script={scriptOf(context.storeName)} className="ez:m-0 ez:text-site-name ez:break-keep ez:text-fg ez:lg:text-site-display-md">{context.storeName}</p>
-          ) : (
-            <span className="ez:text-site-name ez:lg:text-site-display-md">
-              <Bar size="long" strong />
-            </span>
-          )}
-          {title && (
-            <div className="ez:grid ez:gap-site-text">
-              <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-balance ez:text-fg">{title}</h1>
-              {sub && (
-                <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:text-site-lead ez:text-muted">
-                  {sub}
-                </p>
-              )}
-            </div>
-          )}
-        </div>
+        {title && (
+          <div className="ez:grid ez:gap-site-text">
+            <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-balance ez:text-fg">{title}</h1>
+            {sub && (
+              <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:text-site-lead ez:text-muted">
+                {sub}
+              </p>
+            )}
+          </div>
+        )}
         <div className="ez:mt-auto">
           <HeroBooking max={max} href={data.booking?.href} />
         </div>
@@ -361,7 +332,7 @@ function RoomCard({ room, eager, wide }: { room: Room; eager?: boolean; wide?: b
         <Photo src={r.image} alt={r.name} preload={eager} sizes={wide ? CARD_SIZES_WIDE : CARD_SIZES} className={cn(wide ? "ez:aspect-[3/2]" : "ez:aspect-square", "ez:rounded-sm ez:bg-surface", out && "ez:opacity-45")} />
       </div>
       <div className="ez:grid ez:grid-cols-1 ez:items-baseline ez:gap-x-3 ez:gap-y-site-text ez:px-1 ez:pt-4 ez:md:grid-cols-[minmax(0,1fr)_auto]">
-        <span data-script={scriptOf(r.name)} className={cn("ez:truncate ez:text-site-lead ez:font-normal ez:group-hover:underline ez:underline-offset-4", out ? "ez:text-muted" : "ez:text-fg")}>{r.name}</span>
+        <span data-script={scriptOf(r.name)} className={cn("ez:name-2 ez:text-site-lead ez:font-normal ez:group-hover:underline ez:underline-offset-4", out ? "ez:text-muted" : "ez:text-fg")}>{r.name}</span>
         <span className="ez:text-site-small ez:text-muted ez:md:justify-self-end">{r.guests}</span>
         <span className={cn("ez:text-site-lead", out ? "ez:text-muted" : "ez:text-fg")}><Won value={r.from} /></span>
         {label && <span className="ez:text-site-small ez:text-muted ez:md:justify-self-end">{label}</span>}
@@ -407,7 +378,7 @@ export function Rooms({ data }: SectionProps<"room_list">) {
   }
   return (
     <section data-slot="room-list" id="rooms" className="ez:grid ez:gap-site-title ez:text-fg">
-      <Head title={STAY_TITLE.rooms} aside={<span className="ez:text-site-lead ez:text-muted">{rooms.length}</span>} href={ROOMS_HREF} />
+      <Head title={STAY_TITLE.rooms} href={ROOMS_HREF} />
       <div className={shelfRow}>
         {rooms.map((room, i) => (
           <div key={room.id} className={cn(rooms.length < 4 ? shelfFew[rooms.length < 3 ? 2 : 3] : shelfItem, lastOdd(i, rooms.length, rooms.length < 4 ? 3 : 4))}>
@@ -463,17 +434,6 @@ export function AddOns({ data }: SectionProps<"add_ons">) {
                 </li>
               ))}
         </ul>
-        <div className="ez:mt-auto ez:px-1 ez:pt-8">
-          {empty ? (
-            <span className="ez:text-site-lead">
-              <Bar size="short" />
-            </span>
-          ) : (
-            <MoreLink soft href={ROOMS_HREF}>
-              {STAY_TITLE.view}
-            </MoreLink>
-          )}
-        </div>
       </div>
     </section>
   );
@@ -495,8 +455,7 @@ export function Gallery({ data }: SectionProps<"gallery">) {
   const slots: (string | null)[] = empty ? [null, null, null, null, null] : images;
   const layout = galleryLayout(slots.length);
   return (
-    <section data-slot="gallery" id="gallery" data-blank={empty ? "" : undefined} className="ez:grid ez:gap-site-title ez:text-fg">
-      <Head title={STAY_TITLE.gallery} />
+    <section data-slot="gallery" id="gallery" aria-label={STAY_TITLE.gallery} data-blank={empty ? "" : undefined} className="ez:grid ez:text-fg">
       <div className={cn("ez:grid ez:grid-cols-2 ez:gap-3 ez:md:gap-4 ez:lg:h-124", layout.grid)}>
         {slots.map((src, i) => (
           <div key={src ?? i} className={cn("ez:relative ez:min-h-0", layout.cells[i])}>
@@ -603,26 +562,9 @@ export function Location({ data, context }: SectionProps<"location">) {
       <Head title={STAY_TITLE.location} />
       <div className="ez:grid ez:grid-cols-1 ez:gap-3 ez:md:grid-cols-2 ez:md:gap-4 ez:lg:grid-cols-[17fr_8fr]">
         <StoreMap address={address} lat={data.lat} lng={data.lng} name={context.storeName} logo={address ? context.logo : null} href={address ? data.href : null} className="ez:rounded-lg ez:md:aspect-auto ez:md:min-h-54" />
-        <dl data-el="box" className="ez:m-0 ez:flex ez:min-h-54 ez:min-w-0 ez:flex-col ez:justify-between ez:gap-8 ez:rounded-lg ez:bg-surface-alt ez:px-7 ez:py-8 ez:md:px-8">
-          <div className="ez:grid ez:max-md:grid-cols-[4.5rem_minmax(0,1fr)] ez:max-md:items-baseline ez:max-md:gap-x-3 ez:md:gap-2">
-            <dt className="ez:text-site-small ez:text-muted">{STAY_TITLE.address}</dt>
-            <dd data-script={scriptOf(address)} className="ez:m-0 ez:text-site-item ez:leading-normal ez:break-keep ez:text-fg">{address ?? <Bar size="long" />}</dd>
-          </div>
-          <div className="ez:grid ez:gap-2">
-            <dt className="ez:text-site-small ez:text-muted">{STAY_TITLE.center}</dt>
-            <dd className="ez:m-0 ez:text-site-heading ez:text-fg">
-              {data.phone && !blank ? (
-                <a href={`tel:${data.phone}`} className={cn("ez:text-fg ez:no-underline ez:hover:underline ez:underline-offset-4", focusRing)}>
-                  {data.phone}
-                </a>
-              ) : (
-                <span className="ez:text-site-item">
-                  <Bar />
-                </span>
-              )}
-            </dd>
-          </div>
-        </dl>
+        <div data-el="box" className="ez:min-h-54 ez:min-w-0 ez:rounded-lg ez:bg-surface-alt ez:px-7 ez:py-8 ez:md:px-8">
+          <p data-el="body" data-script={scriptOf(address)} className="ez:m-0 ez:text-site-item ez:leading-normal ez:break-keep ez:text-fg">{address ?? <Bar size="long" />}</p>
+        </div>
       </div>
       {address && <ContactLinks items={contactItems({ phone: data.phone, map: data.href, mapLabel: STAY_TITLE.map })} />}
     </section>
@@ -673,7 +615,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
           return (
             <article key={`${item.name}-${i}`} className={reviewCard}>
               <StarRow rating={item.rating} className="ez:text-muted" />
-              <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:mt-4 ez:line-clamp-5 ez:text-site-lead ez:leading-relaxed ez:text-muted">{item.body}</p>
+              <p data-el="body" data-script={scriptOf(item.body)} className="ez:m-0 ez:mt-4 ez:line-clamp-4 ez:text-site-lead ez:leading-relaxed ez:text-muted">{item.body}</p>
               <ReviewPhotos photos={item.photos} max={3} className="ez:mt-4" />
               <ReviewMeta product={room} name={item.name} date={item.date} tone={i} className="ez:mt-auto ez:pt-5" />
             </article>
@@ -792,12 +734,11 @@ function Rates({ rooms, peak }: { rooms: Room[]; peak: boolean }) {
   );
 }
 
-export function List({ title, count, crumbs, search, rooms, peak, addOns, photo }: StayListProps) {
+export function List({ title, count, search, rooms, peak, addOns, photo }: StayListProps) {
   const extras = addOns.map(addOnView);
   return (
     <div data-slot="stay-rooms" className="ez:grid ez:grid-cols-1 ez:text-fg">
-      <Breadcrumbs items={crumbs} />
-      <div className="ez:mt-4 ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-3 ez:gap-y-1">
+      <div className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-3 ez:gap-y-1">
         <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:text-site-page-sm ez:text-fg ez:md:text-site-figure-lg">{title}</h1>
         {count ? <span className="ez:text-site-item ez:font-normal ez:text-muted">{count}</span> : null}
       </div>

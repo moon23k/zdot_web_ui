@@ -37,10 +37,17 @@ describe("latin store text", () => {
     expect(ko.querySelector("[data-script]")).toBeNull();
   });
 
-  it("marks the large store name of the aurora and night heroes", () => {
-    for (const letter of ["d", "e"]) {
-      expect(latin(hero(letter, "Ongi Market"), "Ongi Market")).toBe(true);
-      expect(hero(letter, "온기상점").querySelector("[data-script]")).toBeNull();
+  it("leaves the store name out of the aurora, night and stage heroes", () => {
+    const shown = (root: Element) => {
+      const hidden = [...root.querySelectorAll('[class~="ez:sr-only"]')];
+      return [...root.querySelectorAll("*")]
+        .filter((el) => !hidden.some((h) => h.contains(el)))
+        .flatMap((el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent))
+        .join("");
+    };
+    for (const letter of ["d", "e", "f"]) {
+      expect(shown(hero(letter, "Ongi Market"))).not.toContain("Ongi Market");
+      expect(shown(hero(letter, "온기상점"))).not.toContain("온기상점");
     }
   });
 

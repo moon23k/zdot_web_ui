@@ -2,7 +2,6 @@ import NextLink from "next/link";
 import type { Business } from "../../types";
 import { ButtonLink } from "../../components/button";
 import { cn } from "../../utils/cn";
-import { footerMark } from "../../utils/styles";
 import { SHOP_DESIGNS, shopFooter } from "../shop";
 import { bizCheckHref, BIZ_CHECK_LABEL, legalParts, linkTarget, termLinks } from "../shop/shared";
 import { DotLine } from "../../components/dot-line";
@@ -130,7 +129,7 @@ export function SiteFooter({
                 aria-label={c.title}
                 className={cn("ez:flex ez:flex-col ez:gap-3", terms && "ez:max-md:flex-row ez:max-md:flex-wrap ez:max-md:gap-x-4 ez:max-md:gap-y-1 ez:max-md:border-0 ez:max-md:border-t ez:max-md:border-solid ez:max-md:border-site-line ez:max-md:py-3")}
               >
-                <span data-script={scriptOf(c.title)} className="ez:mb-1 ez:text-site-small ez:text-muted ez:max-md:hidden">{c.title}</span>
+                {!terms && <span data-script={scriptOf(c.title)} className="ez:mb-1 ez:text-site-small ez:text-muted ez:max-md:hidden">{c.title}</span>}
                 {c.items.map((l) => (
                   <NextLink key={l.href} href={l.href} {...linkTarget(l)} className={cn(link, l.strong && "ez:font-medium")}>
                     {l.label}
@@ -151,9 +150,6 @@ export function SiteFooter({
           <div className="ez:grid ez:max-w-180 ez:gap-2 ez:text-site-small ez:text-muted">
             <p className="ez:m-0">{legal}</p>
           </div>
-          <span data-script={scriptOf(storeName)} aria-hidden="true" className={cn("ez:text-site-faint ez:max-md:hidden", footerMark(storeName))}>
-            {storeName}
-          </span>
         </div>
       </div>
     </footer>

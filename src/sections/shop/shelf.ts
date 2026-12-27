@@ -1,6 +1,6 @@
 import type { ShopSkin } from "../../templates/types";
 import { cn } from "../../utils/cn";
-import type { ProductView } from "./shared";
+import { fillCols, type ProductView } from "./shared";
 
 export type ShelfRatio = "1:1" | "4:5" | "3:4";
 
@@ -45,7 +45,8 @@ const MOBILE_COLS = { 1: "ez:grid-cols-1", 2: "ez:grid-cols-2", 3: "ez:grid-cols
 
 const WEB_COLS = { 3: "ez:lg:grid-cols-3", 4: "ez:lg:grid-cols-4", 5: "ez:lg:grid-cols-5" } as const;
 
-export function shelfCols(shelf: Shelf, tablet?: string): string {
+export function shelfCols(shelf: Shelf, tablet?: string, count?: number): string {
+  if (count && count < shelf.cols_web) return cn(MOBILE_COLS[shelf.cols_mobile], fillCols(count));
   return cn(MOBILE_COLS[shelf.cols_mobile], tablet, WEB_COLS[shelf.cols_web]);
 }
 

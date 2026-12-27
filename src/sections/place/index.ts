@@ -11,7 +11,7 @@ export const PLACE_DESIGNS: Record<CommonSkin, PlaceDesign> = {
     Header: A.Header,
     Footer: A.Footer,
     sections: {
-      hero: A.Hero,
+      hero: D.Hero,
       intro: A.Intro,
       photo_band: A.Band,
       menu: A.Menu,

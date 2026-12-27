@@ -26,8 +26,6 @@ const bleed = "ez:mx-[calc(50%-50vw)]";
 
 const grid = "ez:grid ez:gap-y-10 ez:lg:grid-cols-12 ez:lg:gap-x-gutter";
 
-const vertical = "ez:lg:[writing-mode:vertical-rl]";
-
 const title = "ez:m-0 ez:font-display ez:text-site-heading ez:text-fg ez:lg:text-site-title";
 
 const label = "ez:text-site-small ez:text-muted";
@@ -52,10 +50,6 @@ function Reserve({ links, phone }: { links: PlaceLink[]; phone?: string | null }
     );
   if (phone) return <Box href={telHref(phone)}>{CARE_TITLE.call}</Box>;
   return null;
-}
-
-function VerticalBlank() {
-  return <span aria-hidden="true" data-slot="blank-bar" className="ez:block ez:h-[0.62em] ez:w-32 ez:lg:h-32 ez:lg:w-[0.62em] ez:shrink-0 ez:rounded-sm ez:bg-tile-blank ez:text-site-title" />;
 }
 
 export function Header({ name, logoUrl, phone, nav, links }: CareHeaderProps) {
@@ -95,12 +89,11 @@ export function Header({ name, logoUrl, phone, nav, links }: CareHeaderProps) {
   );
 }
 
-export function Hero({ data, context }: SectionProps<"hero">) {
+export function Hero({ data }: SectionProps<"hero">) {
   const heading = data.title?.trim() || null;
   const sub = heading ? data.sub?.trim() || null : null;
   const image = data.image ?? data.images?.[0] ?? null;
   const side = data.images?.find((src) => src !== image) ?? null;
-  const name = context.storeName?.trim() || null;
   const blank = !heading && !image;
   const phone = data.phone?.trim() || null;
   const links = data.links ?? [];
@@ -112,30 +105,23 @@ export function Hero({ data, context }: SectionProps<"hero">) {
       data-blank={blank ? "" : undefined}
       className={cn(grid, "ez:items-start ez:text-fg ez:lg:grid-rows-[min-content_1fr]")}
     >
-      <div className="ez:flex ez:min-w-0 ez:items-start ez:gap-gutter ez:max-lg:flex-col-reverse ez:max-lg:gap-6 ez:lg:col-span-5 ez:lg:col-start-8 ez:lg:row-start-1">
-        <div className="ez:grid ez:min-w-0 ez:flex-1 ez:content-start ez:gap-6 ez:max-lg:w-full ez:max-lg:empty:hidden">
-          {heading ? (
-            <>
-              <h1 data-el="title" data-script={scriptOf(heading)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-balance">{heading}</h1>
-              {sub && (
-                <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:whitespace-pre-line ez:leading-loose">
-                  {sub}
-                </p>
-              )}
-            </>
-          ) : (
-            blank && (
-              <>
-                <Lines />
-                <Lines />
-              </>
-            )
-          )}
-        </div>
-        {name ? (
-          <p data-el="body" data-script={scriptOf(name)} className={cn(vertical, "ez:m-0 ez:shrink-0 ez:font-display ez:text-site-title")}>{name}</p>
+      <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-6 ez:max-lg:empty:hidden ez:lg:col-span-5 ez:lg:col-start-8 ez:lg:row-start-1">
+        {heading ? (
+          <>
+            <h1 data-el="title" data-script={scriptOf(heading)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-balance">{heading}</h1>
+            {sub && (
+              <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:whitespace-pre-line ez:leading-loose">
+                {sub}
+              </p>
+            )}
+          </>
         ) : (
-          blank && <VerticalBlank />
+          blank && (
+            <>
+              <Lines />
+              <Lines />
+            </>
+          )
         )}
       </div>
       <div className="ez:min-w-0 ez:max-lg:order-first ez:lg:col-span-8 ez:lg:col-start-5 ez:lg:row-start-2 ez:lg:mt-12">
@@ -145,7 +131,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
         <Pic src={side} ratio={0.72} tone={1} className="ez:max-md:aspect-square!" />
         {(phone || book) && (
           <div className="ez:grid ez:justify-items-start ez:gap-4 ez:pt-10">
-            {phone && (
+            {phone && book && (
               <a href={telHref(phone)} aria-label={`${CARE_TITLE.phone} ${phone}`} className={cn("ez:font-display ez:text-site-name ez:text-fg ez:no-underline ez:hover:text-muted", focusRing)}>
                 {phone}
               </a>
@@ -201,15 +187,17 @@ function MenuCard({ group }: { group: MenuGroup | null }) {
   return (
     <div className={cn(rule, "ez:grid ez:min-w-0 ez:content-start ez:border ez:px-8 ez:pt-12 ez:pb-8")}>
       {group ? (
-        <h3 data-script={scriptOf(group.name ?? CARE_TITLE.all)} className={cn(rule, "ez:m-0 ez:justify-self-start ez:border-b ez:pb-1 ez:font-display ez:text-site-item ez:font-normal ez:text-fg")}>
-          {group.name ?? CARE_TITLE.all}
-        </h3>
+        group.name && (
+          <h3 data-script={scriptOf(group.name)} className={cn(rule, "ez:m-0 ez:justify-self-start ez:border-b ez:pb-1 ez:font-display ez:text-site-item ez:font-normal ez:text-fg")}>
+            {group.name}
+          </h3>
+        )
       ) : (
         <span className="ez:text-site-item">
           <Bar size="short" />
         </span>
       )}
-      <dl className="ez:m-0 ez:mt-6 ez:grid ez:text-site-note">
+      <dl className={cn("ez:m-0 ez:grid ez:text-site-note", (!group || group.name) && "ez:mt-6")}>
         {group
           ? group.items.map((item) => (
               <div key={item.id} className={row}>
@@ -263,9 +251,9 @@ export function Menu({ data }: SectionProps<"menu">) {
 
 const info = "ez:grid ez:max-md:grid-cols-[4.5rem_minmax(0,1fr)] ez:max-md:items-baseline ez:max-md:gap-x-3 ez:max-md:py-3 ez:md:gap-1";
 
-export function Store({ data, context }: SectionProps<"store_info">) {
+export function Store({ data }: SectionProps<"store_info">) {
   const blank = !data.address;
-  const name = data.title?.trim() || context.storeName?.trim() || null;
+  const name = data.title?.trim() || null;
   const links = data.links ?? [];
   return (
     <section data-slot="store-info" id={CARE_ID.store} data-blank={blank ? "" : undefined} className={cn(grid, "ez:items-start ez:text-fg")}>
@@ -274,32 +262,12 @@ export function Store({ data, context }: SectionProps<"store_info">) {
         <Pic src={data.image} ratio={1.5} tone={3} />
       </div>
       <div className="ez:grid ez:min-w-0 ez:content-start ez:lg:col-span-4 ez:lg:col-start-8 ez:lg:row-start-1">
-        {name ? (
-          <h3 data-script={scriptOf(name)} className={title}>{name}</h3>
-        ) : (
-          <span className="ez:text-site-heading ez:lg:text-site-title">
-            <Bar />
-          </span>
-        )}
+        {name && <h3 data-script={scriptOf(name)} className={title}>{name}</h3>}
         <ContactLinks main={contactMain(links, data.phone)} items={contactItems({ phone: data.phone, map: data.href, links })} />
         <dl className="ez:m-0 ez:mt-4 ez:grid ez:md:mt-8 ez:md:gap-4">
-          {(data.phone || blank) && (
-            <div className={info}>
-              <dt className={label}>{CARE_TITLE.phone}</dt>
-              <dd className="ez:m-0 ez:text-site-body ez:md:text-site-figure-lg ez:md:leading-tight">
-                {data.phone ? (
-                  <a href={telHref(data.phone)} className={cn("ez:text-fg ez:no-underline ez:hover:text-muted", focusRing)}>
-                    {data.phone}
-                  </a>
-                ) : (
-                  <Bar size="short" />
-                )}
-              </dd>
-            </div>
-          )}
           <div className={info}>
-            <dt className={label}>{CARE_TITLE.address}</dt>
-            <dd className="ez:m-0 ez:leading-relaxed">{data.address ?? <Bar size="long" />}</dd>
+            <dt className="ez:sr-only">{CARE_TITLE.address}</dt>
+            <dd className="ez:col-span-full ez:m-0 ez:leading-relaxed">{data.address ?? <Bar size="long" />}</dd>
           </div>
           {(data.hours || blank) && (
             <div className={info}>
@@ -326,7 +294,7 @@ export function Band({ data }: SectionProps<"photo_band">) {
 }
 
 export function Footer({ storeName, phone, hours, address, legal, nav, links, terms }: CareFooterProps) {
-  const contact = [address, hours && `${CARE_TITLE.hours} ${hours}`].filter((c): c is string => Boolean(c));
+  const contact = [address, hours].filter((c): c is string => Boolean(c));
   return (
     <footer data-slot="site-footer" className={cn(rule, "ez:border-t ez:text-fg")}>
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-16 ez:pb-12 ez:lg:pt-24 ez:lg:pb-16">

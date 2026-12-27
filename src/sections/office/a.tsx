@@ -83,8 +83,6 @@ export function Hero({ data, context }: SectionProps<"hero">) {
                 href={caseHref(first.id)}
                 className={cn("ez:flex ez:min-w-0 ez:items-center ez:gap-5 ez:text-site-body ez:text-fg ez:no-underline ez:hover:text-muted", focusRing)}
               >
-                <span className="ez:shrink-0">{OFFICE_TITLE.cases}</span>
-                <span aria-hidden="true" className="ez:h-3.5 ez:w-px ez:shrink-0 ez:bg-current" />
                 <span className="ez:min-w-0 ez:truncate">{first.title}</span>
                 <Icon name="right" size="sm" className="ez:shrink-0" />
               </NextLink>
@@ -180,7 +178,7 @@ export function Faq({ context }: SectionProps<"faq">) {
 }
 
 export function Footer({ storeName, phone, hours, address, business, nav, links, terms }: OfficeFooterProps) {
-  const contact = [hours && `${OFFICE_TITLE.hours} ${hours}`, address].filter((c): c is string => Boolean(c));
+  const contact = [hours, address].filter((c): c is string => Boolean(c));
   return (
     <footer data-slot="site-footer" className={cn(rule, "ez:border-t ez:text-fg")}>
       <div className="ez:mx-auto ez:grid ez:max-w-wrap ez:gap-4 ez:px-page ez:pt-16 ez:pb-24 ez:text-site-body ez:md:grid-cols-12 ez:md:gap-x-gutter ez:md:gap-y-10">

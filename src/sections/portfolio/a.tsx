@@ -1,6 +1,5 @@
 import NextLink from "next/link";
 import { FoldRow } from "../../blocks/site-header/fold-row";
-import type { ReactNode } from "react";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Photo } from "../../components/photo";
 import type { SectionProps } from "../../renderer/registry";
@@ -137,17 +136,13 @@ export function Work({ data }: SectionProps<"case_grid">) {
   );
 }
 
-export function Intro({ data, context }: SectionProps<"intro">) {
+export function Intro({ data }: SectionProps<"intro">) {
   const body = paragraphs(data.body);
-  const storeName = context.storeName?.trim() || null;
   return (
     <section data-slot="intro" id={PORTFOLIO_ID.intro} data-blank={body.length ? undefined : ""} className="ez:grid ez:gap-12 ez:text-fg">
       <h2 data-el="title" className={label}>{PORTFOLIO_TITLE.intro}</h2>
       <div className={grid}>
-        <div className="ez:min-w-0 ez:lg:col-span-5">
-          {storeName ? <h3 data-script={scriptOf(storeName)} className="ez:m-0 ez:font-display ez:text-site-title ez:text-fg">{storeName}</h3> : <Bar className="ez:text-site-title" />}
-        </div>
-        <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-6 ez:lg:col-span-5 ez:lg:col-start-7">
+        <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-6 ez:lg:col-span-5">
           {body.length ? (
             body.map((p, i) => (
               <p data-el="body" data-script={scriptOf(p)} key={i} className="ez:m-0 ez:whitespace-pre-line ez:text-site-body ez:leading-loose ez:text-fg">
@@ -187,41 +182,25 @@ export function Contact({ data }: SectionProps<"store_info">) {
   );
 }
 
-function FooterItem({ head, quietHead, children, className }: { head: string; quietHead?: boolean; children: ReactNode; className?: string }) {
-  return (
-    <div className={cn("ez:grid ez:min-w-0 ez:content-start ez:gap-1", className)}>
-      <p data-el="body" data-script={scriptOf(head)} className={cn("ez:m-0 ez:text-site-small ez:font-normal ez:text-muted", quietHead && "ez:max-md:hidden")}>{head}</p>
-      {children}
-    </div>
-  );
-}
-
 export function Footer({ phone, hours, address, legal, links, terms }: PortfolioFooterProps) {
   return (
     <footer data-slot="site-footer" className="ez:text-fg">
       <div className={cn(wrap, "ez:py-12")}>
         <div className="ez:grid ez:gap-x-gutter ez:gap-y-6 ez:text-site-small ez:md:grid-cols-2 ez:lg:grid-cols-12">
           {phone && (
-            <FooterItem head={LANDING_LABEL.phone} className="ez:lg:col-span-2">
-              <a href={telHref(phone)} className={cn(plain, "ez:justify-self-start")}>
-                {phone}
-              </a>
-            </FooterItem>
+            <a href={telHref(phone)} className={cn(plain, "ez:min-w-0 ez:justify-self-start ez:lg:col-span-2")}>
+              {phone}
+            </a>
           )}
           {hours && (
-            <FooterItem head={LANDING_LABEL.hours} className="ez:lg:col-span-2">
-              <p data-el="body" className="ez:m-0 ez:text-fg">{hours}</p>
-            </FooterItem>
+            <p data-el="body" className="ez:m-0 ez:min-w-0 ez:text-fg ez:lg:col-span-2">{hours}</p>
           )}
           {address && (
-            <FooterItem head={LANDING_LABEL.address} className="ez:lg:col-span-3">
-              <p data-el="body" className="ez:m-0 ez:text-fg">{address}</p>
-            </FooterItem>
+            <p data-el="body" className="ez:m-0 ez:min-w-0 ez:text-fg ez:lg:col-span-3">{address}</p>
           )}
           {links.length > 0 && (
             <FootFold>
-            <FooterItem head={LANDING_LABEL.links} quietHead className="ez:lg:col-span-2">
-              <ul className="ez:m-0 ez:grid ez:list-none ez:gap-1 ez:p-0">
+              <ul aria-label={LANDING_LABEL.links} className="ez:m-0 ez:grid ez:min-w-0 ez:list-none ez:content-start ez:gap-1 ez:p-0 ez:lg:col-span-2">
                 {links.map((l) => (
                   <li key={l.key}>
                     <a href={l.href} {...out} className={plain}>
@@ -230,7 +209,6 @@ export function Footer({ phone, hours, address, legal, links, terms }: Portfolio
                   </li>
                 ))}
               </ul>
-            </FooterItem>
             </FootFold>
           )}
         </div>

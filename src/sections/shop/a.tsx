@@ -1,9 +1,9 @@
+import { FoldRow } from "../../blocks/site-header/fold-row";
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { ProductGrid } from "../../blocks/product-grid";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
-import { Breadcrumbs } from "../../components/breadcrumbs";
 import { Icon } from "../../components/icon";
 import { IconButtonLink } from "../../components/icon-button";
 import { Link } from "../../components/link";
@@ -150,16 +150,16 @@ export function Header({ name, logoUrl, cartCount, nav, links, menu }: ShopHeade
   return (
     <header data-slot="site-header" data-variant="float" className="ez:bg-surface">
       <div className="ez:border-0 ez:border-b ez:border-solid ez:border-site-line">
-        <div className="ez:mx-auto ez:grid ez:min-h-16 ez:max-w-wrap ez:grid-cols-[auto_minmax(0,1fr)_auto] ez:items-center ez:gap-x-3 ez:px-page ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ez:lg:gap-x-6">
+        <FoldRow fit={`${name}|${items.map((n) => n.label).join("|")}`} className="ez:group ez:mx-auto ez:grid ez:min-h-16 ez:max-w-wrap ez:grid-cols-[auto_minmax(0,1fr)_auto] ez:items-center ez:gap-x-3 ez:px-page ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ez:lg:gap-x-6 ez:lg:data-fold:grid-cols-[minmax(0,1fr)_auto] ez:lg:data-fold:gap-y-0 ez:lg:data-fold:py-2">
           {menu ?? <span className="ez:lg:hidden" />}
-          <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-8 ez:overflow-hidden ez:whitespace-nowrap ez:text-site-body ez:max-lg:hidden">
+          <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:gap-8 ez:overflow-hidden ez:whitespace-nowrap ez:text-site-body ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:col-span-full ez:group-data-fold:flex-wrap">
             <ShopNavLinks items={items} className="ez:py-2 ez:text-fg ez:no-underline" currentClassName="ez:font-medium ez:text-fg" />
           </nav>
           <NextLink
             data-script={scriptOf(name)}
             href="/"
             className={cn(
-              "ez:min-w-0 ez:font-display ez:text-site-heading ez:leading-none ez:text-fg ez:no-underline ez:lg:justify-self-center ez:lg:text-center ez:lg:text-site-logo",
+              "ez:min-w-0 ez:max-w-full ez:font-display ez:text-site-heading ez:leading-none ez:text-fg ez:no-underline ez:lg:justify-self-center ez:lg:text-center ez:lg:text-site-logo ez:lg:group-data-fold:justify-self-start ez:lg:group-data-fold:text-left",
               focusRing,
             )}
           >
@@ -187,7 +187,7 @@ export function Header({ name, logoUrl, cartCount, nav, links, menu }: ShopHeade
               ) : null}
             </IconButtonLink>
           </div>
-        </div>
+        </FoldRow>
       </div>
     </header>
   );
@@ -213,9 +213,9 @@ export function Hero({ data }: SectionProps<"hero">) {
       {title && (
         <div className="ez:absolute ez:inset-x-0 ez:bottom-12 ez:mx-auto ez:max-w-wrap ez:px-page ez:lg:bottom-37.5">
           <div className="ez:flex ez:flex-col ez:items-start ez:gap-5 ez:text-fg ez:lg:gap-6">
-            <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:max-w-4xl ez:font-display ez:text-site-page-sm ez:text-balance ez:md:text-site-page ez:lg:text-site-display-lg">{title}</h1>
+            <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:line-clamp-2 ez:max-w-4xl ez:font-display ez:text-site-page-sm ez:text-balance ez:md:text-site-page ez:lg:text-site-display-lg">{title}</h1>
             {sub && (
-              <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:max-w-xl ez:text-site-body">
+              <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:line-clamp-1 ez:max-w-xl ez:text-site-body">
                 {sub}
               </p>
             )}
@@ -369,12 +369,11 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
   return (
     <footer data-slot="site-footer" data-variant="editorial" className="ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:text-fg">
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-16 ez:pb-10 ez:lg:pt-24 ez:lg:pb-12">
-        <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:mb-12 ez:font-display ez:text-site-name ez:wrap-break-word ez:md:text-site-display ez:lg:mb-20 ez:lg:text-site-hero">{storeName}</p>
+        <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:mb-12 ez:font-display ez:text-site-heading ez:wrap-break-word ez:lg:mb-20">{storeName}</p>
         <div className="ez:grid ez:grid-cols-2 ez:gap-x-gutter ez:max-md:border-0 ez:max-md:border-b ez:max-md:border-solid ez:max-md:border-site-line ez:md:gap-y-10 ez:md:pb-12 ez:md:grid-cols-[7fr_5fr_5fr_5fr] ez:lg:pb-16">
-          <div className="ez:col-span-2 ez:grid ez:content-start ez:gap-4 ez:max-md:pb-4 ez:md:col-span-1 ez:lg:gap-5">
-            <span className="ez:text-site-note ez:text-muted">고객센터</span>
+          <div className={cn("ez:col-span-2 ez:grid ez:content-start ez:md:col-span-1", (phone || hours) && "ez:max-md:pb-4")}>
             {(phone || hours) && (
-              <div className="ez:grid ez:gap-site-text">
+              <div role="group" aria-label="고객센터" className="ez:grid ez:gap-site-text">
                 {phone && (
                   <a href={`tel:${phone}`} className={cn("ez:font-display ez:text-site-counter ez:text-fg ez:no-underline ez:lg:text-site-name", focusRing)}>
                     {phone}
@@ -394,36 +393,30 @@ export function Footer({ storeName, phone, hours, legal, shop, guide, account, t
             <FooterNav title="마이페이지" items={account} />
           </FootFold>
         </div>
-        <div className="ez:grid ez:gap-6 ez:border-0 ez:border-solid ez:border-site-line ez:pt-3 ez:md:grid-cols-[minmax(0,1fr)_auto] ez:md:border-t ez:md:pt-6">
-          <div className="ez:grid ez:gap-3">
-            {terms.length > 0 && (
-              <nav aria-label="약관" className="ez:flex ez:flex-wrap ez:gap-x-4 ez:gap-y-1 ez:text-site-body ez:md:gap-x-6 ez:md:gap-y-2">
-                {terms.map((l) => (
-                  <NextLink key={l.href} href={l.href} {...linkTarget(l)} className={cn("ez:text-fg ez:no-underline ez:underline-offset-4 ez:hover:underline", l.strong && "ez:font-medium", focusRing)}>
-                    {l.label}
-                  </NextLink>
-                ))}
-              </nav>
-            )}
-            <p data-el="body" data-script={scriptOf(legal)} className="ez:m-0 ez:max-w-225 ez:text-site-note ez:leading-relaxed ez:text-muted">{legal}</p>
-          </div>
-          <span className="ez:text-site-note ez:text-muted">© {storeName}</span>
+        <div className="ez:grid ez:gap-3 ez:border-0 ez:border-solid ez:border-site-line ez:pt-3 ez:md:border-t ez:md:pt-6">
+          {terms.length > 0 && (
+            <nav aria-label="약관" className="ez:flex ez:flex-wrap ez:gap-x-4 ez:gap-y-1 ez:text-site-body ez:md:gap-x-6 ez:md:gap-y-2">
+              {terms.map((l) => (
+                <NextLink key={l.href} href={l.href} {...linkTarget(l)} className={cn("ez:text-fg ez:no-underline ez:underline-offset-4 ez:hover:underline", l.strong && "ez:font-medium", focusRing)}>
+                  {l.label}
+                </NextLink>
+              ))}
+            </nav>
+          )}
+          <p data-el="body" data-script={scriptOf(legal)} className="ez:m-0 ez:max-w-225 ez:text-site-note ez:leading-relaxed ez:text-muted">{legal}</p>
         </div>
       </div>
     </footer>
   );
 }
 
-export function List({ title, count, crumbs, tabs, sorts, products, more, search, emptyHref, shelf = SHELF_DEFAULTS.editorial }: ShopListProps) {
+export function List({ title, count, tabs, sorts, products, more, search, emptyHref, shelf = SHELF_DEFAULTS.editorial }: ShopListProps) {
   const sizes = shelfSizes(shelf, "editorial", "(max-width: 1024px) 50vw, 330px");
   const tags = tagged(products);
   return (
     <div data-slot="catalog-view" className="ez:grid ez:grid-cols-1 ez:text-fg">
       <div className="ez:grid ez:justify-items-center ez:text-center">
-        <div className="ez:max-md:hidden">
-          <Breadcrumbs items={crumbs} />
-        </div>
-        <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-page-sm ez:md:mt-3 ez:lg:text-site-display-md">{title}</h1>
+        <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-page-sm ez:lg:text-site-display-md">{title}</h1>
         {search && <div className="ez:mt-site-title ez:w-full ez:max-w-130 ez:text-left">{search}</div>}
       </div>
       <div data-slot="catalog-bar" className="ez:mt-4 ez:flex ez:flex-wrap ez:items-center ez:justify-between ez:gap-x-10 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:text-site-body ez:md:mt-6 ez:md:border-t">

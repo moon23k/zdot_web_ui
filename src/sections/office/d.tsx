@@ -1,5 +1,4 @@
 import { PhotoCard, PhotoCardBlank } from "../../blocks/photo-card";
-import { homeHref } from "../../utils/home";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { swipe } from "../../utils/styles";
@@ -24,7 +23,7 @@ const card = "ez:grid ez:min-w-0 ez:content-start ez:gap-3 ez:border-0 ez:border
 const price = "ez:m-0 ez:text-site-page-sm";
 
 export function Hero(props: SectionProps<"hero">) {
-  return <AuroraHero {...props} book={LANDING_LABEL.consult} more={{ href: homeHref(`/#${OFFICE_ID.services}`, props.context.home), label: OFFICE_TITLE.services }} />;
+  return <AuroraHero {...props} />;
 }
 
 export function Menu({ data }: SectionProps<"menu">) {

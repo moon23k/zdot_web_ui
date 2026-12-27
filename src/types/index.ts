@@ -35,7 +35,7 @@ export type Design = {
       string
     >
   >;
-  palette?: { color: string; harmony: "tonal" | "analogous" | "complementary" };
+  palette?: { color: string; harmony: "tonal" };
 };
 
 export type SectionFont = "gothic" | "serif" | "round" | "hand";

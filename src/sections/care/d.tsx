@@ -1,5 +1,4 @@
 import type { SectionProps } from "../../renderer/registry";
-import { homeHref } from "../../utils/home";
 import { Pic } from "../kit";
 import { menuItems } from "../landing/shared";
 import type { MenuGroup } from "../template/data";
@@ -12,7 +11,7 @@ export { AuroraFooter as Footer, AuroraHeader as Header } from "../place/d-parts
 const SKIN = "aurora";
 
 export function Hero(props: SectionProps<"hero">) {
-  return <AuroraHero {...props} more={{ href: homeHref(`/#${CARE_ID.menu}`, props.context.home), label: careMenuTitle(SKIN) }} />;
+  return <AuroraHero {...props} />;
 }
 
 export function Menu({ data }: SectionProps<"menu">) {

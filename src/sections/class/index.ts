@@ -11,7 +11,7 @@ export const CLASS_DESIGNS: Record<CommonSkin, ClassDesign> = {
     Header: A.Header,
     Footer: A.Footer,
     List: A.List,
-    sections: { hero: A.Hero, class_list: A.Classes, photo_band: A.Studio, class_schedule: A.Schedule, testimonial: A.Story, location: A.Location },
+    sections: { hero: D.Hero, class_list: A.Classes, photo_band: A.Studio, class_schedule: A.Schedule, testimonial: A.Story, location: A.Location },
   },
   catalog: {
     Header: B.Header,
@@ -23,7 +23,7 @@ export const CLASS_DESIGNS: Record<CommonSkin, ClassDesign> = {
     Header: C.Header,
     Footer: C.Footer,
     List: C.List,
-    sections: { hero: C.Hero, class_list: C.Classes, class_schedule: C.Schedule, reviews: C.Reviews, location: C.Location },
+    sections: { hero: D.Hero, class_list: C.Classes, class_schedule: C.Schedule, reviews: C.Reviews, location: C.Location },
   },
   aurora: {
     Header: D.Header,

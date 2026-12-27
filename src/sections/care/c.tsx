@@ -1,5 +1,4 @@
 import NextLink from "next/link";
-import type { ReactNode } from "react";
 import { ButtonLink } from "../../components/button";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
@@ -26,8 +25,6 @@ import { Link } from "../../components/link";
 
 const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 
-const edge = "ez:border-0 ez:border-solid ez:border-site-edge";
-
 const grid = "ez:grid ez:text-fg ez:lg:grid-cols-12 ez:lg:gap-x-gutter";
 
 const body = "ez:min-w-0 ez:lg:col-span-9 ez:lg:col-start-3";
@@ -38,7 +35,7 @@ const label = "ez:text-site-small ez:font-normal ez:text-fg";
 
 const value = "ez:m-0 ez:min-w-0 ez:text-site-body ez:break-words ez:text-fg";
 
-type Visit = { hours?: string | null; phone?: string | null; links?: PlaceLink[] };
+type Visit = { phone?: string | null; links?: PlaceLink[] };
 
 function Actions({ phone, links, className }: { phone: string | null; links: PlaceLink[]; className?: string }) {
   const booking = bookingLink(links);
@@ -97,7 +94,7 @@ export function Footer({ storeName, phone, hours, address, legal, business, nav,
                   {phone}
                 </Link>
               )}
-              {hours && <span>{`${CARE_TITLE.hours} ${hours}`}</span>}
+              {hours && <span>{hours}</span>}
               {links.length > 0 && (
                 <ul aria-label={CARE_TITLE.links} className="ez:m-0 ez:hidden ez:md:flex ez:list-none ez:flex-wrap ez:gap-x-6 ez:gap-y-2 ez:p-0">
                   {links.map((l) => (
@@ -119,21 +116,9 @@ export function Footer({ storeName, phone, hours, address, legal, business, nav,
             ))}
           </nav>
         </div>
-        <div className="ez:mt-4 ez:flex ez:flex-col ez:md:mt-12 ez:gap-3 ez:text-site-small ez:leading-relaxed ez:md:flex-row ez:md:justify-between ez:md:gap-10">
-          <p data-el="body" className="ez:m-0 ez:min-w-0 ez:break-words">{line}</p>
-          <p data-el="body" className="ez:m-0 ez:shrink-0">© {storeName}</p>
-        </div>
+        <p data-el="body" className="ez:m-0 ez:mt-4 ez:min-w-0 ez:text-site-small ez:leading-relaxed ez:break-words ez:md:mt-12">{line}</p>
       </div>
     </footer>
-  );
-}
-
-function Row({ term, children }: { term: string; children: ReactNode }) {
-  return (
-    <div className={cn(rule, "ez:grid ez:grid-cols-[minmax(0,7rem)_minmax(0,1fr)] ez:items-baseline ez:gap-4 ez:border-b ez:py-3 ez:last:border-b-0")}>
-      <dt data-script={scriptOf(term)} className={label}>{term}</dt>
-      <dd data-script={scriptOf(children)} className={value}>{children}</dd>
-    </div>
   );
 }
 
@@ -143,7 +128,6 @@ export function Hero({ data, context }: SectionProps<"hero">) {
   const sub = title ? data.sub?.trim() || null : null;
   const name = context.storeName?.trim() || null;
   const image = data.image ?? data.images?.[0] ?? null;
-  const hours = visit.hours?.trim() || null;
   const phone = visit.phone?.trim() || null;
   const links = visit.links ?? [];
   return (
@@ -156,35 +140,25 @@ export function Hero({ data, context }: SectionProps<"hero">) {
         sizes="(max-width: 1440px) 100vw, 1344px"
         className="ez:aspect-[4/3] ez:lg:col-span-12 ez:lg:col-start-1 ez:lg:row-start-1 ez:lg:aspect-[28/15]"
       />
-      <div className="ez:relative ez:grid ez:min-w-0 ez:gap-5 ez:bg-surface ez:lg:z-10 ez:lg:col-span-6 ez:lg:col-start-7 ez:lg:row-start-1 ez:lg:self-end ez:lg:rounded-tl-lg ez:lg:px-6 ez:lg:pt-8 ez:lg:pb-6">
-        {(title || name) && (
-          <div className="ez:grid ez:gap-1">
-            {title ? (
-              <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-balance ez:text-fg">{title}</h1>
-            ) : (
-              <p data-el="body" data-script={scriptOf(name)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-fg">{name}</p>
-            )}
-            {sub && (
-              <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:text-muted">
-                {sub}
-              </p>
-            )}
-          </div>
-        )}
-        <dl className={cn(edge, "ez:m-0 ez:grid ez:border-y")}>
-          <Row term={CARE_TITLE.hours}>{hours ?? <Bar />}</Row>
-          <Row term={CARE_TITLE.phone}>
-            {phone ? (
-              <a href={telHref(phone)} className={quiet}>
-                {phone}
-              </a>
-            ) : (
-              <Bar size="short" />
-            )}
-          </Row>
-        </dl>
-        <Actions phone={phone} links={links} />
-      </div>
+      {(title || name || phone || bookingLink(links)) && (
+        <div className="ez:relative ez:grid ez:min-w-0 ez:gap-5 ez:bg-surface ez:lg:z-10 ez:lg:col-span-6 ez:lg:col-start-7 ez:lg:row-start-1 ez:lg:self-end ez:lg:rounded-tl-lg ez:lg:px-6 ez:lg:pt-8 ez:lg:pb-6">
+          {(title || name) && (
+            <div className="ez:grid ez:gap-1">
+              {title ? (
+                <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-balance ez:text-fg">{title}</h1>
+              ) : (
+                <p data-el="body" data-script={scriptOf(name)} className="ez:m-0 ez:font-display ez:text-site-heading ez:text-fg">{name}</p>
+              )}
+              {sub && (
+                <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:text-muted">
+                  {sub}
+                </p>
+              )}
+            </div>
+          )}
+          <Actions phone={phone} links={links} />
+        </div>
+      )}
     </section>
   );
 }

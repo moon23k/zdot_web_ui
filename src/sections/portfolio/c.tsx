@@ -94,7 +94,7 @@ export function Footer({ storeName, phone, hours, address, legal, business, nav,
                     {phone}
                   </Link>
                 )}
-                {hours && <span>{`${LANDING_LABEL.hours} ${hours}`}</span>}
+                {hours && <span>{hours}</span>}
               </div>
             )}
             {links.length > 0 && (
@@ -124,7 +124,6 @@ export function Footer({ storeName, phone, hours, address, legal, business, nav,
             ))}
           </nav>
           <p data-el="body" className="ez:m-0 ez:break-words ez:text-muted">{line}</p>
-          <p data-el="body" className="ez:m-0 ez:text-muted">© {storeName}</p>
         </div>
       </div>
     </footer>

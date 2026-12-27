@@ -5,7 +5,7 @@ import { focusRing, swipe } from "../../utils/styles";
 import { Bar, Pic } from "../kit";
 import { caseHref, LANDING_LABEL, menuItems } from "../landing/shared";
 import { menuSplit, MenuPhotos, nightMenuLook } from "../landing/menu-photos";
-import { Header as NightHeader, NightAbout, NightBox, NightHead, NightHero, nightHair, nightHours, nightRule, NightVisit } from "../place/e";
+import { Header as NightHeader, NightAbout, NightHead, NightHero, nightHair, nightRule, NightVisit } from "../place/e";
 import type { Case, MenuItem } from "../template/data";
 import { OFFICE_ID, OFFICE_TITLE } from "./shared";
 import type { OfficeHeaderProps } from "./types";
@@ -19,8 +19,7 @@ export function Header(props: OfficeHeaderProps) {
 }
 
 export function Hero(props: SectionProps<"hero">) {
-  const rows = nightHours(props.data).reverse();
-  return <NightHero {...props} bookLabel={LANDING_LABEL.consult} jump={{ key: "services", label: OFFICE_TITLE.services, href: `/#${OFFICE_ID.services}` }} box={rows.length ? <NightBox rows={rows} /> : null} />;
+  return <NightHero {...props} />;
 }
 
 const plan = cn(
@@ -28,9 +27,7 @@ const plan = cn(
   "ez:flex ez:min-w-0 ez:flex-col ez:py-8 ez:max-lg:border-t ez:max-lg:first:border-t-0 ez:lg:min-h-70 ez:lg:border-l ez:lg:px-7 ez:lg:pb-8 ez:lg:nth-[4n+1]:border-l-0 ez:lg:nth-[4n+1]:pl-0 ez:lg:nth-[n+5]:border-t",
 );
 
-const planNo = "ez:text-site-note ez:text-site-off";
-
-const planName = "ez:m-0 ez:mt-6 ez:font-display ez:text-site-heading ez:text-fg ez:lg:mt-10";
+const planName = "ez:m-0 ez:font-display ez:text-site-heading ez:text-fg";
 
 const planPrice = "ez:m-0 ez:mt-site-text ez:font-display ez:text-site-name ez:text-fg ez:lg:text-site-display-md";
 
@@ -47,7 +44,6 @@ export function Menu({ data }: SectionProps<"menu">) {
         <ul className={cn(nightRule, "ez:m-0 ez:grid ez:list-none ez:border-y ez:p-0 ez:lg:grid-cols-4")}>
           {shown.map((m, i) => (
             <li key={m ? m.id : i} aria-hidden={m ? undefined : "true"} className={plan}>
-              <span className={planNo}>{String(i + 1).padStart(2, "0")}</span>
               {m ? (
                 <>
                   <h3 data-script={scriptOf(m.name)} className={cn(planName, "ez:name-2")}>{m.name}</h3>

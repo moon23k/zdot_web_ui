@@ -87,6 +87,7 @@ export const shop: TemplateDesign[] = [
     skin: "aurora",
     home: [
       { kind: "hero", variant: "aurora" },
+      { kind: "category_tiles", variant: "aurora" },
       { kind: "best_grid", variant: "aurora", grid: { m: 2, pc: 4, ratio: 0.8 } },
       { kind: "photo_band", variant: "aurora" },
       { kind: "product_grid", variant: "aurora", grid: { m: 2, pc: 4, ratio: 0.8 } },
@@ -112,6 +113,7 @@ export const shop: TemplateDesign[] = [
     skin: "night",
     home: [
       { kind: "hero", variant: "night" },
+      { kind: "category_tiles", variant: "night" },
       { kind: "best_grid", variant: "night", grid: { m: 2, pc: 4, ratio: 0.8 } },
       { kind: "photo_band", variant: "night" },
       { kind: "product_grid", variant: "night", grid: { m: 2, pc: 4, ratio: 0.8 } },
@@ -137,6 +139,7 @@ export const shop: TemplateDesign[] = [
     skin: "stage",
     home: [
       { kind: "hero", variant: "stage" },
+      { kind: "category_tiles", variant: "stage" },
       { kind: "best_grid", variant: "stage", grid: { m: 2, pc: 4, ratio: 1 } },
       { kind: "photo_band", variant: "stage" },
       { kind: "product_grid", variant: "stage", grid: { m: 2, pc: 4, ratio: 1 } },

@@ -8,6 +8,7 @@ import { Icon } from "../../components/icon";
 import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
 import type { SectionProps } from "../../renderer/registry";
+import { WideFrame } from "../kit/wide";
 import type { ProductSummary } from "../../types";
 import { cn } from "../../utils/cn";
 import { focusRing, swipe } from "../../utils/styles";
@@ -15,8 +16,8 @@ import { Bar, BlankButton, BlankPrice, BlankStars, Lines } from "../kit";
 import type { FooterLink } from "../shop/types";
 import type { Case, QuoteStarter, Review } from "../template/data";
 import { QuoteNavLinks } from "./nav";
-import { average, CASES_HREF, caseView, includesOf, leadCase, QUOTE_HREF, QUOTE_TITLE, restCases, reviewCount } from "./shared";
-import { OPTION_GRID, OptionCell, StarterForm, starterState } from "./starter";
+import { average, CASES_HREF, caseView, includesOf, leadCase, QUOTE_HREF, QUOTE_TITLE, restCases } from "./shared";
+import { OPTION_GRID, OptionCell, StarterForm, starterState, WideStarter } from "./starter";
 import type { QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types";
 import { Won } from "../../components/price";
 import { SectionTitle } from "../../components/section-title";
@@ -29,8 +30,6 @@ const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 const hair = "ez:border-0 ez:border-solid ez:border-hairline";
 
 const big = "ez:fx-press ez:min-h-13 ez:px-7 ez:text-site-body";
-
-const sky = "ez:fx-aurora ez:absolute ez:-top-40 ez:left-[calc(50%-50vw)] ez:-z-1 ez:h-285 ez:w-screen";
 
 const MD_COLS: Record<number, string> = {
   1: "ez:md:grid-cols-1",
@@ -48,18 +47,9 @@ function tel(phone: string) {
 function Head({ title, aside }: { title: string; aside?: ReactNode }) {
   return (
     <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-x-6 ez:gap-y-3">
-      <SectionTitle size="display" className="ez:text-fg">{title}</SectionTitle>
+      <SectionTitle className="ez:text-fg">{title}</SectionTitle>
       {aside}
     </div>
-  );
-}
-
-function Rating({ value, count, className }: { value: number; count: number; className?: string }) {
-  return (
-    <span className={cn("ez:inline-flex ez:items-center ez:gap-x-1.5 ez:text-site-body ez:text-muted", className)}>
-      <Icon name="star" size="sm" className="ez:fill-current ez:text-star" />
-      {`${average(value)}\u00a0· ${reviewCount(count)}`}
-    </span>
   );
 }
 
@@ -94,85 +84,14 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
   );
 }
 
-function CaseBox({ c }: { c: Case }) {
-  const view = caseView(c);
-  return (
-    <NextLink
-      href={view.href}
-      data-slot="hero-case"
-      className={cn("ez:fx-glass ez:fx-round-md ez:relative ez:mt-3 ez:block ez:px-6 ez:pt-5 ez:pb-3 ez:text-fg ez:no-underline ez:lg:absolute ez:lg:bottom-12 ez:lg:-left-18 ez:lg:mt-0 ez:lg:w-75", focusRing)}
-    >
-      <span className="ez:text-site-small ez:text-muted">{QUOTE_TITLE.cases}</span>
-      <span data-script={scriptOf(view.title)} className="ez:mt-1 ez:block ez:truncate ez:text-site-heading ez:text-fg">{view.title}</span>
-      {view.facts.length > 0 && (
-        <dl className="ez:m-0 ez:mt-3 ez:text-site-body">
-          {view.facts.map((f) => (
-            <div key={f.label} className={cn(hair, "ez:flex ez:justify-between ez:gap-4 ez:border-t ez:py-3")}>
-              <dt className="ez:shrink-0 ez:text-muted">{f.label}</dt>
-              <dd className="ez:m-0 ez:min-w-0 ez:truncate ez:text-right ez:text-fg"><Won value={f.value} /></dd>
-            </div>
-          ))}
-        </dl>
-      )}
-    </NextLink>
-  );
-}
-
-export function Hero({ data, context }: SectionProps<"hero">) {
+export function Hero({ data, variant }: SectionProps<"hero">) {
+  const title = data.title?.trim() || null;
   const lead = leadCase(data.cases);
   const image = lead?.image ?? data.image ?? null;
-  const title = data.title?.trim() || null;
-  const blank = !title && !image;
-  const statement = "ez:fx-title ez:m-0 ez:break-keep ez:text-fg";
   return (
-    <section
-      data-slot="hero"
-      data-variant="aurora"
-      data-blank={blank ? "" : undefined}
-      className="ez:relative ez:isolate ez:grid ez:items-center ez:gap-10 ez:pt-6 ez:text-fg ez:lg:grid-cols-2 ez:lg:gap-6 ez:lg:pt-10"
-    >
-      <div aria-hidden="true" className={sky} />
-      <div className="ez:flex ez:min-w-0 ez:flex-col">
-        {title ? (
-          <h1 data-el="title" data-script={scriptOf(title)} className={statement}>{title}</h1>
-        ) : blank ? (
-          <span aria-hidden="true" className="ez:fx-title ez:grid ez:gap-3">
-            <Bar size="long" strong block />
-          </span>
-        ) : (
-          <p data-el="body" data-script={scriptOf(context.storeName)} className={statement}>{context.storeName}</p>
-        )}
-        {title && data.sub ? (
-          <p data-el="body" data-script={scriptOf(data.sub)} data-slot="hero-sub" className="ez:m-0 ez:mt-6 ez:max-w-118 ez:text-site-item ez:leading-relaxed ez:font-normal ez:text-muted">
-            {data.sub}
-          </p>
-        ) : (
-          blank && <Lines className="ez:mt-6 ez:max-w-118 ez:text-site-item" />
-        )}
-        {blank ? (
-          <div className="ez:mt-10 ez:flex ez:gap-3">
-            <BlankButton variant="outline" className={cn(big, "ez:border-transparent ez:bg-glass ez:text-muted ez:shadow-none")}>
-              {QUOTE_TITLE.request}
-            </BlankButton>
-          </div>
-        ) : (
-          <div data-twin="bar" className="ez:mt-10 ez:flex ez:flex-wrap ez:gap-3">
-            <ButtonLink href={QUOTE_HREF} className={big}>
-              {QUOTE_TITLE.request}
-            </ButtonLink>
-            <ButtonLink variant="glass" href={CASES_HREF} className="ez:min-h-13">
-              {QUOTE_TITLE.cases}
-            </ButtonLink>
-          </div>
-        )}
-      </div>
-      <div className="ez:relative ez:min-w-0">
-        <div className="ez:fx-round-xl ez:overflow-hidden">
-          <Photo src={image} alt={lead?.title ?? title ?? ""} preload tone={0} sizes="(max-width: 1024px) 100vw, 660px" className="ez:aspect-4/3 ez:rounded-none ez:lg:aspect-auto ez:lg:h-185" />
-        </div>
-        {lead && <CaseBox c={lead} />}
-      </div>
-    </section>
+    <WideFrame variant={variant ?? "aurora"} title={title} image={image} blank={!image}>
+      <WideStarter data={data.request} />
+    </WideFrame>
   );
 }
 
@@ -347,7 +266,7 @@ function productOf(products: ProductSummary[], review: Review): ProductSummary |
 export function Reviews({ data, context }: SectionProps<"reviews">) {
   const items = (data.items ?? []).slice(0, 3);
   const count = data.count ?? items.length;
-  const aside = items.length && data.average != null ? <span className="ez:pb-1 ez:text-site-body ez:text-muted">{`${average(data.average)}\u00a0· ${reviewCount(count)}`}</span> : null;
+  const aside = items.length && data.average != null ? <span className="ez:pb-1 ez:text-site-body ez:text-muted">{`${average(data.average)}\u00a0· ${count}`}</span> : null;
   return (
     <section data-slot="reviews" id="reviews" data-variant="aurora" data-blank={items.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       <Head title={QUOTE_TITLE.reviews} aside={aside} />
@@ -407,16 +326,9 @@ function StarterBody({ data }: { data: QuoteStarter }) {
   const questions = data.questions ?? [];
   return (
     <StarterForm data={data} className="ez:grid">
-      {questions.map((q, i) => (
+      {questions.map((q) => (
         <fieldset key={q.id} className="ez:m-0 ez:mb-6 ez:min-w-0 ez:border-0 ez:p-0">
-          <legend className="ez:flex ez:w-full ez:items-baseline ez:justify-between ez:gap-4 ez:p-0 ez:text-site-heading ez:text-fg">
-            <span className="ez:min-w-0">{q.label}</span>
-            {questions.length > 1 && (
-              <span aria-hidden="true" className="ez:shrink-0 ez:text-site-small ez:text-muted">
-                {`${i + 1} / ${questions.length}`}
-              </span>
-            )}
-          </legend>
+          <legend className="ez:p-0 ez:text-site-heading ez:text-fg">{q.label}</legend>
           <div className={optionGrid}>
             {q.options.map((o) => (
               <OptionCell key={o} name={q.id} value={o} className={option} />
@@ -424,20 +336,6 @@ function StarterBody({ data }: { data: QuoteStarter }) {
           </div>
         </fieldset>
       ))}
-      {data.rest?.length ? (
-        <p data-el="body" className={cn(hair, "ez:m-0 ez:mb-5 ez:flex ez:flex-wrap ez:gap-x-2 ez:gap-y-1 ez:border-t ez:pt-3 ez:text-site-note ez:text-muted")}>
-          {data.rest.map((r, i, all) => (
-            <span key={r} className="ez:inline-flex ez:gap-2">
-              {r}
-              {i < all.length - 1 && (
-                <span aria-hidden="true" className="ez:text-site-off">
-                  ·
-                </span>
-              )}
-            </span>
-          ))}
-        </p>
-      ) : null}
       <Button type="submit" block className={big}>
         {QUOTE_TITLE.request}
       </Button>
@@ -445,34 +343,25 @@ function StarterBody({ data }: { data: QuoteStarter }) {
   );
 }
 
-function Contacts({ phone, hours, blank }: { phone?: string | null; hours?: string | null; blank?: boolean }) {
-  const rows: { label: string; value: ReactNode }[] = [];
-  if (phone)
-    rows.push({
-      label: QUOTE_TITLE.center,
-      value: (
-        <a href={tel(phone)} className={cn("ez:num ez:text-fg ez:no-underline", focusRing)}>
-          {phone}
-        </a>
-      ),
-    });
-  else if (blank) rows.push({ label: QUOTE_TITLE.center, value: <Bar size="short" /> });
-  if (hours) rows.push({ label: QUOTE_TITLE.hours, value: hours });
-  else if (blank) rows.push({ label: QUOTE_TITLE.hours, value: <Bar /> });
-  if (!rows.length) return null;
+function Contacts({ phone, blank }: { phone?: string | null; blank?: boolean }) {
+  if (!phone && !blank) return null;
   return (
-    <dl className="ez:m-0 ez:max-w-105 ez:text-site-body">
-      {rows.map((r) => (
-        <div key={r.label} className="ez:flex ez:flex-wrap ez:justify-between ez:gap-x-6 ez:gap-y-1 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:py-3">
-          <dt className="ez:shrink-0 ez:text-muted">{r.label}</dt>
-          <dd className="ez:m-0 ez:ml-auto ez:min-w-0 ez:text-right ez:text-fg">{r.value}</dd>
-        </div>
-      ))}
+    <dl className="ez:m-0 ez:flex ez:max-w-105 ez:flex-wrap ez:justify-between ez:gap-x-6 ez:gap-y-1 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:py-3 ez:text-site-body">
+      <dt className="ez:shrink-0 ez:text-muted">{QUOTE_TITLE.center}</dt>
+      <dd className="ez:m-0 ez:ml-auto ez:min-w-0 ez:text-right ez:text-fg">
+        {phone ? (
+          <a href={tel(phone)} className={cn("ez:num ez:text-fg ez:no-underline", focusRing)}>
+            {phone}
+          </a>
+        ) : (
+          <Bar size="short" />
+        )}
+      </dd>
     </dl>
   );
 }
 
-export function Request({ data, context }: SectionProps<"quote_starter">) {
+export function Request({ data }: SectionProps<"quote_starter">) {
   const blank = starterState(data) === "blank";
   return (
     <section
@@ -483,15 +372,8 @@ export function Request({ data, context }: SectionProps<"quote_starter">) {
       className="ez:fx-aurora-wash ez:fx-round-xl ez:grid ez:items-center ez:gap-10 ez:px-4 ez:py-8 ez:text-fg ez:md:p-8 ez:lg:grid-cols-[minmax(0,1fr)_32.5rem] ez:lg:gap-x-18 ez:lg:py-16 ez:lg:pl-18"
     >
       <div className="ez:grid ez:min-w-0 ez:gap-12 ez:px-2 ez:md:px-0">
-        <h2 data-el="title" className="ez:sr-only">{QUOTE_TITLE.request}</h2>
-        {context.storeName ? (
-          <p data-el="body" data-script={scriptOf(context.storeName)} className="ez:m-0 ez:text-site-section ez:break-keep ez:text-fg ez:md:text-site-display-sm">{context.storeName}</p>
-        ) : (
-          <span className="ez:text-site-display-sm">
-            <Bar size="long" strong />
-          </span>
-        )}
-        <Contacts phone={data.phone} hours={data.hours} blank={blank} />
+        <SectionTitle className="ez:text-fg">{QUOTE_TITLE.request}</SectionTitle>
+        <Contacts phone={data.phone} blank={blank} />
       </div>
       <div className="ez:fx-glass ez:fx-round-md ez:min-w-0 ez:p-6 ez:md:p-8">
         <StarterBody data={data} />
@@ -503,7 +385,7 @@ export function Request({ data, context }: SectionProps<"quote_starter">) {
 function FooterColumn({ title, items, terms }: { title: string; items: FooterLink[]; terms?: boolean }) {
   return (
     <nav aria-label={title} className={cn("ez:grid ez:content-start ez:gap-2", terms && "ez:max-md:col-span-full ez:max-md:flex ez:max-md:flex-row ez:max-md:flex-wrap ez:max-md:gap-x-4 ez:max-md:gap-y-1 ez:max-md:border-0 ez:max-md:border-t ez:max-md:border-solid ez:max-md:border-site-line ez:max-md:py-3")}>
-      <span data-script={scriptOf(title)} className="ez:mb-2 ez:max-md:hidden ez:text-site-note ez:text-muted">{title}</span>
+      {!terms && <span data-script={scriptOf(title)} className="ez:mb-2 ez:max-md:hidden ez:text-site-note ez:text-muted">{title}</span>}
       {items.map((l) => (
         <NextLink
           key={`${l.label}-${l.href}`}
@@ -534,7 +416,7 @@ export function Footer({ storeName, phone, hours, business, nav, guide, account,
                     {phone}
                   </a>
                 )}
-                {hours && <span className="ez:text-site-note ez:text-muted">{`${QUOTE_TITLE.hours} ${hours}`}</span>}
+                {hours && <span className="ez:text-site-note ez:text-muted">{hours}</span>}
               </div>
             )}
           </div>
@@ -543,20 +425,16 @@ export function Footer({ storeName, phone, hours, business, nav, guide, account,
           </FootFold>
           {terms.length > 0 && <FooterColumn title={QUOTE_TITLE.terms} items={terms} terms />}
           {business.length > 0 && (
-            <div className="ez:col-span-2 ez:grid ez:content-start ez:gap-2 ez:lg:col-span-1">
-              <span className="ez:mb-2 ez:text-site-note ez:text-muted">{QUOTE_TITLE.business}</span>
-              <dl aria-label={QUOTE_TITLE.business} className="ez:m-0 ez:grid ez:gap-2 ez:text-site-note">
-                {business.map((r) => (
-                  <div key={r.label} className="ez:flex ez:min-w-0 ez:gap-2">
-                    <dt className="ez:shrink-0 ez:text-muted">{r.label}</dt>
-                    <dd className="ez:m-0 ez:min-w-0 ez:break-words ez:text-muted"><Won value={r.value} /></dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <dl aria-label={QUOTE_TITLE.business} className="ez:col-span-2 ez:m-0 ez:grid ez:content-start ez:gap-2 ez:text-site-note ez:lg:col-span-1">
+              {business.map((r) => (
+                <div key={r.label} className="ez:flex ez:min-w-0 ez:gap-2">
+                  <dt className="ez:shrink-0 ez:text-muted">{r.label}</dt>
+                  <dd className="ez:m-0 ez:min-w-0 ez:break-words ez:text-muted"><Won value={r.value} /></dd>
+                </div>
+              ))}
+            </dl>
           )}
         </div>
-        <p data-el="body" className={cn(hair, "ez:m-0 ez:mt-6 ez:border-t ez:pt-6 ez:text-site-small ez:md:mt-12 ez:text-muted")}>{`© ${storeName}`}</p>
       </div>
     </footer>
   );
@@ -568,24 +446,20 @@ function ListTile({ c, tone }: { c: Case; tone: number }) {
     <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-3">
       <CaseTile c={c} tone={tone} />
       {view.scope && (
-        <p data-el="body" className="ez:m-0 ez:flex ez:flex-wrap ez:gap-x-2.5 ez:px-1.5 ez:text-site-note">
-          <span className="ez:shrink-0 ez:text-muted">{QUOTE_TITLE.scope}</span>
-          <span className="ez:min-w-0 ez:break-keep ez:text-fg">{view.scope}</span>
-        </p>
+        <p data-el="body" className="ez:m-0 ez:px-1.5 ez:text-site-note ez:break-keep ez:text-fg">{view.scope}</p>
       )}
     </div>
   );
 }
 
-function ListRequest({ data, storeName }: { data: QuoteStarter; storeName?: string | null }) {
+function ListRequest({ data }: { data: QuoteStarter }) {
   const state = starterState(data);
   return (
     <section
       aria-label={QUOTE_TITLE.request}
       data-blank={state === "blank" ? "" : undefined}
-      className="ez:fx-aurora-wash ez:fx-round-xl ez:mt-24 ez:grid ez:items-center ez:gap-8 ez:px-6 ez:py-8 ez:md:px-12 ez:md:py-12 ez:lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] ez:lg:gap-x-18"
+      className="ez:fx-aurora-wash ez:fx-round-xl ez:mt-24 ez:px-6 ez:py-8 ez:md:px-12 ez:md:py-12"
     >
-      <p data-el="body" data-script={scriptOf(storeName || QUOTE_TITLE.request)} className="ez:m-0 ez:text-site-section ez:break-keep ez:text-fg ez:md:text-site-page">{storeName || QUOTE_TITLE.request}</p>
       <div className="ez:fx-glass ez:fx-round-md ez:grid ez:gap-5 ez:p-6 ez:md:p-8">
         {state === "open" ? (
           <ButtonLink href={data.href ?? QUOTE_HREF} block className={big}>
@@ -598,22 +472,19 @@ function ListRequest({ data, storeName }: { data: QuoteStarter; storeName?: stri
             {QUOTE_TITLE.request}
           </BlankButton>
         )}
-        <Contacts phone={data.phone} hours={data.hours} />
+        <Contacts phone={data.phone} />
       </div>
     </section>
   );
 }
 
-export function List({ title, count, tabs, cases, rating, request, storeName }: QuoteListProps) {
+export function List({ title, count, tabs, cases, request }: QuoteListProps) {
   return (
     <div data-slot="quote-cases" data-variant="aurora" className="ez:grid ez:pt-8 ez:text-fg">
-      <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-4">
-        <h1 data-el="title" className="ez:m-0 ez:flex ez:items-baseline ez:gap-4 ez:text-site-section ez:text-fg ez:md:text-site-page">
-          {title}
-          <span className="ez:text-site-item ez:font-normal ez:text-muted">{count}</span>
-        </h1>
-        {rating && rating.count > 0 && <Rating value={rating.average} count={rating.count} className="ez:pb-2" />}
-      </div>
+      <h1 data-el="title" className="ez:m-0 ez:flex ez:items-baseline ez:gap-4 ez:text-site-section ez:text-fg ez:md:text-site-page">
+        {title}
+        {tabs.length > 1 ? null : <span className="ez:text-site-item ez:font-normal ez:text-muted">{count}</span>}
+      </h1>
       {tabs.length > 1 && (
         <nav aria-label={QUOTE_TITLE.category} className={cn(hair, "ez:mt-8 ez:flex ez:flex-wrap ez:gap-x-8 ez:gap-y-2 ez:border-b")}>
           {tabs.map((t) => (
@@ -634,7 +505,7 @@ export function List({ title, count, tabs, cases, rating, request, storeName }: 
           <ListTile key={c.id} c={c} tone={i} />
         ))}
       </div>
-      <ListRequest data={request} storeName={storeName} />
+      <ListRequest data={request} />
     </div>
   );
 }

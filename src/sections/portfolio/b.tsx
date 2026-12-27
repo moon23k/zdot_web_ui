@@ -16,22 +16,11 @@ import { scriptOf } from "../../utils/writing";
 import { linkTarget } from "../shop/shared";
 import { Link } from "../../components/link";
 
-const COLUMN = { no: "번호", name: "이름", category: "카테고리", area: "지역 · 규모", list: "작업 목록" } as const;
-
 const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:px-page";
 
-const caption = "ez:grid ez:grid-cols-[auto_minmax(0,1fr)] ez:items-baseline ez:gap-x-2 ez:md:grid-cols-[minmax(0,2.5rem)_minmax(0,1fr)_auto] ez:md:gap-x-4";
-
-const row = "ez:grid ez:grid-cols-6 ez:gap-x-4 ez:md:grid-cols-12 ez:md:gap-x-gutter";
-
-const cell = {
-  no: "ez:min-w-0 ez:truncate ez:md:col-span-2",
-  name: "ez:col-span-3 ez:min-w-0 ez:truncate ez:md:col-span-4",
-  category: "ez:col-span-2 ez:min-w-0 ez:truncate ez:md:col-span-2",
-  area: "ez:min-w-0 ez:truncate ez:max-md:hidden ez:md:col-span-4",
-};
+const caption = "ez:grid ez:items-baseline ez:md:grid-cols-[minmax(0,1fr)_auto] ez:md:gap-x-4";
 
 const heading = "ez:m-0 ez:font-display ez:text-fg";
 
@@ -41,8 +30,8 @@ const quiet = cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing);
 
 const out = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-function serial(i: number): string {
-  return String(i + 1).padStart(2, "0");
+function caseMeta(c: Case): string {
+  return [c.category, c.meta].filter((v): v is string => Boolean(v?.trim())).join("\u00a0· ");
 }
 
 export function Header({ name, logoUrl, nav }: PortfolioHeaderProps) {
@@ -75,54 +64,21 @@ function WorkItem({ item, index }: { item: Case | null; index: number }) {
       <li className="ez:grid ez:min-w-0 ez:content-start">
         <Pic ratio={1.5} tone={index} />
         <span className={line}>
-          <Bar size="short" />
-          <Bar className="ez:max-md:order-3 ez:max-md:col-span-full" />
+          <Bar />
           <Bar size="short" />
         </span>
       </li>
     );
   }
+  const meta = caseMeta(item);
   return (
     <li className="ez:min-w-0">
       <NextLink href={caseHref(item.id)} className={cn("ez:group ez:grid ez:content-start ez:no-underline", focusRing)}>
         <Pic src={item.image} ratio={1.5} tone={index} />
         <span className={line}>
-          <span className="ez:text-muted">{serial(index)}</span>
-          <span className="ez:min-w-0 ez:break-keep ez:text-fg ez:group-hover:text-muted ez:max-md:order-3 ez:max-md:col-span-full">{item.title}</span>
-          <span className="ez:whitespace-nowrap ez:text-muted">{item.category}</span>
+          <span className="ez:min-w-0 ez:break-keep ez:text-fg ez:group-hover:text-muted">{item.title}</span>
+          {meta && <span data-script={scriptOf(meta)} className="ez:min-w-0 ez:text-muted">{meta}</span>}
         </span>
-      </NextLink>
-    </li>
-  );
-}
-
-function ListRow({ item, index }: { item: Case | null; index: number }) {
-  const line = cn(rule, row, "ez:items-baseline ez:border-b ez:py-3");
-  if (!item) {
-    return (
-      <li className={line}>
-        <span className={cell.no}>
-          <Bar size="short" />
-        </span>
-        <span className={cell.name}>
-          <Bar size="long" />
-        </span>
-        <span className={cell.category}>
-          <Bar size="short" />
-        </span>
-        <span className={cell.area}>
-          <Bar />
-        </span>
-      </li>
-    );
-  }
-  return (
-    <li>
-      <NextLink href={caseHref(item.id)} className={cn(line, "ez:group ez:no-underline", focusRing)}>
-        <span className={cn(cell.no, "ez:text-muted")}>{serial(index)}</span>
-        <span data-script={scriptOf(item.title)} className={cn(cell.name, "ez:text-fg ez:group-hover:text-muted")}>{item.title}</span>
-        <span data-script={scriptOf(item.category)} className={cn(cell.category, "ez:text-fg")}>{item.category}</span>
-        <span data-script={scriptOf(item.meta)} className={cn(cell.area, "ez:text-muted")}>{item.meta}</span>
       </NextLink>
     </li>
   );
@@ -131,36 +87,19 @@ function ListRow({ item, index }: { item: Case | null; index: number }) {
 export function Work({ data, context }: SectionProps<"case_grid">) {
   const cases = data.cases ?? [];
   const cards: (Case | null)[] = cases.length ? cases : [null, null, null, null];
-  const rows: (Case | null)[] = cases.length ? cases : [null, null, null];
   const aside = data.intro !== undefined || data.store_info !== undefined;
   return (
     <section data-slot="case-grid" data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-y-16 ez:text-fg ez:lg:grid-cols-12 ez:lg:gap-x-gutter">
-      <div className={cn("ez:grid ez:min-w-0 ez:content-start ez:gap-16", aside ? "ez:lg:col-span-8" : "ez:lg:col-span-12")}>
-        <div id={PORTFOLIO_ID.work} className="ez:grid ez:min-w-0 ez:content-start ez:gap-8">
-          <h2 data-el="title" className={cn(heading, "ez:flex ez:items-baseline ez:gap-1 ez:text-site-item ez:font-normal")}>
-            {PORTFOLIO_TITLE.work}
-            {cases.length > 0 && <span className="ez:font-body ez:text-site-small ez:font-normal ez:text-muted">{cases.length}</span>}
-          </h2>
-          <ul className="ez:m-0 ez:grid ez:list-none ez:gap-x-gutter ez:gap-y-12 ez:p-0 ez:max-md:grid-cols-2 ez:max-md:gap-x-3 ez:max-md:gap-y-5 ez:md:grid-cols-2">
-            {cards.map((c, i) => (
-              <WorkItem key={c ? c.id : i} item={c} index={i} />
-            ))}
-          </ul>
-        </div>
-        <div className="ez:grid ez:min-w-0 ez:content-start">
-          <h3 className={cn(rule, heading, "ez:border-b ez:pb-4 ez:text-site-heading")}>{COLUMN.list}</h3>
-          <div className={cn(rule, row, "ez:border-b ez:pt-4 ez:pb-3 ez:text-site-small ez:text-muted")}>
-            <span className={cell.no}>{COLUMN.no}</span>
-            <span className={cell.name}>{COLUMN.name}</span>
-            <span className={cell.category}>{COLUMN.category}</span>
-            <span className={cell.area}>{COLUMN.area}</span>
-          </div>
-          <ul className="ez:m-0 ez:grid ez:list-none ez:p-0 ez:text-site-body ez:leading-normal">
-            {rows.map((c, i) => (
-              <ListRow key={c ? c.id : i} item={c} index={i} />
-            ))}
-          </ul>
-        </div>
+      <div id={PORTFOLIO_ID.work} className={cn("ez:grid ez:min-w-0 ez:content-start ez:gap-8", aside ? "ez:lg:col-span-8" : "ez:lg:col-span-12")}>
+        <h2 data-el="title" className={cn(heading, "ez:flex ez:items-baseline ez:gap-1 ez:text-site-item ez:font-normal")}>
+          {PORTFOLIO_TITLE.work}
+          {cases.length > 0 && <span className="ez:font-body ez:text-site-small ez:font-normal ez:text-muted">{cases.length}</span>}
+        </h2>
+        <ul className="ez:m-0 ez:grid ez:list-none ez:gap-x-gutter ez:gap-y-12 ez:p-0 ez:max-md:grid-cols-2 ez:max-md:gap-x-3 ez:max-md:gap-y-5 ez:md:grid-cols-2">
+          {cards.map((c, i) => (
+            <WorkItem key={c ? c.id : i} item={c} index={i} />
+          ))}
+        </ul>
       </div>
       {aside && (
         <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-10 ez:max-lg:-order-1 ez:lg:sticky ez:lg:top-8 ez:lg:col-span-4 ez:lg:self-start">
@@ -225,7 +164,7 @@ export function Footer({ storeName, phone, hours, address, legal, links, terms }
                     {phone}
                   </a>
                 )}
-                {hours && <p data-el="body" className="ez:m-0">{`${LANDING_LABEL.hours} ${hours}`}</p>}
+                {hours && <p data-el="body" className="ez:m-0">{hours}</p>}
               </div>
             )}
             {links.length > 0 && (

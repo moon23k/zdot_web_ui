@@ -1,18 +1,16 @@
 import type { SectionProps } from "../../renderer/registry";
-import { homeHref } from "../../utils/home";
 import { cn } from "../../utils/cn";
 import { swipe } from "../../utils/styles";
 import { Pic } from "../kit";
 import { menuItems } from "../landing/shared";
 import { menuSplit, MenuPhotos, nightMenuLook } from "../landing/menu-photos";
-import { NightBox, NightHead, NightHero, nightHair, nightHours, NightTable, NightVisit } from "../place/e";
+import { NightHead, NightHero, nightHair, NightTable, NightVisit } from "../place/e";
 import { CARE_ID, CARE_TITLE, careMenuTitle } from "./shared";
 
 export { Footer, Header } from "../place/e";
 
 export function Hero(props: SectionProps<"hero">) {
-  const rows = nightHours(props.data);
-  return <NightHero {...props} jump={{ key: "menu", label: careMenuTitle("night"), href: homeHref(`/#${CARE_ID.menu}`, props.context.home) }} box={rows.length ? <NightBox rows={rows} /> : null} />;
+  return <NightHero {...props} />;
 }
 
 export function Menu({ data }: SectionProps<"menu">) {

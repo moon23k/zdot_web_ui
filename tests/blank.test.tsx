@@ -100,7 +100,7 @@ describe("blank scope", () => {
     expect(hero("shop", "a", { image: "https://img.test/a.jpg", products }).querySelector("a")).toBeNull();
     expect([...hero("shop", "b", { image: "https://img.test/a.jpg", products: pair }).querySelectorAll('[data-slot="hero-product"]')].map((a) => a.getAttribute("href"))).toEqual(["/products/p1", "/products/p2"]);
     expect(hero("shop", "c", { image: "https://img.test/a.jpg", products }).querySelector('a[href="/products/p1"]')).not.toBeNull();
-    expect(hero("quote", "c", { image: "https://img.test/a.jpg", products }).querySelector('a[href="/cases"]')).not.toBeNull();
+    expect(hero("quote", "c", { image: "https://img.test/a.jpg", products }).querySelector('[data-frame="wide"] img')).not.toBeNull();
     expect(hero("class", "a", { image: "https://img.test/a.jpg" }).querySelector("a")).toBeNull();
   });
 

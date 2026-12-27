@@ -16,12 +16,12 @@ const list = cn("ez:m-0 ez:grid ez:list-none ez:gap-4 ez:p-0 ez:md:grid-cols-2 e
 const caption = cn(glass, "ez:absolute ez:inset-x-3 ez:bottom-3 ez:flex ez:min-h-14 ez:flex-wrap ez:items-center ez:gap-x-3 ez:gap-y-1 ez:fx-round-md ez:px-5 ez:py-2 ez:text-site-body");
 
 export function Hero(props: SectionProps<"hero">) {
-  return <AuroraHero {...props} more={{ href: `/#${PORTFOLIO_ID.work}`, label: PORTFOLIO_TITLE.work }} />;
+  return <AuroraHero {...props} />;
 }
 
 export function Cases({ data }: SectionProps<"case_grid">) {
   const cases = data.cases ?? [];
-  const title = <SectionTitle size="display" className="ez:font-display ez:text-fg">{PORTFOLIO_TITLE.work}</SectionTitle>;
+  const title = <SectionTitle className="ez:font-display ez:text-fg">{PORTFOLIO_TITLE.work}</SectionTitle>;
   return (
     <section data-slot="case-grid" id={PORTFOLIO_ID.work} data-blank={cases.length ? undefined : ""} className="ez:grid ez:gap-site-title ez:text-fg">
       {cases.length ? (

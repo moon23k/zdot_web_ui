@@ -147,14 +147,4 @@ describe("shop home anchors", () => {
     expect(after.some((h) => h?.startsWith("/#"))).toBe(false);
     expect(after).toEqual(before.map((h) => (h?.startsWith("/#") ? `/shop${h.slice(1)}` : h)));
   });
-
-  it("points hero jump links at the shop path", () => {
-    const template = resolveTemplate("place", "d");
-    const context = { products: [], categories: [], faqs: [], shipping: null };
-    const sections = [{ kind: "hero", data: { title: "로렘" } }];
-    const plain = render(<SiteRenderer page={{ sections }} context={context} template={template} />).container;
-    const moved = render(<SiteRenderer page={{ sections }} context={{ ...context, home: "/shop" }} template={template} />).container;
-    expect(plain.querySelector('a[href="/#menu"]')).not.toBeNull();
-    expect(moved.querySelector('a[href="/shop#menu"]')).not.toBeNull();
-  });
 });

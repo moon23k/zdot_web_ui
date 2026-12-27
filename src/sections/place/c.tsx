@@ -69,7 +69,7 @@ export function Header({ name, logoUrl, phone, nav, links }: PlaceHeaderProps) {
   );
 }
 
-export function Footer({ storeName, phone, hours, address, legal, business, links, terms }: PlaceFooterProps) {
+export function Footer({ phone, hours, address, legal, business, links, terms }: PlaceFooterProps) {
   const line = business.length ? businessLine(business) : legal;
   const contact = Boolean(address || phone || hours);
   return (
@@ -84,7 +84,7 @@ export function Footer({ storeName, phone, hours, address, legal, business, link
                   {phone}
                 </a>
               )}
-              {hours && <span>{`${PLACE_TITLE.hours} ${hours}`}</span>}
+              {hours && <span>{hours}</span>}
             </div>
           )}
           <div className="ez:flex ez:flex-wrap ez:gap-x-6 ez:gap-y-2 ez:max-md:w-full ez:max-md:gap-y-4">
@@ -106,10 +106,7 @@ export function Footer({ storeName, phone, hours, address, legal, business, link
             </nav>
           </div>
         </div>
-        <div className="ez:flex ez:flex-col ez:gap-3 ez:leading-relaxed ez:md:flex-row ez:md:justify-between ez:md:gap-10">
-          <p data-el="body" className="ez:m-0 ez:min-w-0 ez:break-words">{line}</p>
-          <p data-el="body" className="ez:m-0 ez:shrink-0">© {storeName}</p>
-        </div>
+        <p data-el="body" className="ez:m-0 ez:min-w-0 ez:leading-relaxed ez:break-words">{line}</p>
       </div>
     </footer>
   );
@@ -174,11 +171,11 @@ function Lead({ title }: { title: string }) {
   );
 }
 
-function Pair({ term, children }: { term: string; children: ReactNode }) {
+function Pair({ term, quiet, children }: { term: string; quiet?: boolean; children: ReactNode }) {
   return (
     <div className="ez:grid ez:max-md:grid-cols-[4.5rem_minmax(0,1fr)] ez:max-md:items-baseline ez:max-md:gap-x-3 ez:max-md:py-3 ez:md:gap-1">
-      <dt data-script={scriptOf(term)} className={cn(label, "ez:max-md:text-site-small ez:max-md:text-muted ez:max-md:no-underline")}>{term}</dt>
-      <dd data-script={scriptOf(children)} className="ez:m-0 ez:min-w-0 ez:whitespace-pre-line ez:text-site-note ez:leading-relaxed ez:break-words ez:text-fg">{children}</dd>
+      <dt data-script={scriptOf(term)} className={quiet ? "ez:sr-only" : cn(label, "ez:max-md:text-site-small ez:max-md:text-muted ez:max-md:no-underline")}>{term}</dt>
+      <dd data-script={scriptOf(children)} className={cn("ez:m-0 ez:min-w-0 ez:whitespace-pre-line ez:text-site-note ez:leading-relaxed ez:break-words ez:text-fg", quiet && "ez:col-span-full")}>{children}</dd>
     </div>
   );
 }
@@ -195,19 +192,8 @@ export function Store({ data }: SectionProps<"store_info">) {
       <div className="ez:grid ez:min-w-0 ez:content-start ez:lg:col-span-6">
         <Lead title={PLACE_TITLE.store} />
         <dl className="ez:m-0 ez:mt-4 ez:grid ez:md:mt-12 ez:md:gap-5">
-          <Pair term={PLACE_TITLE.address}>{address ?? <Bar size="long" />}</Pair>
+          <Pair term={PLACE_TITLE.address} quiet>{address ?? <Bar size="long" />}</Pair>
           {(hours || blank) && <Pair term={PLACE_TITLE.hours}>{hours ?? <Bar />}</Pair>}
-          {(phone || blank) && (
-            <Pair term={PLACE_TITLE.phone}>
-              {phone ? (
-                <a href={telHref(phone)} className={cn("ez:text-fg ez:no-underline ez:hover:underline ez:underline-offset-4", focusRing)}>
-                  {phone}
-                </a>
-              ) : (
-                <Bar size="short" />
-              )}
-            </Pair>
-          )}
         </dl>
         <ContactLinks main={contactMain(links, phone)} items={contactItems({ phone, map: href, links })} className="ez:md:mt-8" />
       </div>
@@ -285,12 +271,7 @@ export function Faq({ context }: SectionProps<"faq">) {
         {faqs.length
           ? faqs.map((f) => (
               <div key={f.id} className={qaRow}>
-                <dt className="ez:flex ez:min-w-0 ez:gap-2 ez:font-normal ez:leading-relaxed ez:text-fg">
-                  <span aria-hidden="true" className="ez:shrink-0 ez:text-muted">
-                    Q.
-                  </span>
-                  <span className="ez:min-w-0 ez:break-words">{f.question}</span>
-                </dt>
+                <dt className="ez:min-w-0 ez:font-normal ez:leading-relaxed ez:break-words ez:text-fg">{f.question}</dt>
                 <dd className="ez:m-0 ez:min-w-0 ez:whitespace-pre-line ez:leading-relaxed ez:break-words ez:text-fg">{f.answer}</dd>
               </div>
             ))

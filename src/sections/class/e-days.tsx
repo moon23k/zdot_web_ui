@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, type ReactNode } from "react";
-import { ButtonLink, buttonVariants } from "../../components/button";
+import { ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { IconButton } from "../../components/icon-button";
 import { cn } from "../../utils/cn";
@@ -53,7 +53,7 @@ export function Seats({ v }: { v: SessionView }) {
 
 function Row({ session }: { session: Session }) {
   const v = sessionView(session);
-  const spec = [v.kind, v.length && `${CLASS_TITLE.length} ${v.length}`, v.count].filter(Boolean).join(" · ");
+  const spec = [v.kind, v.length, v.count].filter(Boolean).join(" · ");
   return (
     <li
       data-slot="session-row"
@@ -74,11 +74,7 @@ function Row({ session }: { session: Session }) {
         <Seats v={v} />
       </span>
       <span className={cn(price, "ez:pr-6 ez:text-right ez:max-lg:hidden")}><Won value={v.price} /></span>
-      {v.full ? (
-        <span aria-hidden="true" className={cn(buttonVariants({ variant: "outline", size: "sm" }), pick, "ez:cursor-default ez:border-hairline ez:text-site-off")}>
-          {CLASS_TITLE.full}
-        </span>
-      ) : (
+      {!v.full && (
         <ButtonLink variant="outline" size="sm" href={v.href} aria-label={`${v.name} ${v.time} ${CLASS_TITLE.book}`} className={pick}>
           {CLASS_TITLE.book}
         </ButtonLink>

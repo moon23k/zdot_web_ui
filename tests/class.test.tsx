@@ -47,7 +47,7 @@ function home(letter: (typeof letters)[number], sections = homeSections.class) {
 }
 
 describe("class c schedule photo", () => {
-  it("never repeats the next-cohort photo and drops the photo when no other class has one", () => {
+  it("shows the first class photo beside the schedule and never in the hero", () => {
     const open = { ...classSessions[0], id: "s1", status: "open" as const, image: "/sample/a.jpg" };
     const other = { ...classSessions[0], id: "s2", status: "open" as const, image: "/sample/b.jpg" };
     const pick = (sessions: (typeof open)[]) => {
@@ -57,23 +57,21 @@ describe("class c schedule photo", () => {
       return { hero, schedule };
     };
     const two = pick([open, { ...open, id: "s3" }, other]);
-    expect(two.hero.some((src) => src.includes("a.jpg"))).toBe(true);
-    expect(two.schedule.some((src) => src.includes("b.jpg"))).toBe(true);
-    expect(two.schedule.some((src) => src.includes("a.jpg"))).toBe(false);
-    const one = pick([open, { ...open, id: "s3" }]);
-    expect(one.schedule).toHaveLength(0);
+    expect(two.hero.some((src) => src.includes("a.jpg") || src.includes("b.jpg"))).toBe(false);
+    expect(two.schedule.some((src) => src.includes("a.jpg"))).toBe(true);
+    expect(two.schedule.some((src) => src.includes("b.jpg"))).toBe(false);
   });
 });
 
 describe("class c hero", () => {
-  it("draws no blank line under the store name when the hero has a photo but no title", () => {
+  it("uses the wide frame without blank lines when the hero has a photo but no title", () => {
     const sections = [{ kind: "hero" as const, v: 1, data: { image: "/sample/hero.jpg" } }];
     const hero = home("c", sections).querySelector('[data-slot="hero"]') as HTMLElement;
+    expect(hero).toHaveAttribute("data-frame", "wide");
     expect(hero).not.toHaveAttribute("data-blank");
     expect(hero.querySelectorAll('[data-slot="blank-bar"]')).toHaveLength(0);
     const blank = home("c", [{ kind: "hero" as const, v: 1, data: {} }]).querySelector('[data-slot="hero"]') as HTMLElement;
     expect(blank).toHaveAttribute("data-blank");
-    expect(blank.querySelectorAll('[data-slot="blank-bar"]').length).toBeGreaterThan(0);
   });
 });
 
@@ -116,7 +114,7 @@ describe.each(letters)("class %s", (letter) => {
     }
     const open = rows.find((r) => r.textContent?.includes("잔여 1자리"));
     if (open) expect(mainColored(open)).toHaveLength(0);
-    expect(mainColored(root)).toHaveLength(letter === "b" ? 1 : 0);
+    expect(mainColored(root).filter((el) => !el.closest('[data-slot="hero-search"]'))).toHaveLength(letter === "b" ? 1 : 0);
   });
 
   it("keeps a blank hero and blank sections without links", () => {
@@ -139,7 +137,7 @@ describe("class b day strip", () => {
     fireEvent.click(button);
     expect(button).toHaveAttribute("aria-pressed", "true");
     expect(root.querySelector('[data-slot="class-schedule"]')).toHaveTextContent("커플 물레 체험");
-    expect(days.filter((d) => d.disabled).every((d) => d.textContent?.includes("–"))).toBe(true);
+    expect(days.filter((d) => d.disabled).every((d) => d.children.length === 2)).toBe(true);
   });
 
   it("lists the nearest days when this week has no class", () => {
@@ -172,16 +170,16 @@ describe("course rows: length is one class, sessions are counted apart", () => {
 
   it.each(letters)("home schedule in %s", (letter) => {
     const row = home(letter, [{ kind: "class_schedule", data: { sessions: course } }]).querySelector('[data-slot="session-row"]')!;
-    expect(row.textContent).toContain("회차 4회");
+    expect(row.textContent).toContain("4회");
     expect(row.textContent).not.toContain("소요 4회");
-    if (letter !== "a") expect(row.textContent).toContain("소요 시간 120분");
+    if (letter !== "a") expect(row.textContent).toContain("120분");
   });
 
   it.each(letters)("catalog schedule in %s", (letter) => {
     const rows = [...catalog(letter, "schedule").querySelectorAll('[data-slot="session-row"]')];
     const text = rows.map((r) => r.textContent).join("|");
     expect(rows.length).toBeGreaterThan(0);
-    expect(text).toContain("회차 4회");
+    expect(text).toContain("4회");
     expect(text).not.toContain("소요 4회");
     const single = home(letter, [{ kind: "class_schedule", data: { sessions: [{ ...classSessions[0], count: 1 }] } }]).querySelector('[data-slot="session-row"]')!;
     expect(single.textContent).not.toMatch(/1회/);

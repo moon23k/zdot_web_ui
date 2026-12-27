@@ -74,7 +74,6 @@ export const stay: TemplateDesign[] = [
     skin: "aurora",
     home: [
       { kind: "hero", variant: "aurora" },
-      { kind: "booking_strip", variant: "aurora" },
       { kind: "room_list", variant: "aurora" },
       { kind: "amenities", variant: "aurora" },
       { kind: "reviews", variant: "aurora" },
@@ -92,7 +91,6 @@ export const stay: TemplateDesign[] = [
     skin: "night",
     home: [
       { kind: "hero", variant: "night" },
-      { kind: "booking_strip", variant: "night" },
       { kind: "room_list", variant: "night" },
       { kind: "amenities", variant: "night" },
       { kind: "reviews", variant: "night" },

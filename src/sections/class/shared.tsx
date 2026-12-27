@@ -40,6 +40,11 @@ export const CLASS_TITLE = {
 
 export const CLASSES_HREF = "/classes";
 
+export const CLASS_SORTS = [
+  ["soon", "가까운 일정순"],
+  ["price_asc", "낮은 가격순"],
+] as const;
+
 export const SCHEDULE_HREF = "/classes?view=schedule";
 
 const ANCHORS: { kinds: string[]; label: string; href: string }[] = [
@@ -132,7 +137,7 @@ export function sessionView(s: Session): SessionView {
     name: s.name,
     kind: s.kind ?? null,
     length: s.length ?? null,
-    count: s.count && s.count > 1 ? `${CLASS_TITLE.count} ${s.count}회` : null,
+    count: s.count && s.count > 1 ? `${s.count}회` : null,
     image: s.image ?? null,
     price: s.price ?? null,
     full,

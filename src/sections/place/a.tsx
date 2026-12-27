@@ -127,7 +127,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
   const blank = !heading && !image;
   const over = Boolean(image);
   const logo =
-    "ez:m-0 ez:max-w-4xl ez:font-display ez:text-site-page ez:text-balance ez:text-fg ez:lg:text-site-hero";
+    "ez:m-0 ez:line-clamp-2 ez:max-w-4xl ez:font-display ez:text-site-page ez:text-balance ez:text-fg ez:lg:text-site-hero";
   return (
     <section
       data-slot="hero"
@@ -164,16 +164,11 @@ export function Hero({ data, context }: SectionProps<"hero">) {
         <div className="ez:flex ez:flex-col ez:items-start ez:text-fg">
           {heading ? (
             <>
-              {name && (
-                <p data-el="body" data-script={scriptOf(name)} className="ez:m-0 ez:mb-6 ez:text-site-small ez:font-normal ez:text-muted">
-                  {name}
-                </p>
-              )}
               <h1 data-el="title" data-script={scriptOf(heading)} className={logo}>{heading}</h1>
               {sub && (
                 <p data-el="body"
                   data-slot="hero-sub"
-                  className="ez:m-0 ez:mt-8 ez:max-w-110 ez:text-site-body ez:leading-relaxed ez:lg:text-site-counter"
+                  className="ez:m-0 ez:mt-8 ez:line-clamp-1 ez:max-w-xl ez:text-site-body ez:leading-relaxed ez:lg:text-site-counter"
                 >
                   {sub}
                 </p>
@@ -318,7 +313,7 @@ export function Menu({ data }: SectionProps<"menu">) {
       data-blank={empty ? "" : undefined}
       className="ez:grid ez:gap-12 ez:text-fg ez:lg:gap-16"
     >
-      <SectionTitle size="display" className="ez:font-display ez:font-medium ez:text-fg">{PLACE_TITLE.menu}</SectionTitle>
+      <SectionTitle className="ez:font-display ez:font-medium ez:text-fg">{PLACE_TITLE.menu}</SectionTitle>
       <MenuPhotos items={pictured} look={menuLook} />
       {shown.length > 0 && (
         <div className="ez:grid ez:gap-x-gutter ez:gap-y-16 ez:md:grid-cols-2 ez:lg:grid-cols-3">
@@ -331,24 +326,11 @@ export function Menu({ data }: SectionProps<"menu">) {
   );
 }
 
-export function Store({ data, context }: SectionProps<"store_info">) {
+export function Store({ data }: SectionProps<"store_info">) {
   const blank = !data.address;
-  const name = data.title?.trim() || context.storeName?.trim() || null;
   const links = data.links ?? [];
-  const rows: { label: string; value: ReactNode }[] = [
-    { label: PLACE_TITLE.address, value: data.address ?? <Bar size="long" /> },
-    ...(data.phone || blank
-      ? [
-          {
-            label: PLACE_TITLE.phone,
-            value: data.phone ? (
-              <span>{data.phone}</span>
-            ) : (
-              <Bar size="short" />
-            ),
-          },
-        ]
-      : []),
+  const rows: { label: string; value: ReactNode; quiet?: boolean }[] = [
+    { label: PLACE_TITLE.address, value: data.address ?? <Bar size="long" />, quiet: true },
     ...(data.hours || blank
       ? [{ label: PLACE_TITLE.hours, value: data.hours ?? <Bar /> }]
       : []),
@@ -360,23 +342,16 @@ export function Store({ data, context }: SectionProps<"store_info">) {
       data-blank={blank ? "" : undefined}
       className="ez:grid ez:gap-12 ez:text-fg"
     >
-      <SectionTitle size="display" className="ez:font-display ez:font-medium ez:text-fg">{PLACE_TITLE.store}</SectionTitle>
+      <SectionTitle className="ez:font-display ez:font-medium ez:text-fg">{PLACE_TITLE.store}</SectionTitle>
       <article className={cn(rule, grid, "ez:max-md:gap-y-6 ez:border-y ez:py-8 ez:md:py-12")}>
         <div className="ez:min-w-0 ez:lg:col-span-6">
           <Pic src={data.image} ratio={1.5} tone={3} />
         </div>
         <div className="ez:grid ez:min-w-0 ez:content-start ez:lg:col-span-5 ez:lg:col-start-8">
-          {name ? (
-            <h3 data-script={scriptOf(name)} className={title}>{name}</h3>
-          ) : (
-            <span className="ez:text-site-heading ez:lg:text-site-title">
-              <Bar />
-            </span>
-          )}
           <dl
             className={cn(
               rule,
-              "ez:m-0 ez:mt-4 ez:grid ez:border-t ez:pt-1 ez:md:mt-8 ez:md:gap-2 ez:md:pt-6"
+              "ez:m-0 ez:grid ez:border-t ez:pt-1 ez:md:gap-2 ez:md:pt-6"
             )}
           >
             {rows.map((r) => (
@@ -384,10 +359,10 @@ export function Store({ data, context }: SectionProps<"store_info">) {
                 key={r.label}
                 className="ez:grid ez:max-md:grid-cols-[4.5rem_minmax(0,1fr)] ez:max-md:items-baseline ez:max-md:gap-x-3 ez:max-md:py-3 ez:md:grid-cols-[minmax(0,7rem)_minmax(0,1fr)] ez:md:gap-4"
               >
-                <dt className="ez:text-site-small ez:font-normal ez:leading-relaxed ez:text-muted">
+                <dt className={r.quiet ? "ez:sr-only" : "ez:text-site-small ez:font-normal ez:leading-relaxed ez:text-muted"}>
                   {r.label}
                 </dt>
-                <dd className="ez:m-0 ez:min-w-0 ez:text-site-note ez:leading-relaxed ez:text-fg">
+                <dd className={cn("ez:m-0 ez:min-w-0 ez:text-site-note ez:leading-relaxed ez:text-fg", r.quiet && "ez:col-span-full")}>
                   {r.value}
                 </dd>
               </div>
@@ -410,9 +385,7 @@ export function Footer({
   links,
   terms,
 }: PlaceFooterProps) {
-  const contact = [address, hours && `${PLACE_TITLE.hours} ${hours}`].filter(
-    (c): c is string => Boolean(c)
-  );
+  const contact = [address, hours].filter((c): c is string => Boolean(c));
   return (
     <footer
       data-slot="site-footer"

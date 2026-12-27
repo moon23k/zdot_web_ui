@@ -7,6 +7,7 @@ import { Photo } from "../../components/photo";
 import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
+import { WideFrame } from "../kit/wide";
 import { Bar, Lines, Pic } from "../kit";
 import { LandingNavLinks } from "../landing/nav";
 import { ContactLinks } from "../../components/contact-links";
@@ -39,8 +40,6 @@ export const nightOut = {
   target: "_blank",
   rel: "noopener noreferrer",
 } as const;
-
-const bleed = "ez:mx-[calc(50%-50vw)]";
 
 const quiet = cn(
   "ez:text-site-off ez:no-underline ez:hover:text-fg",
@@ -82,7 +81,7 @@ export function NightHead({
 }) {
   return (
     <div className="ez:flex ez:flex-wrap ez:items-baseline ez:justify-between ez:gap-x-8 ez:gap-y-3">
-      <SectionTitle size="display" className="ez:font-display ez:text-fg">{title}</SectionTitle>
+      <SectionTitle className="ez:font-display ez:text-fg">{title}</SectionTitle>
       {aside}
     </div>
   );
@@ -268,92 +267,10 @@ export function nightHours(data: {
   ];
 }
 
-export function NightHero({
-  data,
-  context,
-  jump,
-  box,
-  bookLabel,
-}: SectionProps<"hero"> & { jump?: NightAction; box?: ReactNode; bookLabel?: string }) {
+export function NightHero({ data, variant }: SectionProps<"hero">) {
   const heading = data.title?.trim() || null;
-  const sub = heading ? data.sub?.trim() || null : null;
   const image = data.image ?? data.images?.[0] ?? null;
-  const name = context.storeName?.trim() || null;
-  const reach = nightReach(data.links, data.phone, bookLabel);
-  const actions = [reach, jump].filter((a): a is NightAction => Boolean(a));
-  const big =
-    "ez:fx-fade ez:fx-title-xl ez:m-0 ez:mt-5 ez:max-w-full ez:font-display ez:text-balance ez:break-words";
-  return (
-    <section
-      data-slot="hero"
-      data-variant="full"
-      data-blank={heading || image ? undefined : ""}
-      data-bleed=""
-      data-flush=""
-      className={cn(
-        "ez:relative ez:overflow-clip ez:pt-16 ez:text-fg ez:lg:pt-20",
-        bleed
-      )}
-    >
-      <div
-        aria-hidden="true"
-        className="ez:fx-sky ez:absolute ez:inset-x-0 ez:top-0 ez:h-138 ez:md:h-176 ez:lg:h-222"
-      />
-      <div className="ez:relative ez:grid">
-        <div aria-hidden="true" className="ez:fx-halo ez:z-1 ez:max-md:-translate-y-37.5" />
-        <div aria-hidden="true" className="ez:fx-orb ez:z-1 ez:max-md:-translate-y-37.5" />
-        <div
-          className={cn(
-            nightWrap,
-            "ez:relative ez:z-2 ez:flex ez:min-h-122 ez:flex-col ez:md:min-h-160 ez:items-center ez:pt-12 ez:text-center ez:lg:h-200 ez:lg:pt-20"
-          )}
-        >
-          {name ? (
-            <p data-el="body" data-script={scriptOf(name)} className={big}>{name}</p>
-          ) : heading ? (
-            <h1 data-el="title" data-script={scriptOf(heading)} className={big}>{heading}</h1>
-          ) : (
-            <Bar size="long" className="ez:fx-title-xl ez:mt-5" />
-          )}
-          {name && heading && (
-            <h1 data-el="title" data-script={scriptOf(heading)} className="ez:m-0 ez:mt-5 ez:max-w-140 ez:text-site-item ez:font-normal ez:leading-relaxed ez:text-muted">
-              {heading}
-            </h1>
-          )}
-          {sub && (
-            <p data-el="body"
-              data-slot="hero-sub"
-              className="ez:m-0 ez:mt-2 ez:max-w-140 ez:text-site-body ez:leading-relaxed ez:text-site-off"
-            >
-              {sub}
-            </p>
-          )}
-          <NightActions
-            actions={actions}
-            className="ez:mt-8 ez:justify-center"
-          />
-        </div>
-        <div className={cn(nightWrap, "ez:relative ez:z-2")}>
-          <div
-            className={cn(
-              nightRule,
-              "ez:fx-round-md ez:relative ez:overflow-hidden ez:border ez:bg-surface-alt"
-            )}
-          >
-            <Photo
-              src={image}
-              alt=""
-              preload
-              sizes="100vw"
-              tone={0}
-              className="ez:aspect-auto ez:h-100 ez:rounded-none ez:md:h-140 ez:lg:h-175"
-            />
-            {box}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+  return <WideFrame variant={variant ?? "night"} title={heading} image={image} blank={!heading && !image} />;
 }
 
 export function NightAbout({
@@ -610,18 +527,7 @@ export function Menu({ data }: SectionProps<"menu">) {
 }
 
 export function Hero(props: SectionProps<"hero">) {
-  const rows = nightHours(props.data);
-  return (
-    <NightHero
-      {...props}
-      jump={{
-        key: "menu",
-        label: PLACE_TITLE.menu,
-        href: `/#${PLACE_ID.menu}`,
-      }}
-      box={rows.length ? <NightBox rows={rows} /> : null}
-    />
-  );
+  return <NightHero {...props} />;
 }
 
 export function Intro(props: SectionProps<"intro">) {
@@ -646,9 +552,7 @@ export function Footer({
   links,
   terms,
 }: LandingFooterProps) {
-  const contact = [address, hours && `${LANDING_LABEL.hours} ${hours}`].filter(
-    (c): c is string => Boolean(c)
-  );
+  const contact = [address, hours].filter((c): c is string => Boolean(c));
   return (
     <footer
       data-slot="site-footer"
@@ -735,10 +639,7 @@ export function Footer({
             </nav>
           )}
           {business.length > 0 && (
-            <div className="ez:grid ez:min-w-0 ez:content-start ez:md:col-span-4 ez:md:col-start-9">
-              <p data-el="body" className="ez:m-0 ez:mb-3 ez:text-site-small ez:font-normal ez:text-muted">
-                {LANDING_LABEL.business}
-              </p>
+            <div role="group" aria-label={LANDING_LABEL.business} className="ez:grid ez:min-w-0 ez:content-start ez:md:col-span-4 ez:md:col-start-9">
               {business.map((r) => (
                 <span key={r.label} className="ez:break-words">
                   {`${r.label} ${r.value}`}

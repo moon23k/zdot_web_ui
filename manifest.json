@@ -61,6 +61,7 @@
       ],
       "d": [
         "hero",
+        "category_tiles",
         "best_grid",
         "photo_band",
         "product_grid",
@@ -69,6 +70,7 @@
       ],
       "e": [
         "hero",
+        "category_tiles",
         "best_grid",
         "photo_band",
         "product_grid",
@@ -77,6 +79,7 @@
       ],
       "f": [
         "hero",
+        "category_tiles",
         "best_grid",
         "photo_band",
         "product_grid",
@@ -159,7 +162,6 @@
       ],
       "d": [
         "hero",
-        "booking_strip",
         "room_list",
         "amenities",
         "reviews",
@@ -167,7 +169,6 @@
       ],
       "e": [
         "hero",
-        "booking_strip",
         "room_list",
         "amenities",
         "reviews",

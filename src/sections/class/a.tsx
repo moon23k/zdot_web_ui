@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { FoldRow } from "../../blocks/site-header/fold-row";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
-import { Breadcrumbs } from "../../components/breadcrumbs";
 import { ContactLinks } from "../../components/contact-links";
 import { EmptyState } from "../../components/empty-state";
 import { Icon } from "../../components/icon";
@@ -58,16 +57,11 @@ function Foot({ href }: { href: string }) {
   );
 }
 
-function spec(c: ClassCard): string {
-  return [c.length && `${CLASS_TITLE.length} ${c.length}`, c.capacity != null && `${CLASS_TITLE.capacity} ${c.capacity}명`].filter(Boolean).join(" · ");
-}
-
 function tagged(classes: ClassCard[]): boolean {
   return classes.some((c) => c.kind || c.sample);
 }
 
 function Card({ c, preload, tags }: { c: ClassCard; preload?: boolean; tags: boolean }) {
-  const detail = spec(c);
   const labels = [c.kind, c.sample && "예시"].filter(Boolean).join(" · ");
   return (
     <NextLink href={c.href ?? CLASSES_HREF} data-slot="class-card" data-sample={c.sample || undefined} className={cn("ez:group ez:grid ez:min-w-0 ez:grid-cols-1 ez:content-start ez:text-fg ez:no-underline", focusRing)}>
@@ -75,7 +69,7 @@ function Card({ c, preload, tags }: { c: ClassCard; preload?: boolean; tags: boo
       <span className="ez:grid ez:justify-items-center ez:pt-5 ez:text-center ez:lg:pt-6">
         {tags && <span className="ez:mb-3 ez:block ez:h-4 ez:text-site-small ez:leading-none ez:text-muted">{labels}</span>}
         <span data-script={scriptOf(c.name)} className="ez:name-2 ez:text-site-body ez:font-normal ez:underline-offset-4 ez:group-hover:underline ez:lg:text-site-item">{c.name}</span>
-        {detail && <span data-script={scriptOf(detail)} className="ez:mt-site-text ez:text-site-body ez:text-muted">{detail}</span>}
+        {c.length && <span data-script={scriptOf(c.length)} className="ez:mt-site-text ez:text-site-body ez:text-muted">{c.length}</span>}
         {c.price && <span className="ez:mt-site-text ez:text-site-body"><Won value={c.price} /></span>}
         {c.next && <span data-script={scriptOf(c.next)} className="ez:mt-site-text ez:text-site-body ez:text-muted">{c.next}</span>}
       </span>
@@ -229,9 +223,9 @@ export function Hero({ data }: SectionProps<"hero">) {
       {title && (
         <div className="ez:absolute ez:inset-x-0 ez:bottom-12 ez:mx-auto ez:max-w-wrap ez:px-page ez:lg:bottom-37.5">
           <div className="ez:flex ez:flex-col ez:items-start ez:gap-5 ez:text-fg ez:lg:gap-8">
-            <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:max-w-4xl ez:font-display ez:text-site-page-sm ez:text-balance ez:md:text-site-page ez:lg:text-site-display-lg">{title}</h1>
+            <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:line-clamp-2 ez:max-w-4xl ez:font-display ez:text-site-page-sm ez:text-balance ez:md:text-site-page ez:lg:text-site-display-lg">{title}</h1>
             {sub && (
-              <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:max-w-xl ez:text-site-body">
+              <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:line-clamp-1 ez:max-w-xl ez:text-site-body">
                 {sub}
               </p>
             )}
@@ -268,21 +262,13 @@ export function Classes({ data }: SectionProps<"class_list">) {
   );
 }
 
-export function Studio({ data, context }: SectionProps<"photo_band">) {
+export function Studio({ data }: SectionProps<"photo_band">) {
   const image = data.images?.[1] ?? data.image ?? data.images?.[0] ?? null;
-  const name = context.storeName?.trim() || null;
   const intro = data.body?.trim() || null;
   return (
     <section data-slot="photo-band" data-blank={image ? undefined : ""} data-bleed="" className={cn("ez:grid ez:bg-surface-alt ez:text-fg ez:lg:grid-cols-2", bleed)}>
       <Photo src={image} alt="" sizes="(max-width: 1024px) 100vw, 50vw" tone={1} className="ez:aspect-[4/5] ez:rounded-none ez:lg:aspect-auto ez:lg:h-225" />
       <div className="ez:flex ez:flex-col ez:items-start ez:justify-center ez:gap-6 ez:px-page ez:py-16 ez:lg:gap-8 ez:lg:px-30 ez:lg:py-20">
-        {image && name ? (
-          <p data-el="body" data-script={scriptOf(name)} className="ez:m-0 ez:font-display ez:text-site-name ez:wrap-break-word ez:lg:text-site-page">{name}</p>
-        ) : (
-          <span className="ez:w-full ez:max-w-100 ez:text-site-name">
-            <Bar size="long" strong block />
-          </span>
-        )}
         {intro ? (
           <p data-el="body" data-script={scriptOf(intro)} data-slot="studio-intro" className="ez:m-0 ez:max-w-130 ez:text-site-body ez:leading-relaxed ez:whitespace-pre-line">
             {intro}
@@ -291,9 +277,6 @@ export function Studio({ data, context }: SectionProps<"photo_band">) {
           <span className="ez:w-full ez:max-w-100 ez:text-site-body">
             <Lines />
           </span>
-        )}
-        {image && (
-          <MoreLink href={CLASSES_HREF}>{CLASS_TITLE.view}</MoreLink>
         )}
       </div>
     </section>
@@ -381,8 +364,8 @@ export function Location({ data, context }: SectionProps<"location">) {
         <dl className="ez:m-0 ez:grid ez:grid-cols-[auto_minmax(0,1fr)] ez:gap-x-10 ez:gap-y-5">
           {rows.map(([label, value]) => (
             <div key={label} className="ez:contents">
-              <dt className="ez:text-site-body ez:text-muted">{label}</dt>
-              <dd className="ez:m-0 ez:text-site-body ez:leading-relaxed">{value}</dd>
+              <dt className={label === CLASS_TITLE.address ? "ez:sr-only" : "ez:text-site-body ez:text-muted"}>{label}</dt>
+              <dd className={cn("ez:m-0 ez:text-site-body ez:leading-relaxed", label === CLASS_TITLE.address && "ez:col-span-2")}>{value}</dd>
             </div>
           ))}
         </dl>
@@ -413,12 +396,12 @@ export function Footer({ storeName, phone, hours, legal, classes, guide, account
   return (
     <footer data-slot="site-footer" data-variant="editorial" className={cn(line, "ez:border-t ez:text-fg")}>
       <div className="ez:mx-auto ez:max-w-wrap ez:px-page ez:pt-16 ez:pb-10 ez:lg:pt-24 ez:lg:pb-12">
-        <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:mb-4 ez:font-display ez:md:mb-12 ez:text-site-name ez:wrap-break-word ez:md:text-site-display ez:lg:mb-20 ez:lg:text-site-hero">{storeName}</p>
+        <p data-el="body" data-script={scriptOf(storeName)} className="ez:m-0 ez:mb-4 ez:font-display ez:md:mb-12 ez:text-site-heading ez:wrap-break-word ez:lg:mb-20">{storeName}</p>
         <div className="ez:grid ez:grid-cols-2 ez:gap-x-gutter ez:max-md:gap-y-0 ez:md:gap-y-10 ez:md:pb-12 ez:md:grid-cols-[7fr_5fr_5fr_5fr] ez:lg:pb-16">
           <div className="ez:col-span-2 ez:grid ez:content-start ez:gap-4 ez:max-md:pb-4 ez:md:col-span-1 ez:lg:gap-5">
-            <span className="ez:text-site-note ez:text-muted">{CLASS_TITLE.center}</span>
             {(phone || hours) && (
               <div className="ez:grid ez:gap-site-text">
+                <span className="ez:sr-only">{CLASS_TITLE.center}</span>
                 {phone && (
                   <a href={`tel:${phone}`} className={cn("ez:font-display ez:text-site-counter ez:text-fg ez:no-underline ez:lg:text-site-name", focusRing)}>
                     {phone}
@@ -438,37 +421,31 @@ export function Footer({ storeName, phone, hours, legal, classes, guide, account
             <FooterNav title="마이페이지" items={account} />
           </FootFold>
         </div>
-        <div className={cn(line, "ez:grid ez:gap-4 ez:border-t ez:pt-3 ez:md:gap-6 ez:md:pt-8 ez:md:grid-cols-[minmax(0,1fr)_auto]")}>
-          <div className="ez:grid ez:gap-4">
-            {terms.length > 0 && (
-              <nav aria-label="약관" className="ez:flex ez:flex-wrap ez:gap-x-4 ez:gap-y-1 ez:text-site-body ez:md:gap-x-6 ez:md:gap-y-2">
-                {terms.map((l) => (
-                  <NextLink key={l.href} href={l.href} {...linkTarget(l)} className={cn("ez:text-fg ez:no-underline ez:underline-offset-4 ez:hover:underline", l.strong && "ez:font-medium", focusRing)}>
-                    {l.label}
-                  </NextLink>
-                ))}
-              </nav>
-            )}
-            <p data-el="body" data-script={scriptOf(legal)} className="ez:m-0 ez:max-w-225 ez:text-site-note ez:leading-relaxed ez:text-muted">{legal}</p>
-          </div>
-          <span className="ez:text-site-note ez:text-muted">© {storeName}</span>
+        <div className={cn(line, "ez:grid ez:gap-4 ez:border-t ez:pt-3 ez:md:pt-8")}>
+          {terms.length > 0 && (
+            <nav aria-label="약관" className="ez:flex ez:flex-wrap ez:gap-x-4 ez:gap-y-1 ez:text-site-body ez:md:gap-x-6 ez:md:gap-y-2">
+              {terms.map((l) => (
+                <NextLink key={l.href} href={l.href} {...linkTarget(l)} className={cn("ez:text-fg ez:no-underline ez:underline-offset-4 ez:hover:underline", l.strong && "ez:font-medium", focusRing)}>
+                  {l.label}
+                </NextLink>
+              ))}
+            </nav>
+          )}
+          <p data-el="body" data-script={scriptOf(legal)} className="ez:m-0 ez:max-w-225 ez:text-site-note ez:leading-relaxed ez:text-muted">{legal}</p>
         </div>
       </div>
     </footer>
   );
 }
 
-export function List({ view, title, count, crumbs, tabs, sorts, classes, sessions, links, search, emptyHref }: ClassListProps) {
+export function List({ view, title, count, tabs, sorts, classes, sessions, links, search, emptyHref }: ClassListProps) {
   const schedule = view === "schedule";
   const empty = schedule ? !sessions.length : !classes.length;
   const tags = tagged(classes);
   return (
     <div data-slot="class-catalog" data-view={view} className="ez:grid ez:grid-cols-1 ez:text-fg">
       <div className="ez:grid ez:justify-items-center ez:text-center">
-        <div className="ez:max-md:hidden">
-          <Breadcrumbs items={crumbs} />
-        </div>
-        <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-page-sm ez:md:mt-3 ez:lg:text-site-display-md">{title}</h1>
+        <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-page-sm ez:lg:text-site-display-md">{title}</h1>
         {search && <div className="ez:mt-site-title ez:w-full ez:max-w-130 ez:text-left">{search}</div>}
       </div>
       <div data-slot="catalog-bar" className={cn(line, "ez:mt-4 ez:flex ez:flex-wrap ez:items-center ez:justify-between ez:gap-x-10 ez:border-b ez:text-site-body ez:md:mt-6 ez:md:border-t")}>

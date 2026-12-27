@@ -17,7 +17,8 @@ import { Bar, BlankButton, BlankPrice, BlankStars, Lines, Pic } from "../kit";
 import type { Case, QuoteFigures, QuoteStarter, Review } from "../template/data";
 import { QuoteNavLinks } from "./nav";
 import { average, CASES_HREF, caseView, includesOf, leadCase, QUOTE_HREF, QUOTE_TITLE, restCases, reviewCount } from "./shared";
-import { OPTION_GRID, OptionCell, StarterForm, starterState } from "./starter";
+import { OPTION_GRID, OptionCell, StarterForm, starterState, WideStarter } from "./starter";
+import { WideFrame } from "../kit/wide";
 import type { QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
@@ -69,19 +70,19 @@ function Head({ title, aside, more }: { title: string; aside?: ReactNode; more?:
   );
 }
 
-function Rating({ value, count, className }: { value: number; count: number; className?: string }) {
+function Rating({ value, count }: { value: number; count: ReactNode }) {
   return (
-    <span className={cn("ez:inline-flex ez:items-center ez:gap-x-2.5 ez:text-site-body ez:text-muted", className)}>
+    <span className="ez:inline-flex ez:items-center ez:gap-x-2.5 ez:text-site-body ez:text-muted">
       <StarRow rating={value} className="ez:text-muted" />
       <span className="ez:font-normal ez:text-fg">{average(value)}</span>
-      <span>{reviewCount(count)}</span>
+      <span>{count}</span>
     </span>
   );
 }
 
-function BlankRating({ className }: { className?: string }) {
+function BlankRating() {
   return (
-    <span aria-hidden="true" className={cn("ez:inline-flex ez:items-center ez:gap-x-2.5 ez:text-site-body", className)}>
+    <span aria-hidden="true" className="ez:inline-flex ez:items-center ez:gap-x-2.5 ez:text-site-body">
       <BlankStars />
       <Bar size="short" />
       <Bar size="short" />
@@ -89,25 +90,15 @@ function BlankRating({ className }: { className?: string }) {
   );
 }
 
-function Contact({ phone, hours, stack }: { phone?: string | null; hours?: string | null; stack?: boolean }) {
-  if (!phone && !hours) return null;
+function Contact({ phone }: { phone?: string | null }) {
+  if (!phone) return null;
   return (
-    <div className={cn("ez:flex ez:gap-x-6 ez:gap-y-site-text ez:text-site-note ez:text-muted", stack ? "ez:flex-col" : "ez:flex-wrap ez:justify-between")}>
-      {phone && (
-        <span className="ez:inline-flex ez:min-w-0 ez:flex-wrap ez:items-center ez:gap-2">
-          <Icon name="phone" size="sm" className="ez:text-muted" />
-          <span>{QUOTE_TITLE.center}</span>
-          <a href={`tel:${phone}`} className={cn("ez:font-normal ez:text-fg ez:no-underline", focusRing)}>
-            {phone}
-          </a>
-        </span>
-      )}
-      {hours && (
-        <span className="ez:inline-flex ez:min-w-0 ez:flex-wrap ez:items-center ez:gap-2">
-          <span>{QUOTE_TITLE.hours}</span>
-          <span className="ez:font-normal ez:text-fg">{hours}</span>
-        </span>
-      )}
+    <div className="ez:flex ez:min-w-0 ez:flex-wrap ez:items-center ez:gap-2 ez:text-site-note ez:text-muted">
+      <Icon name="phone" size="sm" className="ez:text-muted" />
+      <span>{QUOTE_TITLE.center}</span>
+      <a href={`tel:${phone}`} className={cn("ez:font-normal ez:text-fg ez:no-underline", focusRing)}>
+        {phone}
+      </a>
     </div>
   );
 }
@@ -120,9 +111,9 @@ function StarterBody({ data, contact }: { data: QuoteStarter; contact: boolean }
     return (
       <div className="ez:grid ez:gap-5">
         <p data-el="body" className="ez:m-0 ez:text-site-item ez:font-normal ez:text-fg">{QUOTE_TITLE.closed}</p>
-        {contact && (
+        {contact && data.phone && (
           <div className={cn(rule, "ez:border-t ez:pt-4")}>
-            <Contact phone={data.phone} hours={data.hours} />
+            <Contact phone={data.phone} />
           </div>
         )}
       </div>
@@ -163,60 +154,45 @@ function StarterBody({ data, contact }: { data: QuoteStarter; contact: boolean }
           </div>
         </fieldset>
       ))}
-      {data.rest?.length ? (
-        <p data-el="body" className={cn(rule, "ez:m-0 ez:flex ez:flex-wrap ez:gap-x-2 ez:gap-y-1 ez:border-t ez:py-4 ez:text-site-note ez:text-muted")}>
-          {data.rest.map((r, i, all) => (
-            <span key={r} className="ez:inline-flex ez:gap-2">
-              {r}
-              {i < all.length - 1 && (
-                <span aria-hidden="true" className="ez:text-site-faint">
-                  ·
-                </span>
-              )}
-            </span>
-          ))}
-        </p>
-      ) : null}
       <Button type="submit" block className={wide}>
         {QUOTE_TITLE.request}
         <Icon name="right" size="sm" />
       </Button>
-      {contact && (data.phone || data.hours) ? (
+      {contact && data.phone ? (
         <div className={cn(rule, "ez:mt-4 ez:border-t ez:pt-4")}>
-          <Contact phone={data.phone} hours={data.hours} />
+          <Contact phone={data.phone} />
         </div>
       ) : null}
     </StarterForm>
   );
 }
 
-function Fig({ value, label }: { value: string | null; label: string }) {
+function Fig({ value, label }: { value: string; label: string }) {
   return (
-    <div className="ez:flex ez:min-h-19 ez:flex-col ez:justify-center ez:py-3 ez:pr-4.5 ez:md:w-38 ez:md:not-first:border-l ez:md:not-first:pl-4.5 ez:border-0 ez:border-solid ez:border-site-line">
-      {value ? <span className="ez:text-site-rank ez:font-normal ez:text-fg">{value}</span> : <Bar size="short" className="ez:text-site-rank" />}
+    <div className="ez:flex ez:min-h-19 ez:flex-col ez:justify-center ez:py-3 ez:pr-4.5 ez:md:w-38 ez:md:shrink-0">
+      <span className="ez:text-site-rank ez:font-normal ez:text-fg">{value}</span>
       <span className="ez:text-site-note ez:text-muted">{label}</span>
     </div>
   );
 }
 
-function Cells({ figures, trust, blank, rating }: { figures?: QuoteFigures; trust?: { items?: string[] }; blank?: boolean; rating?: boolean }) {
-  const lead: ReactNode[] = [];
-  if (figures && figures.cases > 0) lead.push(<Fig key="cases" value={String(figures.cases)} label={QUOTE_TITLE.cases} />);
-  else if (blank) lead.push(<Fig key="cases" value={null} label={QUOTE_TITLE.cases} />);
-  if (rating && figures && figures.reviews > 0 && figures.average != null) {
-    lead.push(<Fig key="reviews" value={average(figures.average)} label={reviewCount(figures.reviews)} />);
-  }
-  if (!lead.length && !trust) return null;
+function hasRating(figures?: QuoteFigures): boolean {
+  return Boolean(figures && figures.reviews > 0 && figures.average != null);
+}
+
+function Cells({ figures, trust }: { figures?: QuoteFigures; trust?: { items?: string[] } }) {
+  const lead = figures && figures.reviews > 0 && figures.average != null ? <Fig value={average(figures.average)} label={reviewCount(figures.reviews)} /> : null;
+  if (!lead && !trust) return null;
   const items = trust?.items ?? [];
   const shown: (string | null)[] = items.length ? items : [null, null, null];
   return (
     <div className={cn(rule, "ez:grid ez:border-y ez:md:flex")}>
-      {lead.length > 0 && <div className="ez:grid ez:grid-cols-2 ez:md:flex ez:md:shrink-0">{lead}</div>}
+      {lead}
       {trust && (
         <ul
           data-slot="trust-line"
           data-blank={items.length ? undefined : ""}
-          className={cn(rule, "ez:m-0 ez:grid ez:list-none ez:grid-cols-2 ez:p-0 ez:md:min-w-0 ez:md:flex-1", mdCols(shown.length), lead.length > 0 && "ez:max-md:border-t")}
+          className={cn(rule, "ez:m-0 ez:grid ez:list-none ez:grid-cols-2 ez:p-0 ez:md:min-w-0 ez:md:flex-1", mdCols(shown.length), lead && "ez:max-md:border-t")}
         >
           {shown.map((t, i) => (
             <li
@@ -225,7 +201,7 @@ function Cells({ figures, trust, blank, rating }: { figures?: QuoteFigures; trus
                 rule,
                 "ez:flex ez:min-h-19 ez:items-center ez:border-l ez:px-4.5 ez:py-3 ez:text-site-body ez:font-normal ez:text-fg",
                 "ez:max-md:odd:border-l-0 ez:max-md:odd:pl-0 ez:max-md:nth-[n+3]:border-t",
-                !lead.length && "ez:md:first:border-l-0 ez:md:first:pl-0",
+                !lead && "ez:md:first:border-l-0 ez:md:first:pl-0",
               )}
             >
               {t ?? <Bar />}
@@ -265,61 +241,38 @@ export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
   );
 }
 
-export function Hero({ data, context }: SectionProps<"hero">) {
+export function Hero({ data, variant }: SectionProps<"hero">) {
   const lead = leadCase(data.cases);
   const image = data.image ?? lead?.image ?? null;
   const title = data.title?.trim() || null;
   const blank = !title && !image;
   const figures = data.figures;
-  const rated = Boolean(figures && figures.reviews > 0 && figures.average != null);
+  const rated = hasRating(figures);
   return (
-    <section
-      data-slot="hero"
-      data-blank={blank ? "" : undefined}
-      className="ez:grid ez:gap-10 ez:pt-4 ez:text-fg ez:lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] ez:lg:gap-12 ez:xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] ez:xl:gap-x-18"
+    <WideFrame
+      variant={variant ?? "showroom"}
+      title={title}
+      image={image}
+      blank={blank}
+      after={
+        rated || blank || data.trust_line ? (
+          <div className="ez:grid ez:gap-6">
+            {rated && figures?.average != null ? <Rating value={figures.average} count={reviewCount(figures.reviews)} /> : blank ? <BlankRating /> : null}
+            <Cells trust={data.trust_line} />
+          </div>
+        ) : null
+      }
     >
-      <div className="ez:flex ez:min-w-0 ez:flex-col">
-        {rated && figures?.average != null ? <Rating value={figures.average} count={figures.reviews} /> : blank ? <BlankRating /> : null}
-        <div className="ez:mt-6 ez:mb-8 ez:grid ez:gap-3">
-          {title ? (
-            <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:text-site-page ez:text-fg ez:md:text-site-display-md">{title}</h1>
-          ) : blank ? (
-            <span aria-hidden="true" className="ez:grid ez:gap-2 ez:text-site-page ez:md:text-site-display-md">
-              <Bar size="long" block className="ez:h-[1.1em]" />
-              <Bar size="mid" block className="ez:h-[1.1em]" />
-            </span>
-          ) : (
-            <p data-el="body" data-script={scriptOf(context.storeName)} className="ez:m-0 ez:text-site-page ez:text-fg ez:md:text-site-display-md">{context.storeName}</p>
-          )}
-          {title && data.sub && (
-            <p data-el="body" data-script={scriptOf(data.sub)} data-slot="hero-sub" className="ez:m-0 ez:text-site-heading ez:text-muted">
-              {data.sub}
-            </p>
-          )}
-        </div>
-        <Cells figures={figures} trust={data.trust_line} blank={blank} />
-        <figure className="ez:m-0 ez:mt-8 ez:grid ez:gap-3">
-          <Pic src={image} alt={lead?.title ?? ""} ratio={7 / 3} />
-          {!blank && (
-            <figcaption data-twin="bar" className="ez:flex ez:justify-end">
-              <MoreLink soft href={CASES_HREF}>{QUOTE_TITLE.cases}</MoreLink>
-            </figcaption>
-          )}
-        </figure>
-      </div>
-      <div className={cn(rule, "ez:self-start ez:rounded-lg ez:border ez:bg-surface ez:px-5 ez:pt-6 ez:pb-6 ez:sm:px-7.5")}>
-        <SectionTitle size="heading" className="ez:mb-site-title ez:text-fg">{QUOTE_TITLE.request}</SectionTitle>
-        <StarterBody data={blank ? {} : (data.request ?? {})} contact={!blank} />
-      </div>
-    </section>
+      <WideStarter data={blank ? undefined : data.request} />
+    </WideFrame>
   );
 }
 
 export function Trust({ data }: SectionProps<"trust_line">) {
-  const empty = !(data.items ?? []).length && !(data.figures && (data.figures.cases > 0 || data.figures.reviews > 0));
+  const empty = !(data.items ?? []).length && !hasRating(data.figures);
   return (
     <section data-slot="trust-line" data-blank={empty ? "" : undefined} className="ez:text-fg">
-      <Cells figures={data.figures} trust={data} rating />
+      <Cells figures={data.figures} trust={data} />
     </section>
   );
 }
@@ -343,14 +296,11 @@ function BigReview({ review, product }: { review: Review; product?: ProductSumma
       <ReviewPhotos photos={review.photos} className="ez:mt-6" />
     </>
   );
-  const item = (
-    <div className={cn(rule, "ez:grid ez:justify-items-start ez:gap-4 ez:border-t ez:pt-5")}>
-      {product && <span data-script={scriptOf(product.name)} className="ez:text-site-item ez:font-normal ez:text-fg">{product.name}</span>}
-      <MoreLink soft href={QUOTE_HREF} className="ez:max-md:hidden">
-        {QUOTE_TITLE.request}
-      </MoreLink>
+  const item = product ? (
+    <div className={cn(rule, "ez:border-t ez:pt-5")}>
+      <span data-script={scriptOf(product.name)} className="ez:text-site-item ez:font-normal ez:text-fg">{product.name}</span>
     </div>
-  );
+  ) : null;
   if (photo) {
     return (
       <article className={cn(rule, "ez:grid ez:gap-8 ez:border-b ez:pb-12 ez:md:grid-cols-2 ez:md:gap-16")}>
@@ -358,7 +308,7 @@ function BigReview({ review, product }: { review: Review; product?: ProductSumma
         <div className="ez:flex ez:min-w-0 ez:flex-col ez:pt-1">
           {meta}
           <div className="ez:mt-6 ez:mb-8 ez:md:mb-auto">{text}</div>
-          <div className="ez:md:mt-8">{item}</div>
+          {item && <div className="ez:md:mt-8">{item}</div>}
         </div>
       </article>
     );
@@ -384,7 +334,7 @@ function SmallReview({ review, product }: { review: Review; product?: ProductSum
     >
       <ReviewMeta product={product} name={review.name} date={review.date} />
       <StarRow rating={review.rating} className="ez:text-muted" />
-      <p data-el="body" data-script={scriptOf(review.body)} className="ez:m-0 ez:text-site-item ez:font-normal ez:text-pretty ez:text-fg">{review.body}</p>
+      <p data-el="body" data-script={scriptOf(review.body)} className="ez:m-0 ez:line-clamp-4 ez:text-site-item ez:font-normal ez:text-pretty ez:text-fg">{review.body}</p>
       <ReviewPhotos photos={review.photos} max={3} />
     </article>
   );
@@ -443,7 +393,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
           {small.length > 0 && (
             <div className={cn("ez:grid ez:md:grid-cols-2", small.length > 1 && cn(swipe, "ez:max-md:*:w-75"))}>
               {small.map((r, i) => (
-                <SmallReview key={`${r.name}-${r.date ?? i}`} review={r} product={productOf(context.products, r)} />
+                <SmallReview key={`${r.name}-${r.date ?? ""}-${i}`} review={r} product={productOf(context.products, r)} />
               ))}
             </div>
           )}
@@ -494,16 +444,13 @@ export function Cases({ data }: SectionProps<"case_grid">) {
 function Includes({ lines }: { lines: string[] }) {
   if (!lines.length) return null;
   return (
-    <div className="ez:mt-6 ez:grid ez:w-full ez:gap-2">
-      <span className="ez:text-site-small ez:text-muted">{QUOTE_TITLE.includes}</span>
-      <ul aria-label={QUOTE_TITLE.includes} data-slot="package-includes" className="ez:m-0 ez:list-none ez:p-0">
-        {lines.map((text, i) => (
-          <li data-script={scriptOf(text)} key={`${text}-${i}`} className={cn(rule, "ez:border-t ez:py-3 ez:text-site-note ez:text-muted ez:last:border-b")}>
-            {text}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul aria-label={QUOTE_TITLE.includes} data-slot="package-includes" className="ez:m-0 ez:mt-6 ez:w-full ez:list-none ez:p-0">
+      {lines.map((text, i) => (
+        <li data-script={scriptOf(text)} key={`${text}-${i}`} className={cn(rule, "ez:border-t ez:py-3 ez:text-site-note ez:text-muted ez:last:border-b")}>
+          {text}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -628,7 +575,7 @@ function RequestAction({ data }: { data: QuoteStarter }) {
   );
 }
 
-export function Request({ data, context }: SectionProps<"quote_starter">) {
+export function Request({ data }: SectionProps<"quote_starter">) {
   const blank = starterState(data) === "blank";
   return (
     <section
@@ -637,22 +584,11 @@ export function Request({ data, context }: SectionProps<"quote_starter">) {
       data-blank={blank ? "" : undefined}
       className={cn(
         rule,
-        "ez:grid ez:items-center ez:gap-8 ez:rounded-lg ez:border ez:bg-surface-alt ez:px-6 ez:py-8 ez:text-fg ez:md:px-14 ez:md:py-12 ez:lg:grid-cols-[minmax(0,1fr)_minmax(0,0.75fr)] ez:lg:gap-20",
+        "ez:grid ez:items-start ez:gap-8 ez:rounded-lg ez:border ez:bg-surface-alt ez:px-6 ez:py-8 ez:text-fg ez:md:px-14 ez:md:py-12 ez:lg:grid-cols-[minmax(0,1fr)_minmax(0,0.75fr)] ez:lg:gap-20",
       )}
     >
-      <div className="ez:grid ez:gap-4">
-        <h2 data-el="title" className="ez:sr-only">{QUOTE_TITLE.request}</h2>
-        {data.rating && data.rating.count > 0 ? <Rating value={data.rating.average} count={data.rating.count} /> : blank ? <BlankRating /> : null}
-        {context.storeName ? (
-          <p data-el="body" data-script={scriptOf(context.storeName)} className="ez:m-0 ez:text-site-section ez:text-fg ez:md:text-site-page">{context.storeName}</p>
-        ) : (
-          <Bar size="long" className="ez:text-site-page" />
-        )}
-      </div>
-      <div className="ez:grid ez:gap-4">
-        <RequestAction data={data} />
-        {!blank && <Contact phone={data.phone} hours={data.hours} />}
-      </div>
+      <SectionTitle className="ez:text-fg">{QUOTE_TITLE.request}</SectionTitle>
+      <StarterBody data={data} contact={!blank} />
     </section>
   );
 }
@@ -736,19 +672,16 @@ function ListItem({ c }: { c: Case }) {
   );
 }
 
-export function List({ title, count, tabs, cases, rating, request, storeName }: QuoteListProps) {
+export function List({ title, count, tabs, cases, request }: QuoteListProps) {
   const gap = 3 - (cases.length % 3);
   const span = gap === 3 ? 1 : gap;
   const blank = starterState(request) === "blank";
   return (
     <div data-slot="quote-cases" className="ez:grid ez:pt-8 ez:text-fg">
-      <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-4">
-        <h1 data-el="title" className="ez:m-0 ez:flex ez:items-baseline ez:gap-5 ez:text-site-section ez:text-fg ez:md:text-site-page">
-          {title}
-          <span className="ez:text-site-counter ez:font-normal ez:text-muted">{count}</span>
-        </h1>
-        {rating && rating.count > 0 && <Rating value={rating.average} count={rating.count} className="ez:pb-2" />}
-      </div>
+      <h1 data-el="title" className="ez:m-0 ez:flex ez:items-baseline ez:gap-5 ez:text-site-section ez:text-fg ez:md:text-site-page">
+        {title}
+        {tabs.length > 1 ? null : <span className="ez:text-site-counter ez:font-normal ez:text-muted">{count}</span>}
+      </h1>
       {tabs.length > 1 ? (
         <nav aria-label={QUOTE_TITLE.category} className={cn(rule, "ez:mt-8 ez:flex ez:flex-wrap ez:gap-x-8 ez:gap-y-2 ez:border-b")}>
           {tabs.map((t) => (
@@ -771,12 +704,11 @@ export function List({ title, count, tabs, cases, rating, request, storeName }: 
         <section
           aria-label={QUOTE_TITLE.request}
           data-blank={blank ? "" : undefined}
-          className={cn(rule, "ez:col-span-2 ez:flex ez:flex-col ez:gap-8 ez:rounded-lg ez:border ez:bg-surface-alt ez:px-8 ez:py-8", MD_SPAN[span])}
+          className={cn(rule, "ez:col-span-2 ez:flex ez:flex-col ez:rounded-lg ez:border ez:bg-surface-alt ez:px-8 ez:py-8", MD_SPAN[span])}
         >
-          <p data-el="body" data-script={scriptOf(storeName || QUOTE_TITLE.request)} className="ez:m-0 ez:text-site-section ez:text-fg">{storeName || QUOTE_TITLE.request}</p>
           <div className="ez:mt-auto ez:grid ez:gap-4">
             <RequestAction data={request} />
-            {!blank && <Contact phone={request.phone} hours={request.hours} stack />}
+            {!blank && <Contact phone={request.phone} />}
           </div>
         </section>
       </div>

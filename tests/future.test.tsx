@@ -66,10 +66,11 @@ describe("future designs", () => {
     expect(vars["--ez-color-danger"]).toBe("revert-layer");
   });
 
-  it("puts aurora on its own pale ground", () => {
+  it("puts aurora on the white ground with the neutral gray face", () => {
     const { t, site } = look("care", "d");
     const vars = designVars(applyTemplate(null, t), site);
-    expect(vars["--ezd-surface"]).toBe("#f6f6fa");
+    expect(vars["--ezd-surface"]).toBe("#ffffff");
+    expect(vars["--ezd-surface-alt"]).toBe("#f5f5f5");
     expect(vars["--ez-color-site-line"]).toBe("rgb(20 20 30 / 0.1)");
   });
 
@@ -108,7 +109,7 @@ describe("future designs", () => {
     }
   });
 
-  it("puts the cutout on the stage instead of the photo when there is one", () => {
+  it("puts the cutout on the card stage instead of the photo when there is one", () => {
     const t = resolveTemplate("shop", "f");
     const items = [
       { id: "p1", name: "자몽청", list_price: 18000, sale_price: 18000, cover_url: "https://img.test/p1.jpg", cover_cutout_url: "https://img.test/p1-cut.png", sold_out: false, sample: false, slot_scope: "none" },
@@ -124,8 +125,6 @@ describe("future designs", () => {
       </ThemeRoot>,
     );
     const src = (el: Element | null) => decodeURIComponent(el?.querySelector("img")?.getAttribute("src") ?? "");
-    const hero = container.querySelector('[data-slot="hero"] [data-cutout]');
-    expect(src(hero)).toContain("p1-cut.png");
     const cards = [...container.querySelectorAll('[data-slot="product-card"]')];
     expect(cards).toHaveLength(2);
     expect(src(cards[0]!.querySelector("[data-cutout]"))).toContain("p1-cut.png");

@@ -8,6 +8,7 @@ import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { focusRing, pcCols } from "../../utils/styles";
 import { Bar, Lines } from "../kit";
+import { WideFrame } from "../kit/wide";
 import { LandingNavLinks } from "../landing/nav";
 import { ContactLinks } from "../../components/contact-links";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
@@ -49,7 +50,7 @@ export function Go({ act, primary, size = "big" }: { act: Act; primary?: boolean
 export function Head({ title, aside }: { title: ReactNode; aside?: ReactNode }) {
   return (
     <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-x-6 ez:gap-y-4">
-      <SectionTitle size="display" className="ez:font-display ez:text-fg">{title}</SectionTitle>
+      <SectionTitle className="ez:font-display ez:text-fg">{title}</SectionTitle>
       {aside}
     </div>
   );
@@ -98,59 +99,10 @@ export function AuroraHeader({ name, logoUrl, phone, nav, links, book }: Landing
   );
 }
 
-export function AuroraHero({ data, context, more, book }: SectionProps<"hero"> & { more?: { href: string; label: string } | null; book?: string }) {
+export function AuroraHero({ data, variant }: SectionProps<"hero">) {
   const title = data.title?.trim() || null;
-  const sub = title ? data.sub?.trim() || null : null;
   const image = data.image ?? data.images?.[0] ?? null;
-  const name = context.storeName?.trim() || null;
-  const phone = data.phone?.trim() || null;
-  const hours = data.hours?.trim() || null;
-  const cta = reach(data.links ?? [], phone, book);
-  const rows = [
-    ...(hours ? [{ label: LANDING_LABEL.hours, value: hours }] : []),
-    ...(phone ? [{ label: LANDING_LABEL.phone, value: phone }] : []),
-  ];
-  const display = cn("ez:fx-title ez:m-0 ez:font-display ez:text-balance ez:text-fg", title && name && "ez:mt-4");
-  return (
-    <section
-      data-slot="hero"
-      data-variant="aurora"
-      data-blank={title || image ? undefined : ""}
-      className="ez:relative ez:isolate ez:grid ez:items-center ez:gap-10 ez:pt-4 ez:text-fg ez:lg:grid-cols-2 ez:lg:gap-x-6 ez:lg:pt-10"
-    >
-      <span aria-hidden="true" className="ez:fx-aurora ez:absolute ez:-top-31 ez:left-1/2 ez:-z-10 ez:h-285 ez:w-screen ez:-translate-x-1/2" />
-      <div className="ez:grid ez:min-w-0 ez:content-start">
-        {title && name && <p data-el="body" data-script={scriptOf(name)} className="ez:m-0 ez:text-site-body ez:text-muted">{name}</p>}
-        {title ? <h1 data-el="title" data-script={scriptOf(title)} className={display}>{title}</h1> : name ? <p data-el="body" data-script={scriptOf(name)} className={display}>{name}</p> : <Bar size="long" className="ez:fx-title" />}
-        {sub && (
-          <p data-el="body" data-slot="hero-sub" className="ez:m-0 ez:mt-6 ez:max-w-118 ez:text-site-item ez:font-normal ez:leading-relaxed ez:text-muted">
-            {sub}
-          </p>
-        )}
-        {(cta || more) && (
-          <div data-twin="bar" className="ez:mt-10 ez:flex ez:flex-wrap ez:gap-3">
-            {cta && <Go act={cta} primary />}
-            {more && <Go act={{ key: "more", href: more.href, label: more.label }} />}
-          </div>
-        )}
-      </div>
-      <div className="ez:relative ez:min-w-0">
-        <div className={big}>
-          <Photo src={image} alt="" preload sizes="(max-width: 1024px) 100vw, 50vw" tone={0} className="ez:aspect-4/3 ez:lg:aspect-auto ez:lg:h-185" />
-        </div>
-        {rows.length > 0 && (
-          <dl className={cn(glass, box, "ez:m-0 ez:mt-4 ez:px-6 ez:py-1 ez:text-site-body ez:lg:absolute ez:lg:bottom-12 ez:lg:-left-18 ez:lg:mt-0 ez:lg:w-75")}>
-            {rows.map((r) => (
-              <div key={r.label} className={cn(hair, "ez:flex ez:items-baseline ez:justify-between ez:gap-6 ez:border-t ez:py-3 ez:first:border-t-0")}>
-                <dt className="ez:shrink-0 ez:text-muted">{r.label}</dt>
-                <dd className="ez:m-0 ez:min-w-0 ez:text-right"><Won value={r.value} /></dd>
-              </div>
-            ))}
-          </dl>
-        )}
-      </div>
-    </section>
-  );
+  return <WideFrame variant={variant ?? "aurora"} title={title} image={image} blank={!title && !image} />;
 }
 
 export function MenuPanel({ groups }: { groups: (MenuGroup | null)[] }) {
@@ -252,11 +204,10 @@ export function AuroraStore({
   );
 }
 
-function Column({ head, span, quietHead, flow, children }: { head: string; span: string; quietHead?: boolean; flow?: boolean; children: ReactNode }) {
+function Column({ name, span, flow, children }: { name: string; span: string; flow?: boolean; children: ReactNode }) {
   return (
-    <div className={cn("ez:grid ez:min-w-0 ez:content-start ez:gap-3", span)}>
-      <p data-el="body" className={cn("ez:m-0 ez:text-fg", quietHead && "ez:max-md:hidden")}>{head}</p>
-      <div className={cn("ez:grid ez:content-start ez:text-muted", flow && "ez:max-md:flex ez:max-md:flex-wrap ez:max-md:gap-x-4 ez:max-md:gap-y-1")}>{children}</div>
+    <div role="group" aria-label={name} className={cn("ez:grid ez:min-w-0 ez:content-start ez:text-muted", flow && "ez:max-md:flex ez:max-md:flex-wrap ez:max-md:gap-x-4 ez:max-md:gap-y-1", span)}>
+      {children}
     </div>
   );
 }
@@ -276,13 +227,13 @@ export function AuroraFooter({ storeName, phone, hours, address, legal, business
                     {phone}
                   </Link>
                 )}
-                {hours && <span>{`${LANDING_LABEL.hours} ${hours}`}</span>}
+                {hours && <span>{hours}</span>}
               </div>
             )}
           </div>
           {(nav.length > 0 || links.length > 0) && (
             <FootFold>
-            <Column head={LANDING_LABEL.links} quietHead span="ez:md:col-span-2">
+            <Column name={LANDING_LABEL.links} span="ez:md:col-span-2">
               {nav.map((n) => (
                 <Link key={n.href} href={n.href} variant="quiet" className="ez:justify-self-start">
                   {n.label}
@@ -297,7 +248,7 @@ export function AuroraFooter({ storeName, phone, hours, address, legal, business
             </FootFold>
           )}
           {terms.length > 0 && (
-            <Column head={LANDING_LABEL.terms} quietHead flow span="ez:md:col-span-2">
+            <Column name={LANDING_LABEL.terms} flow span="ez:md:col-span-2">
               {terms.map((t) => (
                 <Link key={t.href} href={t.href} {...linkTarget(t)} variant="quiet" className={cn("ez:justify-self-start", t.strong && "ez:text-fg")}>
                   {t.label}
@@ -305,7 +256,7 @@ export function AuroraFooter({ storeName, phone, hours, address, legal, business
               ))}
             </Column>
           )}
-          <Column head={LANDING_LABEL.business} span="ez:md:col-span-4">
+          <Column name={LANDING_LABEL.business} span="ez:md:col-span-4">
             {business.length > 0 ? business.map((r) => <span key={r.label}>{`${r.label} ${r.value}`}</span>) : <span>{legal}</span>}
           </Column>
         </div>

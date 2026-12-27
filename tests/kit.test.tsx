@@ -90,7 +90,7 @@ function hero(main: TemplateMain, letter: string, data: Record<string, unknown>)
 describe.each(designs)("hero sub %s %s", (main, letter) => {
   it("shows the partner sub line only under a partner title", () => {
     const titled = hero(main, letter, { title: "겨울 선물 모음", sub: "한 상자에 담았어요" });
-    if (!titled) return;
+    if (!titled || titled.hasAttribute("data-frame")) return;
     expect(titled.querySelector('[data-slot="hero-sub"]')?.textContent).toBe("한 상자에 담았어요");
     const bare = hero(main, letter, { sub: "한 상자에 담았어요" });
     expect(bare?.querySelector('[data-slot="hero-sub"]')).toBeNull();

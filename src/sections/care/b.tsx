@@ -104,7 +104,7 @@ export function Header({ name: storeName, logoUrl, phone, nav, links }: CareHead
 }
 
 export function Footer({ storeName, phone, hours, address, business, links, terms }: CareFooterProps) {
-  const contact = [address, phone, hours && `${CARE_TITLE.hours} ${hours}`].filter((v): v is string => Boolean(v));
+  const contact = [address, phone, hours].filter((v): v is string => Boolean(v));
   const list = "ez:m-0 ez:grid ez:list-none ez:gap-1 ez:p-0 ez:text-site-small ez:leading-relaxed";
   return (
     <footer data-slot="site-footer" data-variant="catalog" className="ez:text-fg">
@@ -164,9 +164,9 @@ export function Hero({ data, context }: SectionProps<"hero">) {
   const store = context.storeName?.trim() || null;
   const blank = !title && !image;
   const mark = "ez:text-site-heading ez:lg:text-site-title";
-  const hours = data.hours?.trim() || null;
   const phone = data.phone?.trim() || null;
   const links = data.links ?? [];
+  const book = bookingLink(links);
   return (
     <section
       data-slot="hero"
@@ -179,32 +179,17 @@ export function Hero({ data, context }: SectionProps<"hero">) {
       <div style={{ aspectRatio: RATIO.hero }} className="ez:relative ez:min-w-0 ez:lg:col-span-9 ez:lg:col-start-4 ez:lg:row-span-2 ez:lg:row-start-1">
         <Photo src={image} alt="" preload sizes="(max-width: 1024px) 100vw, 75vw" tone={0} className="ez:absolute ez:inset-0 ez:aspect-auto ez:h-full ez:rounded-none" />
       </div>
-      {(sub || hours || phone || bookingLink(links)) && (
+      {(sub || phone || book) && (
         <div className="ez:grid ez:min-w-0 ez:gap-6 ez:lg:col-span-3 ez:lg:row-start-2 ez:lg:self-end">
           {sub && (
             <p data-el="body" data-slot="hero-sub" className={cn(dotted, body, "ez:border-y ez:py-3")}>
               {sub}
             </p>
           )}
-          {(hours || phone) && (
-            <dl className={cn(dotted, "ez:m-0 ez:grid ez:border-t")}>
-              {hours && (
-                <div className={cn(dotted, "ez:grid ez:grid-cols-[minmax(0,5rem)_minmax(0,1fr)] ez:gap-3 ez:border-b ez:py-3")}>
-                  <dt className={small}>{CARE_TITLE.hours}</dt>
-                  <dd data-script={scriptOf(hours)} className={body}>{hours}</dd>
-                </div>
-              )}
-              {phone && (
-                <div className={cn(dotted, "ez:grid ez:grid-cols-[minmax(0,5rem)_minmax(0,1fr)] ez:gap-3 ez:border-b ez:py-3")}>
-                  <dt className={small}>{CARE_TITLE.phone}</dt>
-                  <dd className={body}>
-                    <a href={telHref(phone)} className={quiet}>
-                      {phone}
-                    </a>
-                  </dd>
-                </div>
-              )}
-            </dl>
+          {phone && book && (
+            <a href={telHref(phone)} aria-label={`${CARE_TITLE.phone} ${phone}`} className={cn(body, quiet, "ez:justify-self-start")}>
+              {phone}
+            </a>
           )}
           <Book links={links} phone={phone} className="ez:justify-self-start" />
         </div>

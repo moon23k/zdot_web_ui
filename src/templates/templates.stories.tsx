@@ -71,8 +71,7 @@ function shopNodes(): { nodes: Record<string, React.ReactNode>; data: DetailData
       related: <ProductGrid products={context.products.slice(0, 4)} />,
     },
     data: {
-      ...detailData.shop,
-      reviews: detailData.class.reviews,
+      ...detailData,
       info: [
         { title: "상품 정보 고시", node: notice },
         { title: "배송", node: <p className="ez:m-0 ez:text-muted">오후 2시 전 주문은 당일 발송 · 배송비 3,000원</p> },
@@ -102,7 +101,6 @@ function Page({ main, letter, banner, design, covers, night }: { main: TemplateM
     .map((s) => (covers && s.kind === "category_tiles" ? { ...s, data: {} } : s));
   const site = covers ? coverContext : context;
   const shop = main === "shop" ? shopNodes() : null;
-  const data = shop?.data ?? detailData[main];
   return (
     <ThemeRoot design={design} template={t} night={night}>
       <div style={{ background: "var(--ezd-surface)", color: "var(--ezd-text)", fontFamily: "var(--ezd-font-body)" }}>
@@ -110,7 +108,7 @@ function Page({ main, letter, banner, design, covers, night }: { main: TemplateM
         <main className="ez:mx-auto ez:grid ez:w-full ez:max-w-wrap ez:gap-section ez:px-page ez:py-8">
           <SiteRenderer page={{ sections }} context={site} template={t} />
           <hr className="ez:my-4 ez:border-0 ez:border-t ez:border-solid ez:border-primary-border" />
-          <DetailLayout slots={t.detail} data={data} nodes={shop?.nodes} />
+          {shop && <DetailLayout slots={t.detail} data={shop.data} nodes={shop.nodes} />}
         </main>
         <SiteFooter
           storeName="스토어 이름"

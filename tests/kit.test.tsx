@@ -1,7 +1,6 @@
 import { render } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { Badge } from "../src/components/badge";
 import { designVars, resolveTemplate, SiteRenderer, ThemeRoot } from "../src/index";
 import type { TemplateMain } from "../src/templates/types";
 import type { Design } from "../src/types";
@@ -55,12 +54,6 @@ describe("brand kit variables", () => {
     const text = container.querySelector("style")!.textContent!;
     expect(text).toContain("--ezd-foot:transparent");
     expect(text).toContain("--ez-color-tile-1:revert-layer");
-  });
-
-  it("paints the sample badge with the mark colour", () => {
-    const { getByText } = render(<Badge>예시</Badge>);
-    expect(getByText("예시").className).toContain("ez:bg-mark");
-    expect(getByText("예시").className).toContain("ez:text-mark-ink");
   });
 
   it("remaps footer colours to the kit and lets nested roots bleed", () => {

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { applyTemplate, Badge, Button, ButtonLink, Checkbox, designVars, EmptyState, OrderSummary, Quantity, resolveTemplate, TimeTiles } from "../src";
+import { applyTemplate, Button, ButtonLink, Checkbox, designVars, EmptyState, OrderSummary, Quantity, resolveTemplate, TimeTiles } from "../src";
 import { SiteLogo } from "../src/blocks/site-header/site-logo";
 import { Rows } from "../src/sections/kit";
 import { inkOf, onPrimary } from "../src/theme/tokens";
@@ -183,13 +183,11 @@ describe("R4 corners", () => {
   it("rounds option chips, badges and time slots with the chip radius", () => {
     const { container } = render(
       <>
-        <Badge>NEW</Badge>
         <TimeTiles name="t" value="" onChange={() => {}} items={[{ id: "a", time: "10:00", note: "3자리" }]} />
       </>,
     );
     expect(chip).toContain("ez:rounded-chip");
     expect(chip).not.toContain("ez:rounded-button");
-    expect(container.querySelector('[data-slot="badge"]')?.className).toContain("ez:rounded-chip");
     expect(container.querySelector("label[data-choice]")?.className).toContain("ez:rounded-chip");
   });
 

@@ -20,12 +20,7 @@ export const quote: TemplateDesign[] = [
       { kind: "faq", variant: "editorial" },
       { kind: "quote_starter", variant: "editorial" },
     ],
-    detail: [
-      { kind: "gallery", variant: "tall" },
-      { kind: "case_info", side: true },
-      { kind: "case_photos" },
-      { kind: "reviews" },
-    ],
+    detail: [],
   },
   {
     id: "Q3",
@@ -46,7 +41,7 @@ export const quote: TemplateDesign[] = [
       { kind: "faq", variant: "catalog" },
       { kind: "quote_starter", variant: "catalog" },
     ],
-    detail: [{ kind: "quote_form", variant: "package" }],
+    detail: [],
   },
   {
     id: "Q4",
@@ -67,7 +62,7 @@ export const quote: TemplateDesign[] = [
       { kind: "faq", variant: "showroom" },
       { kind: "quote_starter", variant: "showroom" },
     ],
-    detail: [{ kind: "quote_form", variant: "steps" }],
+    detail: [],
   },
   {
     id: "Q5",
@@ -86,9 +81,7 @@ export const quote: TemplateDesign[] = [
       { kind: "reviews", variant: "aurora" },
       { kind: "quote_starter", variant: "aurora" },
     ],
-    detail: [
-      { kind: "quote_form", variant: "package" },
-    ],
+    detail: [],
   },
   {
     id: "Q6",
@@ -107,8 +100,6 @@ export const quote: TemplateDesign[] = [
       { kind: "reviews", variant: "night" },
       { kind: "quote_starter", variant: "night" },
     ],
-    detail: [
-      { kind: "quote_form", variant: "package" },
-    ],
+    detail: [],
   },
 ];

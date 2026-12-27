@@ -7,10 +7,10 @@ import { CLASS_DESIGNS } from "../sections/class";
 import { QUOTE_DESIGNS } from "../sections/quote";
 import { landingDesign } from "../sections/landing";
 import { bySkin } from "../templates/skin";
-import { sections, type SectionProps, type SiteContext } from "./registry";
+import { sectionKinds, type SectionKind, type SectionProps, type SiteContext } from "./registry";
 import { sectionFontHref, sectionStyleAttrs } from "./section-style";
 
-const isKind = (kind: string): kind is keyof typeof sections => kind in sections;
+const isKind = (kind: string): kind is SectionKind => (sectionKinds as string[]).includes(kind);
 
 const LEAD = new Set(["hero", "intro"]);
 
@@ -66,7 +66,8 @@ export function SiteRenderer({ page, context, template }: { page: { sections: Se
       <div data-slot="site-renderer" data-template={template.id} className="ez:grid ez:grid-cols-1 ez:gap-section ez:text-site-body">
         {drawn.map((section, i) => {
           if (!isKind(section.kind)) return null;
-          const Component = (skin?.[section.kind] ?? sections[section.kind]) as ComponentType<SectionProps>;
+          const Component = skin?.[section.kind] as ComponentType<SectionProps> | undefined;
+          if (!Component) return null;
           return (
             <div key={`${section.kind}-${i}`} data-section={section.kind} data-index={i} className="ez:contents" {...sectionStyleAttrs(section.style)}>
               <Component data={section.data ?? {}} context={ctx} variant={section.variant} grid={section.grid} />

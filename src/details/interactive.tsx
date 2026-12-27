@@ -1,11 +1,9 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import { Button, ButtonLink } from "../components/button";
-import { Fold, seatText } from "../sections/kit";
+import { Fold } from "../sections/kit";
 import { cn } from "../utils/cn";
 import type { DetailData } from "./data";
-import { Won } from "../components/price";
 import { scriptOf } from "../utils/writing";
 
 export type DetailBlockProps = { data: DetailData; variant?: string };
@@ -65,86 +63,5 @@ export function Info({ data, variant }: DetailBlockProps) {
         </Fold>
       ))}
     </section>
-  );
-}
-
-export function BookingBox({ data }: DetailBlockProps) {
-  const sessions = data.sessions ?? [];
-  const [pick, setPick] = useState(sessions.find((s) => s.status !== "full")?.id ?? "");
-  if (!sessions.length) return null;
-  const chosen = sessions.find((s) => s.id === pick);
-  return (
-    <section data-slot="booking-box" className="ez:grid ez:gap-3 ez:rounded-md ez:border ez:border-solid ez:border-site-line ez:bg-surface ez:p-6 ez:text-fg">
-      <strong className="ez:font-normal">날짜 선택</strong>
-      <ul className="ez:m-0 ez:grid ez:list-none ez:gap-1 ez:p-0">
-        {sessions.map((s) => (
-          <li key={s.id}>
-            <label className={cn("ez:flex ez:min-h-11 ez:cursor-pointer ez:items-center ez:justify-between ez:gap-3 ez:border-0 ez:border-b ez:border-solid ez:border-site-line", s.status === "full" && "ez:opacity-60")}>
-              <span className="ez:flex ez:items-center ez:gap-2">
-                <input type="radio" name="session" value={s.id} checked={pick === s.id} disabled={s.status === "full"} onChange={() => setPick(s.id)} />
-                <span>{`${s.date} ${s.time}`}</span>
-              </span>
-              <span className="ez:text-site-small">{seatText(s)}</span>
-            </label>
-          </li>
-        ))}
-      </ul>
-      <ButtonLink href={chosen?.href ?? "#"} variant="primary">
-        예약하기
-      </ButtonLink>
-    </section>
-  );
-}
-
-export function QuoteForm({ data, variant }: DetailBlockProps) {
-  const f = data.form;
-  const [step, setStep] = useState(0);
-  if (!f) return null;
-  return (
-    <form data-slot="quote-form" data-variant={variant} className="ez:grid ez:gap-5 ez:text-fg ez:md:grid-cols-[1.4fr_1fr] ez:md:items-start">
-      <div className="ez:grid ez:gap-5">
-        <ol className="ez:m-0 ez:grid ez:list-none ez:auto-cols-fr ez:grid-flow-col ez:gap-1 ez:p-0 ez:text-site-small">
-          {f.steps.map((s, i) => (
-            <li data-script={scriptOf(s)} key={s} className={cn("ez:border-0 ez:border-t-4 ez:border-solid ez:pt-2", i <= step ? "ez:border-primary ez:text-fg" : "ez:border-primary-border ez:text-muted")}>
-              {s}
-            </li>
-          ))}
-        </ol>
-        {f.groups.map((g) => (
-          <fieldset key={g.label} className="ez:m-0 ez:grid ez:gap-2 ez:border-0 ez:p-0">
-            <legend className="ez:mb-2 ez:font-normal">{g.label}</legend>
-            <div className="ez:flex ez:flex-wrap ez:gap-2">
-              {g.options.map((o, i) => (
-                <label key={o} className="ez:cursor-pointer">
-                  <input type="radio" name={g.label} value={o} defaultChecked={i === 0} className="ez:peer ez:sr-only" />
-                  <span className="ez:inline-flex ez:min-h-11 ez:items-center ez:rounded-chip ez:border ez:border-solid ez:border-primary-border ez:px-4 ez:peer-checked:border-primary ez:peer-checked:font-medium ez:peer-checked:text-primary">
-                    {o}
-                  </span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        ))}
-        {variant === "steps" && (
-          <div className="ez:grid ez:grid-cols-2 ez:gap-2">
-            <Button type="button" variant="outline" onClick={() => setStep((s) => Math.max(0, s - 1))}>
-              이전
-            </Button>
-            <Button type="button" onClick={() => setStep((s) => Math.min(f.steps.length - 1, s + 1))}>
-              다음
-            </Button>
-          </div>
-        )}
-      </div>
-      <aside className="ez:sticky ez:bottom-0 ez:grid ez:gap-3 ez:rounded-lg ez:border ez:border-solid ez:border-primary-border ez:bg-surface ez:p-4 ez:md:top-20">
-        {f.total && (
-          <span className="ez:flex ez:items-baseline ez:justify-between">
-            <span className="ez:text-site-small ez:text-muted">예상 금액</span>
-            <strong className="ez:text-site-heading"><Won value={f.total} /></strong>
-          </span>
-        )}
-        <Button type="submit">{f.button}</Button>
-      </aside>
-    </form>
   );
 }

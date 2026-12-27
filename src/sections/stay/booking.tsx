@@ -137,11 +137,6 @@ export function NightsText({ className }: { className?: string }) {
   return nights ? <span className={className}>{nights}박</span> : null;
 }
 
-export function GuestText({ className }: { className?: string }) {
-  const { state } = useStay();
-  return <span className={className}>{`${STAY_TITLE.adults} ${state.adults} · ${STAY_TITLE.children} ${state.children}`}</span>;
-}
-
 export function GuestSelect({ who, label, className }: { who: Who; label?: string; className?: string }) {
   const { state, set } = useStay();
   const from = who === "adults" ? 1 : 0;

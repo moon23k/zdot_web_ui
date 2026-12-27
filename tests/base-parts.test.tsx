@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Breadcrumbs, Checkbox, Divider, Field, Input, Link, Notice, Select, TextArea } from "../src";
+import { Breadcrumbs, Checkbox, Field, Input, Link, Notice, Select, TextArea } from "../src";
 import { Notice as BlockNotice } from "../src/blocks/parts/notice";
 
 describe("Field", () => {
@@ -93,11 +93,6 @@ describe("Breadcrumbs", () => {
     expect(within(nav).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/", "/products"]);
     expect(within(nav).getByText("그릇")).toHaveAttribute("aria-current", "page");
   });
-});
-
-it("Divider is a separator", () => {
-  render(<Divider />);
-  expect(screen.getByRole("separator")).toHaveClass("ez:border-t", "ez:border-site-line");
 });
 
 describe("Notice", () => {

@@ -15,7 +15,7 @@ export { HeaderFrame, type HeaderFrameProps } from "./blocks/header-frame";
 export { FooterFrame, type FooterFrameProps } from "./blocks/footer-frame";
 export { ProductGrid } from "./blocks/product-grid";
 export { CatalogView } from "./sections/catalog-view/catalog-view";
-export { Crumbs, ProductShelf, type CatalogLink } from "./blocks/catalog-view";
+export { Crumbs, type CatalogLink } from "./blocks/catalog-view";
 export type { CatalogPromo, CatalogTab } from "./sections/shop/types";
 export { SHELF_DEFAULTS, shelfOf, type Shelf, type ShelfRatio, type ShelfSetting, type ShelfSort } from "./sections/shop/shelf";
 export { StayRooms } from "./sections/stay-rooms";
@@ -57,7 +57,6 @@ export {
   type CheckoutSetting,
 } from "./blocks/checkout-layout";
 export { ChoiceList, DropZone, FormLayout, PhotoAttach } from "./blocks/form-parts";
-export { CheckoutItems, type CheckoutLine } from "./blocks/checkout-items";
 export { popupStyleOf, StorePopup, type PopupPosition, type PopupSize, type PopupStyle, type PopupStyleSetting, type StorePopupItem } from "./blocks/store-popup";
 export { PayWidget, payOf, type PayRequest, type PaySetting, type PayShape } from "./blocks/pay-widget";
 export { DepositInfo } from "./blocks/parts/deposit-info";
@@ -114,11 +113,9 @@ export {
   type ClaimStatusName,
   type ClaimView,
 } from "./blocks/claim-status";
-export { CategoryChips } from "./sections/category-menu";
 export { SiteRenderer } from "./renderer/site-renderer";
 export { SECTION_FONTS, SECTION_STYLE_VARS, sectionFontHref, sectionStyleAttrs, type SectionStyleAttrs } from "./renderer/section-style";
 export {
-  sections,
   type SiteContext,
   type SectionProps,
   type SectionData,
@@ -130,12 +127,6 @@ export { DetailLayout, detailBlocks, type DetailBlockProps } from "./details";
 export { DetailSplit } from "./details/split";
 export { liftDetail, type DetailLift } from "./blocks/detail-doc";
 export type * from "./details/data";
-export {
-  templateSections,
-  SessionList,
-  SessionRow,
-  SessionStatus,
-} from "./sections/template";
 export type * from "./sections/template/data";
 export { infoRows, numeral, numeralStep } from "./utils/styles";
 export type { EmptyStateAlign } from "./components/empty-state/empty-state";

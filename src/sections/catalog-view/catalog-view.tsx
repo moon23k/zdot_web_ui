@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import type { ShopSkin } from "../../templates/types";
 import type { ProductSummary } from "../../types";
+import { bySkin } from "../../templates/skin";
 import { SHOP_DESIGNS } from "../shop";
 import type { CatalogPromo, CatalogTab } from "../shop/types";
 import { shelfOf, type ShelfSetting } from "../shop/shelf";
-import { ClassicCatalog, type CatalogLink } from "../../blocks/catalog-view/classic";
+import type { CatalogLink } from "../../blocks/catalog-view";
 
 export function CatalogView({
   title,
@@ -27,12 +28,11 @@ export function CatalogView({
   products: ProductSummary[];
   more?: string | null;
   search?: ReactNode;
-  skin?: ShopSkin;
+  skin: ShopSkin | undefined;
   promo?: CatalogPromo | null;
   shelf?: ShelfSetting | null;
 }) {
-  const List = skin ? SHOP_DESIGNS[skin]?.List : undefined;
-  if (!List) return <ClassicCatalog title={title} count={count} crumbs={crumbs} chips={chips} sorts={sorts} products={products} more={more} search={search} />;
+  const List = (bySkin(SHOP_DESIGNS, skin) ?? SHOP_DESIGNS.editorial).List;
   const tabs = chips.filter((c, i) => i === 0 || c.on || c.count !== 0);
   const filtered = chips.some((c, i) => i > 0 && c.on);
   return (

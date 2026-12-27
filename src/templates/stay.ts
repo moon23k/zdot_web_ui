@@ -21,12 +21,7 @@ export const stay: TemplateDesign[] = [
       { kind: "location", variant: "editorial" },
       { kind: "reviews", variant: "editorial" },
     ],
-    detail: [
-      { kind: "steps" },
-      { kind: "availability" },
-      { kind: "stay_total", side: true },
-      { kind: "pay_plan", side: true },
-    ],
+    detail: [],
   },
   {
     id: "T2",
@@ -47,14 +42,7 @@ export const stay: TemplateDesign[] = [
       { kind: "reviews", variant: "catalog" },
       { kind: "location", variant: "catalog" },
     ],
-    detail: [
-      { kind: "gallery" },
-      { kind: "room_info", side: true },
-      { kind: "availability" },
-      { kind: "stay_total", side: true },
-      { kind: "house_rules" },
-      { kind: "pay_plan" },
-    ],
+    detail: [],
   },
   {
     id: "T3",
@@ -74,14 +62,7 @@ export const stay: TemplateDesign[] = [
       { kind: "location", variant: "showroom" },
       { kind: "reviews", variant: "showroom" },
     ],
-    detail: [
-      { kind: "gallery" },
-      { kind: "room_info", side: true },
-      { kind: "availability" },
-      { kind: "amenities", variant: "grid" },
-      { kind: "house_rules" },
-      { kind: "pay_plan" },
-    ],
+    detail: [],
   },
   {
     id: "T4",
@@ -99,14 +80,7 @@ export const stay: TemplateDesign[] = [
       { kind: "reviews", variant: "aurora" },
       { kind: "location", variant: "aurora" },
     ],
-    detail: [
-      { kind: "gallery" },
-      { kind: "room_info", side: true },
-      { kind: "availability" },
-      { kind: "stay_total", side: true },
-      { kind: "house_rules" },
-      { kind: "pay_plan" },
-    ],
+    detail: [],
   },
   {
     id: "T5",
@@ -124,13 +98,6 @@ export const stay: TemplateDesign[] = [
       { kind: "reviews", variant: "night" },
       { kind: "location", variant: "night" },
     ],
-    detail: [
-      { kind: "gallery" },
-      { kind: "room_info", side: true },
-      { kind: "availability" },
-      { kind: "stay_total", side: true },
-      { kind: "house_rules" },
-      { kind: "pay_plan" },
-    ],
+    detail: [],
   },
 ];

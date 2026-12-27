@@ -9,7 +9,6 @@ import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { Bar, Lines, Pic } from "../kit";
 import { LandingNavLinks } from "../landing/nav";
-import { visitRows } from "../landing/parts";
 import { ContactLinks } from "../../components/contact-links";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import {
@@ -20,6 +19,7 @@ import {
   menuItems,
   paragraphs,
   telHref,
+  visitRows,
 } from "../landing/shared";
 import type { LandingFooterProps, LandingHeaderProps } from "../landing/types";
 import type { MenuGroup, MenuItem, PlaceLink } from "../template/data";

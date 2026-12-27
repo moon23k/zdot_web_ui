@@ -70,12 +70,6 @@ export const staySearched: Room[] = stayRooms.map((r, i) => ({
   book: i < 2 ? `${r.href}?check_in=2026-12-12&check_out=2026-12-13&adults=2&children=0` : null,
 }));
 
-const sessions = [
-  { id: "s1", date: "11월 9일 토", time: "10:30", name: "물레 입문", length: "3시간", status: "open" as const, seats_left: 2, href: "#" },
-  { id: "s2", date: "11월 16일 토", time: "10:30", name: "물레 입문", length: "3시간", status: "open" as const, href: "#" },
-  { id: "s3", date: "11월 23일 토", time: "14:00", name: "핸드빌딩", length: "2시간", status: "full" as const, href: "#" },
-];
-
 const YMD = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" });
 
 const dayAt = (offset: number) => YMD.format(new Date(Date.now() + offset * 86400000));
@@ -301,128 +295,12 @@ export const homeSections: Record<TemplateMain, Section[]> = {
   ],
 };
 
-const days = (picked: number[], closed: number[], price: string) =>
-  Array.from({ length: 30 }, (_, i) => i + 1).map((day) => ({
-    day,
-    price,
-    state: picked.includes(day) ? ("picked" as const) : closed.includes(day) ? ("closed" as const) : ("open" as const),
-  }));
-
-export const detailData: Record<TemplateMain, DetailData> = {
-  shop: {
-    title: "자몽청 500ml",
-    price: "18,000원",
-    status: "재고 3개",
-    ship: "발송 예정 11월 3일",
-    rows: [
-      { label: "배송비", value: "3,000원" },
-      { label: "발송 예정", value: "2일 이내" },
-      { label: "적립", value: "1%" },
-    ],
-    photo_reviews: ["", "", "", ""],
-  },
-  class: {
-    title: "물레 입문",
-    price: "85,000원 · 1인",
-    chips: ["3시간", "입문"],
-    rows: [
-      { label: "수업 시간", value: "3시간" },
-      { label: "정원", value: "6명" },
-      { label: "수준", value: "입문" },
-      { label: "형식", value: "하루" },
-      { label: "가격", value: "85,000원" },
-    ],
-    sessions,
-    steps: ["흙 준비", "물레", "다듬기", "굽기"],
-    prep: [
-      { title: "만드는 것", body: "컵 2개" },
-      { title: "포함", body: "흙 · 유약 · 굽기" },
-      { title: "챙길 것", body: "앞치마 · 편한 옷" },
-    ],
-    teacher: { name: "강사 김온기", body: "12년째 물레를 돌립니다." },
-    curriculum: [
-      { title: "1주 · 흙 다루기", body: "반죽과 중심 잡기" },
-      { title: "2~3주 · 원통", body: "원통과 컵" },
-      { title: "4~6주 · 그릇", body: "사발과 접시" },
-      { title: "7~8주 · 유약", body: "시유와 굽기 · 작품 수령" },
-    ],
-    cohorts: [
-      { title: "수요일 19:00–22:00", period: "11월 6일 – 12월 25일", count: "8회", status: "open", seats_left: 3, dates: ["11/6", "11/13", "11/20", "11/27", "12/4", "12/11", "12/18", "12/25"] },
-      { title: "토요일 10:00–13:00", period: "11월 9일 – 12월 28일", count: "8회", status: "full", dates: ["11/9", "11/16", "11/23", "11/30", "12/7", "12/14", "12/21", "12/28"] },
-    ],
-    timetable: {
-      days: ["월", "화", "수", "목", "금", "토"],
-      rows: [
-        { time: "10:00", open: [false, false, false, false, false, true] },
-        { time: "19:00", open: [false, true, true, false, false, false] },
-      ],
-    },
-    refund: [
-      { label: "시작 3일 전", value: "100% 환불" },
-      { label: "2일 전", value: "50% 환불" },
-      { label: "1일 전", value: "30% 환불" },
-      { label: "3명 미만", value: "자동 폐강 · 전액 환불" },
-    ],
-    location: { address: "서울 마포구 성미산로 00", note: "주차 1대", href: "#" },
-    reviews,
-  },
-  stay: {
-    title: "오션 스위트",
-    price: "1박 180,000원부터",
-    rows: [
-      { label: "기준 · 최대", value: "2인 · 4인" },
-      { label: "침대", value: "퀸 1" },
-      { label: "면적", value: "33㎡" },
-      { label: "전망", value: "바다" },
-    ],
-    steps: ["날짜", "연락처", "결제"],
-    calendar: { month: "11월", days: days([10, 11, 12], [3, 4, 18, 19], "20.6만") },
-    total: {
-      rows: [
-        { label: "2박", value: "412,000원" },
-        { label: "청소비", value: "50,000원" },
-        { label: "예약금 50%", value: "231,000원" },
-      ],
-      total: "462,000원",
-      note: "입금 기한 6시간 · 지나면 자동 취소",
-      button: "예약하기",
-    },
-    amenities: [
-      { name: "와이파이" },
-      { name: "주차" },
-      { name: "바비큐" },
-      { name: "조식" },
-      { name: "정원" },
-      { name: "반려동물 동반" },
-    ],
-    rules: { check_in: "15:00", check_out: "11:00", rules: ["기준 2인 · 최대 4인", "실내 흡연 금지"] },
-    pay,
-  },
-  quote: {
-    title: "성수 카페 공간 촬영",
-    status: "2025 · 서울 성수",
-    rows: [
-      { label: "분류", value: "공간" },
-      { label: "규모", value: "40평" },
-      { label: "기간", value: "1일" },
-      { label: "비용대", value: "80~120만원" },
-    ],
-    images: ["", "", "", "", ""],
-    reviews: { average: 5, count: 1, items: [reviews.items[0]] },
-    form: {
-      steps: ["종류", "규모", "일정", "예산", "연락처"],
-      groups: [
-        { label: "종류", options: ["주거", "상업", "부분 시공"] },
-        { label: "면적", options: ["20평대", "30평대", "40평대 이상"] },
-        { label: "공정", options: ["도배", "바닥", "욕실", "주방"] },
-      ],
-      total: "1,850만원",
-      button: "상담 신청",
-    },
-    pay,
-  },
-  place: {},
-  care: {},
-  portfolio: {},
-  office: {},
+export const detailData: DetailData = {
+  status: "재고 3개",
+  ship: "발송 예정 11월 3일",
+  rows: [
+    { label: "배송비", value: "3,000원" },
+    { label: "발송 예정", value: "2일 이내" },
+    { label: "적립", value: "1%" },
+  ],
 };

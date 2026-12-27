@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
-import type { CatalogLink } from "../../blocks/catalog-view/classic";
+import type { CatalogLink } from "../../blocks/catalog-view";
 import type { SectionKind, SectionProps } from "../../renderer/registry";
 import type { CatalogTab } from "../shop/types";
 import type { FooterLink } from "../shop/types";

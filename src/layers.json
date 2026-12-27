@@ -1,13 +1,11 @@
 {
   "components": {
-    "badge": "feedback",
     "breadcrumbs": "navigation",
     "button": "action",
     "calendar": "selection",
     "checkbox": "selection",
     "contact-links": "action",
     "dialog": "containment",
-    "divider": "containment",
     "dot-line": "display",
     "empty-state": "feedback",
     "field": "input",
@@ -40,7 +38,6 @@
     "cart-line": "cart",
     "cart-view": "cart",
     "catalog-view": "product-list",
-    "checkout-items": "checkout",
     "checkout-layout": "checkout",
     "claim-form": "order",
     "claim-status": "order",

@@ -1,9 +1,13 @@
+import type { ReactNode } from "react";
 import type { Business } from "../../types";
 import type { ContactLink } from "../../components/contact-links";
+import { cn } from "../../utils/cn";
 import { telHref } from "../../utils/contact";
+import { focusRing } from "../../utils/styles";
+import { Bar } from "../kit";
 import { businessRows } from "../quote/shared";
 import { legalLine, termLinks } from "../shop/shared";
-import type { MenuGroup, MenuItem, PlaceLink } from "../template/data";
+import type { MenuGroup, MenuItem, PlaceLink, TemplateSectionData } from "../template/data";
 import type { LandingAnchor, LandingFooterProps, LandingNavItem } from "./types";
 
 export { paragraphs, telHref } from "../../utils/contact";
@@ -72,6 +76,30 @@ export function menuItems(groups: MenuGroup[] | undefined): MenuItem[] {
 
 export function caseHref(id: string): string {
   return `/cases/${encodeURIComponent(id)}`;
+}
+
+type Visit = TemplateSectionData["store_info"] & TemplateSectionData["location"];
+
+export function visitRows(data: Visit): { label: string; value: ReactNode }[] {
+  const blank = !data.address;
+  return [
+    { label: LANDING_LABEL.address, value: data.address ?? <Bar size="long" /> },
+    ...(data.hours || blank ? [{ label: LANDING_LABEL.hours, value: data.hours ?? <Bar /> }] : []),
+    ...(data.phone || blank
+      ? [
+          {
+            label: LANDING_LABEL.phone,
+            value: data.phone ? (
+              <a href={telHref(data.phone)} className={cn("ez:text-fg ez:no-underline", focusRing)}>
+                {data.phone}
+              </a>
+            ) : (
+              <Bar size="short" />
+            ),
+          },
+        ]
+      : []),
+  ];
 }
 
 export type LandingFooterInput = {

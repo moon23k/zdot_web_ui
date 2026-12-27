@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { resolveTemplate, sections as registry, SiteRenderer } from "../src/index";
+import { resolveTemplate, SiteRenderer } from "../src/index";
 
 const context = { products: [], categories: [], faqs: [], shipping: null };
 
@@ -58,16 +58,12 @@ describe("stay add-ons", () => {
   ];
 
   function rendered(letter: string): HTMLElement {
-    if (letter === "default") {
-      const AddOns = registry.add_ons;
-      return render(<AddOns data={{ items: items as never }} context={context} />).container;
-    }
     const sections = [{ kind: "add_ons", data: { items } }];
     const { container } = render(<SiteRenderer page={{ sections }} context={context} template={resolveTemplate("stay", letter)} />);
     return container.querySelector('[data-section="add_ons"]') as HTMLElement;
   }
 
-  it.each(["default", "b", "c"])("stay %s draws a thumbnail only for add-ons with a photo", (letter) => {
+  it.each(["b", "c"])("stay %s draws a thumbnail only for add-ons with a photo", (letter) => {
     const el = rendered(letter);
     const rows = [...el.querySelectorAll("li")];
     const bbq = rows.find((r) => r.textContent?.includes("바비큐")) as HTMLElement;

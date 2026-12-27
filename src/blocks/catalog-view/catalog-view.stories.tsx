@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import products from "../../__stories__/fixtures/products.json";
-import { AnchorTabs, CatalogView, Crumbs, Fold, ProductGallery, ProductShelf } from "../../index";
+import { AnchorTabs, CatalogView, Crumbs, Fold, ProductGallery } from "../../index";
 
 const meta: Meta<typeof CatalogView> = {
   title: "Blocks/CatalogView",
@@ -12,6 +12,7 @@ export default meta;
 export const Default: StoryObj = {
   render: () => (
     <CatalogView
+      skin="editorial"
       title="그릇"
       count={products.length}
       crumbs={[
@@ -69,7 +70,6 @@ export const Detail: StoryObj = {
       <Fold title="상품 정보 제공 고시">
         <p>상세페이지 참조</p>
       </Fold>
-      <ProductShelf title="찜한 상품" count={products.length} products={products} href="/me/likes" />
     </div>
   ),
 };

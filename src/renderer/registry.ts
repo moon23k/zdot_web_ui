@@ -1,12 +1,3 @@
-import type { ComponentType } from "react";
-import { CategoryMenu } from "../sections/category-menu";
-import { FaqSection } from "../sections/faq";
-import { Hero } from "../sections/hero";
-import { ProductList } from "../sections/product-list";
-import { BestGrid, ShopGuide } from "../sections/shop/defaults";
-import { AddOns } from "../sections/stay/defaults";
-import { Intro, Menu } from "../sections/place/defaults";
-import { templateSections } from "../sections/template";
 import type { Case, PlaceLink, QuoteFigures, QuoteStarter, Room, TemplateSectionData, Session } from "../sections/template/data";
 import type { Row } from "../sections/kit";
 import type { GridSpec } from "../templates/types";
@@ -59,15 +50,39 @@ export type SectionKind = keyof SectionData;
 
 export type SectionProps<K extends SectionKind = SectionKind> = { data: SectionData[K]; context: SiteContext; variant?: string; grid?: GridSpec };
 
-export const sections: { [K in SectionKind]: ComponentType<SectionProps<K>> } = {
-  hero: Hero,
-  product_grid: ProductList,
-  faq: FaqSection,
-  category_menu: CategoryMenu,
-  best_grid: BestGrid,
-  shop_guide: ShopGuide,
-  add_ons: AddOns,
-  menu: Menu,
-  intro: Intro,
-  ...templateSections,
+const kinds: Record<SectionKind, true> = {
+  add_ons: true,
+  amenities: true,
+  best_grid: true,
+  booking_strip: true,
+  case_grid: true,
+  category_menu: true,
+  category_tiles: true,
+  class_list: true,
+  class_schedule: true,
+  curation: true,
+  faq: true,
+  gallery: true,
+  gates: true,
+  hero: true,
+  house_rules: true,
+  intro: true,
+  location: true,
+  menu: true,
+  numbers: true,
+  package_cards: true,
+  pay_plan: true,
+  photo_band: true,
+  price_tiers: true,
+  process_steps: true,
+  product_grid: true,
+  quote_starter: true,
+  reviews: true,
+  room_list: true,
+  shop_guide: true,
+  store_info: true,
+  testimonial: true,
+  trust_line: true,
 };
+
+export const sectionKinds = Object.keys(kinds) as SectionKind[];

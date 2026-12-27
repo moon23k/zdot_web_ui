@@ -124,7 +124,7 @@ describe("R2 · R3 type", () => {
     const system = css("../src/styles/system.css");
     const size = (name: string) => system.match(new RegExp(`--text-site-${name}: (?:calc\\()?([\\d.]+)rem[ ;]`))?.[1];
     const px = (name: string) => Number(size(name)) * 16;
-    expect(["hero", "figure-xl", "display-lg", "display"].map(px)).toEqual([64, 64, 64, 64]);
+    expect(["hero", "figure-xl", "display-lg", "display"].map(px)).toEqual([64, 64, 56, 64]);
     expect(["display-md", "figure-lg", "page"].map(px)).toEqual([44, 44, 44]);
     expect(["name", "logo", "section"].map(px)).toEqual([30, 30, 30]);
     expect(["rank", "counter", "heading"].map(px)).toEqual([22, 22, 22]);

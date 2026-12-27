@@ -2,7 +2,7 @@
   --ez-text-site-page: calc(2.75rem * 1.05 * var(--ezd-title-scale, 1));
   --ez-text-site-page--line-height: 1.08;
   --ez-text-site-page--letter-spacing: calc(-0.04em + var(--ezd-title-tracking, 0em));
-  --ez-text-site-page-sm: calc(1.875rem * 1.04 * var(--ezd-title-scale, 1));
+  --ez-text-site-page-sm: calc(1.5rem * 1.04 * var(--ezd-title-scale, 1));
   --ez-text-site-page-sm--line-height: 1.14;
   --ez-text-site-page-sm--letter-spacing: calc(-0.032em + var(--ezd-title-tracking, 0em));
   --ez-text-site-section: calc(1.875rem * 1.04 * var(--ezd-title-scale, 1));
@@ -30,7 +30,7 @@
   --ez-text-site-hero: calc(4rem * 1.06 * var(--ezd-title-scale, 1));
   --ez-text-site-hero--line-height: 1.04;
   --ez-text-site-hero--letter-spacing: calc(-0.045em + var(--ezd-title-tracking, 0em));
-  --ez-text-site-display-lg: calc(4rem * 1.06 * var(--ezd-title-scale, 1));
+  --ez-text-site-display-lg: calc(3.5rem * 1.06 * var(--ezd-title-scale, 1));
   --ez-text-site-display-lg--line-height: 1.04;
   --ez-text-site-display-lg--letter-spacing: calc(-0.045em + var(--ezd-title-tracking, 0em));
   --ez-text-site-display-md: calc(2.75rem * 1.05 * var(--ezd-title-scale, 1));

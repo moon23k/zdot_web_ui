@@ -41,10 +41,10 @@
   --text-site-page--line-height: calc(3.375rem * var(--ezd-title-scale, 1));
   --text-site-page--font-weight: var(--ezd-title-weight, 400);
   --text-site-page--letter-spacing: calc(-0.028em + var(--ezd-title-tracking, 0em));
-  --text-site-page-sm: calc(1.875rem * var(--ezd-title-scale, 1));
-  --text-site-page-sm--line-height: calc(2.4375rem * var(--ezd-title-scale, 1));
+  --text-site-page-sm: calc(1.5rem * var(--ezd-title-scale, 1));
+  --text-site-page-sm--line-height: calc(2rem * var(--ezd-title-scale, 1));
   --text-site-page-sm--font-weight: var(--ezd-title-weight, 400);
-  --text-site-page-sm--letter-spacing: calc(-0.022em + var(--ezd-title-tracking, 0em));
+  --text-site-page-sm--letter-spacing: calc(-0.023em + var(--ezd-title-tracking, 0em));
   --text-site-section: calc(1.875rem * var(--ezd-title-scale, 1));
   --text-site-section--line-height: calc(2.4375rem * var(--ezd-title-scale, 1));
   --text-site-section--font-weight: var(--ezd-title-weight, 400);
@@ -101,10 +101,10 @@
   --text-site-hero--line-height: calc(4.75rem * var(--ezd-title-scale, 1));
   --text-site-hero--font-weight: var(--ezd-title-weight, 400);
   --text-site-hero--letter-spacing: calc(-0.03em + var(--ezd-title-tracking, 0em));
-  --text-site-display-lg: calc(4rem * var(--ezd-title-scale, 1));
-  --text-site-display-lg--line-height: calc(4.75rem * var(--ezd-title-scale, 1));
+  --text-site-display-lg: calc(3.5rem * var(--ezd-title-scale, 1));
+  --text-site-display-lg--line-height: calc(4.5rem * var(--ezd-title-scale, 1));
   --text-site-display-lg--font-weight: var(--ezd-title-weight, 400);
-  --text-site-display-lg--letter-spacing: calc(-0.03em + var(--ezd-title-tracking, 0em));
+  --text-site-display-lg--letter-spacing: calc(-0.0319em + var(--ezd-title-tracking, 0em));
   --text-site-display-md: calc(2.75rem * var(--ezd-title-scale, 1));
   --text-site-display-md--line-height: calc(3.375rem * var(--ezd-title-scale, 1));
   --text-site-display-md--font-weight: var(--ezd-title-weight, 400);

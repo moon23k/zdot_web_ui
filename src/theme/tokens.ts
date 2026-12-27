@@ -33,8 +33,6 @@ const GLOW_SKIN = "night";
 
 const AURORA = "aurora";
 
-const AURORA_TONE = { surface: "#f6f6fa", "surface-alt": "#ffffff" } as const;
-
 const AURORA_LINE = { line: "rgb(20 20 30 / 0.1)", hair: "rgb(20 20 30 / 0.09)" } as const;
 
 const GLASS = { face: "rgb(255 255 255 / 0.6)", edge: "rgb(255 255 255 / 0.88)" } as const;
@@ -103,6 +101,19 @@ function lum(rgb: Rgb): number {
 function luminance(value: string): number | null {
   const rgb = rgbOf(value);
   return rgb ? lum(rgb) : null;
+}
+
+function grayOf(value: string): string {
+  const y = luminance(value);
+  if (y === null) return value;
+  const v = Math.round(255 * (y <= 0.03928 / 12.92 ? y * 12.92 : 1.055 * y ** (1 / 2.4) - 0.055));
+  return hexOf([v, v, v]);
+}
+
+function light(color: Pick<Color, "text" | "surface">): boolean {
+  const t = luminance(color.text ?? FALLBACK.text);
+  const s = luminance(color.surface ?? FALLBACK.surface);
+  return t === null || s === null || t < s;
 }
 
 function contrast(a: number, b: number): number {
@@ -294,14 +305,15 @@ export function designVars(design: Design | null | undefined, site?: boolean | S
   const flat = Math.min(d.density?.section_gap ?? SYSTEM_SITE["gallery-section"], SYSTEM_SITE["gallery-section"]);
   const styles = d.font?.styles;
   const ink = inkOf(color.text, color.surface);
+  const off = (value: string) => (light(color) ? grayOf(value) : value);
   return {
     "--ezd-primary": color.primary,
     "--ezd-on-primary": onPrimary(color.primary, color.on_primary),
     "--ezd-primary-hover": color.primary_hover,
     "--ezd-primary-tint": color.primary_tint,
     "--ezd-point-soft": `color-mix(in srgb, ${color.primary} 8%, ${color.surface})`,
-    "--ezd-off": mix(color.text, OFF_MIX.fill, color.surface),
-    "--ezd-off-ink": mix(color.text, OFF_MIX.ink, color.surface),
+    "--ezd-off": off(mix(color.text, OFF_MIX.fill, color.surface)),
+    "--ezd-off-ink": off(mix(color.text, OFF_MIX.ink, color.surface)),
     "--ezd-primary-border": color.primary_border,
     "--ezd-surface": color.surface,
     "--ezd-surface-alt": color.surface_alt,
@@ -385,10 +397,8 @@ function plainKit(color: Design["color"]): Design["color"] {
   return Object.fromEntries(Object.entries(color).filter(([key]) => !(KIT_FACES as readonly string[]).includes(key)));
 }
 
-function toneOf(look: TemplateDesign["look"]): { surface: string; "surface-alt": string } {
-  if (look.frame === "gallery") return SYSTEM_TONE.gallery;
-  if (look.tone === AURORA) return AURORA_TONE;
-  return SYSTEM_TONE[look.tone === NIGHT ? NIGHT_BASE : look.tone];
+function toneOf(dark: boolean): { surface: string; "surface-alt": string } {
+  return dark ? SYSTEM_TONE[NIGHT_BASE] : SYSTEM_TONE.white;
 }
 
 export function applyTemplate(design: Design | null | undefined, template: TemplateDesign | null | undefined, night?: NightTheme | null): Design {
@@ -397,9 +407,10 @@ export function applyTemplate(design: Design | null | undefined, template: Templ
   const { look } = template;
   const dark = look.tone === NIGHT && look.frame !== "gallery";
   const glow = dark && template.skin === GLOW_SKIN;
-  const tone = toneOf(look);
+  const tone = toneOf(dark);
   const ink = SYSTEM_TONE.gallery;
-  const base = d.palette ? d.color : { ...d.color, surface: tone.surface, surface_alt: tone["surface-alt"], text: ink.text, text_muted: ink["text-muted"] };
+  const ground = { surface: tone.surface, surface_alt: tone["surface-alt"] };
+  const base = d.palette ? (light(d.color ?? {}) && !dark ? { ...d.color, ...ground } : d.color) : { ...d.color, ...ground, text: ink.text, text_muted: ink["text-muted"] };
   const color = glow ? glowColor(base ?? {}, night) : dark ? nightColor(base ?? {}) : base;
   return {
     ...d,

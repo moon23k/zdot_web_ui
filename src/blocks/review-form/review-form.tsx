@@ -58,7 +58,7 @@ export function ReviewForm({
               className={cn(
                 "ez:flex ez:size-11 ez:cursor-pointer ez:items-center ez:justify-center ez:rounded-md",
                 "ez:has-focus-visible:outline-2 ez:has-focus-visible:outline-primary",
-                n <= rating ? "ez:text-primary" : "ez:text-site-field",
+                n <= rating ? "ez:text-star" : "ez:text-site-field",
               )}
             >
               <input type="radio" name="rating" value={n} required checked={rating === n} onChange={() => setRating(n)} className="ez:sr-only" />

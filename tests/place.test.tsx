@@ -140,7 +140,7 @@ describe("place a night ground", () => {
       expect(t.look.tone).not.toBe("night");
       const vars = designVars(applyTemplate(paletteDesign, t), t.look);
       expect(vars["--ez-color-site-line"]).toBe("revert-layer");
-      expect(vars["--ezd-surface"]).toBe(paletteDesign.color!.surface);
+      expect(vars["--ezd-surface"]).toBe("#ffffff");
     }
   });
 });

@@ -78,7 +78,7 @@ export function BookingHead({ title, rating, facts }: { title: string; rating?: 
           <h1 data-script={scriptOf(title)} className="ez:m-0 ez:text-site-page-sm ez:lg:text-site-display-md">{title}</h1>
           {rating && rating.count > 0 && (
             <a href="#reviews" className="ez:flex ez:items-center ez:gap-2 ez:pb-2 ez:text-site-small ez:text-fg ez:no-underline">
-              <svg viewBox="0 0 24 24" aria-hidden="true" data-star="on" className="ez:size-3.25 ez:text-primary">
+              <svg viewBox="0 0 24 24" aria-hidden="true" data-star="on" className="ez:size-3.25 ez:text-star">
                 <path fill="currentColor" d={STAR_PATH} />
               </svg>
               <span className="ez:font-normal">{rating.average.toFixed(1)}</span>

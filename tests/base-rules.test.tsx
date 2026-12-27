@@ -63,10 +63,11 @@ describe("R1 buttons", () => {
     expect(css("../src/styles/system.css")).toContain("--opacity-pressed: 0.8;");
   });
 
-  it("derives the off face from ink and surface", () => {
+  it("derives the off face from ink and surface as a plain gray of the same lightness", () => {
     const vars = designVars({ color: { text: "#1d1d1b", surface: "#ffffff" } });
-    expect(vars["--ezd-off"]).toBe("color-mix(in srgb, #1d1d1b 6%, #ffffff)");
-    expect(vars["--ezd-off-ink"]).toBe("color-mix(in srgb, #1d1d1b 45%, #ffffff)");
+    expect(vars["--ezd-off"]).toBe("#f1f1f1");
+    expect(vars["--ezd-off-ink"]).toBe("#999999");
+    expect(designVars({ color: { text: "#221b19", surface: "#ffffff" } })["--ezd-off"]).toMatch(/^#([0-9a-f]{2})\1\1$/);
   });
 
   it("keeps on-primary at 4.5 or more against the main color", () => {
@@ -105,7 +106,7 @@ describe("R2 · R3 type", () => {
   it("keeps muted, lines and the off face on the raw ink", () => {
     const vars = designVars({ color: { text: "#1d1d1b", text_muted: "#6a6a65", surface: "#ffffff" } });
     expect(vars["--ezd-muted"]).toBe("#6a6a65");
-    expect(vars["--ezd-off"]).toBe("color-mix(in srgb, #1d1d1b 6%, #ffffff)");
+    expect(vars["--ezd-off"]).toBe("#f1f1f1");
   });
 
   it("gives the footer the same softened ink as the body", () => {

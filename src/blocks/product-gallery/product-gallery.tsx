@@ -27,7 +27,7 @@ export function ProductGallery({ images, name }: { images: (string | null)[]; na
                 <span
                   aria-hidden="true"
                   data-slot="gallery-pick"
-                  className="ez:pointer-events-none ez:absolute ez:inset-0 ez:box-border ez:rounded-lg ez:border ez:border-solid ez:border-primary"
+                  className="ez:pointer-events-none ez:absolute ez:inset-0 ez:box-border ez:rounded-lg ez:border ez:border-solid ez:border-fg"
                 />
               )}
             </button>

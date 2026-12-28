@@ -99,7 +99,7 @@ describe.each(letters)("stay %s", (letter) => {
 
   it("turns the kit faces off and uses the shop look of the same skin", () => {
     const design = applyTemplate(paletteDesign, template);
-    expect(design.color?.accent).toBeUndefined();
+    expect(design.color?.secondary).toBeUndefined();
     const vars = designVars(design, template.look);
     expect(vars["--ezd-foot"]).toBe("transparent");
     expect(vars["--ezd-section-gap"]).toBe(`${Math.min(resolveTemplate("shop", letter).look.section ?? 120, 120)}px`);

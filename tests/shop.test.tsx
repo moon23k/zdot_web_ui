@@ -84,7 +84,7 @@ describe.each(letters)("shop %s", (letter) => {
 
   it("turns the kit faces off and keeps blank tiles neutral", () => {
     const design = applyTemplate(paletteDesign, template);
-    expect(design.color?.accent).toBeUndefined();
+    expect(design.color?.secondary).toBeUndefined();
     const vars = designVars(design, template.look);
     expect(vars["--ezd-foot"]).toBe("transparent");
     expect(vars["--ez-color-tile-2"]).toBe(design.color?.surface_alt);
@@ -147,8 +147,8 @@ describe("shop page edges", () => {
   });
 
   it("turns the kit off on every redesigned template and keeps it without a template", () => {
-    for (const main of ["shop", "class", "stay", "quote"] as const) for (const letter of ["a", "b", "c"]) expect(applyTemplate(paletteDesign, resolveTemplate(main, letter)).color?.accent).toBeUndefined();
-    expect(applyTemplate(paletteDesign, null).color?.accent).toBe(paletteDesign.color?.accent);
+    for (const main of ["shop", "class", "stay", "quote"] as const) for (const letter of ["a", "b", "c"]) expect(applyTemplate(paletteDesign, resolveTemplate(main, letter)).color?.secondary).toBeUndefined();
+    expect(applyTemplate(paletteDesign, null).color?.secondary).toBe(paletteDesign.color?.secondary);
   });
 });
 

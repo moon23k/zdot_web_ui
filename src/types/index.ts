@@ -29,9 +29,7 @@ export type Design = {
       | "surface_alt"
       | "text"
       | "text_muted"
-      | "secondary"
-      | "accent"
-      | "on_accent",
+      | "secondary",
       string
     >
   >;

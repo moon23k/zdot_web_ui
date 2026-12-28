@@ -99,7 +99,7 @@ describe.each(letters)("quote %s", (letter) => {
       expect(el.querySelector("svg")).toBeNull();
       expect(el.parentElement?.className).toContain("ez:flex-wrap");
     }
-    expect(applyTemplate(paletteDesign, template).color?.accent).toBeUndefined();
+    expect(applyTemplate(paletteDesign, template).color?.secondary).toBeUndefined();
   });
 
   it("shows the closed state without option cells or a form", () => {

@@ -109,8 +109,6 @@ export const paletteDesign: Design = {
     primary_tint: "#F7E6D8",
     primary_border: "#EBC9B9",
     secondary: "#FACCB6",
-    accent: "#601000",
-    on_accent: "#FFFFFF",
     surface: "#FDF3E7",
     surface_alt: "#FCE5D6",
     text: "#1A0D03",

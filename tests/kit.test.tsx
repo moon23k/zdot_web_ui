@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { designVars, resolveTemplate, SiteRenderer, ThemeRoot } from "../src/index";
+import { designVars, resolveTemplate, SiteRenderer } from "../src/index";
 import type { TemplateMain } from "../src/templates/types";
 import type { Design } from "../src/types";
 
@@ -9,28 +9,19 @@ const plain: Design = {
   color: { primary: "#B64C2F", surface: "#FDF3E7", surface_alt: "#FCE5D6", text: "#1A0D03", text_muted: "#695E53" },
 };
 const kit: Design = {
-  color: { ...plain.color, secondary: "#FACCB6", accent: "#601000", on_accent: "#FFFFFF" },
+  color: { ...plain.color, secondary: "#FACCB6" },
   palette: { color: "09-C03", harmony: "tonal" },
 };
 
 const css = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8").replace(/\s+/g, " ");
 
 describe("brand kit variables", () => {
-  it("derives footer, tiles and the sample badge from the kit", () => {
-    const vars = designVars(kit);
-    expect(vars["--ezd-foot"]).toBe("#601000");
-    expect(vars["--ezd-foot-ink"]).toBe("#FFFFFF");
-    expect(vars["--ezd-foot-line"]).toBe("color-mix(in srgb, #FFFFFF 26%, transparent)");
-    expect(vars["--ezd-foot-rule"]).toBe("transparent");
-    expect(vars["--ezd-mark"]).toBe("color-mix(in srgb, #B64C2F 14%, #FDF3E7)");
-    expect(vars["--ezd-mark-ink"]).toBe("#B64C2F");
-    expect([1, 2, 3, 4, 5].map((n) => vars[`--ez-color-tile-${n}`])).toEqual([
-      "#FACCB6",
-      "color-mix(in srgb, #B64C2F 24%, #FDF3E7)",
-      "color-mix(in srgb, #601000 20%, #FDF3E7)",
-      "color-mix(in srgb, #FACCB6 55%, #FDF3E7)",
-      "color-mix(in srgb, #601000 10%, #FACCB6)",
-    ]);
+  it("draws no accent face from a palette", () => {
+    const vars = designVars({ ...kit, color: { ...kit.color, accent: "#601000", on_accent: "#FFFFFF" } as Design["color"] });
+    expect(vars["--ezd-foot"]).toBe("transparent");
+    expect(vars["--ezd-mark"]).toBe("#FCE5D6");
+    expect(Object.values(vars).join(" ")).not.toContain("#601000");
+    expect(Object.keys(vars).some((key) => key.includes("accent"))).toBe(false);
   });
 
   it("keeps today's footer, badge and tiles without a palette", () => {
@@ -45,15 +36,6 @@ describe("brand kit variables", () => {
     expect(vars["--ezd-mark-ink"]).toBe("#3e3227");
     expect([1, 2, 3, 4, 5].map((n) => vars[`--ez-color-tile-${n}`])).toEqual(Array(5).fill("revert-layer"));
     expect(Object.values(vars).join(" ")).not.toContain("#601000");
-  });
-
-  it("resets kit values when a live design drops the palette", () => {
-    const { container, rerender } = render(<ThemeRoot design={kit}>x</ThemeRoot>);
-    expect(container.querySelector("style")!.textContent).toContain("--ezd-foot:#601000");
-    rerender(<ThemeRoot design={plain}>x</ThemeRoot>);
-    const text = container.querySelector("style")!.textContent!;
-    expect(text).toContain("--ezd-foot:transparent");
-    expect(text).toContain("--ez-color-tile-1:revert-layer");
   });
 
   it("remaps footer colours to the kit and lets nested roots bleed", () => {

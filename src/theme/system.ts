@@ -33,7 +33,7 @@ export const SYSTEM_RADIUS = {
 export const SYSTEM_TONE = {
   "white": {
     "surface": "#ffffff",
-    "surface-alt": "#f5f5f5"
+    "surface-alt": "#f3f3f3"
   },
   "warm": {
     "surface": "#faf6f1",

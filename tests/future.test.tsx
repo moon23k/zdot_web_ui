@@ -70,7 +70,7 @@ describe("future designs", () => {
     const { t, site } = look("care", "d");
     const vars = designVars(applyTemplate(null, t), site);
     expect(vars["--ezd-surface"]).toBe("#ffffff");
-    expect(vars["--ezd-surface-alt"]).toBe("#f5f5f5");
+    expect(vars["--ezd-surface-alt"]).toBe("#f3f3f3");
     expect(vars["--ez-color-site-line"]).toBe("rgb(20 20 30 / 0.1)");
   });
 

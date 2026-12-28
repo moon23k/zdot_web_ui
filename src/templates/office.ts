@@ -6,7 +6,7 @@ export const office: TemplateDesign[] = [
     main: "office",
     letter: "a",
     name: "사례형",
-    look: { tone: "paper", radius: 0, shape: "square", kit: "off", section: 128, pad: 80 },
+    look: { tone: "white", radius: 0, shape: "square", kit: "off", section: 128, pad: 80 },
     header: "editorial",
     skin: "editorial",
     home: [

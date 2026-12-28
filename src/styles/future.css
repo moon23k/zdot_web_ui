@@ -30,7 +30,7 @@
     transparent 75.5%,
     oklch(from var(--ezd-primary) 0.74 0.17 h / 0.8) 75.6%,
     oklch(from var(--ezd-primary) 0.64 0.19 h / 0.38) 78.5%,
-    oklch(from var(--ezd-primary) 0.52 0.17 calc(h - 14) / 0.16) 86%,
+    oklch(from var(--ezd-primary) 0.52 0.17 h / 0.16) 86%,
     transparent 100%
   );
   clip-path: inset(0 0 calc(100% - 684px) 0);

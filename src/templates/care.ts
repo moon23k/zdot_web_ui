@@ -23,7 +23,7 @@ export const care: TemplateDesign[] = [
     main: "care",
     letter: "b",
     name: "살롱형",
-    look: { tone: "warm", radius: 0, shape: "square", kit: "off", section: 128, pad: 80 },
+    look: { tone: "white", radius: 0, shape: "square", kit: "off", section: 128, pad: 80 },
     header: "catalog",
     skin: "catalog",
     home: [
@@ -39,7 +39,7 @@ export const care: TemplateDesign[] = [
     main: "care",
     letter: "c",
     name: "스튜디오형",
-    look: { tone: "paper", radius: 0, shape: "soft", kit: "off", section: 112, pad: 80 },
+    look: { tone: "white", radius: 0, shape: "soft", kit: "off", section: 112, pad: 80 },
     header: "showroom",
     skin: "showroom",
     home: [

@@ -4,7 +4,7 @@ export type TemplateMain = "shop" | "class" | "stay" | "quote" | "place" | "care
 
 export type TemplateLetter = "a" | "b" | "c" | "d" | "e" | "f";
 
-export type SurfaceTone = "white" | "paper" | "cream" | "warm" | "mist" | "gallery" | "night" | "aurora";
+export type SurfaceTone = "white" | "gallery" | "night" | "aurora";
 
 export type ShopSkin = "editorial" | "catalog" | "showroom" | "aurora" | "night" | "stage";
 

@@ -35,25 +35,12 @@ export const SYSTEM_TONE = {
     "surface": "#ffffff",
     "surface-alt": "#f5f5f5"
   },
-  "paper": {
-    "surface": "#fcfcfc",
-    "surface-alt": "#f2f2ef"
-  },
-  "cream": {
-    "surface": "#fffaf0",
-    "surface-alt": "#f3ecdd"
-  },
   "warm": {
     "surface": "#faf6f1",
     "surface-alt": "#f2eae0"
   },
-  "mist": {
-    "surface": "#f4f3ef",
-    "surface-alt": "#e5dfd3"
-  },
   "gallery": {
     "surface": "#ffffff",
-    "surface-alt": "#f4f4f1",
     "text": "#1d1d1b",
     "text-muted": "#6a6a65"
   }

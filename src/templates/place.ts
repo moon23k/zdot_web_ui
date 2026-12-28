@@ -39,7 +39,7 @@ export const place: TemplateDesign[] = [
     main: "place",
     letter: "c",
     name: "이야기형",
-    look: { tone: "cream", radius: 0, shape: "square", kit: "off", section: 128, pad: 80 },
+    look: { tone: "white", radius: 0, shape: "square", kit: "off", section: 128, pad: 80 },
     header: "showroom",
     skin: "showroom",
     home: [

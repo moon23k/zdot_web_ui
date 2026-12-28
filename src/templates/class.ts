@@ -6,7 +6,7 @@ export const klass: TemplateDesign[] = [
     main: "class",
     letter: "a",
     name: "에디토리얼형",
-    look: { tone: "warm", radius: 0, shape: "square", kit: "off", section: 128, pad: 60 },
+    look: { tone: "white", radius: 0, shape: "square", kit: "off", section: 128, pad: 60 },
     header: "editorial",
     skin: "editorial",
     home: [
@@ -42,7 +42,7 @@ export const klass: TemplateDesign[] = [
     main: "class",
     letter: "c",
     name: "쇼룸형",
-    look: { tone: "mist", radius: 16, shape: "round", kit: "off", section: 112 },
+    look: { tone: "white", radius: 16, shape: "round", kit: "off", section: 112 },
     header: "showroom",
     skin: "showroom",
     home: [

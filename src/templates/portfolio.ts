@@ -6,7 +6,7 @@ export const portfolio: TemplateDesign[] = [
     main: "portfolio",
     letter: "a",
     name: "격자형",
-    look: { tone: "paper", radius: 0, shape: "square", kit: "off", section: 128, pad: 80 },
+    look: { tone: "white", radius: 0, shape: "square", kit: "off", section: 128, pad: 80 },
     header: "editorial",
     skin: "editorial",
     home: [
@@ -37,7 +37,7 @@ export const portfolio: TemplateDesign[] = [
     main: "portfolio",
     letter: "c",
     name: "프로필형",
-    look: { tone: "mist", radius: 0, shape: "square", kit: "off", section: 128, pad: 80 },
+    look: { tone: "white", radius: 0, shape: "square", kit: "off", section: 128, pad: 80 },
     header: "showroom",
     skin: "showroom",
     home: [

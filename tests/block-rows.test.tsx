@@ -31,7 +31,7 @@ describe("ProductCard rows", () => {
     ["sample", { ...base, sample: true }],
   ])("pins the price to the bottom: %s", (_, product) => {
     const { container } = render(<ProductCard product={product} />);
-    const price = container.querySelector("strong")!.parentElement!;
+    const price = container.querySelector('[data-slot="product-price"]')!;
     expect(price).toHaveClass("ez:mt-auto");
     expect(price.parentElement).toHaveClass("ez:flex-1", "ez:flex-col");
   });
@@ -74,12 +74,13 @@ describe("amounts in rows", () => {
     for (const amount of amounts) expect(amount).toHaveClass("ez:text-right");
   });
 
-  it("ends the deposit values at the right", () => {
-    const { container } = render(<DepositInfo deposit={{ bank_code: "004", bank_name: "국민은행", account_number: "123-456-789012", holder: "로마", amount: 58000, due_at: "2026-12-28T01:00:00Z" }} />);
-    const values = [...container.querySelectorAll("dd")];
-    expect(values).toHaveLength(5);
-    for (const value of values) expect(value.className).toMatch(/ez:(text-right|justify-end)/);
-    expect(values[2].querySelector("span")).toHaveClass("ez:num");
+  it("leads the deposit with the amount and keeps the account in one group", () => {
+    const { container, getByText } = render(<DepositInfo deposit={{ bank_code: "004", bank_name: "국민은행", account_number: "123-456-789012", holder: "로마", amount: 58000, due_at: "2026-12-28T01:00:00Z" }} />);
+    expect(container.querySelector("dt")).toHaveTextContent("입금 금액");
+    expect(container.querySelector("dd")).toHaveTextContent("58,000원");
+    expect(getByText("123-456-789012")).toHaveClass("ez:num");
+    expect(getByText("123-456-789012").parentElement).toHaveTextContent("국민은행");
+    expect(getByText("예금주 로마")).toBeInTheDocument();
   });
 });
 

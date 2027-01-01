@@ -1,22 +1,29 @@
 import type { ReactNode } from "react";
 import { DotLine } from "../../components/dot-line";
+import { PhotoCaption } from "../../components/photo";
 import type { NavCategory } from "../../blocks/site-header/header-nav";
-import type { Business, ProductSummary } from "../../types";
+import { badgeOf } from "../../blocks/product-card";
+import type { Business, ProductBadge, ProductSummary } from "../../types";
+import type { StoreLinks } from "../landing/shared";
+import type { SectionData } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { swipe } from "../../utils/styles";
 import { discountRate, won } from "../../utils/format";
 import { legalParts, termLinks } from "../../utils/legal";
+import { scriptOf } from "../../utils/writing";
 import type { FooterLink, ShopFooterProps, ShopHeaderProps, ShopNavItem } from "./types";
 
 export { BIZ_CHECK_LABEL, bizCheckHref, legalFacts, legalParts, linkTarget, termLinks, type LegalFacts } from "../../utils/legal";
 
-export const SHOP_TITLE = { fresh: "신상품", best: "베스트", categories: "카테고리", reviews: "리뷰", all: "전체 상품", more: "전체 보기", curation: "기획전" } as const;
+export const SHOP_TITLE = { fresh: "신상품", best: "베스트", categories: "카테고리", reviews: "리뷰", all: "전체 상품", more: "전체 보기", curation: "기획전", notices: "공지사항" } as const;
 
 export const PRODUCTS_HREF = "/products";
 
 export const FRESH_HREF = "/products?sort=recent";
 
 export const BEST_HREF = "/products?sort=popular";
+
+export const NOTICES_HREF = "/notices";
 
 export function categoryHref(id: string): string {
   return `/products?category=${encodeURIComponent(id)}`;
@@ -27,8 +34,23 @@ export function shopNav(categories: NavCategory[]): ShopHeaderProps["nav"] {
     all: { label: SHOP_TITLE.all, href: PRODUCTS_HREF },
     fresh: { label: SHOP_TITLE.fresh, href: FRESH_HREF },
     best: { label: SHOP_TITLE.best, href: BEST_HREF },
-    categories: categories.slice(0, 6).map((c) => ({ label: c.name, href: categoryHref(c.id) })),
+    categories: categories.slice(0, 6).map((c) => ({
+      label: c.name,
+      href: categoryHref(c.id),
+      children: (c.children ?? []).map((s) => ({ label: s.name, href: categoryHref(s.id) })),
+    })),
   };
+}
+
+export function shopMenu(nav: ShopHeaderProps["nav"]): ShopNavItem[] {
+  return nav.categories.length ? nav.categories : [nav.all, nav.fresh, nav.best];
+}
+
+export function shopMore(signedIn?: boolean, { notices = false }: { notices?: boolean } = {}): ShopNavItem[] {
+  return [
+    ...(notices ? [{ label: SHOP_TITLE.notices, href: NOTICES_HREF }] : []),
+    { label: "주문 조회", href: signedIn ? "/orders" : "/orders/lookup" },
+  ];
 }
 
 export function shopLinks(signedIn?: boolean): ShopHeaderProps["links"] {
@@ -43,6 +65,7 @@ export type ProductView = {
   list: string | null;
   rate: number;
   soldOut: boolean;
+  badge: ProductBadge | null;
   sample: boolean;
   cover: string | null;
   cutout: string | null;
@@ -57,10 +80,24 @@ export function productView(p: ProductSummary): ProductView {
     list: rate > 0 ? won(p.list_price) : null,
     rate,
     soldOut: p.sold_out,
+    badge: badgeOf(p),
     sample: p.sample,
     cover: p.cover_url,
     cutout: p.cover_cutout_url ?? null,
   };
+}
+
+export function shelfHead(data: SectionData["product_grid"]): { title: string; href: string | null; slide: boolean } {
+  return { title: data.title ?? SHOP_TITLE.fresh, href: data.closed ? null : FRESH_HREF, slide: !data.closed };
+}
+
+export function CategoryCaption({ title, count }: { title: string; count?: number | null }) {
+  return (
+    <PhotoCaption>
+      <span data-script={scriptOf(title)} className="ez:underline-offset-4 ez:group-hover:underline">{title}</span>
+      {count != null && <span className="ez:ml-1.5">{count}</span>}
+    </PhotoCaption>
+  );
 }
 
 const LEGAL = new Set(["terms", "privacy"]);
@@ -86,6 +123,8 @@ export function shopFooter({
   policies,
   hours,
   policyHref,
+  links,
+  notices = false,
 }: {
   storeName: string;
   business: Business | null;
@@ -93,8 +132,11 @@ export function shopFooter({
   policies: { key: string; title: string }[];
   hours?: string | null;
   policyHref: (key: string) => string;
+  links?: StoreLinks | null;
+  notices?: boolean;
 }): ShopFooterProps {
   const guide: FooterLink[] = [
+    ...(notices ? [{ label: SHOP_TITLE.notices, href: NOTICES_HREF }] : []),
     ...policies.filter((p) => !LEGAL.has(p.key)).map((p) => ({ label: p.key === "returns" ? "교환 · 반품" : p.title, href: policyHref(p.key) })),
     { label: "1:1 문의", href: "/inquiries/new" },
     { label: "비회원 주문 조회", href: "/orders/lookup" },
@@ -117,6 +159,7 @@ export function shopFooter({
       { label: "장바구니", href: "/cart" },
     ],
     terms: termLinks(policies, policyHref, business),
+    instagram: links?.instagram?.trim() || null,
   };
 }
 

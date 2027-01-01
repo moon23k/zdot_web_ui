@@ -62,5 +62,6 @@ export function shelfView(v: ProductView, shelf: Shelf): ProductView {
     rate: shelf.show_discount ? v.rate : 0,
     list: shelf.show_list_price ? v.list : null,
     soldOut: shelf.show_sold_out ? v.soldOut : false,
+    badge: !shelf.show_sold_out && v.badge === "sold_out" ? null : v.badge,
   };
 }

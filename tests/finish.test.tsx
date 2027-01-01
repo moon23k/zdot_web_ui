@@ -132,7 +132,7 @@ describe("쇼핑몰 a 카드 안 간격", () => {
     const plain = home("shop", "a", [{ kind: "product_grid", data: {} }], { products: items.slice(0, 4).map((p) => ({ ...p, sold_out: false, sample: false })) });
     expect(plain.querySelector('[data-slot="product-card"] .ez\\:h-4')).toBeNull();
     const marked = home("shop", "a", [{ kind: "product_grid", data: {} }], { products: items.slice(0, 4).map((p, i) => ({ ...p, sold_out: false, sample: i === 0 })) });
-    expect(marked.querySelectorAll('[data-slot="product-card"] .ez\\:h-4')).toHaveLength(4);
+    expect([...marked.querySelectorAll('[data-slot="product-card"]')].map((card) => card.textContent?.includes("예시"))).toEqual([true, false, false, false]);
   });
 });
 

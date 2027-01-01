@@ -2,12 +2,14 @@ import NextLink from "next/link";
 import { Suspense } from "react";
 import { ButtonLink } from "../../components/button";
 import { Icon, type IconName } from "../../components/icon";
-import { SHOP_DESIGNS, shopLinks, shopNav } from "../shop";
+import { SearchField } from "../../components/search-field";
+import { SHOP_DESIGNS, shopLinks, shopMenu, shopMore, shopNav } from "../shop";
 import { STAY_DESIGNS, stayLinks, stayNav } from "../stay";
 import { CLASS_DESIGNS, classLinks, classNav } from "../class";
 import { QUOTE_DESIGNS, quoteLinks, quoteNav } from "../quote";
 import { LANDINGS, landingDesign, landingLinks, type StoreLinks } from "../landing";
 import { bySkin } from "../../templates/skin";
+import type { ShopSearch } from "../shop/types";
 import type { HeaderVariant, ShopSkin } from "../../templates/types";
 import { cn } from "../../utils/cn";
 import { wordmark } from "../../utils/styles";
@@ -68,6 +70,8 @@ export function SiteHeader({
   links,
   address,
   home,
+  search,
+  notices,
 }: {
   name: string;
   logoUrl?: string | null;
@@ -82,6 +86,8 @@ export function SiteHeader({
   links?: StoreLinks | null;
   address?: string | null;
   home?: string | null;
+  search?: ShopSearch | null;
+  notices?: boolean;
 }) {
   const shop = main === "shop";
   const link = LINKS[main];
@@ -111,10 +117,10 @@ export function SiteHeader({
       )}
     </div>
   );
-  const shopMenu = shopNav(categories ?? []);
+  const shopItems = shopNav(categories ?? []);
   const classMenu = homeAnchors(classNav(sections, categories), home);
   const items: MenuItem[] = shop
-    ? [shopMenu.all, shopMenu.fresh, shopMenu.best, ...shopMenu.categories]
+    ? shopMenu(shopItems)
     : main === "stay"
       ? homeAnchors(stayNav(sections), home)
       : main === "class"
@@ -122,7 +128,11 @@ export function SiteHeader({
         : main === "quote"
           ? homeAnchors(quoteNav(sections), home)
           : [];
-  const menu = <HeaderMenu items={items} more={main === "quote" ? [quoteLinks(signedIn).lookup] : []} />;
+  const menu = shop ? (
+    <HeaderMenu items={items} more={shopMore(signedIn, { notices })} name={name} search={<SearchField action="/products" label="상품 검색" placeholder="검색" />} instagram={links?.instagram} />
+  ) : (
+    <HeaderMenu items={items} more={main === "quote" ? [quoteLinks(signedIn).lookup] : []} />
+  );
   const Skin = (shop && bySkin(SHOP_DESIGNS, variant)?.Header) || null;
   const row = "ez:mx-auto ez:grid ez:max-w-wrap ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-3 ez:px-page ez:py-2 ez:min-h-16";
   const split = variant === "dark" || variant === "band";
@@ -131,7 +141,7 @@ export function SiteHeader({
   const QuoteSkin = (main === "quote" && bySkin(QUOTE_DESIGNS, variant)?.Header) || null;
   const LandingSkin = landingDesign(main, variant)?.Header ?? null;
   const full = Skin ? (
-    <Skin name={name} logoUrl={logoUrl} cartCount={cartCount} signedIn={signedIn} categories={categories ?? []} nav={shopNav(categories ?? [])} links={shopLinks(signedIn)} menu={menu} />
+    <Skin name={name} logoUrl={logoUrl} cartCount={cartCount} signedIn={signedIn} categories={categories ?? []} nav={shopItems} links={shopLinks(signedIn)} menu={menu} search={search} />
   ) : StaySkin ? (
     <StaySkin name={name} logoUrl={logoUrl} signedIn={signedIn} nav={homeAnchors(stayNav(sections), home)} links={homeAnchors(stayLinks(signedIn), home)} menu={menu} />
   ) : ClassSkin ? (

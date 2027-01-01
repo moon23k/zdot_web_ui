@@ -47,5 +47,5 @@ export const SHOP_DESIGNS: Record<ShopSkin, ShopDesign> = {
   },
 };
 
-export { shopFooter, shopLinks, shopNav } from "./shared";
+export { shopFooter, shopLinks, shopMenu, shopMore, shopNav } from "./shared";
 export type * from "./types";

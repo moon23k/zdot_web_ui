@@ -48,6 +48,7 @@ export function SiteFooter({
   address,
   links,
   home,
+  notices,
 }: {
   storeName: string;
   business: Business | null;
@@ -61,6 +62,7 @@ export function SiteFooter({
   address?: string | null;
   links?: StoreLinks | null;
   home?: string | null;
+  notices?: boolean;
 }) {
   const Skin = main === "shop" ? bySkin(SHOP_DESIGNS, skin)?.Footer : undefined;
   const StaySkin = main === "stay" ? bySkin(STAY_DESIGNS, skin)?.Footer : undefined;
@@ -89,7 +91,7 @@ export function SiteFooter({
     </footer>
   );
   const full = Skin ? (
-    <Skin {...shopFooter({ storeName, business, hosting, policies, hours, policyHref })} />
+    <Skin {...shopFooter({ storeName, business, hosting, policies, hours, policyHref, links, notices })} />
   ) : StaySkin ? (
     <StaySkin {...homeAnchors(stayFooter({ storeName, business, hosting, policies, hours, policyHref, kinds: sections }), home)} />
   ) : ClassSkin ? (
@@ -106,7 +108,7 @@ export function SiteFooter({
             {business?.cs_phone && (
               <>
                 <span className="ez:text-site-small ez:text-muted">고객센터</span>
-                <a href={`tel:${business.cs_phone}`} className="ez:text-site-name ez:text-fg ez:no-underline">
+                <a href={`tel:${business.cs_phone}`} className="ez:text-site-heading ez:text-fg ez:no-underline ez:lg:text-site-name">
                   {business.cs_phone}
                 </a>
               </>

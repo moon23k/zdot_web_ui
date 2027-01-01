@@ -4,9 +4,10 @@ import { CUTOUT_PNG } from "../__stories__/fixtures/cutout";
 import products from "../__stories__/fixtures/products.json";
 import { classCards, classSessions, detailData, homeSections, paletteDesign, placeInfo, placeStoreLinks, quoteCases, quoteStarter, stayAddOns, stayRooms, staySearched } from "../__stories__/fixtures/templates";
 import { BuyBox } from "../blocks/buy-box";
+import { Breadcrumbs } from "../components/breadcrumbs";
 import { ClassCatalog } from "../sections/class-catalog/class-catalog";
 import { CatalogView } from "../sections/catalog-view/catalog-view";
-import { ProductGrid } from "../blocks/product-grid";
+import { RelatedShelf } from "../sections/shop/related";
 import { QuoteCases } from "../sections/quote-cases/quote-cases";
 import { SiteFooter } from "../sections/site-footer/site-footer";
 import { SiteHeader } from "../sections/site-header/site-header";
@@ -21,7 +22,7 @@ import { ThemeRoot } from "../theme/theme-root";
 import type { Design } from "../types";
 import { isLanding } from "../sections/landing";
 import { resolveTemplate } from "./index";
-import type { TemplateMain } from "./types";
+import type { ShopSkin, TemplateMain } from "./types";
 
 const meta: Meta = { title: "Templates", parameters: { layout: "fullscreen" } };
 export default meta;
@@ -48,12 +49,35 @@ const policies = [
 ];
 
 const navCategories = [
-  { id: "c1", name: "과일청" },
-  { id: "c2", name: "잼" },
+  { id: "c1", name: "과일청", children: [{ id: "c11", name: "자몽청" }, { id: "c12", name: "유자청" }, { id: "c13", name: "레몬청" }] },
+  { id: "c2", name: "잼", children: [{ id: "c21", name: "딸기잼" }, { id: "c22", name: "무화과잼" }] },
   { id: "c3", name: "선물 세트" },
 ];
 
-function shopNodes(): { nodes: Record<string, React.ReactNode>; data: DetailData } {
+const allChips = [
+  { label: "전체", href: "/products", on: true },
+  { label: "과일청", href: "/products?category=c1", count: 4 },
+  { label: "잼", href: "/products?category=c2", count: 2 },
+  { label: "선물 세트", href: "/products?category=c3", count: 0 },
+];
+
+const jarChips = (picked: string) => [{ label: "전체", href: "/products?category=c1", on: picked === "c1" }, ...navCategories[0].children!.map((c) => ({ label: c.name, href: `/products?category=${c.id}`, on: picked === c.id }))];
+
+const jarConditions = {
+  items: [
+    { label: "세일", href: "/products?category=c1&sale=1", on: true },
+    { label: "품절 제외", href: "/products?category=c1&in_stock=1", on: false },
+  ],
+  resetHref: "/products?category=c1",
+};
+
+const popularSearch = {
+  categories: navCategories.map((c) => ({ label: c.name, href: `/products?category=${c.id}` })),
+  popular: products.slice(0, 4),
+  find: async (query: string) => products.filter((p) => p.name.includes(query)),
+};
+
+function shopNodes(skin: ShopSkin): { nodes: Record<string, React.ReactNode>; data: DetailData } {
   const notice = (
     <Rows
       rows={[
@@ -66,9 +90,21 @@ function shopNodes(): { nodes: Record<string, React.ReactNode>; data: DetailData
   );
   return {
     nodes: {
-      buy: <BuyBox product={productDetail} addAction={async () => ({ ok: true })} />,
+      buy: (
+        <div className="ez:grid ez:gap-4">
+          <Breadcrumbs
+            items={[
+              { label: "홈", href: "/" },
+              { label: "과일청", href: "/products?category=c1" },
+              { label: "자몽청", href: "/products?category=c11" },
+              { label: productDetail.name, href: `/products/${productDetail.id}` },
+            ]}
+          />
+          <BuyBox product={productDetail} addAction={async () => ({ ok: true })} />
+        </div>
+      ),
       body: <p className="ez:m-0 ez:leading-relaxed">제주 자몽을 껍질째 얇게 썰어 원당과 하루 재웠습니다.</p>,
-      related: <ProductGrid products={context.products.slice(0, 4)} />,
+      related: <RelatedShelf skin={skin} products={context.products} />,
     },
     data: {
       ...detailData,
@@ -100,7 +136,7 @@ function Page({ main, letter, banner, design, covers, night }: { main: TemplateM
     .map((s) => (hero && s.kind === "hero" ? { ...s, data: { ...s.data, ...hero } } : s))
     .map((s) => (covers && s.kind === "category_tiles" ? { ...s, data: {} } : s));
   const site = covers ? coverContext : context;
-  const shop = main === "shop" ? shopNodes() : null;
+  const shop = main === "shop" ? shopNodes(t.skin as ShopSkin) : null;
   return (
     <ThemeRoot design={design} template={t} night={night}>
       <div style={{ background: "var(--ezd-surface)", color: "var(--ezd-text)", fontFamily: "var(--ezd-font-body)" }}>
@@ -126,27 +162,23 @@ function Page({ main, letter, banner, design, covers, night }: { main: TemplateM
   );
 }
 
-function ListPage({ letter, promo }: { letter: string; promo?: boolean }) {
+function ListPage({ letter, promo, picked }: { letter: string; promo?: boolean; picked?: string }) {
   const t = resolveTemplate("shop", letter);
   return (
     <ThemeRoot template={t}>
       <div style={{ background: "var(--ezd-surface)", color: "var(--ezd-text)", fontFamily: "var(--ezd-font-body)" }}>
-        <SiteHeader name="스토어 이름" variant={t.header} main="shop" cartCount={2} categories={navCategories} />
+        <SiteHeader name="스토어 이름" variant={t.header} main="shop" cartCount={2} categories={navCategories} search={popularSearch} notices />
         <main className="ez:mx-auto ez:grid ez:w-full ez:max-w-wrap ez:px-page ez:py-8">
           <CatalogView
             skin={t.skin}
-            title="전체 상품"
+            title={picked ? "과일청" : "전체 상품"}
             count={products.length}
             crumbs={[
               { label: "홈", href: "/" },
               { label: "전체 상품", href: "/products" },
             ]}
-            chips={[
-              { label: "전체", href: "/products", on: true },
-              { label: "과일청", href: "/products?category=c1", count: 4 },
-              { label: "잼", href: "/products?category=c2", count: 2 },
-              { label: "선물 세트", href: "/products?category=c3", count: 0 },
-            ]}
+            chips={picked ? jarChips(picked) : allChips}
+            conditions={picked ? jarConditions : null}
             sorts={[
               { label: "신상품순", href: "/products", on: true },
               { label: "인기순", href: "/products?sort=popular" },
@@ -292,7 +324,16 @@ export const S3 = story("shop", "c", "쇼핑몰 · S3 쇼룸형");
 export const S3Palette = story("shop", "c", "쇼핑몰 · S3 브랜드 키트", { title: "겨울 선물 모음", sub: "자몽청과 유자청을 한 상자에 담았어요" }, paletteDesign);
 export const S1List: StoryObj = { name: "쇼핑몰 · S1 상품 목록", render: () => <ListPage letter="a" /> };
 export const S2List: StoryObj = { name: "쇼핑몰 · S2 상품 목록", render: () => <ListPage letter="b" /> };
+export const S1Parent: StoryObj = { name: "쇼핑몰 · S1 상위 분류 목록", render: () => <ListPage letter="a" picked="c1" /> };
+export const S1Child: StoryObj = { name: "쇼핑몰 · S1 하위 분류 목록", render: () => <ListPage letter="a" picked="c11" /> };
+export const S2Parent: StoryObj = { name: "쇼핑몰 · S2 상위 분류 목록", render: () => <ListPage letter="b" picked="c1" /> };
+export const S2Child: StoryObj = { name: "쇼핑몰 · S2 하위 분류 목록", render: () => <ListPage letter="b" picked="c11" /> };
 export const S3List: StoryObj = { name: "쇼핑몰 · S3 상품 목록 · 홍보 칸", render: () => <ListPage letter="c" promo /> };
+export const S3Parent: StoryObj = { name: "쇼핑몰 · S3 상위 분류 목록", render: () => <ListPage letter="c" picked="c1" /> };
+export const S3Child: StoryObj = { name: "쇼핑몰 · S3 하위 분류 목록", render: () => <ListPage letter="c" picked="c11" /> };
+export const S4List: StoryObj = { name: "쇼핑몰 · S4 상품 목록", render: () => <ListPage letter="d" /> };
+export const S4Parent: StoryObj = { name: "쇼핑몰 · S4 상위 분류 목록", render: () => <ListPage letter="d" picked="c1" /> };
+export const S4Child: StoryObj = { name: "쇼핑몰 · S4 하위 분류 목록", render: () => <ListPage letter="d" picked="c11" /> };
 export const C1 = story("class", "a", "클래스 · C1 에디토리얼형");
 export const C1Banner = story("class", "a", "클래스 · C1 배너 제목", { title: "겨울 정규반 모집", sub: "주 1회 · 4주 과정" });
 export const C2 = story("class", "b", "클래스 · C2 카탈로그형", "겨울 정규반 모집");

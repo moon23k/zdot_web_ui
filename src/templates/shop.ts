@@ -9,6 +9,8 @@ export const shop: TemplateDesign[] = [
     look: { tone: "white", radius: 0, shape: "square", kit: "off", section: 128, pad: 60 },
     header: "editorial",
     skin: "editorial",
+    strip: "full",
+    notice: "center",
     home: [
       { kind: "hero", variant: "editorial" },
       { kind: "product_grid", variant: "editorial", grid: { m: 2, pc: 4, ratio: 0.8 } },
@@ -35,6 +37,8 @@ export const shop: TemplateDesign[] = [
     look: { tone: "white", radius: 6, shape: "soft", kit: "off", section: 80 },
     header: "catalog",
     skin: "catalog",
+    strip: "start",
+    notice: "aside",
     home: [
       { kind: "hero", variant: "catalog" },
       { kind: "category_tiles", variant: "catalog" },
@@ -50,6 +54,7 @@ export const shop: TemplateDesign[] = [
       { kind: "body", full: true },
       { kind: "info", variant: "accordion", side: true },
       { kind: "reviews", full: true },
+      { kind: "related", full: true },
     ],
   },
   {
@@ -60,6 +65,8 @@ export const shop: TemplateDesign[] = [
     look: { tone: "white", radius: 16, shape: "round", kit: "off", section: 112 },
     header: "showroom",
     skin: "showroom",
+    strip: "full",
+    notice: "start",
     home: [
       { kind: "hero", variant: "showroom" },
       { kind: "category_tiles", variant: "showroom" },
@@ -75,6 +82,7 @@ export const shop: TemplateDesign[] = [
       { kind: "info", variant: "accordion", side: true },
       { kind: "body", variant: "tabs", full: true },
       { kind: "reviews", full: true },
+      { kind: "related", full: true },
     ],
   },
   {
@@ -85,6 +93,8 @@ export const shop: TemplateDesign[] = [
     look: { tone: "aurora", radius: 16, shape: "round", kit: "off", section: 128, pad: 48 },
     header: "aurora",
     skin: "aurora",
+    strip: "inset",
+    notice: "wide",
     home: [
       { kind: "hero", variant: "aurora" },
       { kind: "category_tiles", variant: "aurora" },
@@ -101,6 +111,7 @@ export const shop: TemplateDesign[] = [
       { kind: "info", variant: "accordion", side: true },
       { kind: "body", variant: "tabs", full: true },
       { kind: "reviews", full: true },
+      { kind: "related", full: true },
     ],
   },
   {
@@ -111,6 +122,9 @@ export const shop: TemplateDesign[] = [
     look: { tone: "night", radius: 6, shape: "soft", kit: "off", section: 128, pad: 48 },
     header: "night",
     skin: "night",
+    strip: "full",
+    notice: "ledger",
+    confirm: "raised",
     home: [
       { kind: "hero", variant: "night" },
       { kind: "category_tiles", variant: "night" },
@@ -127,6 +141,7 @@ export const shop: TemplateDesign[] = [
       { kind: "info", variant: "accordion", side: true },
       { kind: "body", variant: "tabs", full: true },
       { kind: "reviews", full: true },
+      { kind: "related", full: true },
     ],
   },
   {
@@ -137,6 +152,8 @@ export const shop: TemplateDesign[] = [
     look: { tone: "white", radius: 16, shape: "round", kit: "off", section: 128, pad: 48 },
     header: "stage",
     skin: "stage",
+    strip: "inset",
+    notice: "split",
     home: [
       { kind: "hero", variant: "stage" },
       { kind: "category_tiles", variant: "stage" },
@@ -153,6 +170,7 @@ export const shop: TemplateDesign[] = [
       { kind: "info", variant: "accordion", side: true },
       { kind: "body", variant: "tabs", full: true },
       { kind: "reviews", full: true },
+      { kind: "related", full: true },
     ],
   },
 ];

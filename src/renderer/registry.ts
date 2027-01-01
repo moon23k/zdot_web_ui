@@ -41,7 +41,7 @@ export type SectionData = {
     links?: PlaceLink[];
     intro?: TemplateSectionData["intro"];
   };
-  product_grid: { count?: number };
+  product_grid: { count?: number; title?: string; closed?: boolean };
   faq: Record<string, never>;
   category_menu: Record<string, never>;
 } & TemplateSectionData;

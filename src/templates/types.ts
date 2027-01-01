@@ -1,4 +1,7 @@
+import type { ConfirmSurface } from "../blocks/cart-confirm/cart-confirm";
+import type { NoticeLayout } from "../blocks/notice-board/notice-board";
 import type { GridSpec } from "../blocks/product-grid/product-grid";
+import type { TopStripLayout } from "../blocks/top-strip/top-strip";
 
 export type TemplateMain = "shop" | "class" | "stay" | "quote" | "place" | "care" | "portfolio" | "office";
 
@@ -36,6 +39,9 @@ export type TemplateDesign = {
   look: Look;
   header: HeaderVariant;
   skin?: ShopSkin;
+  strip?: TopStripLayout;
+  notice?: NoticeLayout;
+  confirm?: ConfirmSurface;
   cta?: string;
   home: HomeSlot[];
   detail: DetailSlot[];

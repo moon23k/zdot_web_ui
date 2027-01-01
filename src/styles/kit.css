@@ -13,6 +13,3 @@
 :root:has([data-slot="hero-search"]) [data-slot="site-header"] :is(a[href*="search=1"], [data-search]) {
   display: none;
 }
-:root:has([data-slot="category-guide"]) [data-slot="site-header"] a[href*="category="] {
-  display: none;
-}

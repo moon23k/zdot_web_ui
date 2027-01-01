@@ -4,6 +4,7 @@ import { FoldRow } from "../../blocks/site-header/fold-row";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Button, ButtonLink } from "../../components/button";
+import { EmptyState } from "../../components/empty-state";
 import { Icon } from "../../components/icon";
 import { IconButtonLink } from "../../components/icon-button";
 import { MoreLink } from "../../components/more-link";
@@ -31,7 +32,7 @@ const line = "ez:border-0 ez:border-solid ez:border-site-line";
 
 const hair = "ez:border-0 ez:border-solid ez:border-hairline";
 
-const display = "ez:m-0 ez:font-body ez:text-site-section ez:text-fg ez:md:text-site-display-sm";
+const display = "ez:m-0 ez:font-body ez:text-site-page-sm ez:text-fg ez:md:text-site-display-sm";
 
 const figure = "ez:font-figure";
 
@@ -285,7 +286,7 @@ function PackageCell({ p, index, cols }: { p: PackageItem | null; index: number;
   return (
     <li className={cn(line, "ez:flex ez:flex-col ez:items-start ez:py-8 ez:pr-7 ez:lg:min-h-95", ruled(index, cols), p && "ez:max-md:border-0 ez:max-md:py-6 ez:max-md:pl-0")}>
       <h3 data-script={scriptOf(p ? p.name : null)} className="ez:m-0 ez:font-body ez:text-site-heading ez:break-keep ez:text-fg">{p ? p.name : <Bar />}</h3>
-      <p data-el="body" className="ez:m-0 ez:mt-site-text ez:num ez:max-w-full ez:text-site-section ez:break-words ez:text-fg ez:lg:text-site-display-sm">
+      <p data-el="body" className="ez:m-0 ez:mt-site-text ez:num ez:max-w-full ez:text-site-section ez:break-words ez:text-fg">
         {p ? (
           <>
             {amount}
@@ -573,11 +574,15 @@ export function List({ title, count, tabs, cases, request }: QuoteListProps) {
           ))}
         </nav>
       )}
-      <ol className={cn(line, "ez:m-0 ez:mt-8 ez:list-none ez:border-b ez:p-0")}>
-        {cases.map((c, i) => (
-          <CaseRow key={c.id} c={c} index={i} lit={i === 0} />
-        ))}
-      </ol>
+      {cases.length ? (
+        <ol className={cn(line, "ez:m-0 ez:mt-8 ez:list-none ez:border-b ez:p-0")}>
+          {cases.map((c, i) => (
+            <CaseRow key={c.id} c={c} index={i} lit={i === 0} />
+          ))}
+        </ol>
+      ) : (
+        <EmptyState title="포트폴리오 없음" />
+      )}
       <ListRequest data={request} />
     </div>
   );

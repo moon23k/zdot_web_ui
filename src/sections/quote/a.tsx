@@ -3,8 +3,10 @@ import type { ReactNode } from "react";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Button, ButtonLink } from "../../components/button";
+import { EmptyState } from "../../components/empty-state";
 import { Icon } from "../../components/icon";
 import { MoreLink } from "../../components/more-link";
+import { OPTION_GRID, OptionCell } from "../../components/option-cell";
 import { SectionTitle } from "../../components/section-title";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
@@ -14,7 +16,7 @@ import { Bar, BlankButton, BlankPrice, BlankStars, Lines, Pic } from "../kit";
 import type { Case, QuoteFigures, QuoteStarter, TemplateSectionData } from "../template/data";
 import { QuoteNavLinks } from "./nav";
 import { average, businessLine, CASES_HREF, caseView, leadCase, QUOTE_HREF, QUOTE_TITLE, restCases, reviewCount } from "./shared";
-import { OPTION_GRID, OptionCell, StarterForm, starterState, WideStarter } from "./starter";
+import { StarterForm, starterState, WideStarter } from "./starter";
 import { WideFrame } from "../kit/wide";
 import type { CaseFact, CaseView, QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types";
 import { scriptOf } from "../../utils/writing";
@@ -25,7 +27,7 @@ const rule = "ez:border-0 ez:border-solid ez:border-site-line";
 
 const ruled = cn(rule, "ez:border-t ez:pt-[calc(var(--ezd-section-step)/2)] ez:[[data-section]+[data-section]>&]:-mt-[calc(var(--ezd-section-step)/2)]");
 
-const heading = "ez:m-0 ez:font-display ez:text-site-section ez:text-fg ez:lg:text-site-figure-lg";
+const heading = "ez:m-0 ez:font-display ez:text-site-section ez:text-fg";
 
 const split = "ez:grid ez:gap-x-8 ez:gap-y-site-title ez:text-fg ez:lg:grid-cols-[minmax(0,5fr)_minmax(0,10.5fr)] ez:lg:gap-x-10";
 
@@ -65,7 +67,7 @@ function FactTable({ facts, blank, className }: { facts: CaseFact[]; blank?: boo
 function FigureCell({ value, label }: { value: ReactNode; label: ReactNode }) {
   return (
     <div className={cn(rule, "ez:grid ez:w-1/2 ez:content-start ez:gap-4 ez:px-6 ez:first:border-l-0 ez:first:pl-0 ez:sm:w-45 ez:border-l")}>
-      <span className="ez:text-site-display-md ez:text-fg">{value}</span>
+      <span className="ez:text-site-title ez:text-fg ez:lg:text-site-display-md">{value}</span>
       <span className="ez:text-site-small ez:text-muted">{label}</span>
     </div>
   );
@@ -131,7 +133,7 @@ export function Header({ name, logoUrl, phone, nav, links, menu }: QuoteHeaderPr
         <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:text-site-counter ez:font-normal ez:text-fg ez:no-underline ez:lg:w-60 ez:lg:shrink-0", focusRing)}>
           <SiteLogo name={name} src={logoUrl} />
         </NextLink>
-        <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:flex-1 ez:flex-wrap ez:gap-x-8 ez:gap-y-1 ez:text-site-body ez:max-lg:hidden">
+        <nav aria-label="주요 메뉴" className="ez:flex ez:min-w-0 ez:flex-1 ez:flex-wrap ez:gap-x-6 ez:gap-y-1 ez:text-site-body ez:max-lg:hidden">
           <QuoteNavLinks items={nav} className={cn("ez:text-muted ez:no-underline ez:hover:text-fg", focusRing)} currentClassName="ez:font-medium ez:text-fg" />
         </nav>
         <div className="ez:ml-auto ez:flex ez:shrink-0 ez:items-center ez:gap-3 ez:text-site-body ez:sm:gap-6">
@@ -317,12 +319,12 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
   const shown = items.length ? items : [null, null, null];
   return (
     <section data-slot="reviews" id="reviews" data-blank={items.length ? undefined : ""} className={cn("ez:grid ez:grid-cols-1 ez:gap-site-title ez:text-fg", ruled)}>
-      <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-6">
+      <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-6 ez:max-md:items-baseline">
         <h2 data-el="title" className={heading}>{QUOTE_TITLE.reviews}</h2>
         {items.length > 0 && data.average != null && (
-          <div className="ez:flex ez:items-end ez:gap-5">
-            <span className="ez:text-site-display-md ez:text-fg">{average(data.average)}</span>
-            <span className="ez:grid ez:gap-site-text ez:pb-1">
+          <div className="ez:flex ez:items-end ez:gap-5 ez:max-md:items-baseline ez:max-md:gap-2.5">
+            <span className="ez:text-site-title ez:text-fg ez:lg:text-site-display-md">{average(data.average)}</span>
+            <span className="ez:grid ez:gap-site-text ez:pb-1 ez:max-md:contents">
               <StarRow rating={data.average} className="ez:text-fg" />
               <span className="ez:text-site-small ez:text-muted">{count}</span>
             </span>
@@ -439,7 +441,7 @@ function RequestBox({ data, compact }: { data: QuoteStarter; compact?: boolean }
       )}
     >
       <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-12 ez:lg:gap-16">
-        <SectionTitle size="display" className="ez:font-display ez:font-normal ez:text-fg">{QUOTE_TITLE.request}</SectionTitle>
+        <SectionTitle className="ez:font-display ez:font-normal ez:text-fg">{QUOTE_TITLE.request}</SectionTitle>
         {!blank && <Contact phone={data.phone} />}
       </div>
       <Starter data={data} />
@@ -539,7 +541,7 @@ function ListRow({ c }: { c: Case }) {
 export function List({ title, count, tabs, cases, request }: QuoteListProps) {
   return (
     <div data-slot="quote-cases" className="ez:grid ez:text-fg">
-      <h1 data-el="title" className="ez:m-0 ez:font-display ez:text-site-name ez:text-fg ez:lg:text-site-display-md">
+      <h1 data-el="title" className="ez:m-0 ez:font-display ez:text-site-page-sm ez:text-fg ez:lg:text-site-display-md">
         {title}
         {tabs.length > 1 ? null : <span className="ez:ml-3.5 ez:font-body ez:text-site-heading ez:text-muted">{count}</span>}
       </h1>
@@ -558,11 +560,15 @@ export function List({ title, count, tabs, cases, request }: QuoteListProps) {
           ))}
         </nav>
       )}
-      <ul className={cn(rule, "ez:m-0 ez:list-none ez:border-t ez:p-0", tabs.length > 1 ? "" : "ez:mt-6 ez:lg:mt-8")}>
-        {cases.map((c) => (
-          <ListRow key={c.id} c={c} />
-        ))}
-      </ul>
+      {cases.length ? (
+        <ul className={cn(rule, "ez:m-0 ez:list-none ez:border-t ez:p-0", tabs.length > 1 ? "" : "ez:mt-6 ez:lg:mt-8")}>
+          {cases.map((c) => (
+            <ListRow key={c.id} c={c} />
+          ))}
+        </ul>
+      ) : (
+        <EmptyState title="포트폴리오 없음" />
+      )}
       <section data-slot="quote-starter" id="request" data-blank={starterState(request) === "blank" ? "" : undefined} className="ez:mt-section">
         <RequestBox data={request} compact />
       </section>

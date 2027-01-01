@@ -9,12 +9,11 @@ import { focusRing } from "../../utils/styles";
 import { Bar, BlankPrice } from "../kit";
 import type { Session } from "../template/data";
 import { useScheduleDays } from "./days";
+import { SessionGroups } from "./session-groups";
 import { CLASS_TITLE, sessionView } from "./shared";
 import type { SessionView } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
-
-const WEEK = "일월화수목금토";
 
 const hair = "ez:border-0 ez:border-solid ez:border-hairline";
 
@@ -87,36 +86,8 @@ export function BlankRow() {
   );
 }
 
-function dayText(s: Session): string {
-  if (!s.ymd) return s.day ?? s.date;
-  const [, m, d] = s.ymd.split("-");
-  return `${Number(m)}.${d} ${WEEK[new Date(`${s.ymd}T00:00:00Z`).getUTCDay()]}`;
-}
-
-function grouped(sessions: Session[]): { key: string; label: string; sessions: Session[] }[] {
-  const map = new Map<string, Session[]>();
-  for (const s of sessions) {
-    const key = s.ymd ?? s.date;
-    map.set(key, [...(map.get(key) ?? []), s]);
-  }
-  return [...map].map(([key, rows]) => ({ key, label: dayText(rows[0]), sessions: rows }));
-}
-
-export function SessionGroups({ sessions, labels = true, id }: { sessions: Session[]; labels?: boolean; id?: string }) {
-  return (
-    <div id={id} className="ez:grid">
-      {grouped(sessions).map((g) => (
-        <div key={g.key} className="ez:grid">
-          {labels && <h3 className="ez:m-0 ez:pt-5 ez:pb-3 ez:font-body ez:text-site-note ez:font-normal ez:text-muted">{g.label}</h3>}
-          <ul className="ez:m-0 ez:list-none ez:p-0">
-            {g.sessions.map((s) => (
-              <SessionRow key={s.id} session={s} />
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
+export function DayGroups(props: { sessions: Session[]; labels?: boolean; id?: string }) {
+  return <SessionGroups {...props} labelClassName="ez:pt-5 ez:pb-3 ez:text-site-note ez:text-muted" row={(s) => <SessionRow key={s.id} session={s} />} />;
 }
 
 export function DayBoard({ sessions }: { sessions: Session[] }) {
@@ -162,7 +133,7 @@ export function DayBoard({ sessions }: { sessions: Session[] }) {
         </IconButton>
       </div>
       <div className="ez:mt-3 ez:md:mt-5">
-        <SessionGroups id={id} sessions={groups.flatMap((g) => g.sessions)} labels={selected === null} />
+        <DayGroups id={id} sessions={groups.flatMap((g) => g.sessions)} labels={selected === null} />
       </div>
     </div>
   );

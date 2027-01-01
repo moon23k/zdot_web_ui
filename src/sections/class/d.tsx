@@ -22,7 +22,7 @@ import { StoreMap } from "../../blocks/store-map";
 import { fillCols, lastOdd, linkTarget } from "../shop/shared";
 import type { FooterLink } from "../shop/types";
 import type { ClassCard } from "../template/data";
-import { BlankRow, DayBoard, SessionGroups } from "./d-days";
+import { BlankRow, DayBoard, DayGroups } from "./d-days";
 import { ClassNavLinks } from "./nav";
 import { CLASS_SORTS, CLASS_TITLE, CLASSES_HREF, mapHref, SCHEDULE_HREF } from "./shared";
 import type { ClassFooterProps, ClassHeaderProps, ClassListProps } from "./types";
@@ -34,7 +34,7 @@ const CARD_SIZES = "(max-width: 1024px) 50vw, 440px";
 
 const wrap = "ez:mx-auto ez:w-full ez:max-w-wrap ez:box-border ez:px-page";
 
-const sectionTitle = "ez:m-0 ez:text-site-section ez:text-fg ez:lg:text-site-display-md";
+const sectionTitle = "ez:m-0 ez:text-site-page-sm ez:text-fg ez:lg:text-site-display-md";
 
 const headerButton = "ez:fx-press ez:min-h-11 ez:shrink-0 ez:px-5 ez:text-site-body ez:max-lg:hidden";
 
@@ -53,7 +53,7 @@ function Head({ title, aside }: { title: string; aside?: ReactNode }) {
 
 function More({ href, label }: { href: string; label: string }) {
   return (
-    <MoreLink href={href}>{label}</MoreLink>
+    <MoreLink head href={href}>{label}</MoreLink>
   );
 }
 
@@ -387,7 +387,7 @@ export function List({ view, title, count, tabs, sorts, classes, sessions, links
         ) : schedule ? (
           <div className={field}>
             <div className={glassBoard}>
-              <SessionGroups sessions={sessions} />
+              <DayGroups sessions={sessions} />
             </div>
           </div>
         ) : (

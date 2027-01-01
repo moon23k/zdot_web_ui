@@ -1,93 +1,14 @@
 "use client";
 
 import { useId } from "react";
-import { ButtonLink } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { IconButton } from "../../components/icon-button";
 import { cn } from "../../utils/cn";
 import type { Session } from "../template/data";
 import { useScheduleDays } from "./days";
-import { CLASS_TITLE, sessionView } from "./shared";
-import type { SessionView } from "./types";
-import { Won } from "../../components/price";
-import { scriptOf } from "../../utils/writing";
-
-const WEEK = "일월화수목금토";
+import { SessionGroups } from "./session-groups";
 
 const insetRing = "ez:outline-none ez:focus-visible:outline-2 ez:focus-visible:-outline-offset-2 ez:focus-visible:outline-primary";
-
-const price = "ez:text-site-figure ez:font-normal ez:text-fg";
-
-function dayText(s: Session): string {
-  if (!s.ymd) return s.day ?? s.date;
-  const [, m, d] = s.ymd.split("-");
-  return `${Number(m)}.${d} ${WEEK[new Date(`${s.ymd}T00:00:00Z`).getUTCDay()]}`;
-}
-
-function group(sessions: Session[]): { key: string; label: string; sessions: Session[] }[] {
-  const map = new Map<string, Session[]>();
-  for (const s of sessions) {
-    const key = s.ymd ?? s.date;
-    map.set(key, [...(map.get(key) ?? []), s]);
-  }
-  return [...map].map(([key, rows]) => ({ key, label: dayText(rows[0]), sessions: rows }));
-}
-
-function Seats({ v }: { v: SessionView }) {
-  if (!v.seats) return null;
-  return <span className="ez:text-site-note ez:whitespace-nowrap ez:text-muted">{v.seats}</span>;
-}
-
-function Row({ session }: { session: Session }) {
-  const v = sessionView(session);
-  const spec = [v.kind, v.length, v.count].filter(Boolean).join(" · ");
-  const dim = v.full && "ez:opacity-45";
-  return (
-    <li
-      data-slot="session-row"
-      data-full={v.full || undefined}
-      className="ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-x-4 ez:gap-y-2 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-4 ez:lg:grid-cols-[5.5rem_minmax(0,1fr)_8.75rem_7.5rem_7.5rem] ez:lg:gap-x-5"
-    >
-      <span className={cn("ez:col-span-2 ez:text-site-item ez:font-normal ez:text-fg ez:lg:col-span-1", dim)}>{v.time}</span>
-      <span className="ez:grid ez:min-w-0 ez:gap-site-text">
-        <span data-script={scriptOf(v.name)} className={cn("ez:truncate ez:text-site-item ez:text-fg", dim)}>{v.name}</span>
-        {spec && <span data-script={scriptOf(spec)} className={cn("ez:truncate ez:text-site-small ez:text-muted", dim)}>{spec}</span>}
-        <span className="ez:mt-1 ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-3 ez:lg:hidden">
-          <Seats v={v} />
-          {v.price && <span className={cn(price, dim)}><Won value={v.price} /></span>}
-        </span>
-      </span>
-      <span className="ez:max-lg:hidden">
-        <Seats v={v} />
-      </span>
-      <span className={cn(price, "ez:text-right ez:max-lg:hidden", dim)}><Won value={v.price} /></span>
-      {v.full ? (
-        <span aria-hidden="true" />
-      ) : (
-        <ButtonLink href={v.href} variant="outline" size="sm" aria-label={`${v.name} ${v.time} ${CLASS_TITLE.book}`} className="ez:lg:w-full">
-          {CLASS_TITLE.book}
-        </ButtonLink>
-      )}
-    </li>
-  );
-}
-
-export function SessionGroups({ sessions, id }: { sessions: Session[]; id?: string }) {
-  return (
-    <div id={id} className="ez:grid">
-      {group(sessions).map((g) => (
-        <div key={g.key} className="ez:grid">
-          <h3 className="ez:m-0 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:pt-5 ez:pb-2 ez:font-body ez:text-site-note ez:font-normal ez:text-muted">{g.label}</h3>
-          <ul className="ez:m-0 ez:list-none ez:p-0">
-            {g.sessions.map((s) => (
-              <Row key={s.id} session={s} />
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export function DayStrip({ sessions }: { sessions: Session[] }) {
   const { days, selected, groups, select, canPrev, canNext, prev, next } = useScheduleDays(sessions, { span: 7, follow: 2 });

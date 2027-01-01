@@ -10,6 +10,7 @@ import { Icon } from "../../components/icon";
 import { IconButtonLink } from "../../components/icon-button";
 import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
+import { SearchField } from "../../components/search-field";
 import { SectionTitle } from "../../components/section-title";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
@@ -21,7 +22,8 @@ import { StoreMap } from "../../blocks/store-map";
 import { fillCols, linkTarget } from "../shop/shared";
 import type { FooterLink } from "../shop/types";
 import type { ClassCard } from "../template/data";
-import { DayStrip, SessionGroups } from "./b-days";
+import { DayStrip } from "./b-days";
+import { BlankSessions, SessionGroups } from "./session-groups";
 import { ClassNavLinks } from "./nav";
 import { CLASS_TITLE, CLASSES_HREF, mapHref, SCHEDULE_HREF } from "./shared";
 import type { ClassFooterProps, ClassHeaderProps, ClassListProps } from "./types";
@@ -50,20 +52,7 @@ export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
         <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:text-site-heading ez:text-fg ez:no-underline", focusRing)}>
           <SiteLogo name={name} src={logoUrl} />
         </NextLink>
-        <form
-          role="search"
-          action={links.search}
-          className="ez:flex ez:h-11 ez:items-center ez:gap-x-2.5 ez:rounded-md ez:border ez:border-solid ez:border-site-field ez:bg-surface ez:px-4 ez:text-muted ez:focus-within:outline-2 ez:focus-within:outline-offset-2 ez:focus-within:outline-primary ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:col-span-full"
-        >
-          <Icon name="search" />
-          <input
-            type="search"
-            name="q"
-            aria-label={CLASS_TITLE.search}
-            placeholder={CLASS_TITLE.search}
-            className="ez:h-full ez:min-w-0 ez:flex-1 ez:border-0 ez:bg-transparent ez:p-0 ez:font-body ez:text-site-body ez:text-fg ez:outline-none ez:placeholder:text-muted"
-          />
-        </form>
+        <SearchField action={links.search} label={CLASS_TITLE.search} className="ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:col-span-full" />
         <div className="ez:flex ez:items-center ez:justify-end ez:gap-1">
           <IconButtonLink href={links.search} aria-label={CLASS_TITLE.search} className="ez:lg:hidden">
             <Icon name="search" size="lg" />
@@ -149,7 +138,7 @@ function Head({ title, href, label, more }: { title: string; href?: string; labe
     <div className="ez:mb-6 ez:flex ez:items-end ez:justify-between ez:gap-3">
       <SectionTitle size="heading" className="ez:font-body ez:text-fg">{title}</SectionTitle>
       {href && (
-        <MoreLink href={href} className="ez:-my-2 ez:self-center">
+        <MoreLink head={label === CLASS_TITLE.scheduleAll} href={href} className="ez:-my-2 ez:self-center">
           {label}
         </MoreLink>
       )}
@@ -202,38 +191,13 @@ export function Hero({ data }: SectionProps<"hero">) {
   );
 }
 
-function BlankRow() {
-  return (
-    <div className={cn(line, "ez:grid ez:grid-cols-[minmax(0,1fr)] ez:items-center ez:gap-x-4 ez:border-b ez:py-4 ez:lg:grid-cols-[5.5rem_minmax(0,1fr)_7.5rem] ez:lg:gap-x-5")}>
-      <span className="ez:text-site-item ez:max-lg:hidden">
-        <Bar size="short" />
-      </span>
-      <span className="ez:grid ez:gap-site-text">
-        <span className="ez:text-site-body">
-          <Bar />
-        </span>
-        <span className="ez:text-site-small">
-          <Bar size="short" />
-        </span>
-      </span>
-      <span className="ez:text-right ez:max-lg:hidden">
-        <BlankPrice className="ez:text-site-figure" />
-      </span>
-    </div>
-  );
-}
-
 export function Schedule({ data }: SectionProps<"class_schedule">) {
   const sessions = data.sessions ?? [];
   if (!sessions.length) {
     return (
       <section data-slot="class-schedule" id="schedule" data-variant="catalog" data-blank="" className="ez:text-fg">
         <Head title={CLASS_TITLE.scheduleShort} />
-        <div className={cn(line, "ez:border-t")}>
-          {[0, 1, 2].map((i) => (
-            <BlankRow key={i} />
-          ))}
-        </div>
+        <BlankSessions />
       </section>
     );
   }
@@ -466,7 +430,7 @@ export function List({ view, title, count, tabs, sorts, classes, sessions, links
           </nav>
           {!schedule && sessions.length > 0 && (
             <div className="ez:pt-6 ez:max-lg:hidden">
-              <MoreLink href={links.schedule}>{CLASS_TITLE.scheduleAll}</MoreLink>
+              <MoreLink head href={links.schedule}>{CLASS_TITLE.scheduleAll}</MoreLink>
             </div>
           )}
         </div>
@@ -492,7 +456,7 @@ export function List({ view, title, count, tabs, sorts, classes, sessions, links
           {empty ? (
             <EmptyState title={schedule ? "예정된 일정 없음" : "클래스 없음"} action={emptyHref ? { label: CLASS_TITLE.all, href: emptyHref } : undefined} />
           ) : schedule ? (
-            <SessionGroups sessions={sessions} />
+            <SessionGroups as="h2" sessions={sessions} />
           ) : (
             <div className={cols3}>
               {classes.map((c, i) => (

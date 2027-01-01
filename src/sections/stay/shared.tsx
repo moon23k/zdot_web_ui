@@ -1,5 +1,8 @@
+import type { RateCard } from "../../blocks/rate-cards";
+import { Icon } from "../../components/icon";
 import type { Business } from "../../types";
 import { dayLabel, kstToday, won } from "../../utils/format";
+import { Bar } from "../kit";
 import { legalLine, termLinks } from "../shop/shared";
 import type { FooterLink } from "../shop/types";
 import type { AddOn, Room } from "../template/data";
@@ -189,12 +192,49 @@ export function sameExtra(rooms: Room[]): string | null {
   return views.length && views.every((v) => v === views[0]) ? views[0] : null;
 }
 
+export function rateCards(views: RoomView[], peak: boolean): RateCard[] {
+  return views.map((v) => ({
+    id: v.id,
+    name: v.name,
+    rates: [
+      { label: STAY_TITLE.weekday, value: v.rates?.weekday ?? "–" },
+      { label: STAY_TITLE.weekend, value: v.rates?.weekend ?? "–" },
+      ...(peak ? [{ label: STAY_TITLE.peak, value: v.rates?.peak ?? "–" }, { label: STAY_TITLE.peakWeekend, value: v.rates?.peakWeekend ?? "–" }] : []),
+    ],
+    note: v.extra && `${STAY_TITLE.extra} ${v.extra}`,
+  }));
+}
+
 export function peakOf(rooms: Room[]): boolean {
   return rooms.some((r) => r.rates?.peak != null);
+}
+
+export function closedNote(v: RoomView): string | null {
+  if (!v.quote) return v.today;
+  return v.quote.state === "full" ? v.quote.note : null;
+}
+
+export function openNotes(v: RoomView): string[] {
+  const closed = closedNote(v);
+  return roomNotes(v).filter((t) => t !== closed);
 }
 
 export function roomNotes(v: RoomView): string[] {
   const q = v.quote;
   const notes = q ? (q.state === "open" ? [q.left, v.minNights] : [q.note]) : [v.today, v.minNights];
   return [...new Set(notes.filter((t): t is string => Boolean(t)))];
+}
+
+export function AmenityPanel({ items, tone }: { items: { name: string }[]; tone: string }) {
+  const shown: (string | null)[] = items.length ? items.map((it) => it.name) : [null, null, null, null, null, null, null, null];
+  return (
+    <ul className="ez:m-0 ez:grid ez:list-none ez:grid-cols-2 ez:gap-x-4 ez:rounded-md ez:bg-surface-alt ez:px-5 ez:py-2 ez:md:grid-cols-3 ez:md:gap-x-6 ez:md:gap-y-5 ez:md:px-6 ez:md:py-6 ez:lg:grid-cols-4 ez:lg:px-8">
+      {shown.map((name, i) => (
+        <li key={`${name}-${i}`} className="ez:flex ez:min-w-0 ez:items-center ez:gap-3 ez:text-site-item ez:text-fg ez:max-md:min-h-11">
+          <Icon name="check" size="sm" className={tone} />
+          {name ? <span className="ez:min-w-0 ez:break-keep">{name}</span> : <Bar />}
+        </li>
+      ))}
+    </ul>
+  );
 }

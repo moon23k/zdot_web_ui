@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { DotLine } from "../../components/dot-line";
+import { Icon } from "../../components/icon";
 import type { Business } from "../../types";
+import { Bar } from "../kit";
 import { legalFacts, legalLine, termLinks } from "../shop/shared";
 import type { FooterLink } from "../shop/types";
 import type { Case, QuoteFigures } from "../template/data";
@@ -63,6 +65,29 @@ export function average(value: number): string {
 
 export function hasFigures(f: QuoteFigures | undefined): boolean {
   return Boolean(f && (f.cases > 0 || f.reviews > 0));
+}
+
+export function hasRating(f: QuoteFigures | undefined): f is QuoteFigures & { average: number } {
+  return Boolean(f && f.reviews > 0 && f.average != null);
+}
+
+export function TrustPanel({ lead, items, check }: { lead?: ReactNode; items?: string[]; check?: boolean }) {
+  const shown: (string | null)[] = items?.length ? items : [null, null, null];
+  return (
+    <div className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-10 ez:gap-y-4 ez:rounded-md ez:bg-surface-alt ez:px-5 ez:py-5 ez:text-fg ez:md:px-8 ez:md:py-6">
+      {lead && <p className="ez:m-0 ez:flex ez:items-baseline ez:gap-x-2.5">{lead}</p>}
+      {items && (
+        <ul data-slot="trust-line" data-blank={items.length ? undefined : ""} className="ez:m-0 ez:flex ez:min-w-0 ez:list-none ez:flex-wrap ez:gap-x-6 ez:gap-y-3 ez:p-0 ez:text-site-body">
+          {shown.map((t, i) => (
+            <li key={`${t}-${i}`} className="ez:flex ez:min-w-0 ez:items-center ez:gap-2">
+              {check && <Icon name="check" size="sm" className="ez:text-muted" />}
+              {t ? <span className="ez:min-w-0 ez:break-keep">{t}</span> : <Bar />}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
 }
 
 const ANCHORS: { kind: string; label: string; href: string }[] = [

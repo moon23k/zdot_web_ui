@@ -18,10 +18,11 @@ import { contactItems } from "../landing/shared";
 import { StoreMap } from "../../blocks/store-map";
 import { fillCols, lastOdd, linkTarget, ROW_ITEM } from "../shop/shared";
 import type { FooterLink } from "../shop/types";
-import type { ClassCard, Session } from "../template/data";
+import type { ClassCard } from "../template/data";
 import { ClassNavLinks } from "./nav";
-import { CLASS_TITLE, CLASSES_HREF, mapHref, SCHEDULE_HREF, sessionView } from "./shared";
-import type { ClassFooterProps, ClassHeaderProps, ClassListProps, SessionView } from "./types";
+import { BlankSessions, SessionGroups } from "./session-groups";
+import { CLASS_TITLE, CLASSES_HREF, mapHref, SCHEDULE_HREF } from "./shared";
+import type { ClassFooterProps, ClassHeaderProps, ClassListProps } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { ReviewMeta, ReviewPhotos } from "../../blocks/review-card";
@@ -39,10 +40,6 @@ function Head({ title, href }: { title: string; href?: string }) {
       )}
     </div>
   );
-}
-
-function when(v: SessionView): string {
-  return v.day && !v.date.includes(v.day) ? `${v.date} ${v.day}` : v.date;
 }
 
 export function Header({ name, logoUrl, nav, links }: ClassHeaderProps) {
@@ -95,11 +92,11 @@ export function Footer({ phone, hours, legal, classes, guide, account, terms }: 
               <span className="ez:sr-only">{CLASS_TITLE.center}</span>
               <div className="ez:grid ez:gap-site-text">
                 {phone ? (
-                  <a href={`tel:${phone}`} className={cn("ez:justify-self-start ez:text-site-section ez:text-fg ez:no-underline", focusRing)}>
+                  <a href={`tel:${phone}`} className={cn("ez:justify-self-start ez:text-site-heading ez:text-fg ez:no-underline ez:lg:text-site-section", focusRing)}>
                     {phone}
                   </a>
                 ) : (
-                  <span className="ez:text-site-section">
+                  <span className="ez:text-site-heading ez:lg:text-site-section">
                     <Bar size="long" />
                   </span>
                 )}
@@ -190,64 +187,6 @@ export function Classes({ data }: SectionProps<"class_list">) {
   );
 }
 
-const rowBase =
-  "ez:grid ez:min-h-19 ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-x-4 ez:gap-y-1 ez:py-3 ez:lg:grid-cols-[minmax(0,5fr)_minmax(0,9fr)_minmax(0,4fr)_minmax(0,4fr)_minmax(0,4fr)] ez:lg:gap-4";
-
-const rowLine = "ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:last:border-b-0";
-
-const colLeft = "ez:col-start-1 ez:lg:col-start-auto";
-
-const colRight = "ez:col-start-2 ez:justify-self-end ez:lg:col-start-auto";
-
-function SessionRow({ session, card }: { session: Session; card?: boolean }) {
-  const v = sessionView(session);
-  const tone = v.full ? "ez:text-muted" : "ez:text-fg";
-  return (
-    <li data-slot="session-row" data-full={v.full ? "" : undefined} className={cn(rowBase, card ? cn("ez:rounded-md ez:px-5", v.full ? "ez:border ez:border-solid ez:border-site-line ez:bg-transparent" : "ez:bg-surface") : rowLine)}>
-      <span className={cn(colLeft, "ez:grid ez:gap-site-text")}>
-        <span data-script={scriptOf(when(v))} className={cn("ez:text-site-lead ez:font-normal", tone)}>{when(v)}</span>
-        <span className="ez:text-site-small ez:text-muted">{v.time}</span>
-      </span>
-      <span className={cn(colLeft, "ez:grid ez:min-w-0 ez:gap-site-text")}>
-        <span data-script={scriptOf(v.name)} className={cn("ez:truncate ez:text-site-lead ez:font-normal", tone)}>{v.name}</span>
-        {(v.kind || v.length || v.count) && <span className="ez:truncate ez:text-site-small ez:text-muted">{[v.kind, v.length, v.count].filter(Boolean).join(" · ")}</span>}
-      </span>
-      <span className={cn(colLeft, "ez:text-site-lead ez:text-muted")}>{v.seats}</span>
-      <span className={cn(colRight, "ez:row-start-1 ez:text-site-lead ez:lg:row-start-auto", tone)}><Won value={v.price} /></span>
-      {v.full ? (
-        <span className={cn(colRight, "ez:row-start-3 ez:lg:row-start-auto")} />
-      ) : (
-        <NextLink
-          href={v.href}
-          aria-label={`${v.name} ${when(v)} ${v.time} ${CLASS_TITLE.book}`}
-          className={cn(colRight, "ez:row-start-3 ez:inline-flex ez:items-center ez:gap-1 ez:text-site-lead ez:font-normal ez:whitespace-nowrap ez:text-fg ez:no-underline ez:hover:underline ez:underline-offset-4 ez:lg:row-start-auto", focusRing)}
-        >
-          {CLASS_TITLE.book}
-          <Icon name="next" size="sm" />
-        </NextLink>
-      )}
-    </li>
-  );
-}
-
-function BlankSessionRow() {
-  return (
-    <li className={cn(rowBase, rowLine)}>
-      <span className={cn(colLeft, "ez:text-site-lead")}>
-        <Bar size="short" />
-      </span>
-      <span className={cn(colLeft, "ez:text-site-lead")}>
-        <Bar />
-      </span>
-      <span className={cn(colLeft, "ez:text-site-lead")}>
-        <Bar size="short" />
-      </span>
-      <BlankPrice className={cn(colRight, "ez:row-start-1 ez:text-site-lead ez:font-normal ez:text-muted ez:lg:row-start-auto")} />
-      <span className={cn(colRight, "ez:row-start-3 ez:lg:row-start-auto")} />
-    </li>
-  );
-}
-
 export function Schedule({ data }: SectionProps<"class_schedule">) {
   const all = data.sessions ?? [];
   const sessions = all.slice(0, 5);
@@ -265,16 +204,14 @@ export function Schedule({ data }: SectionProps<"class_schedule">) {
       {photo && <Photo src={image} alt="" sizes="(max-width: 1024px) 100vw, 540px" tone={1} className="ez:aspect-[4/3] ez:h-full ez:rounded-lg ez:max-lg:hidden ez:lg:aspect-auto ez:lg:min-h-150" />}
       <div data-el="box" className="ez:flex ez:min-w-0 ez:flex-col ez:rounded-lg ez:bg-surface-alt ez:p-5 ez:md:p-9">
         <SectionTitle className="ez:text-fg">{CLASS_TITLE.open}</SectionTitle>
-        <ul className="ez:m-0 ez:mt-4 ez:grid ez:list-none ez:p-0">
-          {empty ? [0, 1, 2, 3, 4].map((i) => <BlankSessionRow key={i} />) : sessions.map((s) => <SessionRow key={s.id} session={s} />)}
-        </ul>
+        <div className="ez:mt-4">{empty ? <BlankSessions count={5} /> : <SessionGroups sessions={sessions} />}</div>
         <div className="ez:mt-auto ez:pt-6 ez:md:pt-8">
           {empty ? (
             <span className="ez:text-site-lead">
               <Bar size="short" />
             </span>
           ) : (
-            <MoreLink href={SCHEDULE_HREF}>{CLASS_TITLE.scheduleAll}</MoreLink>
+            <MoreLink head href={SCHEDULE_HREF} className="ez:justify-start">{CLASS_TITLE.scheduleAll}</MoreLink>
           )}
         </div>
       </div>
@@ -462,11 +399,7 @@ export function List({ view, title, count, tabs, sorts, classes, sessions, links
             )}
           </EmptyState>
         ) : schedule ? (
-          <ul className="ez:m-0 ez:grid ez:list-none ez:gap-2 ez:p-0">
-            {sessions.map((s) => (
-              <SessionRow card key={s.id} session={s} />
-            ))}
-          </ul>
+          <SessionGroups as="h2" sessions={sessions} />
         ) : (
           <div className={gridThree}>
             {classes.map((c, i) => (

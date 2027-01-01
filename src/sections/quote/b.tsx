@@ -1,9 +1,11 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { Button, ButtonLink } from "../../components/button";
+import { EmptyState } from "../../components/empty-state";
 import { Icon } from "../../components/icon";
 import { Link } from "../../components/link";
 import { MoreLink } from "../../components/more-link";
+import { OPTION_GRID, OptionCell } from "../../components/option-cell";
 import { SectionTitle } from "../../components/section-title";
 import { StarRow } from "../../components/star-row";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
@@ -13,10 +15,10 @@ import type { SectionProps } from "../../renderer/registry";
 import { cn } from "../../utils/cn";
 import { focusRing, swipe } from "../../utils/styles";
 import { Bar, BlankButton, BlankPrice, BlankStars, Lines, Pic } from "../kit";
-import type { Case, QuoteFigures, QuoteStarter } from "../template/data";
+import type { Case, QuoteStarter } from "../template/data";
 import { QuoteNavLinks } from "./nav";
-import { average, CASES_HREF, caseView, includesOf, leadCase, QUOTE_HREF, QUOTE_TITLE, reviewCount } from "./shared";
-import { OPTION_GRID, OptionCell, StarterForm, starterState, WideStarter } from "./starter";
+import { average, CASES_HREF, caseView, hasRating, includesOf, leadCase, QUOTE_HREF, QUOTE_TITLE, reviewCount, TrustPanel } from "./shared";
+import { StarterForm, starterState, WideStarter } from "./starter";
 import { WideFrame } from "../kit/wide";
 import type { QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types";
 import { Won } from "../../components/price";
@@ -151,56 +153,23 @@ export function Hero({ data, variant }: SectionProps<"hero">) {
   );
 }
 
-function figureCells(f: QuoteFigures | undefined): { value: string; label: string }[] {
-  const cells: { value: string; label: string }[] = [];
-  if (f && f.reviews > 0 && f.average != null) cells.push({ value: average(f.average), label: reviewCount(f.reviews) });
-  return cells;
-}
-
 export function Trust({ data }: SectionProps<"trust_line">) {
   const items = data.items ?? [];
-  const figures = figureCells(data.figures);
-  const blank = !items.length && !figures.length;
-  const cols = Math.min(figures.length + (items.length || 3), 6);
-  const cell = (i: number) => cn(ruled(i, cols), "ez:flex ez:flex-col ez:py-6 ez:pr-4");
-  const mark = "ez:flex ez:h-16 ez:items-end";
+  const rated = hasRating(data.figures) ? data.figures : null;
   return (
-    <section
-      data-slot="trust-line"
-      data-blank={blank ? "" : undefined}
-      className={cn(edge, "ez:grid ez:grid-cols-2 ez:border-t ez:border-b ez:border-b-site-line ez:text-fg", MD_COLS[cols])}
-    >
-      {figures.map((f, i) => (
-        <div key={f.label} className={cell(i)}>
-          <span className={cn(mark, "ez:text-site-display-md")}><Won value={f.value} /></span>
-          <span className="ez:mt-site-text ez:text-site-body ez:text-muted">{f.label}</span>
-        </div>
-      ))}
-      {items.length ? (
-        <ul className="ez:contents">
-          {items.map((t, i) => (
-            <li key={`${t}-${i}`} className={cell(figures.length + i)}>
-              <span className={cn(mark, "ez:pb-2")}>
-                <Icon name="check" size="sm" className="ez:text-muted" />
-              </span>
-              <span className="ez:mt-site-text ez:text-site-body ez:text-fg">{t}</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div data-slot="trust-line" data-blank="" className="ez:contents">
-          {[0, 1, 2].map((n) => (
-            <div key={n} className={cell(figures.length + n)}>
-              <span className={cn(mark, "ez:pb-2")}>
-                <Bar size="short" />
-              </span>
-              <span className="ez:mt-site-text">
-                <Bar />
-              </span>
-            </div>
-          ))}
-        </div>
-      )}
+    <section data-slot="trust-line" data-blank={items.length || rated ? undefined : ""} className="ez:text-fg">
+      <TrustPanel
+        check
+        lead={
+          rated && (
+            <>
+              <span className="ez:text-site-title ez:lg:text-site-display-md"><Won value={average(rated.average)} /></span>
+              <span className="ez:text-site-body ez:text-muted">{reviewCount(rated.reviews)}</span>
+            </>
+          )
+        }
+        items={items}
+      />
     </section>
   );
 }
@@ -347,7 +316,7 @@ export function Cases({ data }: SectionProps<"case_grid">) {
       </table>
       {all.length > 0 && (
         <div className="ez:mt-8 ez:flex ez:justify-end ez:max-md:hidden">
-          <MoreLink round href={CASES_HREF}>{QUOTE_TITLE.more}</MoreLink>
+          <MoreLink round head href={CASES_HREF}>{QUOTE_TITLE.more}</MoreLink>
         </div>
       )}
     </Doc>
@@ -363,7 +332,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
       <div className={cn(edge, "ez:flex ez:flex-wrap ez:items-end ez:gap-x-6 ez:gap-y-3 ez:border-b ez:pb-8")}>
         {items.length && data.average != null ? (
           <>
-            <span className="ez:text-site-display-md ez:text-fg">{average(data.average)}</span>
+            <span className="ez:text-site-title ez:text-fg ez:lg:text-site-display-md">{average(data.average)}</span>
             <StarRow rating={data.average} className="ez:pb-2 ez:text-muted" />
             <span className="ez:pb-1 ez:text-site-body ez:text-muted">{count}</span>
           </>
@@ -638,7 +607,7 @@ export function List({ title, count, tabs, cases, request }: QuoteListProps) {
   return (
     <div data-slot="quote-cases" className="ez:pt-12 ez:text-fg ez:lg:pt-16">
       <div className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-4">
-        <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-page ez:text-fg">{title}</h1>
+        <h1 data-el="title" data-script={scriptOf(title)} className="ez:m-0 ez:font-display ez:text-site-page-sm ez:text-fg ez:lg:text-site-page">{title}</h1>
         {tabs.length > 1 ? null : <span className="ez:text-site-heading ez:text-muted">{count}</span>}
       </div>
       {tabs.length > 1 && (
@@ -660,29 +629,33 @@ export function List({ title, count, tabs, cases, request }: QuoteListProps) {
           ))}
         </nav>
       )}
-      <table className="ez:w-full ez:border-collapse ez:max-md:block">
-        <thead className="ez:max-md:hidden">
-          <tr className={cn(edge, "ez:border-b")}>
-            <th scope="col" className={cn(headCell, "ez:pt-5")}>
-              {QUOTE_TITLE.case}
-            </th>
-            <th scope="col" className={cn(headCell, "ez:pt-5")}>
-              {QUOTE_TITLE.category}
-            </th>
-            <th scope="col" className={cn(headCell, "ez:pt-5")}>
-              {QUOTE_TITLE.area}
-            </th>
-            <th scope="col" className={cn(headCell, "ez:pt-5")}>
-              {QUOTE_TITLE.scope}
-            </th>
-          </tr>
-        </thead>
-        <tbody className="ez:max-md:block">
-          {cases.map((c, i) => (
-            <ListRow key={c.id} c={c} tone={i} />
-          ))}
-        </tbody>
-      </table>
+      {cases.length ? (
+        <table className="ez:w-full ez:border-collapse ez:max-md:block">
+          <thead className="ez:max-md:hidden">
+            <tr className={cn(edge, "ez:border-b")}>
+              <th scope="col" className={cn(headCell, "ez:pt-5")}>
+                {QUOTE_TITLE.case}
+              </th>
+              <th scope="col" className={cn(headCell, "ez:pt-5")}>
+                {QUOTE_TITLE.category}
+              </th>
+              <th scope="col" className={cn(headCell, "ez:pt-5")}>
+                {QUOTE_TITLE.area}
+              </th>
+              <th scope="col" className={cn(headCell, "ez:pt-5")}>
+                {QUOTE_TITLE.scope}
+              </th>
+            </tr>
+          </thead>
+          <tbody className="ez:max-md:block">
+            {cases.map((c, i) => (
+              <ListRow key={c.id} c={c} tone={i} />
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <EmptyState title="포트폴리오 없음" />
+      )}
       <ListRequest data={request} />
     </div>
   );

@@ -22,7 +22,7 @@ import { fillCols, linkTarget } from "../shop/shared";
 import type { FooterLink } from "../shop/types";
 import { StoreMap } from "../../blocks/store-map";
 import type { ClassCard } from "../template/data";
-import { DayStrip, SessionGroups } from "./e-days";
+import { DayStrip, DayGroups } from "./e-days";
 import { ClassNavLinks } from "./nav";
 import { CLASS_SORTS, CLASS_TITLE, CLASSES_HREF, mapHref, SCHEDULE_HREF } from "./shared";
 import type { ClassFooterProps, ClassHeaderProps, ClassListProps } from "./types";
@@ -36,7 +36,6 @@ const frame = "ez:overflow-hidden ez:rounded-lg ez:border ez:border-solid";
 
 const panel = "ez:fx-round-md ez:overflow-hidden ez:border ez:border-solid";
 
-const more = cn("ez:inline-flex ez:shrink-0 ez:items-center ez:gap-x-1.5 ez:text-site-small ez:text-site-off ez:no-underline ez:hover:text-fg", focusRing);
 
 const topLink = "ez:relative ez:text-site-body";
 
@@ -53,10 +52,9 @@ function Head({ text, aside }: { text: string; aside?: ReactNode }) {
 
 function More({ href, label }: { href: string; label: string }) {
   return (
-    <NextLink href={href} className={more}>
+    <MoreLink head href={href}>
       {label}
-      <Icon name="right" size="sm" />
-    </NextLink>
+    </MoreLink>
   );
 }
 
@@ -365,7 +363,7 @@ export function List({ view, title: heading, count, tabs, sorts, classes, sessio
   return (
     <div data-slot="class-catalog" data-variant="night" className="ez:grid ez:grid-cols-1 ez:text-fg">
       <div className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-3 ez:gap-y-1">
-        <h1 data-el="title" data-script={scriptOf(heading)} className="ez:m-0 ez:text-site-section ez:text-fg ez:md:text-site-page">{heading}</h1>
+        <h1 data-el="title" data-script={scriptOf(heading)} className="ez:m-0 ez:text-site-page-sm ez:text-fg ez:md:text-site-page">{heading}</h1>
         {schedule && count != null && <span className="ez:text-site-body ez:text-site-off">{count}</span>}
       </div>
       {search && <div className="ez:mt-6">{search}</div>}
@@ -399,7 +397,7 @@ export function List({ view, title: heading, count, tabs, sorts, classes, sessio
         {empty ? (
           <EmptyState title={schedule ? "예정된 일정 없음" : "클래스 없음"} action={emptyHref ? { label: CLASS_TITLE.all, href: emptyHref } : undefined} />
         ) : schedule ? (
-          <SessionGroups sessions={sessions} />
+          <DayGroups sessions={sessions} />
         ) : (
           <div className={cn(classGrid, "ez:lg:grid-cols-3")}>
             {classes.map((c, i) => (

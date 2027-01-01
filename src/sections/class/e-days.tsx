@@ -7,12 +7,11 @@ import { IconButton } from "../../components/icon-button";
 import { cn } from "../../utils/cn";
 import type { Session } from "../template/data";
 import { useScheduleDays } from "./days";
+import { SessionGroups } from "./session-groups";
 import { CLASS_TITLE, sessionView } from "./shared";
 import type { SessionView } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
-
-const WEEK = "일월화수목금토";
 
 const insetRing = "ez:outline-none ez:focus-visible:outline-2 ez:focus-visible:-outline-offset-2 ez:focus-visible:outline-primary";
 
@@ -24,21 +23,6 @@ const STATE = { ok: "ez:text-muted", err: "ez:text-site-off" } as const;
 
 function tone(v: SessionView): string {
   return v.full ? STATE.err : STATE.ok;
-}
-
-function dayText(s: Session): string {
-  if (!s.ymd) return s.day ?? s.date;
-  const [, m, d] = s.ymd.split("-");
-  return `${Number(m)}.${d} ${WEEK[new Date(`${s.ymd}T00:00:00Z`).getUTCDay()]}`;
-}
-
-function group(sessions: Session[]): { key: string; label: string; sessions: Session[] }[] {
-  const map = new Map<string, Session[]>();
-  for (const s of sessions) {
-    const key = s.ymd ?? s.date;
-    map.set(key, [...(map.get(key) ?? []), s]);
-  }
-  return [...map].map(([key, rows]) => ({ key, label: dayText(rows[0]), sessions: rows }));
 }
 
 export function Seats({ v }: { v: SessionView }) {
@@ -83,21 +67,8 @@ function Row({ session }: { session: Session }) {
   );
 }
 
-export function SessionGroups({ sessions, id, labels = true }: { sessions: Session[]; id?: string; labels?: boolean }) {
-  return (
-    <div id={id} className="ez:grid">
-      {group(sessions).map((g) => (
-        <div key={g.key} className="ez:grid">
-          {labels && <h3 className="ez:m-0 ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:pt-6 ez:pb-3 ez:font-body ez:text-site-small ez:font-normal ez:text-site-off">{g.label}</h3>}
-          <ul className="ez:m-0 ez:list-none ez:p-0">
-            {g.sessions.map((s) => (
-              <Row key={s.id} session={s} />
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
+export function DayGroups(props: { sessions: Session[]; labels?: boolean; id?: string }) {
+  return <SessionGroups {...props} labelClassName="ez:border-b ez:pt-6 ez:pb-3 ez:text-site-small ez:text-site-off" row={(s) => <Row key={s.id} session={s} />} />;
 }
 
 export function DayStrip({ sessions, heading, more }: { sessions: Session[]; heading: ReactNode; more: ReactNode }) {
@@ -149,7 +120,7 @@ export function DayStrip({ sessions, heading, more }: { sessions: Session[]; hea
           );
         })}
       </div>
-      <SessionGroups sessions={shown} id={id} labels={!groups.some((g) => g.ymd === selected)} />
+      <DayGroups sessions={shown} id={id} labels={!groups.some((g) => g.ymd === selected)} />
     </>
   );
 }

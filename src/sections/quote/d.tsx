@@ -4,8 +4,10 @@ import { FoldRow } from "../../blocks/site-header/fold-row";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Button, ButtonLink } from "../../components/button";
+import { EmptyState } from "../../components/empty-state";
 import { Icon } from "../../components/icon";
 import { MoreLink } from "../../components/more-link";
+import { OPTION_GRID, OptionCell } from "../../components/option-cell";
 import { Photo } from "../../components/photo";
 import type { SectionProps } from "../../renderer/registry";
 import { WideFrame } from "../kit/wide";
@@ -17,7 +19,7 @@ import type { FooterLink } from "../shop/types";
 import type { Case, QuoteStarter, Review } from "../template/data";
 import { QuoteNavLinks } from "./nav";
 import { average, CASES_HREF, caseView, includesOf, leadCase, QUOTE_HREF, QUOTE_TITLE, restCases } from "./shared";
-import { OPTION_GRID, OptionCell, StarterForm, starterState, WideStarter } from "./starter";
+import { StarterForm, starterState, WideStarter } from "./starter";
 import type { QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types";
 import { Won } from "../../components/price";
 import { SectionTitle } from "../../components/section-title";
@@ -102,7 +104,7 @@ function CaseTile({ c, tone, stack }: { c: Case; tone: number; stack?: boolean }
       <Photo src={view.image} alt="" tone={tone} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 432px" className="ez:aspect-square ez:rounded-none" />
       <span className={cn("ez:fx-glass ez:absolute ez:right-3 ez:bottom-3 ez:left-3 ez:flex ez:min-h-14 ez:items-center ez:gap-3 ez:rounded-lg ez:px-5 ez:py-2", stack && "ez:max-md:flex-col ez:max-md:items-start ez:max-md:gap-0 ez:max-md:*:ml-0 ez:max-md:*:max-w-full")}>
         <span data-script={scriptOf(view.title)} className="ez:min-w-0 ez:truncate ez:text-site-body ez:text-fg ez:underline-offset-4 ez:group-hover:underline">{view.title}</span>
-        {view.line && <span data-script={scriptOf(view.line)} className="ez:ml-auto ez:shrink-0 ez:truncate ez:text-site-small ez:text-muted">{view.line}</span>}
+        {view.line && <span data-script={scriptOf(view.line)} className="ez:ml-auto ez:min-w-0 ez:truncate ez:text-site-small ez:text-muted">{view.line}</span>}
       </span>
     </NextLink>
   );
@@ -173,7 +175,7 @@ function PlanCard({ p }: { p: PackageItem }) {
     <li className={planCard}>
       <span data-script={scriptOf(p.name)} className="ez:name-2 ez:text-site-item ez:font-normal ez:break-keep ez:text-fg">{p.name}</span>
       <span className="ez:mt-3 ez:flex ez:items-baseline ez:gap-1">
-        <span className="ez:text-site-section ez:break-all ez:text-fg ez:lg:text-site-page">{amount}</span>
+        <span className="ez:text-site-section ez:break-all ez:text-fg">{amount}</span>
         {unit && <span className="ez:text-site-body ez:text-muted">{unit}</span>}
       </span>
       {lines.length > 0 && (
@@ -206,7 +208,7 @@ function BlankPlan() {
       <span className="ez:text-site-item">
         <Bar />
       </span>
-      <BlankPrice className="ez:mt-3 ez:text-site-section ez:text-muted ez:lg:text-site-page" />
+      <BlankPrice className="ez:mt-3 ez:text-site-section ez:text-muted" />
       <span className="ez:mt-6 ez:grid ez:gap-3 ez:text-site-body">
         <Bar block />
         <Bar size="short" block />
@@ -478,10 +480,12 @@ function ListRequest({ data }: { data: QuoteStarter }) {
   );
 }
 
+const listGrid = "ez:grid ez:grid-cols-1 ez:gap-x-6 ez:gap-y-8 ez:sm:grid-cols-2 ez:lg:grid-cols-3";
+
 export function List({ title, count, tabs, cases, request }: QuoteListProps) {
   return (
     <div data-slot="quote-cases" data-variant="aurora" className="ez:grid ez:pt-8 ez:text-fg">
-      <h1 data-el="title" className="ez:m-0 ez:flex ez:items-baseline ez:gap-4 ez:text-site-section ez:text-fg ez:md:text-site-page">
+      <h1 data-el="title" className="ez:m-0 ez:flex ez:items-baseline ez:gap-4 ez:text-site-page-sm ez:text-fg ez:md:text-site-page">
         {title}
         {tabs.length > 1 ? null : <span className="ez:text-site-item ez:font-normal ez:text-muted">{count}</span>}
       </h1>
@@ -500,11 +504,15 @@ export function List({ title, count, tabs, cases, request }: QuoteListProps) {
           ))}
         </nav>
       )}
-      <div className={cn("ez:grid ez:grid-cols-1 ez:gap-x-6 ez:gap-y-8 ez:sm:grid-cols-2 ez:lg:grid-cols-3", tabs.length > 1 ? "ez:mt-10" : "ez:mt-8")}>
-        {cases.map((c, i) => (
-          <ListTile key={c.id} c={c} tone={i} />
-        ))}
-      </div>
+      {cases.length ? (
+        <div className={cn(listGrid, tabs.length > 1 ? "ez:mt-10" : "ez:mt-8")}>
+          {cases.map((c, i) => (
+            <ListTile key={c.id} c={c} tone={i} />
+          ))}
+        </div>
+      ) : (
+        <EmptyState title="포트폴리오 없음" />
+      )}
       <ListRequest data={request} />
     </div>
   );

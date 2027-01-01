@@ -7,7 +7,6 @@ import { ContactLinks } from "../../components/contact-links";
 import { EmptyState } from "../../components/empty-state";
 import { Icon } from "../../components/icon";
 import { IconButtonLink } from "../../components/icon-button";
-import { Link } from "../../components/link";
 import { MoreLink } from "../../components/more-link";
 import { Photo } from "../../components/photo";
 import { StarRow } from "../../components/star-row";
@@ -19,9 +18,10 @@ import { contactItems } from "../landing/shared";
 import { lastOdd, linkTarget, ROW_ITEM } from "../shop/shared";
 import { StoreMap } from "../../blocks/store-map";
 import type { FooterLink } from "../shop/types";
-import type { ClassCard, Session } from "../template/data";
+import type { ClassCard } from "../template/data";
 import { ClassNavLinks } from "./nav";
-import { CLASS_TITLE, CLASSES_HREF, SCHEDULE_HREF, sessionView } from "./shared";
+import { BlankSessions, SessionGroups } from "./session-groups";
+import { CLASS_TITLE, CLASSES_HREF, SCHEDULE_HREF } from "./shared";
 import type { ClassFooterProps, ClassHeaderProps, ClassListProps } from "./types";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
@@ -52,7 +52,7 @@ function Head({ title, href, align = "center" }: { title: string; href?: string;
 function Foot({ href }: { href: string }) {
   return (
     <div className="ez:mt-12 ez:flex ez:justify-center ez:max-md:hidden ez:lg:mt-16">
-      <MoreLink href={href}>{CLASS_TITLE.more}</MoreLink>
+      <MoreLink head href={href}>{CLASS_TITLE.more}</MoreLink>
     </div>
   );
 }
@@ -91,82 +91,6 @@ function BlankCard({ tone }: { tone: number }) {
         <BlankPrice className="ez:font-normal ez:text-site-body" />
       </span>
     </div>
-  );
-}
-
-function SessionRow({ s }: { s: Session }) {
-  const v = sessionView(s);
-  const meta = [v.kind, v.length, v.count].filter(Boolean).join(" · ");
-  const seats = (
-    <span className="ez:text-site-body ez:text-muted">{v.seats}</span>
-  );
-  return (
-    <li
-      data-slot="session-row"
-      data-full={v.full || undefined}
-      className={cn(
-        line,
-        "ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-x-4 ez:gap-y-site-text ez:border-b ez:px-2 ez:py-5 ez:text-site-body ez:lg:grid-cols-[15fr_11fr_56fr_15fr_14fr_11fr] ez:lg:gap-6 ez:lg:py-6",
-        v.full ? "ez:text-muted" : "ez:text-fg",
-      )}
-    >
-      <span className="ez:col-span-2 ez:flex ez:items-baseline ez:gap-x-2.5 ez:lg:col-span-1">
-        <span className="ez:text-site-item ez:font-normal ez:leading-none ez:lg:text-site-rank">{v.date}</span>
-        {v.day && <span className="ez:text-site-body ez:text-muted">{v.day}</span>}
-        <span className="ez:lg:hidden">{v.time}</span>
-      </span>
-      <span className="ez:max-lg:hidden">{v.time}</span>
-      <span className="ez:grid ez:min-w-0 ez:gap-site-text">
-        <span data-script={scriptOf(v.name)} className="ez:text-site-item ez:font-normal">{v.name}</span>
-        {meta && <span data-script={scriptOf(meta)} className="ez:text-site-note ez:text-muted">{meta}</span>}
-        {v.seats && <span className="ez:lg:hidden">{seats}</span>}
-      </span>
-      <span className="ez:max-lg:hidden">{seats}</span>
-      <span className="ez:flex ez:flex-col ez:items-end ez:gap-site-text ez:lg:contents">
-        <span className="ez:text-right"><Won value={v.price} /></span>
-        <span className="ez:text-right">
-          {!v.full && (
-            <Link variant="quiet" href={v.href} aria-label={`${v.name} ${v.date} ${v.time} ${CLASS_TITLE.book}`} className="ez:text-site-body ez:text-fg">
-              {CLASS_TITLE.book}
-            </Link>
-          )}
-        </span>
-      </span>
-    </li>
-  );
-}
-
-function BlankRow() {
-  return (
-    <li className={cn(line, "ez:grid ez:grid-cols-[minmax(0,1fr)_auto] ez:items-center ez:gap-x-4 ez:gap-y-site-text ez:border-b ez:px-2 ez:py-5 ez:lg:grid-cols-[15fr_11fr_56fr_15fr_14fr_11fr] ez:lg:gap-6 ez:lg:py-6")}>
-      <span className="ez:col-span-2 ez:text-site-rank ez:lg:col-span-1">
-        <Bar size="short" />
-      </span>
-      <span className="ez:max-lg:hidden">
-        <Bar size="short" />
-      </span>
-      <span className="ez:grid ez:gap-site-text ez:text-site-item">
-        <Bar />
-        <span className="ez:text-site-note">
-          <Bar size="short" />
-        </span>
-      </span>
-      <span className="ez:max-lg:hidden">
-        <Bar size="short" />
-      </span>
-      <span className="ez:text-right">
-        <BlankPrice className="ez:font-normal" />
-      </span>
-      <span className="ez:max-lg:hidden" />
-    </li>
-  );
-}
-
-function Rows({ sessions }: { sessions: Session[] }) {
-  return (
-    <ul className={cn(line, "ez:m-0 ez:list-none ez:border-t ez:p-0")}>
-      {sessions.length ? sessions.map((s) => <SessionRow key={s.id} s={s} />) : [0, 1, 2].map((i) => <BlankRow key={i} />)}
-    </ul>
   );
 }
 
@@ -289,13 +213,13 @@ export function Schedule({ data }: SectionProps<"class_schedule">) {
     <section data-slot="class-schedule" id="schedule" data-blank={sessions.length ? undefined : ""} className="ez:grid ez:text-fg">
       <Head title={CLASS_TITLE.schedule} />
       <div className={body}>
-        <Rows sessions={sessions} />
+        {sessions.length ? <SessionGroups sessions={sessions} /> : <BlankSessions />}
       </div>
       {sessions.length > 0 && (
         <div className="ez:mt-12 ez:flex ez:justify-center ez:lg:mt-16">
-          <Link variant="quiet" href={SCHEDULE_HREF} className="ez:text-site-body ez:text-fg">
+          <MoreLink head href={SCHEDULE_HREF}>
             {CLASS_TITLE.scheduleAll}
-          </Link>
+          </MoreLink>
         </div>
       )}
     </section>
@@ -493,7 +417,7 @@ export function List({ view, title, count, tabs, sorts, classes, sessions, links
         {empty ? (
           <EmptyState title={schedule ? "예정된 일정 없음" : "클래스 없음"} action={emptyHref ? { label: CLASS_TITLE.all, href: emptyHref } : undefined} />
         ) : schedule ? (
-          <Rows sessions={sessions} />
+          <SessionGroups as="h2" sessions={sessions} />
         ) : (
           <div className="ez:grid ez:grid-cols-2 ez:gap-x-gutter ez:gap-y-row ez:lg:grid-cols-3">
             {classes.map((c, i) => (
@@ -503,9 +427,9 @@ export function List({ view, title, count, tabs, sorts, classes, sessions, links
         )}
       </div>
       <div className="ez:mt-12 ez:flex ez:justify-center ez:lg:mt-16">
-        <Link variant="quiet" href={schedule ? links.classes : links.schedule} className="ez:text-site-body ez:text-fg">
+        <MoreLink head={!schedule} href={schedule ? links.classes : links.schedule}>
           {schedule ? CLASS_TITLE.all : CLASS_TITLE.scheduleAll}
-        </Link>
+        </MoreLink>
       </div>
     </div>
   );

@@ -5,8 +5,10 @@ import type { ReactNode } from "react";
 import { FootFold } from "../../blocks/site-footer/foot-fold";
 import { SiteLogo } from "../../blocks/site-header/site-logo";
 import { Button, ButtonLink } from "../../components/button";
+import { EmptyState } from "../../components/empty-state";
 import { Icon } from "../../components/icon";
 import { MoreLink } from "../../components/more-link";
+import { OPTION_GRID, OptionCell } from "../../components/option-cell";
 import { SectionTitle } from "../../components/section-title";
 import { StarRow } from "../../components/star-row";
 import type { SectionProps } from "../../renderer/registry";
@@ -14,10 +16,10 @@ import type { ProductSummary } from "../../types";
 import { cn } from "../../utils/cn";
 import { focusRing, swipe } from "../../utils/styles";
 import { Bar, BlankButton, BlankPrice, BlankStars, Lines, Pic } from "../kit";
-import type { Case, QuoteFigures, QuoteStarter, Review } from "../template/data";
+import type { Case, QuoteStarter, Review } from "../template/data";
 import { QuoteNavLinks } from "./nav";
-import { average, CASES_HREF, caseView, includesOf, leadCase, QUOTE_HREF, QUOTE_TITLE, restCases, reviewCount } from "./shared";
-import { OPTION_GRID, OptionCell, StarterForm, starterState, WideStarter } from "./starter";
+import { average, CASES_HREF, caseView, hasRating, includesOf, leadCase, QUOTE_HREF, QUOTE_TITLE, restCases, reviewCount, TrustPanel } from "./shared";
+import { StarterForm, starterState, WideStarter } from "./starter";
 import { WideFrame } from "../kit/wide";
 import type { QuoteFooterProps, QuoteHeaderProps, QuoteListProps } from "./types";
 import { Won } from "../../components/price";
@@ -58,7 +60,7 @@ function Head({ title, aside, more }: { title: string; aside?: ReactNode; more?:
   return (
     <div className="ez:flex ez:flex-wrap ez:items-center ez:justify-between ez:gap-4">
       <div className="ez:flex ez:flex-wrap ez:items-baseline ez:gap-x-5 ez:gap-y-2">
-        <SectionTitle size="display" className="ez:text-fg">{title}</SectionTitle>
+        <SectionTitle className="ez:text-fg">{title}</SectionTitle>
         {aside}
       </div>
       {more && (
@@ -167,52 +169,6 @@ function StarterBody({ data, contact }: { data: QuoteStarter; contact: boolean }
   );
 }
 
-function Fig({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="ez:flex ez:min-h-19 ez:flex-col ez:justify-center ez:py-3 ez:pr-4.5 ez:md:w-38 ez:md:shrink-0">
-      <span className="ez:text-site-rank ez:font-normal ez:text-fg">{value}</span>
-      <span className="ez:text-site-note ez:text-muted">{label}</span>
-    </div>
-  );
-}
-
-function hasRating(figures?: QuoteFigures): boolean {
-  return Boolean(figures && figures.reviews > 0 && figures.average != null);
-}
-
-function Cells({ figures, trust }: { figures?: QuoteFigures; trust?: { items?: string[] } }) {
-  const lead = figures && figures.reviews > 0 && figures.average != null ? <Fig value={average(figures.average)} label={reviewCount(figures.reviews)} /> : null;
-  if (!lead && !trust) return null;
-  const items = trust?.items ?? [];
-  const shown: (string | null)[] = items.length ? items : [null, null, null];
-  return (
-    <div className={cn(rule, "ez:grid ez:border-y ez:md:flex")}>
-      {lead}
-      {trust && (
-        <ul
-          data-slot="trust-line"
-          data-blank={items.length ? undefined : ""}
-          className={cn(rule, "ez:m-0 ez:grid ez:list-none ez:grid-cols-2 ez:p-0 ez:md:min-w-0 ez:md:flex-1", mdCols(shown.length), lead && "ez:max-md:border-t")}
-        >
-          {shown.map((t, i) => (
-            <li
-              key={t ?? i}
-              className={cn(
-                rule,
-                "ez:flex ez:min-h-19 ez:items-center ez:border-l ez:px-4.5 ez:py-3 ez:text-site-body ez:font-normal ez:text-fg",
-                "ez:max-md:odd:border-l-0 ez:max-md:odd:pl-0 ez:max-md:nth-[n+3]:border-t",
-                !lead && "ez:md:first:border-l-0 ez:md:first:pl-0",
-              )}
-            >
-              {t ?? <Bar />}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
-
 export function Header({ name, logoUrl, phone, nav, links }: QuoteHeaderProps) {
   return (
     <header data-slot="site-header" className={cn(rule, "ez:border-b ez:bg-surface")}>
@@ -258,7 +214,7 @@ export function Hero({ data, variant }: SectionProps<"hero">) {
         rated || blank || data.trust_line ? (
           <div className="ez:grid ez:gap-6">
             {rated && figures?.average != null ? <Rating value={figures.average} count={reviewCount(figures.reviews)} /> : blank ? <BlankRating /> : null}
-            <Cells trust={data.trust_line} />
+            {data.trust_line && <TrustPanel items={data.trust_line.items ?? []} />}
           </div>
         ) : null
       }
@@ -269,10 +225,21 @@ export function Hero({ data, variant }: SectionProps<"hero">) {
 }
 
 export function Trust({ data }: SectionProps<"trust_line">) {
-  const empty = !(data.items ?? []).length && !hasRating(data.figures);
+  const items = data.items ?? [];
+  const rated = hasRating(data.figures) ? data.figures : null;
   return (
-    <section data-slot="trust-line" data-blank={empty ? "" : undefined} className="ez:text-fg">
-      <Cells figures={data.figures} trust={data} />
+    <section data-slot="trust-line" data-blank={items.length || rated ? undefined : ""} className="ez:text-fg">
+      <TrustPanel
+        lead={
+          rated && (
+            <>
+              <span className="ez:text-site-rank">{average(rated.average)}</span>
+              <span className="ez:text-site-note ez:text-muted">{reviewCount(rated.reviews)}</span>
+            </>
+          )
+        }
+        items={items}
+      />
     </section>
   );
 }
@@ -477,14 +444,14 @@ export function Packages({ data }: SectionProps<"package_cards">) {
             key={p?.name ?? i}
             className={cn(
               rule,
-              "ez:flex ez:flex-col ez:items-start ez:max-md:py-4 ez:md:px-7 ez:md:py-6",
+              "ez:flex ez:flex-col ez:items-start ez:max-md:py-4 ez:md:px-5 ez:md:py-6 ez:lg:px-7",
               !items.length && i > 0 && "ez:max-md:border-t",
               i >= cols && "ez:md:border-t",
               i % cols !== 0 && "ez:md:border-l",
             )}
           >
             <span data-script={scriptOf(p ? p.name : null)} className="ez:name-2 ez:text-site-item ez:font-normal ez:text-fg">{p ? p.name : <Bar />}</span>
-            <span className="ez:mt-site-text ez:text-site-section ez:text-fg">{p ? <Won value={p.price} /> : <BlankPrice className="ez:font-normal" />}</span>
+            <span className="ez:mt-site-text ez:text-site-section ez:md:text-site-heading ez:lg:text-site-section ez:text-fg">{p ? <Won value={p.price} /> : <BlankPrice className="ez:font-normal" />}</span>
             <Includes lines={includesOf(p)} />
             {p && (
               <MoreLink soft href={QUOTE_HREF} className="ez:mt-auto ez:pt-5 ez:max-md:hidden">
@@ -672,13 +639,15 @@ function ListItem({ c }: { c: Case }) {
   );
 }
 
+const listGrid = "ez:grid ez:grid-cols-2 ez:gap-x-4 ez:gap-y-10 ez:md:grid-cols-3 ez:md:gap-x-8 ez:md:gap-y-12";
+
 export function List({ title, count, tabs, cases, request }: QuoteListProps) {
   const gap = 3 - (cases.length % 3);
   const span = gap === 3 ? 1 : gap;
   const blank = starterState(request) === "blank";
   return (
     <div data-slot="quote-cases" className="ez:grid ez:pt-8 ez:text-fg">
-      <h1 data-el="title" className="ez:m-0 ez:flex ez:items-baseline ez:gap-5 ez:text-site-section ez:text-fg ez:md:text-site-page">
+      <h1 data-el="title" className="ez:m-0 ez:flex ez:items-baseline ez:gap-5 ez:text-site-page-sm ez:text-fg ez:md:text-site-page">
         {title}
         {tabs.length > 1 ? null : <span className="ez:text-site-counter ez:font-normal ez:text-muted">{count}</span>}
       </h1>
@@ -697,10 +666,12 @@ export function List({ title, count, tabs, cases, request }: QuoteListProps) {
           ))}
         </nav>
       ) : null}
-      <div className={cn("ez:grid ez:grid-cols-2 ez:gap-x-4 ez:gap-y-10 ez:md:grid-cols-3 ez:md:gap-x-8 ez:md:gap-y-12", tabs.length > 1 ? "ez:mt-10" : "ez:mt-8")}>
-        {cases.map((c) => (
-          <ListItem key={c.id} c={c} />
-        ))}
+      <div className={cn(listGrid, tabs.length > 1 ? "ez:mt-10" : "ez:mt-8")}>
+        {cases.length ? (
+          cases.map((c) => <ListItem key={c.id} c={c} />)
+        ) : (
+          <EmptyState title="포트폴리오 없음" className="ez:col-span-full" />
+        )}
         <section
           aria-label={QUOTE_TITLE.request}
           data-blank={blank ? "" : undefined}

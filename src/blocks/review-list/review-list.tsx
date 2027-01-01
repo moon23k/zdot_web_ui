@@ -16,6 +16,8 @@ export type ReviewItem = {
   photos?: string[] | null;
 };
 
+const rowClass = "ez:grid ez:gap-3 ez:border-0 ez:border-t ez:border-solid ez:border-site-field ez:py-6";
+
 export function ReviewList({
   count = 0,
   average,
@@ -43,7 +45,7 @@ export function ReviewList({
           )}
           {mean !== null && (
             <div className="ez:flex ez:items-baseline ez:gap-4">
-              <span className={`${figure} ez:text-site-figure-xl`}>{mean.toFixed(1)}</span>
+              <span className={`${figure} ez:text-site-title ez:lg:text-site-figure-lg`}>{mean.toFixed(1)}</span>
               {!heading && <span className={countSup}>{total}</span>}
             </div>
           )}
@@ -52,7 +54,7 @@ export function ReviewList({
           {!items.length && <p className="ez:m-0 ez:border-0 ez:border-t ez:border-solid ez:border-site-field ez:py-6 ez:text-center ez:text-muted">{title} 없음</p>}
           <ul className={lineList}>
             {items.map((r) => (
-              <li key={r.id} className="ez:grid ez:gap-3 ez:border-0 ez:border-t ez:border-solid ez:border-site-field ez:py-6">
+              <li key={r.id} className={rowClass}>
                 <div className="ez:flex ez:flex-wrap ez:items-center ez:gap-x-3 ez:text-site-small">
                   <StarRow rating={r.rating} />
                   <span className="ez:text-muted">{r.author && <>{r.author}{"\u00a0· "}</>}<span className="ez:num">{kstDate(r.created_at)}</span></span>

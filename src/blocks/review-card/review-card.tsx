@@ -30,6 +30,7 @@ export function ReviewMeta({
   date,
   tone,
   subClassName = "ez:text-muted",
+  stackMd = false,
   className,
 }: {
   product?: ReviewProduct | null;
@@ -37,6 +38,7 @@ export function ReviewMeta({
   date?: string | null;
   tone?: number;
   subClassName?: string;
+  stackMd?: boolean;
   className?: string;
 }) {
   return (
@@ -49,9 +51,9 @@ export function ReviewMeta({
           </span>
         )}
         {(name || date) && (
-          <span className={cn("ez:flex ez:min-w-0", subClassName)}>
+          <span className={cn("ez:flex ez:min-w-0", stackMd && "ez:md:flex-col ez:lg:flex-row", subClassName)}>
             {name && <span data-script={scriptOf(name)} className="ez:min-w-0 ez:truncate">{name}</span>}
-            {date && <span className="ez:num ez:shrink-0">{name ? "\u00a0· " : ""}{date}</span>}
+            {date && <span className="ez:num ez:shrink-0">{name && <span className={stackMd ? "ez:md:hidden ez:lg:inline" : undefined}>{"\u00a0· "}</span>}{date}</span>}
           </span>
         )}
       </span>

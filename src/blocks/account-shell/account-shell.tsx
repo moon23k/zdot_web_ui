@@ -1,11 +1,9 @@
 import { clsx } from "clsx";
 import NextLink from "next/link";
 import type { ReactNode } from "react";
-import type { FormAction } from "../../types";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { reviewWord } from "../../utils/words";
-import { LogoutButton } from "./logout-button";
 import { Won } from "../../components/price";
 
 const TABS = [
@@ -25,7 +23,6 @@ export function AccountShell({
   name,
   summary = [],
   counts = {},
-  logoutAction,
   main,
   children,
 }: {
@@ -33,7 +30,6 @@ export function AccountShell({
   name?: string | null;
   summary?: AccountSummary[];
   counts?: Partial<Record<string, number>>;
-  logoutAction?: FormAction;
   main?: string;
   children: ReactNode;
 }) {
@@ -44,12 +40,12 @@ export function AccountShell({
       data-slot="account-shell"
       className={cn(
         "ez:grid ez:gap-6 ez:text-fg ez:lg:grid-cols-[240px_minmax(0,1fr)] ez:lg:items-start ez:lg:gap-x-24 ez:lg:gap-y-10 ez:lg:pt-10",
-        head ? "ez:lg:grid-rows-[auto_auto_1fr]" : "ez:lg:grid-rows-[auto_1fr]",
+        head && "ez:lg:grid-rows-[auto_1fr]",
       )}
     >
       {head && (
         <div className="ez:grid ez:gap-site-text ez:lg:col-start-1 ez:lg:row-start-1">
-          {name && <span className="ez:text-site-section">{name} 님</span>}
+          {name && <span className="ez:text-site-heading">{name} 님</span>}
           {summary.length > 0 && (
             <span className="ez:flex ez:flex-wrap ez:gap-x-3.5 ez:text-site-small">
               {summary.map((s) => (
@@ -93,12 +89,7 @@ export function AccountShell({
           );
         })}
       </nav>
-      <div className={cn("ez:min-w-0 ez:lg:col-start-2 ez:lg:row-start-1", head ? "ez:lg:row-span-3" : "ez:lg:row-span-2")}>{children}</div>
-      {logoutAction && (
-        <div className={cn("ez:lg:col-start-1", head ? "ez:lg:row-start-3" : "ez:lg:row-start-2")}>
-          <LogoutButton action={logoutAction} />
-        </div>
-      )}
+      <div className={cn("ez:min-w-0 ez:lg:col-start-2 ez:lg:row-start-1", head && "ez:lg:row-span-2")}>{children}</div>
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
+import { cn } from "../../utils/cn";
 
 export function PhotoImage({
   src,
@@ -9,12 +10,14 @@ export function PhotoImage({
   sizes,
   preload,
   fallback,
+  dim,
 }: {
   src: string;
   alt: string;
   sizes: string;
   preload?: boolean;
   fallback?: ReactNode;
+  dim?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
   if (failed) return fallback ?? null;
@@ -25,7 +28,7 @@ export function PhotoImage({
       fill
       sizes={sizes}
       preload={preload}
-      className="ez:object-cover"
+      className={cn("ez:object-cover", dim && "ez:opacity-38")}
       onError={() => setFailed(true)}
     />
   );

@@ -90,7 +90,7 @@ const EDIT_BOX = "ez:-mx-2 ez:min-w-1/2 ez:border ez:border-white ez:px-2";
 function Caption({ index, line, editing }: { index: number; line: string | null; editing: boolean }) {
   if (!line && !editing) return null;
   return (
-    <div className="ez:absolute ez:inset-x-0 ez:bottom-0 ez:bg-linear-to-t ez:from-overlay ez:to-transparent ez:px-5 ez:pt-16 ez:pb-5 ez:text-white ez:lg:px-7 ez:lg:pb-6">
+    <div className="ez:absolute ez:inset-x-0 ez:bottom-0 ez:bg-linear-to-t ez:from-veil ez:to-transparent ez:px-5 ez:pt-16 ez:pb-5 ez:text-white ez:lg:px-7 ez:lg:pb-6">
       <p data-hero-tap={HERO_TAP.line} data-index={index} data-script={line ? scriptOf(line) : undefined} className={cn("ez:m-0 ez:font-display ez:text-site-heading ez:font-normal ez:lg:text-site-title", editing && EDIT_BOX)}>
         {line || "\u00a0"}
       </p>

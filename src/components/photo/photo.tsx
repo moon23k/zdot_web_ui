@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { cn } from "../../utils/cn";
 import { PhotoImage } from "./photo-image";
 import { iconStroke } from "../icon/icon";
@@ -22,6 +23,41 @@ function seed(text: string): number {
   return value;
 }
 
+type PhotoPlaces = {
+  topStart?: ReactNode;
+  topEnd?: ReactNode;
+  bottomStart?: ReactNode;
+  bottomEnd?: ReactNode;
+  center?: ReactNode;
+  bottomBar?: ReactNode;
+};
+
+const corners = "ez:flex ez:justify-between ez:gap-2 ez:p-1 ez:@min-[85px]:p-[clamp(0.5rem,calc(var(--ezd-radius-lg)*0.293),0.625rem)]";
+
+function Corners({ start, end, className }: { start: ReactNode; end: ReactNode; className: string }) {
+  if (!start && !end) return null;
+  return (
+    <span className={cn(corners, className)}>
+      {start && <span className="ez:flex ez:min-w-0">{start}</span>}
+      {end && <span className="ez:ml-auto ez:flex ez:min-w-0">{end}</span>}
+    </span>
+  );
+}
+
+function Places({ topStart, topEnd, bottomStart, bottomEnd, center, bottomBar }: PhotoPlaces) {
+  if (!topStart && !topEnd && !bottomStart && !bottomEnd && !center && !bottomBar) return null;
+  return (
+    <span data-slot="photo-places" className="ez:@container ez:absolute ez:inset-0 ez:block">
+      <Corners start={topStart} end={topEnd} className="ez:absolute ez:inset-x-0 ez:top-0 ez:items-start" />
+      {center && <span className="ez:absolute ez:top-1/2 ez:left-1/2 ez:flex ez:-translate-x-1/2 ez:-translate-y-1/2">{center}</span>}
+      <span className="ez:absolute ez:inset-x-0 ez:bottom-0 ez:block">
+        <Corners start={bottomStart} end={bottomEnd} className="ez:items-end" />
+        {bottomBar}
+      </span>
+    </span>
+  );
+}
+
 export function Photo({
   src,
   alt,
@@ -30,7 +66,9 @@ export function Photo({
   className,
   tone,
   strong,
+  dim,
   iconClassName,
+  ...places
 }: {
   src: string | null | undefined;
   alt: string;
@@ -39,8 +77,9 @@ export function Photo({
   className?: string;
   tone?: number;
   strong?: boolean;
+  dim?: boolean;
   iconClassName?: string;
-}) {
+} & PhotoPlaces) {
   const tiles = strong ? STRONG_TILES : TILES;
   const icon = (
     <svg
@@ -78,10 +117,12 @@ export function Photo({
           sizes={sizes}
           preload={preload}
           fallback={icon}
+          dim={dim}
         />
       ) : (
         icon
       )}
+      <Places {...places} />
     </div>
   );
 }

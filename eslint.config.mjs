@@ -44,7 +44,7 @@ export default defineConfig([
     rules: { "no-restricted-syntax": ["error", ...SHAPE_RULES, PRIMARY_RULE, ...COLOR_RULES] },
   },
   {
-    files: ["src/components/{button,contact-links}/*.tsx"],
+    files: ["src/components/{button,contact-links}/*.tsx", "src/components/photo/photo-pieces.tsx"],
     ignores: ["**/*.stories.tsx"],
     rules: { "no-restricted-syntax": ["error", ...SHAPE_RULES, ...COLOR_RULES] },
   },

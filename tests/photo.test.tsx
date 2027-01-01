@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { SiteLogo } from "../src/blocks/site-header/site-logo";
-import { Photo } from "../src/components/photo";
+import { Photo, PhotoAction, PhotoBadge, PhotoCaption, PhotoCount, PhotoPlay, PhotoSource, PhotoThumb } from "../src/components/photo";
 
 const tile = (container: HTMLElement) => container.querySelector('[data-slot="photo"]') as HTMLElement;
 
@@ -41,6 +41,82 @@ describe("Photo", () => {
     fireEvent.error(screen.getByRole("img", { name: "상품" }));
     expect(container.querySelector("img")).not.toBeInTheDocument();
     expect(container.querySelector("svg")).toBeInTheDocument();
+  });
+});
+
+describe("Photo places", () => {
+  it("adds nothing when no place is passed", () => {
+    const { container } = render(<Photo src="/a.png" alt="상품" />);
+    expect(container.querySelector('[data-slot="photo-places"]')).toBeNull();
+    expect(tile(container).children).toHaveLength(1);
+  });
+
+  it("renders all six places inside the photo", () => {
+    const { container } = render(<Photo src="/a.png" alt="상품" topStart="가" topEnd="나" bottomStart="다" bottomEnd="라" center="마" bottomBar="바" />);
+    expect(container.querySelector('[data-slot="photo-places"]')?.textContent).toBe("가나마다라바");
+    expect(tile(container)).toContainElement(screen.getByText("가"));
+  });
+
+  it("stacks the bottom corners above the bottom bar", () => {
+    render(<Photo src="/a.png" alt="상품" bottomEnd={<b>끝</b>} bottomBar={<i>띠</i>} />);
+    const bar = screen.getByText("띠");
+    expect(bar.previousElementSibling).toContainElement(screen.getByText("끝"));
+  });
+
+  it("keeps places over the tile when there is no photo", () => {
+    render(<Photo src={null} alt="상품" topStart={<PhotoBadge>품절</PhotoBadge>} />);
+    expect(screen.getByText("품절")).toBeInTheDocument();
+  });
+});
+
+describe("Photo pieces", () => {
+  it("shows a status and a count in the same look", () => {
+    const { container } = render(
+      <>
+        <PhotoBadge>대표</PhotoBadge>
+        <PhotoCount at={1} total={5} />
+        <PhotoCount more={4} />
+      </>,
+    );
+    expect(screen.getByText("대표")).toBeInTheDocument();
+    expect(screen.getByText("1/5")).toBeInTheDocument();
+    expect(screen.getByText("+4")).toBeInTheDocument();
+    const looks = [...container.querySelectorAll("[data-slot]")].map((el) => el.className);
+    expect(new Set(looks).size).toBe(1);
+  });
+
+  it("shows the play mark with and without a duration", () => {
+    const { container, rerender } = render(<PhotoPlay duration="0:12" />);
+    expect(screen.getByRole("img", { name: "재생" })).toBeInTheDocument();
+    expect(screen.getByText("0:12")).toBeInTheDocument();
+    rerender(<PhotoPlay />);
+    expect(container.querySelector('[data-slot="photo-badge"]')).toBeNull();
+  });
+
+  it("shows the source name beside its avatar", () => {
+    const { container } = render(<PhotoSource name="온기상점" image="/a.png" />);
+    expect(screen.getByText("온기상점")).toBeInTheDocument();
+    expect(container.querySelector("img")).toBeInTheDocument();
+  });
+
+  it("runs the action from a named button", () => {
+    const run = vi.fn();
+    render(<PhotoAction aria-label="사진 삭제" onClick={run} />);
+    const button = screen.getByRole("button", { name: "사진 삭제" });
+    fireEvent.click(button);
+    expect(run).toHaveBeenCalledOnce();
+    expect(button).toHaveAttribute("type", "button");
+    expect(button.className).toContain("ez:focus-visible:outline-2");
+  });
+
+  it("holds the caption to two lines", () => {
+    render(<PhotoCaption>머그컵</PhotoCaption>);
+    expect(screen.getByText("머그컵").className).toContain("ez:line-clamp-2");
+  });
+
+  it("shows the attached thumbnail", () => {
+    render(<PhotoThumb src="/a.png" alt="구매 상품" />);
+    expect(screen.getByRole("img", { name: "구매 상품" })).toBeInTheDocument();
   });
 });
 

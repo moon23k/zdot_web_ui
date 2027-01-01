@@ -21,4 +21,4 @@ export const Blank: StoryObj = { name: "빈 틀", render: () => <ReviewCard revi
 
 export const Byline: StoryObj = { name: "상품 줄", render: () => <ReviewMeta product={{ name: "버터 크루아상", cover_url: null }} name="김*진" date="2026.11.30" /> };
 
-export const Photos: StoryObj = { name: "손님 사진 줄", render: () => <ReviewPhotos photos={[storyPhotos.bread, storyPhotos.latte, storyPhotos.drip, storyPhotos.bag, storyPhotos.box]} /> };
+export const Photos: StoryObj = { name: "손님 사진 줄", render: () => <ReviewPhotos photos={[storyPhotos.bread, storyPhotos.latte, storyPhotos.drip, storyPhotos.pancake, storyPhotos.bread]} /> };

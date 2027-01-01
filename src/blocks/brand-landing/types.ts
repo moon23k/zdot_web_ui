@@ -2,7 +2,7 @@ import type { Business, Design } from "../../types";
 
 export type BrandSignature = { id: string; name: string; price: number; sale_price: number | null; image_url: string | null; url: string };
 
-export type BrandCover = { kind: "scene" | "photo"; scene?: string | null; url: string };
+export type BrandCover = { kind: "photo"; url: string };
 
 export type HeroEffect = "none" | "fade" | "push" | "stack" | "zoom" | "coverflow" | "flip";
 
@@ -16,8 +16,6 @@ export type BrandHero = {
   background?: HeroBackground | null;
   motion: { effect: HeroEffect; seconds: number };
 };
-
-export type BrandScene = { scene: string; label: string; url: string };
 
 export type BrandVisit = { address?: string | null; hours?: string | null; closed?: string | null; open_now?: boolean | null; lat?: number | null; lng?: number | null };
 
@@ -34,7 +32,6 @@ export type BrandPage = {
   meta: { industry?: string | null; area?: string | null };
   intro: string | null;
   signature: BrandSignature[];
-  scenes: BrandScene[];
   visit: BrandVisit | null;
   links: BrandLinks;
   share: { url: string; qr_url: string };

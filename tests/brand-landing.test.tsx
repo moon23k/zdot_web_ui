@@ -48,7 +48,7 @@ describe("BrandLanding", () => {
   it("renders every section that has data, in order", () => {
     const { container } = render(<BrandLanding brand={brand} />);
     expect(slots(container)).toEqual(
-      expect.arrayContaining(["brand-hero", "brand-story", "brand-signature", "brand-scenes", "brand-visit", "brand-bar"]),
+      expect.arrayContaining(["brand-hero", "brand-story", "brand-signature", "brand-visit", "brand-bar"]),
     );
     const signature = container.querySelector('[data-slot="brand-signature"]') as HTMLElement;
     expect(within(signature).getByRole("link", { name: /로마 라테/ })).toHaveAttribute("href", "/products/prd_1");
@@ -56,7 +56,6 @@ describe("BrandLanding", () => {
     const visit = container.querySelector('[data-slot="brand-visit"]') as HTMLElement;
     expect(visit).toHaveTextContent("서울 성동구 연무장길 12, 2층");
     expect(visit.querySelector('[data-slot="brand-open"]')).toHaveTextContent(BRAND_LABEL.open);
-    expect(container.querySelector('[data-slot="brand-scenes"]')).toHaveAttribute("aria-label", BRAND_LABEL.scenes);
   });
 
   it("drops empty sections and keeps the store button", () => {

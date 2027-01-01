@@ -20,7 +20,6 @@ import type { BrandLegal, BrandLinks, BrandPage, BrandVisit, HeroEdit } from "./
 export const BRAND_LABEL = {
   story: "STORY",
   signature: "SIGNATURE",
-  scenes: "EVERYDAY",
   visit: "VISIT",
   shop: "스토어 둘러보기",
   address: "주소",
@@ -246,11 +245,10 @@ export function BrandLanding({ brand, shopHref = "/shop", legal, heroEdit = null
   const story = paragraphs(brand.intro);
   const contacts = contactsOf(brand.links, brand.visit);
   const visit = brand.visit && (brand.visit.address?.trim() || brand.visit.hours?.trim() || brand.visit.closed?.trim() || brand.visit.open_now) ? brand.visit : null;
-  const photos = [brand.cover?.url, ...brand.scenes.map((s) => s.url), ...brand.signature.map((p) => p.image_url)]
+  const photos = [brand.cover?.url, ...brand.signature.map((p) => p.image_url)]
     .filter((url, i, all): url is string => Boolean(url) && all.indexOf(url) === i)
     .slice(0, HERO_PHOTOS);
   const onHero = Boolean(brand.hero?.photos.length);
-  const sceneInHero = !onHero && brand.scenes.every((s) => photos.includes(s.url));
   const nav: { href: string; label: string }[] = [
     story.length ? { href: `#${BRAND_ID.story}`, label: BRAND_LABEL.story } : null,
     brand.signature.length ? { href: `#${BRAND_ID.signature}`, label: BRAND_LABEL.signature } : null,
@@ -318,17 +316,6 @@ export function BrandLanding({ brand, shopHref = "/shop", legal, heroEdit = null
         <Section id={BRAND_ID.signature} slot="brand-signature" label={BRAND_LABEL.signature}>
           <Signature items={brand.signature} />
         </Section>
-      )}
-      {brand.scenes.length > 0 && (
-        <section data-slot="brand-scenes" aria-label={BRAND_LABEL.scenes} className={cn("ez:pt-16", sceneInHero && "ez:lg:hidden")}>
-          <ul className="ez:m-0 ez:flex ez:list-none ez:snap-x ez:snap-mandatory ez:gap-3 ez:overflow-x-auto ez:scroll-px-7 ez:px-7 ez:py-0 ez:lg:mx-auto ez:lg:max-w-5xl ez:lg:px-10">
-            {brand.scenes.map((s) => (
-              <li key={s.scene} className="ez:relative ez:h-75 ez:w-62.5 ez:shrink-0 ez:snap-start ez:overflow-hidden ez:rounded-sm ez:lg:h-96 ez:lg:w-80">
-                <Image src={s.url} alt={s.label} fill unoptimized sizes="320px" className="ez:object-cover" />
-              </li>
-            ))}
-          </ul>
-        </section>
       )}
       {visit && (
         <Section id={BRAND_ID.visit} slot="brand-visit" label={BRAND_LABEL.visit}>

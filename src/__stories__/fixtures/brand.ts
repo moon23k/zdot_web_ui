@@ -20,7 +20,7 @@ const LOGO = `data:image/svg+xml;utf8,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 513"><text x="360" y="300" text-anchor="middle" font-family="Georgia, serif" font-size="230" font-weight="700" fill="#3a1d10">Loma</text><text x="360" y="390" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="40" letter-spacing="14" fill="#3a1d10">CAFE &amp; BAKERY</text></svg>',
 )}`;
 
-export type BrandPhotos = Record<"logo" | "latte" | "bread" | "drip" | "pancake" | "bag" | "carry" | "box", string>;
+export type BrandPhotos = Record<"logo" | "latte" | "bread" | "drip" | "pancake", string>;
 
 export const storyPhotos: BrandPhotos = {
   logo: LOGO,
@@ -28,9 +28,6 @@ export const storyPhotos: BrandPhotos = {
   bread: "https://picsum.photos/seed/zdot-bread/800/1000",
   drip: "https://picsum.photos/seed/zdot-drip/800/1000",
   pancake: "https://picsum.photos/seed/zdot-pancake/800/1000",
-  bag: "https://picsum.photos/seed/zdot-bag/1000/1200",
-  carry: "https://picsum.photos/seed/zdot-carry/1000/1200",
-  box: "https://picsum.photos/seed/zdot-box/1000/1200",
 };
 
 export function brandPage(photos: BrandPhotos = storyPhotos): BrandPage {
@@ -47,11 +44,6 @@ export function brandPage(photos: BrandPhotos = storyPhotos): BrandPage {
       { id: "prd_2", name: "오늘의 빵", price: 3800, sale_price: null, image_url: photos.bread, url: "/products/prd_2" },
       { id: "prd_3", name: "핸드드립", price: 6000, sale_price: null, image_url: photos.drip, url: "/products/prd_3" },
       { id: "prd_4", name: "베리 팬케이크", price: 13000, sale_price: null, image_url: photos.pancake, url: "/products/prd_4" },
-    ],
-    scenes: [
-      { scene: "paper_bag", label: "종이봉투", url: photos.bag },
-      { scene: "cup_carrier", label: "컵 캐리어", url: photos.carry },
-      { scene: "pastry_box", label: "빵 상자", url: photos.box },
     ],
     visit: { address: "서울 성동구 연무장길 12, 2층", hours: "08:00 – 20:00", closed: "매주 월요일", open_now: true },
     links: { phone: "02-123-4567", kakao: null, naver_booking: null, instagram: "loma.cafe" },
@@ -80,7 +72,6 @@ export const bareBrand: BrandPage = {
   meta: { industry: null, area: null },
   intro: null,
   signature: [],
-  scenes: [],
   visit: null,
   links: { phone: null, kakao: null, naver_booking: null, instagram: null },
   share: { url: "https://ongi.zdot.kr/brand", qr_url: "https://api.zdot.kr/v1/customer/site/brand/qr.png" },

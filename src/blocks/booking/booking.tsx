@@ -1,7 +1,8 @@
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { DotLine } from "../../components/dot-line";
-import { Photo } from "../../components/photo";
+import { OptionCell } from "../../components/option-cell";
+import { Photo, PhotoCount } from "../../components/photo";
 import { SectionTitle } from "../../components/section-title";
 import { cn } from "../../utils/cn";
 import { infoRows } from "../../utils/styles";
@@ -16,7 +17,8 @@ export function PhotoCollage({ images, name, kind = "stay" }: { images: (string 
   const filled = images.filter(Boolean) as string[];
   const count = filled.length === 0 || filled.length >= full ? full : Math.min(filled.length, 3);
   const shown = Array.from({ length: count }, (_, i) => filled[i] ?? null);
-  const collage = (
+  const counted = kind === "stay" && filled.length > 1;
+  return (
     <div
       data-slot="photo-collage"
       data-count={count}
@@ -36,19 +38,11 @@ export function PhotoCollage({ images, name, kind = "stay" }: { images: (string 
           alt={i === 0 ? name : ""}
           preload={i === 0}
           tone={i}
+          bottomEnd={i === 0 && counted && <span aria-hidden="true" className="ez:contents"><PhotoCount at={1} total={filled.length} /></span>}
           sizes={i === 0 ? "(max-width: 1024px) 100vw, 640px" : "320px"}
           className={cn("ez:aspect-[4/3] ez:lg:aspect-auto ez:lg:h-full", i === 0 && count > 2 && "ez:col-span-2 ez:lg:col-span-1 ez:lg:row-span-2", i > 2 && "ez:max-lg:hidden")}
         />
       ))}
-    </div>
-  );
-  if (kind !== "stay" || filled.length < 2) return collage;
-  return (
-    <div className="ez:grid ez:gap-3">
-      {collage}
-      <p data-slot="photo-count" aria-hidden="true" className="ez:m-0 ez:text-right ez:text-site-small ez:text-muted">
-        1 / {filled.length}
-      </p>
     </div>
   );
 }
@@ -94,22 +88,6 @@ export function BookingHead({ title, rating, facts }: { title: string; rating?: 
   );
 }
 
-export function CardCells({ cells, children }: { cells: { label: string; value: ReactNode }[]; children?: ReactNode }) {
-  return (
-    <div className="ez:grid ez:overflow-hidden ez:rounded-sm ez:border ez:border-solid ez:border-site-line">
-      <div className="ez:grid ez:grid-cols-2">
-        {cells.map((c, i) => (
-          <div key={c.label} className={cn("ez:grid ez:gap-site-text ez:px-4 ez:py-3", i > 0 && "ez:border-0 ez:border-l ez:border-solid ez:border-site-line")}>
-            <span className="ez:text-site-caption ez:text-muted">{c.label}</span>
-            <span className="ez:font-normal">{c.value}</span>
-          </div>
-        ))}
-      </div>
-      {children && <div className="ez:grid ez:gap-3 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:px-4 ez:py-3">{children}</div>}
-    </div>
-  );
-}
-
 export function CardRow({ label, children }: { label: ReactNode; children: ReactNode }) {
   return (
     <div className="ez:flex ez:items-center ez:justify-between ez:gap-4 ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-5">
@@ -141,7 +119,7 @@ export function CardTotal({ label, value, rows, after }: { label: string; value:
       ))}
       <div className="ez:flex ez:items-baseline ez:justify-between ez:gap-3">
         <span>{label}</span>
-        <span className="ez:text-site-section">{value}</span>
+        <span className="ez:text-site-heading">{value}</span>
       </div>
       {after?.map((r, i) => (
         <div key={`${i}-${r.label}`} data-slot="card-total-after" className="ez:flex ez:items-baseline ez:justify-between ez:gap-3 ez:text-site-small ez:text-muted">
@@ -157,19 +135,7 @@ export function TimeTiles({ items, value, onChange, name }: { items: { id: strin
   return (
     <div role="radiogroup" aria-label="시간" className="ez:grid ez:grid-cols-3 ez:gap-2">
       {items.map((t) => (
-        <label
-          key={t.id}
-          data-choice=""
-          className={cn(
-            "ez:grid ez:cursor-pointer ez:gap-site-text ez:rounded-chip ez:border ez:border-solid ez:border-site-line ez:px-3.5 ez:py-3 ez:text-site-small",
-            "ez:has-checked:border-primary ez:has-focus-visible:outline-2 ez:has-focus-visible:outline-primary",
-            t.off && "ez:cursor-not-allowed ez:text-site-off",
-          )}
-        >
-          <input type="radio" name={name} value={t.id} checked={value === t.id} disabled={t.off} onChange={() => onChange(t.id)} className="ez:sr-only" />
-          <span className={cn("ez:text-site-lead", t.off && "ez:line-through")}>{t.time}</span>
-          <span data-script={scriptOf(t.state)} className="ez:text-site-caption">{t.state}</span>
-        </label>
+        <OptionCell key={t.id} name={name} value={t.id} label={t.time} detail={t.state} checked={value === t.id} disabled={t.off} onChange={() => onChange(t.id)} />
       ))}
     </div>
   );

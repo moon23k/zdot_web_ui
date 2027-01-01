@@ -25,6 +25,9 @@ export const AllVariants: StoryObj<typeof meta> = {
         <Field label="요청 사항">
           <TextArea />
         </Field>
+        <Field label="리뷰" labelHidden hint="5자 이상">
+          <TextArea />
+        </Field>
       </Column>
     </Section>
   ),

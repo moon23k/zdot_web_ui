@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { SectionTitle } from "../../components/section-title";
+import { SYSTEM_BRAND_COLOR } from "../../theme/system";
 import { cn } from "../../utils/cn";
 
 export type DetailFont = "gothic" | "serif" | "display" | "hand";
@@ -81,21 +82,28 @@ function textStyle(style: DetailTextStyle | null | undefined): CSSProperties {
   return css;
 }
 
-function Texts({ layers, under = false, flush = false }: { layers: DetailLayer[]; under?: boolean; flush?: boolean }) {
+const LINE_INK = "#1A1A1A";
+const SAVED_INKS = [LINE_INK, SYSTEM_BRAND_COLOR.text_muted].map((color) => color.toLowerCase());
+
+function inkOf(style: DetailTextStyle | null | undefined, ground: boolean): "default" | "band" | undefined {
+  if (ground || !style?.color || !SAVED_INKS.includes(style.color.toLowerCase())) return undefined;
+  return style.effect === "band" ? "band" : "default";
+}
+
+function Texts({ layers, ground, under = false, flush = false }: { layers: DetailLayer[]; ground: boolean; under?: boolean; flush?: boolean }) {
   const texts = layers.filter((l) => l.type === "text" && l.text);
   if (!texts.length) return null;
   return (
     <div className={cn("ez:grid ez:gap-2", !flush && "ez:px-5", under ? "ez:pt-8 ez:pb-6" : "ez:py-6")}>
       {texts.map((l) => (
         <div key={l.id} style={{ textAlign: l.style?.align ?? "left" }}>
-          <p style={textStyle(l.style)}>{l.text}</p>
+          <p data-ink={inkOf(l.style, ground)} style={textStyle(l.style)}>{l.text}</p>
         </div>
       ))}
     </div>
   );
 }
 
-const LINE_INK = "#1A1A1A";
 const STEP_COLUMNS = 4;
 const STEP_DOT = 2.4;
 
@@ -132,7 +140,7 @@ function headOf(texts: DetailLayer[]): DetailLayer | null {
   return size(first) > size(next) || weight(first) > weight(next) || short ? first : null;
 }
 
-function SplitTexts({ layers, last = false }: { layers: DetailLayer[]; last?: boolean }) {
+function SplitTexts({ layers, ground, last = false }: { layers: DetailLayer[]; ground: boolean; last?: boolean }) {
   const texts = layers.filter((l) => l.type === "text" && filled(l));
   if (!texts.length) return null;
   const head = headOf(texts);
@@ -149,7 +157,7 @@ function SplitTexts({ layers, last = false }: { layers: DetailLayer[]; last?: bo
       <div className="ez:grid ez:min-w-0 ez:content-start ez:gap-2">
         {body.map((l) => (
           <div key={l.id} style={{ textAlign: l.style?.align ?? "left" }}>
-            <p style={textStyle(l.style)}>{l.text}</p>
+            <p data-ink={inkOf(l.style, ground)} style={textStyle(l.style)}>{l.text}</p>
           </div>
         ))}
       </div>
@@ -198,7 +206,7 @@ function Table({ layers }: { layers: DetailLayer[] }) {
   );
 }
 
-function Steps({ layers }: { layers: DetailLayer[] }) {
+function Steps({ layers, ground }: { layers: DetailLayer[]; ground: boolean }) {
   const steps = layers.filter((l) => l.type === "text" && filled(l));
   if (!steps.length) return null;
   return (
@@ -214,6 +222,7 @@ function Steps({ layers }: { layers: DetailLayer[] }) {
             <span
               aria-hidden="true"
               data-line={ownLine(l.style?.color) ? undefined : "default"}
+              data-ink={inkOf(l.style, ground) && "default"}
               className="ez:flex ez:items-center ez:justify-center ez:rounded-full"
               style={{
                 width: size * STEP_DOT,
@@ -228,7 +237,7 @@ function Steps({ layers }: { layers: DetailLayer[] }) {
             >
               {i + 1}
             </span>
-            <p className="ez:self-stretch" style={css}>
+            <p data-ink={inkOf(l.style, ground)} className="ez:self-stretch" style={css}>
               {l.text}
             </p>
           </li>
@@ -243,7 +252,8 @@ function Img({ layer }: { layer: DetailLayer }) {
   return <img src={layer.url} alt="" loading="lazy" decoding="async" className="ez:block ez:h-auto ez:w-full" />;
 }
 
-function Block({ block, split = false, last = false }: { block: DetailBlock; split?: boolean; last?: boolean }) {
+function Block({ block, paper = false, split = false, last = false }: { block: DetailBlock; paper?: boolean; split?: boolean; last?: boolean }) {
+  const ground = paper || !!block.background?.color || !!block.background?.url;
   const shown = block.layers.filter((l) => !l.hidden);
   const images = shown.filter((l) => l.type === "image");
   const bg: CSSProperties = {
@@ -257,7 +267,7 @@ function Block({ block, split = false, last = false }: { block: DetailBlock; spl
   let body: ReactNode;
   switch (block.layout) {
     case "text":
-      body = split ? <SplitTexts layers={shown} last={last} /> : <Texts layers={shown} flush />;
+      body = split ? <SplitTexts layers={shown} ground={ground} last={last} /> : <Texts layers={shown} ground={ground} flush />;
       break;
     case "image":
       body = images.map((l) => <Img key={l.id} layer={l} />);
@@ -265,7 +275,7 @@ function Block({ block, split = false, last = false }: { block: DetailBlock; spl
     case "text_top":
       body = (
         <>
-          <Texts layers={shown} />
+          <Texts layers={shown} ground={ground} />
           {images.map((l) => <Img key={l.id} layer={l} />)}
         </>
       );
@@ -274,7 +284,7 @@ function Block({ block, split = false, last = false }: { block: DetailBlock; spl
       body = (
         <div className="ez:grid ez:grid-cols-2 ez:items-center">
           <div>{images.slice(0, 1).map((l) => <Img key={l.id} layer={l} />)}</div>
-          <Texts layers={shown} />
+          <Texts layers={shown} ground={ground} />
         </div>
       );
       break;
@@ -282,7 +292,7 @@ function Block({ block, split = false, last = false }: { block: DetailBlock; spl
       body = (
         <>
           <div className="ez:grid ez:grid-cols-2 ez:gap-2 ez:px-5 ez:pt-5">{images.slice(0, 2).map((l) => <Img key={l.id} layer={l} />)}</div>
-          <Texts layers={shown} />
+          <Texts layers={shown} ground={ground} />
         </>
       );
       break;
@@ -290,14 +300,14 @@ function Block({ block, split = false, last = false }: { block: DetailBlock; spl
       body = <Table layers={block.layers} />;
       break;
     case "steps":
-      body = <Steps layers={block.layers} />;
+      body = <Steps layers={block.layers} ground={ground} />;
       break;
     case "card":
       body = (
         <div className="ez:p-4">
           <div className="ez:overflow-hidden ez:rounded-lg ez:bg-surface">
             {images.slice(0, 1).map((l) => <Img key={l.id} layer={l} />)}
-            <Texts layers={shown} />
+            <Texts layers={shown} ground={false} />
           </div>
         </div>
       );
@@ -306,7 +316,7 @@ function Block({ block, split = false, last = false }: { block: DetailBlock; spl
       body = (
         <>
           {images.map((l) => <Img key={l.id} layer={l} />)}
-          <Texts layers={shown} under={images.length > 0} />
+          <Texts layers={shown} ground={ground} under={images.length > 0} />
         </>
       );
   }
@@ -344,7 +354,7 @@ export function DetailDoc({ doc, split = false }: { doc: DetailDocValue | null |
         <link key={f} rel="stylesheet" href={DETAIL_FONTS[f].href} precedence="default" />
       ))}
       {blocks.map((b, i) => (
-        <Block key={b.id} block={b} split={split} last={i === blocks.length - 1} />
+        <Block key={b.id} block={b} paper={!!doc?.background} split={split} last={i === blocks.length - 1} />
       ))}
     </section>
   );

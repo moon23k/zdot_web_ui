@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
-import { buttonVariants } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { cn } from "../../utils/cn";
-import { Choice } from "../parts/choice";
 import { iconStroke } from "../../components/icon/icon";
+import { OptionCell } from "../../components/option-cell";
 import { PageTitle } from "../../components/page-title";
 
 export function FormLayout({ title, "aria-label": label, children }: { title?: string; "aria-label"?: string; children: ReactNode }) {
@@ -42,22 +41,38 @@ export function ChoiceList({
   onChange?: (value: string) => void;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="ez:grid ez:md:col-span-2">
+    <div role="radiogroup" aria-label={label} className="ez:grid ez:grid-cols-2 ez:gap-2 ez:md:col-span-2 ez:md:grid-cols-3">
       {options.map((o, i) => (
-        <Choice
+        <OptionCell
           key={o}
-          type="radio"
           name={name}
           value={o}
-          label={o}
           required={required && i === 0}
           checked={value === undefined ? undefined : value === o}
           defaultChecked={value === undefined && defaultValue !== undefined ? defaultValue === o : undefined}
           onChange={() => onChange?.(o)}
-          className="ez:border-0 ez:border-b ez:border-solid ez:border-site-line ez:py-3"
+          className="ez:min-h-14 ez:py-3 ez:text-site-body ez:has-checked:bg-primary-tint"
         />
       ))}
     </div>
+  );
+}
+
+function PhotoInput({ label, disabled, onPick }: { label: string; disabled?: boolean; onPick: (files: File[]) => void }) {
+  return (
+    <input
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      multiple
+      disabled={disabled}
+      aria-label={label}
+      className="ez:sr-only"
+      onChange={(e) => {
+        const files = [...(e.target.files ?? [])];
+        e.target.value = "";
+        onPick(files);
+      }}
+    />
   );
 }
 
@@ -83,19 +98,7 @@ export function DropZone({
           disabled && "ez:cursor-not-allowed ez:border-site-line ez:bg-off ez:text-off-ink",
         )}
       >
-        <input
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          multiple
-          disabled={disabled}
-          aria-label={label}
-          className="ez:sr-only"
-          onChange={(e) => {
-            const files = [...(e.target.files ?? [])];
-            e.target.value = "";
-            onPick(files);
-          }}
-        />
+        <PhotoInput label={label} disabled={disabled} onPick={onPick} />
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={iconStroke(20)} aria-hidden="true" className="ez:size-5">
           <rect x="3" y="4" width="18" height="16" rx="2" />
           <circle cx="9" cy="10" r="1.6" />
@@ -106,6 +109,8 @@ export function DropZone({
     </div>
   );
 }
+
+const photoSlot = "ez:box-border ez:size-16 ez:rounded-sm ez:border ez:border-dashed ez:border-site-faint";
 
 export function PhotoAttach({
   label = "사진 첨부",
@@ -125,49 +130,42 @@ export function PhotoAttach({
   onRemove: (key: string) => void;
 }) {
   return (
-    <div data-slot="photo-attach" className="ez:grid ez:justify-items-start ez:gap-3">
-      {previews.length > 0 && (
-        <ul className="ez:m-0 ez:flex ez:list-none ez:flex-wrap ez:gap-3 ez:p-0">
-          {previews.map((p, i) => (
-            <li key={p.key} className="ez:relative">
-              <img src={p.src} alt="" className="ez:block ez:size-16 ez:rounded-sm ez:object-cover" />
-              <button
-                type="button"
-                aria-label={`사진 ${i + 1} 지우기`}
-                onClick={() => onRemove(p.key)}
-                className="ez:absolute ez:-top-2 ez:-right-2 ez:inline-flex ez:size-6 ez:cursor-pointer ez:items-center ez:justify-center ez:rounded-full ez:border ez:border-solid ez:border-site-line ez:bg-surface ez:p-0 ez:text-fg ez:hover:border-muted"
-              >
-                <Icon name="x" size="sm" />
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      <label
-        className={cn(
-          buttonVariants({ variant: "primary", size: "sm" }),
-          "ez:has-focus-visible:outline-2 ez:has-focus-visible:outline-offset-2 ez:has-focus-visible:outline-primary",
-          disabled && "ez:cursor-not-allowed ez:bg-off ez:text-off-ink ez:hover:bg-off",
+    <div data-slot="photo-attach" className="ez:flex ez:items-center ez:gap-3">
+      <ul className="ez:m-0 ez:flex ez:list-none ez:flex-wrap ez:gap-3 ez:p-0">
+        {count < max && (
+          <li>
+            <label
+              className={cn(
+                photoSlot,
+                "ez:relative ez:flex ez:cursor-pointer ez:items-center ez:justify-center ez:text-muted ez:has-focus-visible:outline-2 ez:has-focus-visible:outline-offset-2 ez:has-focus-visible:outline-primary",
+                disabled && "ez:cursor-not-allowed ez:border-site-line ez:bg-off ez:text-off-ink",
+              )}
+            >
+              <PhotoInput label={label} disabled={disabled} onPick={onPick} />
+              <Icon name="plus" />
+            </label>
+          </li>
         )}
-      >
-        <input
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          multiple
-          disabled={disabled}
-          className="ez:sr-only"
-          onChange={(e) => {
-            const files = [...(e.target.files ?? [])];
-            e.target.value = "";
-            onPick(files);
-          }}
-        />
-        <Icon name="plus" size="sm" />
-        {label}
-        <span>
-          {count}/{max}
-        </span>
-      </label>
+        {previews.map((p, i) => (
+          <li key={p.key} className="ez:relative">
+            <img src={p.src} alt="" className="ez:block ez:size-16 ez:rounded-sm ez:object-cover" />
+            <button
+              type="button"
+              aria-label={`사진 ${i + 1} 지우기`}
+              onClick={() => onRemove(p.key)}
+              className="ez:absolute ez:-top-2 ez:-right-2 ez:inline-flex ez:size-6 ez:cursor-pointer ez:items-center ez:justify-center ez:rounded-full ez:border ez:border-solid ez:border-site-line ez:bg-surface ez:p-0 ez:text-fg ez:hover:border-muted"
+            >
+              <Icon name="x" size="sm" />
+            </button>
+          </li>
+        ))}
+        {Array.from({ length: Math.max(0, max - count - 1) }, (_, i) => (
+          <li key={`slot-${i}`} aria-hidden="true" className={photoSlot} />
+        ))}
+      </ul>
+      <span className="ez:text-site-small ez:text-muted">
+        {count}/{max}
+      </span>
     </div>
   );
 }

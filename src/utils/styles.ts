@@ -5,14 +5,12 @@ export const textLink =
   "ez:inline-flex ez:items-center ez:gap-2 ez:pb-1 ez:border-0 ez:border-b ez:border-solid ez:border-site-faint ez:text-fg ez:font-normal ez:no-underline ez:hover:border-fg";
 
 export const chip =
-  "ez:inline-flex ez:h-9.5 ez:items-center ez:gap-1.5 ez:rounded-chip ez:border ez:border-solid ez:border-site-line ez:bg-transparent ez:px-4 ez:text-site-note ez:text-fg ez:no-underline ez:whitespace-nowrap ez:cursor-pointer";
+  "ez:inline-flex ez:h-9.5 ez:items-center ez:gap-1.5 ez:rounded-chip ez:border ez:border-solid ez:border-muted ez:has-disabled:border-site-line ez:bg-transparent ez:px-4 ez:text-site-note ez:text-fg ez:no-underline ez:whitespace-nowrap ez:cursor-pointer";
 
 export const textTab =
   "ez:relative ez:inline-flex ez:h-10 ez:shrink-0 ez:items-center ez:text-site-note ez:text-muted ez:no-underline ez:whitespace-nowrap ez:hover:text-fg";
 
 export const textTabOn = "ez:font-medium ez:text-fg ez:after:absolute ez:after:inset-x-0 ez:after:bottom-0 ez:after:h-px ez:after:bg-primary";
-
-export const pointTag = "ez:inline-flex ez:items-center ez:gap-1.5 ez:text-site-caption ez:font-normal ez:text-primary";
 
 export const countSup = "ez:ml-1.5 ez:align-top ez:text-site-small ez:font-normal ez:text-primary";
 

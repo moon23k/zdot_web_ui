@@ -32,6 +32,9 @@ export const AllVariants: StoryObj<typeof meta> = {
       <Section title="single">
         <Calendar days={days} />
       </Section>
+      <Section title="single, required">
+        <Calendar days={days} required aria-label="희망 날짜" />
+      </Section>
       <Section title="availability">
         <Calendar days={classDays} availability />
       </Section>

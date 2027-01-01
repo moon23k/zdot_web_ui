@@ -28,8 +28,8 @@
     color: var(--ezd-on-primary);
     box-shadow: none;
   }
-  :scope [data-slot="calendar"] button[data-full] {
-    color: var(--ez-color-site-off);
+  :scope [data-slot="calendar"] li > button:disabled:not([aria-pressed="true"]) {
+    color: color-mix(in oklab, var(--ez-color-site-off) 45%, transparent);
   }
   :scope [data-slot="calendar"] button[data-full] > span:first-child {
     text-decoration: line-through;
@@ -63,5 +63,11 @@
 
   :scope [data-line="default"] {
     border-color: var(--ez-color-site-line) !important;
+  }
+  :scope [data-ink="default"] {
+    color: var(--ezd-text) !important;
+  }
+  :scope [data-ink="band"] {
+    background-color: var(--ezd-text) !important;
   }
 }

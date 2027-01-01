@@ -47,6 +47,8 @@ export function Calendar({
   endName = "out",
   months = 1,
   availability,
+  required,
+  "aria-label": label,
   className,
 }: {
   days: CalendarDate[];
@@ -59,6 +61,8 @@ export function Calendar({
   endName?: string;
   months?: 1 | 2;
   availability?: boolean;
+  required?: boolean;
+  "aria-label"?: string;
   className?: string;
 }) {
   const [own, setOwn] = useState<CalendarValue>(value ?? {});
@@ -90,7 +94,7 @@ export function Calendar({
     focusRing,
   );
   return (
-    <div data-slot="calendar" className={cn("ez:@container ez:grid ez:gap-3 ez:text-fg", className)}>
+    <div data-slot="calendar" role={label ? "group" : undefined} aria-label={label} className={cn("ez:relative ez:@container ez:grid ez:gap-3 ez:text-fg", className)}>
       <div className={cn("ez:grid ez:gap-10", months > 1 && "ez:@2xl:grid-cols-2")}>
         {pages.map((key, k) => {
           const [y, m] = key.split("-").map(Number);
@@ -170,6 +174,8 @@ export function Calendar({
           <input type="hidden" name={startName} value={current.start ?? ""} />
           <input type="hidden" name={endName} value={current.end ?? ""} />
         </>
+      ) : required ? (
+        <input type="text" name={name} value={current.start ?? ""} onChange={() => {}} required tabIndex={-1} aria-label={label} className="ez:sr-only" />
       ) : (
         <input type="hidden" name={name} value={current.start ?? ""} />
       )}

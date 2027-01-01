@@ -1,5 +1,17 @@
 # @ezpg/web-ui
 
+## 0.9.0
+
+### Minor Changes
+
+- 54d96c0: 손님 사이트 누르는 즉시 반응: 장바구니 수량 · 삭제와 배송지 기본 설정 · 삭제는 바로 바뀌고 실패하면 되돌린 뒤 그 줄에 사유 표시, 수량은 재고까지만, 처리 중 단추는 원래 색 유지 + 로딩, 품절 상품 재입고 알림 신청 창, 찜 단추 LikeButton 추가. CartLine은 onQuantity · onRemove, CartView · AddressBook · BuyBox 재입고 동작은 FormState를 돌려받음
+- feae3f3: 손님 사이트 40개 디자인안: 더보기 링크 · 연락 단추 모양 통일, 모바일은 가로 넘김 · 사진 줄 메뉴 · 하단 고정 단추 · 접는 바닥글
+- 53616a5: 손님 사이트 반응형 간격 체계: 섹션 사이 120 · 80 · 56, 격자 칸 사이 24 · 16 · 12(역할 토큰 gutter · row · row-lg), 머리줄 높이 64 · 위 고정 · 좁은 폭 메뉴 단추, 상세 아래 고정 바(예약 · 구매), 목록 머리 2줄, A안 쇼핑몰 기본 4열
+
+### Patch Changes
+
+- 2cb4904: 브랜드 페이지의 브랜드 장면(쇼핑백 · 봉투 · 상자 합성 목업) 구획 삭제: BrandPage.scenes · BrandScene · BRAND_LABEL.scenes 와 BrandCover 의 scene 값 삭제
+
 ## 0.8.0
 
 ### Minor Changes

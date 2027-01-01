@@ -96,7 +96,7 @@ describe("BuyBox", () => {
     expect(screen.getByRole("link", { name: "바로 구매" })).toHaveAttribute("href", "/checkout?item=v2&qty=2");
     await expectNoA11yViolations(container);
     await userEvent.click(screen.getByRole("button", { name: "장바구니" }));
-    expect(screen.getByRole("dialog")).toHaveAttribute("data-slot", "cart-confirm");
+    expect(await screen.findByRole("dialog")).toHaveAttribute("data-slot", "cart-confirm");
   });
 
   it("shows a sample product without any way to buy", () => {

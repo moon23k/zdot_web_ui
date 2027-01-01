@@ -322,7 +322,7 @@ export function Reviews({ data, context }: SectionProps<"reviews">) {
       <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-6 ez:max-md:items-baseline">
         <h2 data-el="title" className={heading}>{QUOTE_TITLE.reviews}</h2>
         {items.length > 0 && data.average != null && (
-          <div className="ez:flex ez:items-end ez:gap-5 ez:max-md:items-baseline ez:max-md:gap-2.5">
+          <div className="ez:flex ez:items-end ez:gap-5 ez:max-md:items-baseline ez:max-md:gap-x-2.5">
             <span className="ez:text-site-title ez:text-fg ez:lg:text-site-display-md">{average(data.average)}</span>
             <span className="ez:grid ez:gap-site-text ez:pb-1 ez:max-md:contents">
               <StarRow rating={data.average} className="ez:text-fg" />

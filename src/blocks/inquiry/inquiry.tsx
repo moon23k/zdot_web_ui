@@ -3,7 +3,9 @@ import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { Button } from "../../components/button";
 import { EmptyState } from "../../components/empty-state";
+import type { EmptyStateAction } from "../../components/empty-state/empty-state";
 import { Photo } from "../../components/photo";
+import { StateMark } from "../../components/state-mark";
 import { cn } from "../../utils/cn";
 import { lineList } from "../parts/line-item";
 import { kstMonthDayTime } from "../../utils/format";
@@ -74,11 +76,13 @@ export function InquiryGreeting({
 export function InquiryList({
   inquiries,
   href = (id) => `/inquiries/${id}`,
+  action,
 }: {
   inquiries: InquiryRow[];
   href?: (id: string) => string;
+  action?: EmptyStateAction;
 }) {
-  if (!inquiries.length) return <EmptyState title="문의 내역 없음" className="ez:pt-10" />;
+  if (!inquiries.length) return <EmptyState title="문의 내역 없음" action={action && { ...action, variant: "primary" }} />;
   return (
     <ul data-slot="inquiry-list" className={cn(lineList, "ez:max-w-180")}>
       {inquiries.map((q) => (
@@ -97,9 +101,11 @@ export function InquiryList({
               <span className="ez:line-clamp-1">
                 {q.preview}
               </span>
-              <span className="ez:shrink-0 ez:text-site-small ez:text-muted">
-                {STATUS[q.status]}
-              </span>
+              {q.status === "answered" ? (
+                <StateMark>{STATUS[q.status]}</StateMark>
+              ) : (
+                <span className="ez:shrink-0 ez:text-site-small ez:text-muted">{STATUS[q.status]}</span>
+              )}
             </span>
             <span className="ez:text-site-small ez:text-muted">
               {[
@@ -151,12 +157,7 @@ export function InquiryThread({
         {messages.map((m, i) => (
           <li
             key={`${m.created_at}-${i}`}
-            className={cn(
-              "ez:grid ez:gap-1 ez:rounded-lg ez:p-3.5",
-              m.author === "customer"
-                ? "ez:bg-surface-alt"
-                : "ez:border ez:border-solid ez:border-primary-border"
-            )}
+            className="ez:grid ez:gap-1 ez:rounded-lg ez:bg-surface-alt ez:p-3.5"
           >
             <span className="ez:flex ez:items-center ez:gap-2 ez:text-site-small ez:text-muted">
               {m.author !== "customer" && logo ? (
@@ -175,6 +176,7 @@ export function InquiryThread({
                     src={src}
                     alt={`보낸 사진 ${k + 1}`}
                     sizes="120px"
+                    className="ez:[--nest-in:min(var(--ezd-radius-lg),0.875rem)] ez:[--nest-out:var(--ezd-radius-lg)] ez:[--nest-gap:0.875rem] ez:rounded-nest-in"
                   />
                 ))}
               </span>

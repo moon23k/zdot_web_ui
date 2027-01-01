@@ -10,7 +10,6 @@ import { attempt, formOf, type DataAction } from "../../utils/attempt";
 import { cn } from "../../utils/cn";
 import { focusRing } from "../../utils/styles";
 import { CartLine } from "../cart-line";
-import { emptyAction } from "../parts/empty-icons";
 import { lineList } from "../parts/line-item";
 import { SummaryRows } from "../parts/summary-rows";
 
@@ -55,6 +54,12 @@ function RemoveMany({ disabled, onRemove, children }: { disabled?: boolean; onRe
 }
 
 const SETTLE = 300;
+
+const gridClass = "ez:grid ez:gap-10 ez:lg:grid-cols-[minmax(0,1fr)_396px] ez:lg:items-start ez:lg:gap-20";
+
+const headClass = "ez:flex ez:h-13 ez:items-center ez:justify-between ez:border-0 ez:border-b ez:border-solid ez:border-fg";
+
+const totalClass = "ez:grid ez:gap-6 ez:rounded-md ez:bg-deep ez:p-8";
 
 type Patch = { ids: string[]; quantity: number | null };
 
@@ -108,7 +113,7 @@ export function CartView({
   }, [lines]);
   const head = (
     <div className="ez:flex ez:flex-wrap ez:items-end ez:justify-between ez:gap-6 ez:pb-10 ez:lg:pb-12">
-      <h1 className="ez:m-0 ez:text-site-page">
+      <h1 className="ez:m-0 ez:text-site-page-sm ez:lg:text-site-page">
         장바구니
       </h1>
     </div>
@@ -117,11 +122,7 @@ export function CartView({
     return (
       <div data-slot="cart-view" className="ez:text-fg">
         {head}
-        <EmptyState title="장바구니 비어 있음">
-          <ButtonLink href="/products" className={emptyAction}>
-            쇼핑하기
-          </ButtonLink>
-        </EmptyState>
+        <EmptyState title="장바구니 비어 있음" action={{ label: "쇼핑하기", href: "/products", variant: "primary" }} />
       </div>
     );
   }
@@ -156,9 +157,9 @@ export function CartView({
   return (
     <div data-slot="cart-view" className="ez:grid ez:text-fg">
       {head}
-      <div className="ez:grid ez:gap-10 ez:lg:grid-cols-[minmax(0,1fr)_396px] ez:lg:items-start ez:lg:gap-20">
+      <div className={gridClass}>
         <div>
-          <div className="ez:flex ez:h-13 ez:items-center ez:justify-between ez:border-0 ez:border-b ez:border-solid ez:border-fg">
+          <div className={headClass}>
             <label className="ez:flex ez:cursor-pointer ez:items-center ez:gap-3 ez:text-site-lead">
               <Box
                 checked={allChecked}
@@ -185,7 +186,7 @@ export function CartView({
             </>
           )}
         </div>
-        <div data-card="" className="ez:grid ez:gap-6 ez:rounded-md ez:bg-deep ez:p-8">
+        <div data-card="" className={totalClass}>
           <SummaryRows
             rows={
               list > total

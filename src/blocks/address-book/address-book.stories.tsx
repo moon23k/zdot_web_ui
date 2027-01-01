@@ -19,12 +19,14 @@ function DefaultExample() {
       addresses={addresses}
       removeAction={remove}
       defaultAction={remove}
+      addAction={async () => ({ ok: true })}
+      mock
     />
   );
 }
 
 function EmptyExample() {
-  return <AddressBook addresses={[]} removeAction={remove} />;
+  return <AddressBook addresses={[]} removeAction={remove} addAction={async () => ({ ok: true })} mock />;
 }
 
 export const Default: StoryObj = { render: () => <DefaultExample /> };

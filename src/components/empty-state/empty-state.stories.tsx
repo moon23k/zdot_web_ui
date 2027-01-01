@@ -9,21 +9,20 @@ const meta = {
 } satisfies Meta<typeof EmptyState>;
 export default meta;
 
-const Bag = () => (
-  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
-    <path d="M5 8h14l-1 12H6L5 8Z" />
-    <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-  </svg>
-);
-
 export const AllVariants: StoryObj<typeof meta> = {
   render: () => (
     <>
-      <Section title="icon · action(href)">
-        <EmptyState icon={<Bag />} title="장바구니 비어 있음" action={{ label: "상품 보기", href: "/products" }} />
+      <Section title="body · action(primary)">
+        <EmptyState title="주문 내역 없음" action={{ label: "쇼핑하기", href: "/products", variant: "primary" }} />
       </Section>
-      <Section title="no icon · action(onPress)">
+      <Section title="body · action(outline, onPress)">
         <EmptyState title="페이지를 불러오지 못했어요" action={{ label: "다시 시도", onPress: () => {} }} />
+      </Section>
+      <Section title="body · start">
+        <EmptyState title="작성할 리뷰 없음" align="start" />
+      </Section>
+      <Section title="page · action(primary)">
+        <EmptyState size="page" title="찾는 페이지가 없어요" action={{ label: "처음으로", href: "/", variant: "primary" }} />
       </Section>
     </>
   ),

@@ -33,9 +33,11 @@ describe("A1 order list", () => {
     expect(link.className).not.toContain("ez:bg-primary");
   });
 
-  it("centres the empty state", () => {
+  it("centres the empty state with its action and no blank rows", () => {
     const { container } = render(<OrderList orders={[]} />);
     expect(container.querySelector('[data-slot="empty-state"]')?.getAttribute("data-align")).toBe("center");
+    expect(container.querySelector('[data-slot="empty-state"] a')).toHaveAttribute("href", "/products");
+    expect(container.querySelector('[data-slot="blank-bar"]')).toBeNull();
   });
 });
 
@@ -83,13 +85,16 @@ describe("A2 order detail", () => {
 });
 
 describe("Q1 quote form parts", () => {
-  it("lists options as radio rows", () => {
+  it("lists options as side-by-side cards with the chosen one tinted", () => {
     render(<ChoiceList name="budget" label="예산" options={["상담 후 결정", "50만 원 이하"]} />);
     const group = screen.getByRole("radiogroup", { name: "예산" });
     const radios = [...group.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
     expect(radios.map((r) => r.value)).toEqual(["상담 후 결정", "50만 원 이하"]);
-    expect(radios.every((r) => !r.className.includes("sr-only"))).toBe(true);
-    expect(group.querySelector("label")!.className).not.toContain("rounded");
+    expect(group.className).toContain("ez:grid-cols-2");
+    const card = group.querySelector("label")!.className;
+    expect(card).toContain("ez:rounded-chip");
+    expect(card).toContain("ez:has-checked:border-primary");
+    expect(card).toContain("ez:has-checked:bg-primary-tint");
   });
 });
 
@@ -112,10 +117,12 @@ describe("Q2 message column", () => {
 });
 
 describe("A3 inquiry empty state", () => {
-  it("centres the line below the button", () => {
-    const { container } = render(<InquiryList inquiries={[]} />);
+  it("centres the line and shows the given action", () => {
+    const { container } = render(<InquiryList inquiries={[]} action={{ label: "문의하기", href: "/inquiries/new" }} />);
     const empty = container.querySelector('[data-slot="empty-state"]')!;
     expect(empty.getAttribute("data-align")).toBe("center");
-    expect(empty.className).toContain("ez:pt-10");
+    expect(empty.getAttribute("data-size")).toBe("body");
+    expect(empty.className).not.toContain("ez:pt-10");
+    expect(empty.querySelector("a")).toHaveAttribute("href", "/inquiries/new");
   });
 });

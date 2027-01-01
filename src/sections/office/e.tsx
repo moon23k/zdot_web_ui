@@ -29,7 +29,7 @@ const plan = cn(
 
 const planName = "ez:m-0 ez:font-display ez:text-site-heading ez:text-fg";
 
-const planPrice = "ez:m-0 ez:mt-site-text ez:font-display ez:text-site-name ez:text-fg ez:lg:text-site-display-md";
+const planPrice = "ez:m-0 ez:mt-site-text ez:font-display ez:text-site-heading ez:text-fg ez:lg:text-site-name";
 
 export function Menu({ data }: SectionProps<"menu">) {
   const groups = (data.groups ?? []).filter((g) => g.items.length);

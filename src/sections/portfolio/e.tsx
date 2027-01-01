@@ -12,7 +12,7 @@ import { scriptOf } from "../../utils/writing";
 
 export { Footer, Header } from "../place/e";
 
-const row = "ez:grid ez:grid-cols-[minmax(0,1fr)_6rem] ez:items-center ez:gap-x-4 ez:py-4 ez:md:h-37 ez:md:grid-cols-[minmax(0,1fr)_12rem_7rem_12.5rem] ez:md:gap-x-6 ez:md:py-0";
+const row = "ez:grid ez:grid-cols-[minmax(0,1fr)_6rem] ez:items-center ez:gap-x-4 ez:py-4 ez:md:h-37 ez:md:grid-cols-[minmax(0,1fr)_4rem_7rem_10rem] ez:md:gap-x-6 ez:md:py-0 ez:lg:grid-cols-[minmax(0,1fr)_12rem_7rem_12.5rem]";
 
 const thumb = "ez:overflow-hidden ez:rounded-md ez:border ez:border-solid ez:border-hairline ez:bg-surface-alt";
 
@@ -49,7 +49,7 @@ function Item({ item, index }: { item: Case; index: number }) {
     <li className={cn(nightRule, "ez:border-t", first && "ez:bg-[linear-gradient(90deg,transparent,color-mix(in_oklab,var(--ezd-select)_22%,transparent)_30%,transparent)]")}>
       <NextLink href={caseHref(item.id)} className={cn(row, "ez:group ez:text-site-off ez:no-underline", focusRing)}>
         <span className="ez:grid ez:min-w-0 ez:gap-1">
-          <span className={cn("ez:flex ez:min-w-0 ez:items-center ez:gap-4 ez:font-display ez:text-site-heading ez:md:text-site-title", first ? "ez:text-fg" : "ez:text-fg/55 ez:group-hover:text-fg")}>
+          <span className={cn("ez:flex ez:min-w-0 ez:items-center ez:gap-4 ez:font-display ez:text-site-heading ez:lg:text-site-title", first ? "ez:text-fg" : "ez:text-fg/55 ez:group-hover:text-fg")}>
             {first && <span aria-hidden="true" className="ez:fx-glow ez:size-2 ez:shrink-0 ez:rounded-full ez:bg-primary" />}
             <span className="ez:min-w-0 ez:truncate">{item.title}</span>
           </span>
@@ -68,7 +68,7 @@ function Item({ item, index }: { item: Case; index: number }) {
 function Blank({ index }: { index: number }) {
   return (
     <li className={cn(nightRule, row, "ez:border-t")}>
-      <span className="ez:text-site-heading ez:md:text-site-title">
+      <span className="ez:text-site-heading ez:lg:text-site-title">
         <Bar size="long" />
       </span>
       <span className="ez:text-site-small ez:max-md:hidden">

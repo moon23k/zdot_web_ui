@@ -11,12 +11,12 @@ export function MoreLink({ href, children, head, soft, round = soft, className }
       href={href}
       className={cn(
         "ez:group/more ez:inline-flex ez:min-h-11 ez:shrink-0 ez:items-center ez:gap-3 ez:text-site-body ez:font-normal ez:whitespace-nowrap ez:text-fg ez:no-underline",
-        head && "ez:max-md:-mr-1.5 ez:max-md:min-w-11 ez:max-md:justify-end",
+        head && "ez:min-w-11 ez:justify-end ez:max-md:-mr-1.5",
         focusRing,
         className,
       )}
     >
-      <span className={cn(head && "ez:max-md:sr-only")}>{children}</span>
+      <span className={cn(head && "ez:sr-only")}>{children}</span>
       <span
         aria-hidden="true"
         className={cn(

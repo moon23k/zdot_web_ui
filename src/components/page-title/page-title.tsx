@@ -8,7 +8,7 @@ export function PageTitle({ className, children, ...rest }: ComponentProps<"h1">
       data-slot="page-title"
       data-el="title"
       data-script={scriptOf(children)}
-      className={cn("ez:m-0 ez:text-site-page-sm ez:lg:text-site-page", className)}
+      className={cn("ez:m-0 ez:text-site-page-sm", className)}
       {...rest}
     >
       {children}

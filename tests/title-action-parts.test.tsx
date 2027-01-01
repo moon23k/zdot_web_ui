@@ -25,17 +25,17 @@ describe("titles", () => {
       </>,
     );
     const page = screen.getByRole("heading", { level: 1, name: "주문 내역" });
-    expect(page).toHaveClass("ez:m-0", "ez:text-site-page-sm", "ez:lg:text-site-page");
+    expect(page).toHaveClass("ez:m-0", "ez:text-site-page-sm");
     expect(page).toHaveAttribute("id", "page");
     expect(page).not.toHaveAttribute("data-script");
     const section = screen.getByRole("heading", { level: 2, name: "New arrivals" });
-    expect(section).toHaveClass("ez:m-0", "ez:text-site-section");
+    expect(section).toHaveClass("ez:m-0", "ez:text-site-heading", "ez:lg:text-site-page-sm");
     expect(section).toHaveAttribute("data-script", "latin");
   });
 
   it("keeps both steps of the growing section title", () => {
     render(<SectionTitle size="display">이번 주 수업</SectionTitle>);
-    expect(screen.getByRole("heading")).toHaveClass("ez:text-site-section", "ez:lg:text-site-display-md");
+    expect(screen.getByRole("heading")).toHaveClass("ez:text-site-heading", "ez:lg:text-site-display-md");
   });
 });
 

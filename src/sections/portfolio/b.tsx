@@ -76,7 +76,7 @@ function WorkItem({ item, index }: { item: Case | null; index: number }) {
       <NextLink href={caseHref(item.id)} className={cn("ez:group ez:grid ez:content-start ez:no-underline", focusRing)}>
         <Pic src={item.image} ratio={1.5} tone={index} />
         <span className={line}>
-          <span className="ez:min-w-0 ez:break-keep ez:text-fg ez:group-hover:text-muted">{item.title}</span>
+          <span className="ez:min-w-0 ez:truncate ez:text-fg ez:group-hover:text-muted">{item.title}</span>
           {meta && <span data-script={scriptOf(meta)} className="ez:min-w-0 ez:text-muted">{meta}</span>}
         </span>
       </NextLink>

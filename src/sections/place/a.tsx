@@ -127,7 +127,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
   const blank = !heading && !image;
   const over = Boolean(image);
   const logo =
-    "ez:m-0 ez:line-clamp-2 ez:max-w-4xl ez:font-display ez:text-site-page ez:text-balance ez:text-fg ez:lg:text-site-hero";
+    "ez:m-0 ez:line-clamp-2 ez:max-w-4xl ez:font-display ez:text-site-page-sm ez:text-balance ez:text-fg ez:md:text-site-page ez:lg:text-site-display-lg";
   return (
     <section
       data-slot="hero"
@@ -179,7 +179,7 @@ export function Hero({ data, context }: SectionProps<"hero">) {
           ) : (
             <Bar
               size="long"
-              className="ez:text-site-page ez:lg:text-site-hero"
+              className="ez:text-site-page-sm ez:md:text-site-page ez:lg:text-site-display-lg"
             />
           )}
         </div>

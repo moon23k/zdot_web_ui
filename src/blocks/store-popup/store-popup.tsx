@@ -329,7 +329,7 @@ export function StorePopup({ popups, store, shape, preview = false }: { popups: 
             <Icon name="x" size="sm" />
           </DialogPrimitive.Close>
           <div className="ez:flex ez:flex-1 ez:flex-col ez:items-start ez:justify-center ez:gap-3 ez:px-6 ez:pt-12 ez:pb-4 ez:lg:px-10 ez:lg:pt-12 ez:lg:pb-6">
-            {title("ez:text-site-title ez:text-balance")}
+            {title("ez:text-site-page-sm ez:text-balance ez:lg:text-site-title")}
             {body("ez:whitespace-pre-line ez:text-site-body")}
             {item.href && (
               <ButtonLink href={item.href} className="ez:mt-5" onClick={close} {...external}>

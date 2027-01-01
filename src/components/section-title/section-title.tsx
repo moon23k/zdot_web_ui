@@ -3,9 +3,9 @@ import { cn } from "../../utils/cn";
 import { scriptOf } from "../../utils/writing";
 
 const sizes = {
-  section: "ez:text-site-section",
+  section: "ez:text-site-heading ez:lg:text-site-page-sm",
+  display: "ez:text-site-heading ez:lg:text-site-display-md",
   heading: "ez:text-site-heading",
-  display: "ez:text-site-section ez:lg:text-site-display-md",
 };
 
 export function SectionTitle({ size = "section", className, children, ...rest }: { size?: keyof typeof sizes } & ComponentProps<"h2">) {

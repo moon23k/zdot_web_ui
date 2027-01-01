@@ -132,7 +132,7 @@ export function Hero({ data }: SectionProps<"hero">) {
         {(phone || book) && (
           <div className="ez:grid ez:justify-items-start ez:gap-4 ez:pt-10">
             {phone && book && (
-              <a href={telHref(phone)} aria-label={`${CARE_TITLE.phone} ${phone}`} className={cn("ez:font-display ez:text-site-name ez:text-fg ez:no-underline ez:hover:text-muted", focusRing)}>
+              <a href={telHref(phone)} aria-label={`${CARE_TITLE.phone} ${phone}`} className={cn("ez:font-display ez:text-site-heading ez:text-fg ez:no-underline ez:hover:text-muted", focusRing)}>
                 {phone}
               </a>
             )}

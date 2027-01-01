@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { order, pendingOrder } from "../../__stories__/fixtures/commerce";
-import { Button, OrderDetail } from "../../index";
+import { ActionRow, ActionStack, Button, OrderDetail } from "../../index";
 
 const meta: Meta<typeof OrderDetail> = {
   title: "Blocks/OrderDetail",
@@ -13,13 +13,18 @@ function DefaultExample() {
   return (
     <OrderDetail
       order={order}
-      imageSrc={{}}
+      imageSrc={{ i1: "/sample/p1.jpg", i2: "/sample/p2.jpg" }}
       actions={
-        <>
-          <Button>구매 확정</Button>
-          <Button variant="secondary">반품 요청</Button>
-          <Button variant="secondary">교환 요청</Button>
-        </>
+        <ActionStack lead={<Button block>구매 확정</Button>}>
+          <ActionRow>
+            <Button variant="secondary">반품 요청</Button>
+            <Button variant="secondary">교환 요청</Button>
+          </ActionRow>
+          <ActionRow>
+            <Button variant="outline">주문 문의</Button>
+            <Button variant="outline">결제 영수증</Button>
+          </ActionRow>
+        </ActionStack>
       }
     />
   );
@@ -57,9 +62,15 @@ function ClassExample() {
   );
 }
 
+function CanceledExample() {
+  return <OrderDetail order={{ ...pendingOrder, status: "canceled", canceled_at: "2026-10-23T02:00:00Z" }} />;
+}
+
 export const Default: StoryObj = { render: () => <DefaultExample /> };
 
 export const Pending: StoryObj = { render: () => <PendingExample /> };
+
+export const Canceled: StoryObj = { render: () => <CanceledExample /> };
 
 export const Pickup: StoryObj = { render: () => <PickupExample /> };
 

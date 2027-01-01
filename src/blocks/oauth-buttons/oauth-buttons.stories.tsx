@@ -16,6 +16,12 @@ function PanelExample() {
   return <OAuthButtons next="/me" title="로그인" guestHref="/orders/lookup" />;
 }
 
+function FailedExample() {
+  return <OAuthButtons error="로그인 실패" />;
+}
+
 export const Default: StoryObj = { render: () => <DefaultExample /> };
 
 export const Panel: StoryObj = { render: () => <PanelExample /> };
+
+export const Failed: StoryObj = { render: () => <FailedExample /> };

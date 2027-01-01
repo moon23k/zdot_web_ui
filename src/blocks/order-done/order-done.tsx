@@ -1,7 +1,5 @@
-import { Photo } from "../../components/photo";
 import { Won } from "../../components/price";
-import { cn } from "../../utils/cn";
-import { scriptOf } from "../../utils/writing";
+import { ItemCard } from "../parts/info-card";
 
 export type OrderDoneItem = { product_name: string; image_url?: string | null; quantity: number };
 
@@ -10,18 +8,16 @@ export function OrderDoneItems({ items, total, className }: { items: OrderDoneIt
   if (!first) return null;
   const more = items.length - 1;
   return (
-    <div
+    <ItemCard
       data-slot="order-done-items"
-      className={cn("ez:grid ez:w-full ez:max-w-120 ez:grid-cols-[auto_minmax(0,1fr)] ez:items-center ez:gap-x-4 ez:rounded-md ez:border ez:border-solid ez:border-site-line ez:p-4 ez:text-left ez:text-fg", className)}
+      src={first.image_url ?? null}
+      name={first.product_name}
+      note={more > 0 ? `외 ${more}건` : `${first.quantity}개`}
+      className={className}
     >
-      <Photo src={first.image_url} alt="" sizes="72px" iconClassName="ez:hidden" className="ez:w-18 ez:aspect-[4/5]" />
-      <span className="ez:grid ez:min-w-0 ez:gap-1">
-        <span data-script={scriptOf(first.product_name)} className="ez:line-clamp-2">{first.product_name}</span>
-        <span className="ez:text-site-small ez:text-muted">{more > 0 ? `외 ${more}건` : `${first.quantity}개`}</span>
-        <span className="ez:mt-1 ez:font-medium">
-          <Won amount={total} />
-        </span>
+      <span className="ez:mt-1 ez:font-medium">
+        <Won amount={total} />
       </span>
-    </div>
+    </ItemCard>
   );
 }

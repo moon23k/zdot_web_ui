@@ -2,6 +2,7 @@ import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { buttonVariants } from "../../components/button";
 import { Icon } from "../../components/icon";
+import { Notice } from "../../components/notice";
 import { Photo } from "../../components/photo";
 import type { CustomerProvider } from "../../types";
 import { cn } from "../../utils/cn";
@@ -52,6 +53,7 @@ export function OAuthButtons({
   title,
   guestHref,
   image,
+  error,
   children,
 }: {
   next?: string;
@@ -60,6 +62,7 @@ export function OAuthButtons({
   title?: string;
   guestHref?: string;
   image?: string | null;
+  error?: string | null;
   children?: ReactNode;
 }) {
   const query = next ? `?next=${encodeURIComponent(next)}` : "";
@@ -77,11 +80,20 @@ export function OAuthButtons({
       ))}
     </div>
   );
-  if (!title && !guestHref && !children) return buttons;
+  if (!title && !guestHref && !error && !children) return buttons;
   const panel = (
     <section data-slot="login-panel" className="ez:mx-auto ez:grid ez:w-full ez:max-w-95 ez:gap-10 ez:pt-6 ez:text-fg ez:lg:pt-16">
-      {title && <h1 className="ez:m-0 ez:text-site-page">{title}</h1>}
-      {buttons}
+      {title && <h1 className="ez:m-0 ez:text-site-page-sm ez:lg:text-site-title">{title}</h1>}
+      {error ? (
+        <div className="ez:grid ez:gap-4">
+          <Notice tone="error" className="ez:rounded-md ez:bg-danger-tint ez:px-4 ez:py-3 ez:text-center">
+            {error}
+          </Notice>
+          {buttons}
+        </div>
+      ) : (
+        buttons
+      )}
       {children}
       {guestHref && (
         <div className="ez:flex ez:items-center ez:justify-between ez:border-0 ez:border-t ez:border-solid ez:border-site-line ez:pt-6 ez:text-site-small">

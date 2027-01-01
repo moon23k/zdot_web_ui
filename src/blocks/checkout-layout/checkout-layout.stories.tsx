@@ -30,7 +30,7 @@ function DefaultExample() {
       }
       aside={
         <>
-          <CheckoutLines lines={[{ id: "v1", name: "청자 다완", option: "중", quantity: 1, amount: "58,000원" }]} />
+          <CheckoutLines lines={[{ id: "v1", name: "청자 다완", option: "중", quantity: 1, amount: "58,000원", image: "/sample/p1.jpg" }]} />
           <OrderSummary quote={quote} />
         </>
       }
@@ -80,7 +80,7 @@ function SettingExample() {
       }
       aside={
         <>
-          <CheckoutLines lines={[{ id: "v1", name: "청자 다완", option: "중", quantity: 1, amount: "58,000원" }]} />
+          <CheckoutLines lines={[{ id: "v1", name: "청자 다완", option: "중", quantity: 1, amount: "58,000원", image: "/sample/p1.jpg" }]} />
           <OrderSummary quote={quote} />
           <Button type="button" block>
             주문하기

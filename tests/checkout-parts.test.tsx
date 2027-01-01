@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { addresses, cartLines } from "../src/__stories__/fixtures/commerce";
 import { AddressBook, AddressForm, CartLine, CartView, OrderNumber } from "../src";
+import "./a11y";
 
 const noop = async () => {};
 
@@ -123,6 +124,22 @@ describe("AddressBook", () => {
     open();
     await waitFor(() => expect(within(row).getByRole("alert")).toHaveTextContent("저장하지 못했어요"));
     expect(screen.getAllByRole("button", { name: "기본으로 설정" })).toHaveLength(before);
+  });
+});
+
+describe("AddressBook add", () => {
+  it("opens the form in a sheet and closes it after a save", async () => {
+    const add = vi.fn(async () => ({ ok: true }));
+    render(<AddressBook addresses={addresses} removeAction={noop} addAction={add} mock />);
+    expect(screen.queryByRole("textbox", { name: "받는 분" })).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "새 배송지" }));
+    const sheet = within(screen.getByRole("dialog", { name: "새 배송지" }));
+    await userEvent.type(sheet.getByRole("textbox", { name: "받는 분" }), "김온기");
+    await userEvent.type(sheet.getByRole("textbox", { name: "휴대폰 번호" }), "010-1234-5678");
+    await userEvent.click(sheet.getByRole("button", { name: "주소 검색" }));
+    await userEvent.click(sheet.getByRole("button", { name: "배송지 저장" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(add).toHaveBeenCalledOnce();
   });
 });
 

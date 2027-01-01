@@ -29,6 +29,18 @@ describe("estimate doc", () => {
     expect(container.querySelector('[data-slot="estimate-logo"] img')).not.toBeNull();
     expect(container).toHaveTextContent("2차");
   });
+
+  it("puts the amounts in cells under the info rows, the due one large", () => {
+    const { container } = render(
+      <EstimateDoc store="온기" version={1} items={[{ name: "도배", amount: 1000 }]} total={1000} rows={[{ label: "유효기간", value: "1월 2일까지" }]} amounts={[{ label: "계약금(30%)", amount: 300, due: true }, { label: "잔금", amount: 700 }]} />,
+    );
+    const cells = container.querySelector('[data-slot="card-cells"]')!;
+    expect(container.querySelectorAll("table")).toHaveLength(2);
+    expect([...container.querySelectorAll("table")].at(-1)!.compareDocumentPosition(cells) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(cells.querySelectorAll(".ez\\:text-site-heading")).toHaveLength(1);
+    expect(cells.querySelector(".ez\\:text-site-heading")).toHaveTextContent("300원");
+    expect(cells).toHaveTextContent("잔금700원");
+  });
 });
 
 describe("order done items", () => {

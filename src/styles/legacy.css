@@ -277,20 +277,6 @@
   display: grid;
   gap: 2px;
 }
-.ez-order__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 8px;
-  margin-left: auto;
-}
-@media (max-width: 47.999rem) {
-  .ez-order__actions {
-    flex-direction: column;
-    width: 100%;
-    margin-left: 0;
-  }
-}
 .ez-order__confirm {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -299,9 +285,6 @@
 .ez-order__confirm > p {
   grid-column: 1 / -1;
   margin: 0;
-}
-.ez-order__claim {
-  width: 100%;
 }
 @media (prefers-reduced-motion: reduce) {
   .ez-root * {
@@ -407,9 +390,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-}
-.ez-card-select {
-  width: 96px;
 }
 :root,
 .ez-root {

@@ -3,12 +3,13 @@ import { cn } from "../../utils/cn";
 import { Won } from "../../components/price";
 import { scriptOf } from "../../utils/writing";
 import { Icon } from "../../components/icon";
+import { ItemCard } from "../parts/info-card";
 
 export function CheckoutLayout({ title, main, aside }: { title?: string; main: ReactNode; aside: ReactNode }) {
   return (
     <div data-slot="checkout-layout" className="ez:grid ez:gap-10 ez:pt-4 ez:lg:grid-cols-[minmax(0,1fr)_440px] ez:lg:items-start ez:lg:gap-24 ez:lg:pt-10">
       <div className="ez:grid ez:min-w-0 ez:gap-10 ez:lg:gap-16">
-        {title && <h1 data-script={scriptOf(title)} className="ez:m-0 ez:text-site-page">{title}</h1>}
+        {title && <h1 data-script={scriptOf(title)} className="ez:m-0 ez:text-site-page-sm ez:lg:text-site-page">{title}</h1>}
         {main}
       </div>
       <aside className="ez:grid ez:gap-6 ez:rounded-md ez:bg-deep ez:p-6 ez:lg:sticky ez:lg:top-22 ez:lg:p-8">{aside}</aside>
@@ -67,19 +68,27 @@ export function CheckoutSection({
   );
 }
 
-export function CheckoutLines({ lines }: { lines: { id: string; name: string; option?: string | null; quantity: number; amount: string }[] }) {
+export function CheckoutLines({
+  lines,
+}: {
+  lines: { id: string; name: string; option?: string | null; quantity: number; amount: string; image?: string | null }[];
+}) {
   return (
-    <ul className="ez:m-0 ez:grid ez:list-none ez:gap-5 ez:border-0 ez:border-b ez:border-solid ez:border-site-field ez:p-0 ez:pb-6">
+    <ul className="ez:m-0 ez:grid ez:list-none ez:gap-3 ez:border-0 ez:border-b ez:border-solid ez:border-site-field ez:p-0 ez:pb-6">
       {lines.map((l) => (
-        <li key={l.id} className="ez:flex ez:items-start ez:justify-between ez:gap-4">
-          <span className="ez:grid ez:min-w-0 ez:gap-site-text">
-            <span className="ez:line-clamp-2">{l.name}</span>
-            <span className="ez:flex ez:min-w-0 ez:text-site-small ez:text-muted">
-              {l.option && <span className="ez:truncate">{l.option}</span>}
-              <span className="ez:shrink-0 ez:whitespace-pre">{`${l.option ? " · " : ""}${l.quantity}개`}</span>
-            </span>
-          </span>
-          <span className="ez:shrink-0 ez:font-normal ez:whitespace-nowrap"><Won value={l.amount} /></span>
+        <li key={l.id}>
+          <ItemCard
+            src={l.image}
+            name={l.name}
+            note={
+              <>
+                {l.option && <span className="ez:truncate">{l.option}</span>}
+                <span className="ez:shrink-0 ez:whitespace-pre">{`${l.option ? " · " : ""}${l.quantity}개`}</span>
+              </>
+            }
+            end={<Won value={l.amount} />}
+            className="ez:max-w-none ez:bg-surface"
+          />
         </li>
       ))}
     </ul>

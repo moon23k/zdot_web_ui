@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
 import { Photo } from "../../components/photo";
+import { StateMark } from "../../components/state-mark";
 import type { OrderStatus, Schemas } from "../../types";
 import { cn } from "../../utils/cn";
-import { kstDate, kstSchedule } from "../../utils/format";
+import { kstDate, kstMonthDay, kstSchedule } from "../../utils/format";
 import { focusRing } from "../../utils/styles";
 import { DepositInfo } from "../parts/deposit-info";
 import { hasCoords, StoreMap } from "../store-map";
+import { InfoCard } from "../parts/info-card";
 import { LineItem, lineList } from "../parts/line-item";
 import { Status } from "../parts/status";
 import { SummaryRows, type SummaryRow } from "../parts/summary-rows";
@@ -75,6 +77,7 @@ export type OrderView = Pick<
   pickup?: (Schemas["PickupOut"] & { lat?: number | null; lng?: number | null }) | null;
   logo?: string | null;
   ready_at?: string | null;
+  canceled_at?: string | null;
   deposit?: Schemas["DepositOut"] | null;
   items: OrderItemView[];
   shipments: Pick<Schemas["ShipmentOut"], "carrier" | "carrier_name" | "tracking_no">[];
@@ -165,7 +168,8 @@ export function OrderDetail({
   trackingHref?: (shipment: Shipment) => string | undefined;
 }) {
   const refunded = order.items.reduce((sum, i) => sum + i.refunded_amount, 0);
-  const partial = refunded > 0 && order.status !== "canceled";
+  const canceled = order.status === "canceled";
+  const partial = refunded > 0 && !canceled;
   const rows: SummaryRow[] = [
     { label: "상품 금액", value: order.items_total + order.product_discount },
     { label: "할인", value: order.product_discount + order.coupon_discount, minus: true },
@@ -186,7 +190,7 @@ export function OrderDetail({
         <header className="ez:grid ez:gap-site-text">
           <div className="ez:flex ez:items-baseline ez:justify-between ez:gap-3">
             <h1 className="ez:m-0 ez:font-body ez:text-site-body ez:font-normal">{kstDate(order.created_at)} 주문</h1>
-            {(partial || order.deposit || !staged) && (
+            {(partial || order.deposit || !(staged || canceled)) && (
               <span className={cn("ez:text-site-small", partial ? "ez:text-primary" : statusTone(order.status))}>
                 {partial ? "부분 환불" : order.deposit ? "입금 대기" : orderLabel(order, labels)}
               </span>
@@ -194,7 +198,15 @@ export function OrderDetail({
           </div>
           <span className="ez:text-site-small ez:text-muted">주문번호 {order.number}</span>
         </header>
-        {order.deposit && <DepositInfo deposit={order.deposit} />}
+        {order.deposit && <DepositInfo deposit={order.deposit} className="ez:max-w-none" />}
+        {canceled && (
+          <InfoCard className="ez:flex ez:max-w-none ez:items-center ez:justify-between ez:gap-3">
+            <StateMark data-slot="order-state" variant="dot" tone="muted">
+              {labels[order.status]}
+            </StateMark>
+            {order.canceled_at && <span className="ez:text-site-small ez:text-muted">{kstMonthDay(order.canceled_at)}</span>}
+          </InfoCard>
+        )}
         {staged && (
           <ol
             aria-label="배송 단계"

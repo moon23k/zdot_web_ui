@@ -4,8 +4,11 @@ import { Won } from "../../components/price";
 import { cn } from "../../utils/cn";
 import { infoRows } from "../../utils/styles";
 import { scriptOf } from "../../utils/writing";
+import { CardCells } from "../booking/card-cells";
 
 export type EstimateDocItem = { name: string; amount: number };
+
+export type EstimateDocAmount = { label: string; amount: number; due?: boolean };
 
 export type EstimateDocRow = { label: string; value: ReactNode };
 
@@ -18,6 +21,7 @@ export function EstimateDoc({
   items,
   total,
   rows = [],
+  amounts = [],
   children,
   className,
 }: {
@@ -27,6 +31,7 @@ export function EstimateDoc({
   items: EstimateDocItem[];
   total: number;
   rows?: EstimateDocRow[];
+  amounts?: EstimateDocAmount[];
   children?: ReactNode;
   className?: string;
 }) {
@@ -86,6 +91,7 @@ export function EstimateDoc({
           </tbody>
         </table>
       )}
+      {amounts.length > 0 && <CardCells cells={amounts.map((a) => ({ label: a.label, value: <Won amount={a.amount} />, lead: a.due }))} />}
       {children}
     </section>
   );

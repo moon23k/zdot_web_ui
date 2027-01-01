@@ -110,10 +110,12 @@
   text-wrap: balance;
 }
 @utility fx-round-md {
-  border-radius: clamp(16px, 1.7vw, 24px);
+  --nest-out: clamp(16px, 1.7vw, 24px);
+  border-radius: max(var(--nest-out), min(calc(var(--nest-in, 0px) + var(--nest-gap, 0px)), calc((var(--nest-in, 0px) - var(--nest-out)) * 999)));
 }
 @utility fx-round-lg {
-  border-radius: clamp(18px, 2vw, 28px);
+  --nest-out: clamp(18px, 2vw, 28px);
+  border-radius: max(var(--nest-out), min(calc(var(--nest-in, 0px) + var(--nest-gap, 0px)), calc((var(--nest-in, 0px) - var(--nest-out)) * 999)));
 }
 @utility fx-round-xl {
   border-radius: clamp(20px, 2.8vw, 40px);

@@ -6,7 +6,7 @@ const merge = extendTailwindMerge({
   prefix: "ez",
   extend: {
     theme: {
-      radius: ["button", "chip"],
+      radius: ["button", "chip", "nest-in", "nest-cap", "nest-out"],
       spacing: ["gutter", "section", "page"],
       font: ["display", "body", "figure"],
       "font-weight": ["title"],

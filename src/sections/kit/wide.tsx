@@ -8,7 +8,7 @@ import { focusRing } from "../../utils/styles";
 import { scriptOf } from "../../utils/writing";
 
 export const wideBar =
-  "ez:max-md:fx-round-lg ez:relative ez:z-1 ez:grid ez:overflow-hidden ez:border ez:border-solid ez:border-site-line ez:bg-surface ez:text-fg ez:md:absolute ez:md:bottom-0 ez:md:left-0 ez:md:rounded-tr-2xl ez:md:border-0";
+  "ez:max-md:fx-round-lg ez:relative ez:z-1 ez:grid ez:overflow-hidden ez:border ez:border-solid ez:border-site-line ez:bg-surface ez:text-fg ez:md:absolute ez:md:bottom-0 ez:md:left-0 ez:md:[--nest-out:1rem] ez:md:rounded-tr-nest-out ez:md:border-0";
 
 export const wideField = "ez:relative ez:grid ez:min-w-0 ez:gap-1 ez:px-5 ez:py-3 ez:lg:px-6";
 
@@ -63,7 +63,7 @@ export function WideFrame({
 
 export function WideSearch({ action, placeholder, sorts, sort }: { action: string; placeholder: string; sorts: readonly (readonly [string, string])[]; sort?: string }) {
   return (
-    <form role="search" action={action} data-slot="hero-search" className={cn(wideBar, "ez:md:w-2/3 ez:md:grid-cols-[minmax(0,1fr)_minmax(0,14rem)_auto] ez:lg:w-1/2")}>
+    <form role="search" action={action} data-slot="hero-search" className={cn(wideBar, "ez:[--nest-in:min(var(--ezd-button-radius),calc(var(--ezd-control)/2))] ez:[--nest-gap:1.0625rem] ez:md:[--nest-gap:0.75rem] ez:md:w-2/3 ez:md:grid-cols-[minmax(0,1fr)_minmax(0,14rem)_auto] ez:lg:w-1/2")}>
       <label className={wideField}>
         <input type="search" name="q" aria-label="검색" placeholder={placeholder} className={cn(wideControl, "ez:[&::-webkit-search-cancel-button]:hidden")} />
       </label>
@@ -75,7 +75,7 @@ export function WideSearch({ action, placeholder, sorts, sort }: { action: strin
             </option>
           ))}
         </select>
-        <Icon name="down" className="ez:pointer-events-none ez:absolute ez:right-5 ez:bottom-3.5 ez:size-4 ez:text-muted ez:lg:right-6" />
+        <Icon name="down" className="ez:pointer-events-none ez:absolute ez:top-1/2 ez:right-5 ez:size-4 ez:-translate-y-1/2 ez:text-muted ez:lg:right-6" />
       </label>
       <div className={wideGo}>
         <Button type="submit" className="ez:w-full">

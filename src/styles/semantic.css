@@ -34,6 +34,9 @@
   --radius-lg: var(--ezd-radius-lg);
   --radius-button: var(--ezd-button-radius);
   --radius-chip: var(--ezd-chip-radius);
+  --radius-nest-in: max(var(--nest-in), calc(var(--nest-out) - var(--nest-gap)));
+  --radius-nest-cap: min(var(--nest-in), max(calc(var(--nest-out) - var(--nest-gap)), calc((var(--nest-out) - var(--nest-in)) * 999)));
+  --radius-nest-out: max(var(--nest-out), min(calc(var(--nest-in, 0px) + var(--nest-gap, 0px)), calc((var(--nest-in, 0px) - var(--nest-out)) * 999)));
 
   --font-display: var(--ezd-font-display);
   --font-body: var(--ezd-font-body);

@@ -13,6 +13,7 @@ const HEIGHT = { sm: "ez:lg:min-h-19", md: "ez:lg:min-h-20", lg: "ez:lg:min-h-24
 export type HeaderFrameProps = {
   name: string;
   logoUrl?: string | null;
+  menu?: ReactNode;
   fit?: string;
   nav: ReactNode;
   navClassName?: string;
@@ -23,7 +24,7 @@ export type HeaderFrameProps = {
   height?: keyof typeof HEIGHT;
 };
 
-export function HeaderFrame({ name, logoUrl, fit = name, nav, navClassName, actions, variant, ground = "clear", line, height = "sm" }: HeaderFrameProps) {
+export function HeaderFrame({ name, logoUrl, menu, fit = name, nav, navClassName, actions, variant, ground = "clear", line, height = "sm" }: HeaderFrameProps) {
   return (
     <header
       data-slot="site-header"
@@ -38,9 +39,12 @@ export function HeaderFrame({ name, logoUrl, fit = name, nav, navClassName, acti
           "ez:lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ez:lg:data-fold:grid-cols-[minmax(0,1fr)_auto] ez:lg:data-fold:gap-y-0 ez:lg:data-fold:py-2",
         )}
       >
-        <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:max-w-full ez:justify-self-start ez:text-site-heading ez:text-fg ez:no-underline", focusRing)}>
-          <SiteLogo name={name} src={logoUrl} />
-        </NextLink>
+        <div className="ez:flex ez:min-w-0 ez:max-w-full ez:items-center ez:gap-x-1 ez:justify-self-start">
+          {menu}
+          <NextLink data-script={scriptOf(name)} href="/" className={cn("ez:min-w-0 ez:text-site-heading ez:text-fg ez:no-underline", focusRing)}>
+            <SiteLogo name={name} src={logoUrl} />
+          </NextLink>
+        </div>
         <nav aria-label="주요 메뉴" className={cn("ez:flex ez:min-w-0 ez:justify-center ez:gap-x-6", navClassName, "ez:overflow-hidden ez:whitespace-nowrap ez:max-lg:hidden ez:group-data-fold:order-last ez:group-data-fold:col-span-full ez:group-data-fold:flex-wrap ez:group-data-fold:justify-start ez:group-data-fold:py-2")}>
           {nav}
         </nav>

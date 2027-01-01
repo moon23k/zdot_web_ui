@@ -1,15 +1,17 @@
 "use client";
 
 import NextLink from "next/link";
-import { useActionState, useState, type ReactNode } from "react";
+import { useActionState, useRef, useState, type ReactNode } from "react";
 import { Button, ButtonLink } from "../../components/button";
+import { Breadcrumbs, type BreadcrumbItem } from "../../components/breadcrumbs";
 import { PageTitle } from "../../components/page-title";
 import { Quantity } from "../../components/quantity";
-import type { FormAction, FormState, ProductDetail } from "../../types";
+import type { FormState, ProductDetail } from "../../types";
 import { StarRow } from "../../components/star-row";
 import { cn } from "../../utils/cn";
 import { discountRate, kstLongDay, won } from "../../utils/format";
 import { chip } from "../../utils/styles";
+import { CartConfirmBar, CartConfirmPanel, type CartAdded, type CartSum, type ConfirmSurface } from "../cart-confirm";
 import { Notice } from "../parts/notice";
 import { Status } from "../parts/status";
 import { Won } from "../../components/price";
@@ -20,6 +22,12 @@ import { RestockButton } from "./restock-button";
 const bar =
   "ez:flex ez:gap-2 ez:max-md:fixed ez:max-md:inset-x-0 ez:max-md:bottom-0 ez:max-md:z-40 ez:max-md:border-0 ez:max-md:border-t ez:max-md:border-solid ez:max-md:border-site-line ez:max-md:bg-surface ez:max-md:px-page ez:max-md:pt-3 ez:max-md:pb-[max(0.75rem,env(safe-area-inset-bottom))] ez:md:max-lg:flex-wrap";
 
+export type CartState = FormState & { cart?: CartSum | null };
+
+export type CartAction = (state: CartState, data: FormData) => Promise<CartState>;
+
+type Added = CartState & { added?: CartAdded };
+
 export function BuyBox({
   product,
   addAction,
@@ -29,20 +37,25 @@ export function BuyBox({
   rating,
   aside,
   lead,
+  confirm,
+  crumbs,
 }: {
   product: ProductDetail;
-  addAction: FormAction;
+  addAction: CartAction;
   restockAction?: DataAction;
   selling?: boolean;
   checkoutPath?: string;
   rating?: { average: number; count: number } | null;
   aside?: ReactNode;
   lead?: string[];
+  confirm?: ConfirmSurface;
+  crumbs?: BreadcrumbItem[];
 }) {
   const first = product.variants.find((v) => v.in_stock) ?? product.variants[0];
   const [variantId, setVariantId] = useState(first?.id ?? "");
   const [quantity, setQuantity] = useState(1);
-  const [state, add, pending] = useActionState<FormState, FormData>(addAction, {});
+  const box = useRef<HTMLFormElement>(null);
+  const [closed, setClosed] = useState<Added>();
   const sample = product.sample;
   const soldOut = product.sold_out || (product.variants.length > 0 && !product.variants.some((v) => v.in_stock));
   const upcoming = !soldOut && product.season === "upcoming";
@@ -50,14 +63,22 @@ export function BuyBox({
   const variant = product.variants.find((v) => v.id === variantId);
   const blocked = !selling || soldOut || !variant?.in_stock;
   const unit = variant?.price ?? product.sale_price;
+  const [state, add, pending] = useActionState<Added, FormData>(async (last, data) => {
+    const next = await addAction(last, data);
+    if (!next.ok) return next;
+    return { ...next, added: { name: product.name, option: variant?.label, photo: product.cover_url, quantity, amount: unit * quantity } };
+  }, {});
+  const added = state === closed ? undefined : state.added;
+  const close = () => setClosed(state);
   const prices = product.variants.map((v) => v.price);
   const from = new Set(prices).size > 1 ? Math.min(...prices) : null;
   const options = product.variants.length > 1;
   const base = Math.min(...(prices.length ? prices : [unit]));
   const sale = from === null ? discountRate(product.list_price, unit) : 0;
   return (
-    <form data-slot="buy-box" action={add} className="ez:grid ez:gap-6 ez:text-fg">
+    <form ref={box} data-slot="buy-box" action={add} className="ez:grid ez:gap-6 ez:text-fg">
       <div className="ez:grid ez:gap-3">
+        {crumbs && <Breadcrumbs items={crumbs} />}
         {sample && <span className="ez:text-site-small ez:text-muted">예시</span>}
         <PageTitle data-el={undefined}>{product.name}</PageTitle>
         {rating && rating.count > 0 && (
@@ -142,8 +163,8 @@ export function BuyBox({
           {aside}
         </div>
       ) : selling ? (
-        <>
-          <div className="ez:grid ez:gap-2 ez:border-0 ez:border-y ez:border-solid ez:border-site-line ez:py-4">
+        <div className="ez:grid ez:gap-3">
+          <div className="ez:grid ez:gap-2">
             <div className="ez:flex ez:flex-wrap ez:items-center ez:justify-between ez:gap-3">
               <Quantity value={quantity} onChange={setQuantity} />
               {quantity > 1 && (
@@ -157,21 +178,25 @@ export function BuyBox({
           </div>
           {state.error && <Notice tone="error">{state.error}</Notice>}
           <div data-slot="buy-bar" className={bar}>
-            <Button type="submit" variant="outline" disabled={blocked} loading={pending} className="ez:flex-1">
-              장바구니
-            </Button>
-            {blocked ? (
-              <Button disabled className="ez:flex-1 ez:md:max-lg:order-first ez:md:max-lg:basis-full">
-                바로 구매
+            {added && <CartConfirmBar added={added} onClose={close} />}
+            <div className={cn("ez:contents", added && "ez:max-md:hidden")}>
+              <Button type="submit" variant="outline" disabled={blocked} loading={pending} className="ez:flex-1">
+                장바구니
               </Button>
-            ) : (
-              <ButtonLink href={`${checkoutPath}?item=${encodeURIComponent(variantId)}&qty=${quantity}`} className="ez:flex-1 ez:md:max-lg:order-first ez:md:max-lg:basis-full">
-                바로 구매
-              </ButtonLink>
-            )}
-            {aside}
+              {blocked ? (
+                <Button disabled className="ez:flex-1 ez:md:max-lg:order-first ez:md:max-lg:basis-full">
+                  바로 구매
+                </Button>
+              ) : (
+                <ButtonLink href={`${checkoutPath}?item=${encodeURIComponent(variantId)}&qty=${quantity}`} className="ez:flex-1 ez:md:max-lg:order-first ez:md:max-lg:basis-full">
+                  바로 구매
+                </ButtonLink>
+              )}
+              {aside}
+            </div>
           </div>
-        </>
+          {added && <CartConfirmPanel anchor={box} added={added} cart={state.cart} surface={confirm} onClose={close} />}
+        </div>
       ) : null}
     </form>
   );

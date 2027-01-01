@@ -1,11 +1,8 @@
 import NextLink from "next/link";
 import { Photo } from "../../components/photo";
 import type { ProductSummary } from "../../types";
-import { cn } from "../../utils/cn";
 import { discountRate, won } from "../../utils/format";
-import { focusRing, pointTag } from "../../utils/styles";
-import { Won } from "../../components/price";
-import { scriptOf } from "../../utils/writing";
+import { badgeOf, CARD_LINK, CardBadge, CardText } from "./card-pieces";
 
 export function ProductCard({
   product,
@@ -16,14 +13,14 @@ export function ProductCard({
   preload?: boolean;
   tone?: number;
 }) {
-  const sale = discountRate(product.list_price, product.sale_price);
+  const rate = product.sold_out ? 0 : discountRate(product.list_price, product.sale_price);
   return (
     <NextLink
       href={`/products/${product.id}`}
       data-slot="product-card"
       data-sold-out={product.sold_out || undefined}
       data-sample={product.sample || undefined}
-      className={cn("ez:group ez:flex ez:flex-col ez:gap-3 ez:text-fg ez:no-underline", focusRing)}
+      className={CARD_LINK}
     >
       <span className="ez:relative ez:block ez:aspect-[4/5]">
         <Photo
@@ -31,30 +28,20 @@ export function ProductCard({
           alt={product.name}
           preload={preload}
           tone={tone}
+          dim={product.sold_out}
+          topStart={<CardBadge badge={badgeOf(product)} />}
           className="ez:absolute ez:inset-0 ez:aspect-auto ez:h-full"
         />
       </span>
-      <span className="ez:flex ez:flex-1 ez:flex-col ez:gap-1">
-        {product.sold_out && (
-          <span className={cn(pointTag, "ez:text-muted")}>
-            <span aria-hidden="true" className="ez:size-1.25 ez:rounded-full ez:bg-muted" />
-            품절
-          </span>
-        )}
-        {product.sample && <span className="ez:text-site-small ez:text-muted">예시</span>}
-        <span className="ez:flex ez:items-baseline ez:gap-x-2.5">
-          <span data-script={scriptOf(product.name)} className="ez:name-2 ez:text-site-lead ez:group-hover:underline ez:underline-offset-4">{product.name}</span>
-        </span>
-        <span className="ez:mt-auto ez:flex ez:items-baseline ez:whitespace-nowrap">
-          <strong className="ez:text-site-lead ez:font-medium ez:text-fg"><Won amount={product.sale_price} /></strong>
-          {sale > 0 && !product.sold_out && (
-            <s className="ez:ml-2 ez:text-site-small ez:text-muted">
-              <span className="ez:sr-only">정가 </span>
-              {won(product.list_price)}
-            </s>
-          )}
-        </span>
-      </span>
+      <CardText
+        view={{
+          name: product.name,
+          price: won(product.sale_price),
+          list: rate > 0 ? won(product.list_price) : null,
+          rate,
+          sample: product.sample,
+        }}
+      />
     </NextLink>
   );
 }

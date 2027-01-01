@@ -13,9 +13,9 @@ const items = [
   { label: "이용 안내", href: "/#rules" },
 ];
 
-function DefaultExample() {
+function DefaultExample({ instagram }: { instagram?: string }) {
   return (
-    <FooterFrame name="로마 스테이" legal="주식회사 로마 · 대표 김대표" lead={<span className="ez:text-site-rank">02-123-4567</span>}>
+    <FooterFrame name="로마 스테이" legal="주식회사 로마 · 대표 김대표" instagram={instagram} lead={<span className="ez:text-site-rank">02-123-4567</span>}>
       <nav aria-label="예약 안내" className="ez:flex ez:flex-col">
         <MenuLinks items={items} className="ez:text-site-note ez:leading-loose ez:text-muted ez:no-underline ez:hover:text-fg" />
       </nav>
@@ -24,3 +24,5 @@ function DefaultExample() {
 }
 
 export const Default: StoryObj = { render: () => <DefaultExample /> };
+
+export const WithInstagram: StoryObj = { render: () => <DefaultExample instagram="https://instagram.com" /> };

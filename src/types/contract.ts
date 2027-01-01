@@ -158,6 +158,7 @@ export interface Schemas {
     available_until?: string | null;
     includes?: string[] | null;
     category_id?: string | null;
+    badge?: ("sold_out" | "sale" | "new" | "best") | null;
   };
   CustomerProvider: "kakao" | "naver" | "google";
   CustomerVariant: {

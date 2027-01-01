@@ -4,20 +4,29 @@ import NextLink from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { cn } from "../../utils/cn";
+import type { MenuItem } from "../site-header/header-pin";
+import { NavPanel, type NavPanelLook } from "../site-header/nav-panel";
 
-export type MenuLink = { label: string; href: string };
+export type MenuLink = MenuItem;
 
-export type MenuLinksProps = { items: MenuLink[]; className?: string; currentClassName?: string };
+export type MenuLinksProps = { items: MenuLink[]; className?: string; currentClassName?: string; panel?: NavPanelLook; columns?: boolean };
 
 type QueryKeys = readonly string[];
 
-function Links({ items, className, currentClassName, isOn }: MenuLinksProps & { isOn: (item: MenuLink, index: number) => boolean }) {
+function Links({ items, className, currentClassName, panel, columns, isOn }: MenuLinksProps & { isOn: (item: MenuLink, index: number) => boolean }) {
+  const groups = items.filter((n) => n.children);
   return items.map((n, i) => {
     const on = isOn(n, i);
-    return (
+    const link = (
       <NextLink key={n.href} href={n.href} aria-current={on ? "page" : undefined} className={cn(className, on && currentClassName)}>
         {n.label}
       </NextLink>
+    );
+    if (!n.children?.length) return link;
+    return (
+      <NavPanel key={n.href} groups={columns ? groups : [n]} look={panel}>
+        {link}
+      </NavPanel>
     );
   });
 }
@@ -37,7 +46,7 @@ function same(href: string, path: string, query: Pick<URLSearchParams, "get">, k
 function QueryLinks({ queryKeys, ...props }: MenuLinksProps & { queryKeys: QueryKeys }) {
   const path = usePathname() ?? "";
   const query = useSearchParams() ?? new URLSearchParams();
-  const current = props.items.findIndex((n) => same(n.href, path, query, queryKeys));
+  const current = props.items.findIndex((n) => [n, ...(n.children ?? [])].some((m) => same(m.href, path, query, queryKeys)));
   return <Links {...props} isOn={(_, i) => i === current} />;
 }
 

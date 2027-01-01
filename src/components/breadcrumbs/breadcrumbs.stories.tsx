@@ -8,8 +8,9 @@ const meta = {
   args: {
     items: [
       { label: "홈", href: "/" },
-      { label: "전체 상품", href: "/products" },
-      { label: "그릇", href: "/products?category=bowl" },
+      { label: "과일청", href: "/products?category=c1" },
+      { label: "자몽청", href: "/products?category=c11" },
+      { label: "자몽청 500ml", href: "/products/1" },
     ],
   },
 } satisfies Meta<typeof Breadcrumbs>;

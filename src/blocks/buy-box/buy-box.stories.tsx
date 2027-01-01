@@ -13,7 +13,7 @@ function DefaultExample() {
   return (
     <BuyBox
       product={productDetail}
-      addAction={async () => ({ ok: true, message: "린넨 셔츠 · S 1개를 담았어요." })}
+      addAction={async () => ({ ok: true, cart: { count: 3, total: 57000 } })}
     />
   );
 }
@@ -59,6 +59,21 @@ export const SoldOut: StoryObj = { render: () => <SoldOutExample /> };
 
 export const WithLead: StoryObj = {
   render: () => <BuyBox product={productDetail} lead={["린넨 셔츠", "프렌치 린넨 100%"]} addAction={async () => ({})} />,
+};
+
+export const WithPath: StoryObj = {
+  render: () => (
+    <BuyBox
+      product={productDetail}
+      crumbs={[
+        { label: "홈", href: "/" },
+        { label: "과일청", href: "/products?category=c1" },
+        { label: "자몽청", href: "/products?category=c11" },
+        { label: productDetail.name, href: "/products/p1" },
+      ]}
+      addAction={async () => ({})}
+    />
+  ),
 };
 
 export const Like: StoryObj = { render: () => <LikeButton id="p" liked={false} action={async () => ({ ok: true })} /> };

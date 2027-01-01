@@ -1,2 +1,2 @@
-export { BuyBox } from "./buy-box";
+export { BuyBox, type CartAction, type CartState } from "./buy-box";
 export { LikeButton } from "./like-button";

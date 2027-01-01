@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import products from "../../__stories__/fixtures/products.json";
-import { AnchorTabs, CatalogView, Crumbs, Fold, ProductGallery } from "../../index";
+import { AnchorTabs, CatalogBar, CatalogView, Crumbs, FilterChips, Fold, ProductGallery, SortMenu } from "../../index";
 
 const meta: Meta<typeof CatalogView> = {
   title: "Blocks/CatalogView",
@@ -29,6 +29,38 @@ export const Default: StoryObj = {
       ]}
       products={products}
       more="/products?cursor=2"
+    />
+  ),
+};
+
+export const Bar: StoryObj = {
+  render: () => (
+    <CatalogBar
+      sort="links"
+      count={products.length}
+      sorts={[
+        { label: "신상품순", href: "/products", on: true },
+        { label: "인기순", href: "/products?sort=popular" },
+      ]}
+    >
+      <FilterChips
+        resetHref="/products"
+        items={[
+          { label: "할인 중", href: "/products", on: true },
+          { label: "품절 제외", href: "/products?in_stock=1" },
+        ]}
+      />
+    </CatalogBar>
+  ),
+};
+
+export const Sort: StoryObj = {
+  render: () => (
+    <SortMenu
+      sorts={[
+        { label: "신상품순", href: "/products", on: true },
+        { label: "인기순", href: "/products?sort=popular" },
+      ]}
     />
   ),
 };

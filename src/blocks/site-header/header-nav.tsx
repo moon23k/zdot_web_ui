@@ -5,7 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { cn } from "../../utils/cn";
 import { homeHref } from "../../utils/home";
 
-export type NavCategory = { id: string; name: string };
+export type NavCategory = { id: string; name: string; children?: { id: string; name: string }[] };
 
 type NavItem = { label: string; href: string; match: (path: string, query: URLSearchParams) => boolean };
 

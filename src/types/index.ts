@@ -75,7 +75,9 @@ export type SectionStyle = {
 
 export type Section = { kind: string; v?: number; data: Record<string, unknown>; style?: SectionStyle | null };
 
-export type ProductSummary = Schemas["CustomerProductSummary"];
+export type ProductBadge = "sold_out" | "sale" | "new" | "best";
+
+export type ProductSummary = Schemas["CustomerProductSummary"] & { badge?: ProductBadge | null };
 
 export type Variant = Schemas["CustomerVariant"];
 
